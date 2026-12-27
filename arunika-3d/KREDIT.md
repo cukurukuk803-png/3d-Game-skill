@@ -1,0 +1,51 @@
+# Asal, perubahan dan lisensi
+
+Paket ini memuat karya dengan lisensi berbeda. Pertahankan atribusi dan lisensi yang berlaku untuk setiap komponen di produk turunan. Satu lisensi tidak otomatis mencakup paket ini. Metadata GitHub dan nama lisensi dalam katalog merupakan petunjuk. Baca teks lisensi sumber dan periksa ulang lisensi aset, dependensi, model suara, hak merek serta format distribusi sebelum rilis.
+
+## Model dan aktivitas kreatif
+
+- Fox.glb dari [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox). Model oleh PixelMannen (2014, CC0), rigging dan animasi oleh tomkranis (2014, CC BY 4.0), konversi glTF oleh @AsoboStudio dan @scurest (2017, CC BY 4.0). Berkas asli dipertahankan. Demo mengubah skala, orientasi dan playback di runtime. Lihat licenses/Fox.md.
+- RiggedFigure dan RiggedSimple oleh Cesium (2017, CC BY 4.0), tanpa modifikasi. Lihat licenses/RiggedFigure.md serta licenses/RiggedSimple.md. Tautan model dan metadata hukum juga ada di catalog/asset-urls.json.
+- [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) mewajibkan atribusi, tautan lisensi dan keterangan perubahan. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) tidak mewajibkan atribusi hak cipta, kredit tetap dihargai.
+- Sembilan GLB lainnya dan properti di assets/props/ oleh Kay Lousberg, KayKit Adventurers dan Skeletons, CC0. Lihat licenses/KayKit-Adventures.txt serta licenses/KayKit-Skeletons.txt.
+- ArunaBot dibuat untuk paket ini oleh scripts/rig_blender.py, didedikasikan dengan CC0 1.0. Kode latihan, dokumentasi dan contoh asli dalam game/, tests/ serta scripts/ (selain kode pengguna dan kode pihak ketiga) dapat digunakan dan dimodifikasi untuk proyek permainan.
+- Meadow.mp3 dibuat dengan Sound untuk paket ini. Rekaman sintetis angin dan burung dipotong-silang menjadi loop lalu diekspor ke MP3. Tidak ada musik atau sampel suara manusia di demo.
+- Asset Scout asli berasal dari pengguna. SHA-256 berkas asli tercantum di SHA256SUMS. Versi adaptasi menambah pencarian lokal dan offline, pembatas CLI, jalur model-viewer lokal serta tipe MIME modul. Izin redistribusi file asli mengikuti pemiliknya.
+
+## Poly Haven
+
+[Lisensi aset Poly Haven](https://polyhaven.com/license) adalah CC0. HDRI dan map JPG dipertahankan. Tujuh objek glTF 1K dipaketkan ulang sebagai GLB beserta tekstur tanpa mengubah geometri. Data di bawah mencatat pembuat per aset.
+
+| Nama aset | Kredit |
+|---|---|
+| [qwantani_sunset](https://polyhaven.com/a/qwantani_sunset) | Greg Zaal, Jarod Guest |
+| [kloofendal_misty_morning](https://polyhaven.com/a/kloofendal_misty_morning) | Greg Zaal |
+| [kiara_9_dusk](https://polyhaven.com/a/kiara_9_dusk) | Greg Zaal |
+| [dry_ground_rocks](https://polyhaven.com/a/dry_ground_rocks) | Rob Tuytel |
+| [forest_ground_04](https://polyhaven.com/a/forest_ground_04) | Rob Tuytel, Rico Cilliers |
+| [gravel_road](https://polyhaven.com/a/gravel_road) | Amal Kumar |
+| [mossy_rock](https://polyhaven.com/a/mossy_rock) | Rob Tuytel |
+| [rock_face_03](https://polyhaven.com/a/rock_face_03) | Dario Barresi, Rico Cilliers |
+| [rusty_metal_02](https://polyhaven.com/a/rusty_metal_02) | Rob Tuytel |
+| [snow_02](https://polyhaven.com/a/snow_02) | Rob Tuytel |
+| [wood_table_001](https://polyhaven.com/a/wood_table_001) | Dimitrios Savva, Rico Cilliers |
+| [barrel_03](https://polyhaven.com/a/barrel_03) | Serhii Khromov |
+| [boulder_01](https://polyhaven.com/a/boulder_01) | Rico Cilliers |
+| [old_military_crate](https://polyhaven.com/a/old_military_crate) | Jack Mavar |
+| [signal_flashlight](https://polyhaven.com/a/signal_flashlight) | Jiří Ptáček |
+| [tree_stump_01](https://polyhaven.com/a/tree_stump_01) | Rob Tuytel |
+| [vintage_oil_lamp](https://polyhaven.com/a/vintage_oil_lamp) | Monsta3D |
+| [vintage_radio_transceiver](https://polyhaven.com/a/vintage_radio_transceiver) | Mateusz Sadek |
+
+## Kode yang disertakan
+
+ISI-KODE.md berisi direktori sumber terpilih. Lihat UPSTREAM.json untuk revisi dan daftar jalur yang disaring. Hanya sebagian file sumber, lisensi, README dan pemberitahuan dari repositori yang disalin. Aset, riwayat Git, build, data eksternal dan dependensi lainnya umumnya tidak disalin. Berkas dataset cipic_124.inl tidak dimasukkan dari Steam Audio. Contoh kode sumber digunakan sebagai referensi dan tidak otomatis ditautkan ke game.
+
+Versi ESM di vendor/ berasal dari rilis paket yang disebutkan di catalog/modules.json. Versi modul siap pakai bisa berbeda dengan revisi referensi di sources/. Bundel dihasilkan melalui esbuild, jalur impor diarahkan ke modul lokal dan sebagian bundle diminifikasi. Distribusi browser model-viewer disalin dari paket @google/model-viewer 4.4.0. Decoder Draco berasal dari direktori gltf pada Three.js 0.180.0. Periksa licenses/draco.txt, licenses/Apache-2.0.txt serta licenses/npm/. Rapier JS compat 0.18.2 menyertakan WebAssembly di modul. Metadata dependensi dan nilai integrity instalasi terdapat pada catalog/dependencies.json.
+
+File sumber bertanda Zlib seperti Recast, postprocessing dan raylib mempertahankan pemberitahuan masing-masing. Jika mengubah kodenya, tandai perubahan. Untuk pustaka Apache-2.0, sertakan lisensi dan NOTICE yang berlaku. Untuk MIT, ISC dan BSD, sertakan pemberitahuan yang berlaku. Saat menyalin dari repo tambahan hasil pencarian, verifikasi izin secara terpisah.
+
+## Atribusi ringkas untuk demo Jejak Senja
+
+Fox model by PixelMannen (CC0), rig and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest (CC BY 4.0). [Source](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox) · [License](https://creativecommons.org/licenses/by/4.0/). Runtime scale, orientation and playback adjusted. Environment and textures by Poly Haven contributors (CC0). Three.js and simplex-noise under MIT. Wind and birds generated with Sound.
+

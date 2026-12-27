@@ -1,0 +1,287 @@
+{
+  "three.mjs": [
+    "three",
+    "0.180.0",
+    "three"
+  ],
+  "cannon-es.mjs": [
+    "cannon-es",
+    "0.20.0",
+    "cannon-es"
+  ],
+  "rapier3d-compat.mjs": [
+    "@dimforge/rapier3d-compat",
+    "0.18.2",
+    "@dimforge/rapier3d-compat"
+  ],
+  "simplex-noise.mjs": [
+    "simplex-noise",
+    "4.0.3",
+    "simplex-noise"
+  ],
+  "howler.mjs": [
+    "howler",
+    "2.2.4",
+    "howler"
+  ],
+  "tween.js.mjs": [
+    "@tweenjs/tween.js",
+    "25.0.0",
+    "@tweenjs/tween.js"
+  ],
+  "yuka.mjs": [
+    "yuka",
+    "0.7.8",
+    "yuka"
+  ],
+  "stats.js.mjs": [
+    "stats.js",
+    "0.17.0",
+    "stats.js"
+  ],
+  "lil-gui.mjs": [
+    "lil-gui",
+    "0.20.0",
+    "lil-gui"
+  ],
+  "camera-controls.mjs": [
+    "camera-controls",
+    "3.1.0",
+    "camera-controls"
+  ],
+  "meshoptimizer.mjs": [
+    "meshoptimizer",
+    "0.23.0",
+    "meshoptimizer"
+  ],
+  "three-pathfinding.mjs": [
+    "three-pathfinding",
+    "1.3.0",
+    "three-pathfinding"
+  ],
+  "three-mesh-bvh.mjs": [
+    "three-mesh-bvh",
+    "0.9.2",
+    "three-mesh-bvh"
+  ],
+  "three-to-cannon.mjs": [
+    "three-to-cannon",
+    "5.0.2",
+    "three-to-cannon"
+  ],
+  "earcut.mjs": [
+    "earcut",
+    "3.0.2",
+    "earcut"
+  ],
+  "postprocessing.mjs": [
+    "postprocessing",
+    "6.37.8",
+    "postprocessing"
+  ],
+  "fflate.mjs": [
+    "fflate",
+    "0.8.4",
+    "fflate"
+  ],
+  "mitt.mjs": [
+    "mitt",
+    "3.0.1",
+    "mitt"
+  ],
+  "GLTFLoader.mjs": [
+    "three",
+    "0.180.0",
+    "loaders/GLTFLoader"
+  ],
+  "HDRLoader.mjs": [
+    "three",
+    "0.180.0",
+    "loaders/HDRLoader"
+  ],
+  "FBXLoader.mjs": [
+    "three",
+    "0.180.0",
+    "loaders/FBXLoader"
+  ],
+  "GLTFExporter.mjs": [
+    "three",
+    "0.180.0",
+    "exporters/GLTFExporter"
+  ],
+  "OrbitControls.mjs": [
+    "three",
+    "0.180.0",
+    "controls/OrbitControls"
+  ],
+  "SkeletonUtils.mjs": [
+    "three",
+    "0.180.0",
+    "utils/SkeletonUtils"
+  ],
+  "CCDIKSolver.mjs": [
+    "three",
+    "0.180.0",
+    "animation/CCDIKSolver"
+  ],
+  "Octree.mjs": [
+    "three",
+    "0.180.0",
+    "math/Octree"
+  ],
+  "Capsule.mjs": [
+    "three",
+    "0.180.0",
+    "math/Capsule"
+  ],
+  "Water.mjs": [
+    "three",
+    "0.180.0",
+    "objects/Water"
+  ],
+  "Sky.mjs": [
+    "three",
+    "0.180.0",
+    "objects/Sky"
+  ],
+  "Reflector.mjs": [
+    "three",
+    "0.180.0",
+    "objects/Reflector"
+  ],
+  "Lensflare.mjs": [
+    "three",
+    "0.180.0",
+    "objects/Lensflare"
+  ],
+  "MarchingCubes.mjs": [
+    "three",
+    "0.180.0",
+    "objects/MarchingCubes"
+  ],
+  "BufferGeometryUtils.mjs": [
+    "three",
+    "0.180.0",
+    "utils/BufferGeometryUtils"
+  ],
+  "SimplifyModifier.mjs": [
+    "three",
+    "0.180.0",
+    "modifiers/SimplifyModifier"
+  ],
+  "TessellateModifier.mjs": [
+    "three",
+    "0.180.0",
+    "modifiers/TessellateModifier"
+  ],
+  "EffectComposer.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/EffectComposer"
+  ],
+  "RenderPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/RenderPass"
+  ],
+  "UnrealBloomPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/UnrealBloomPass"
+  ],
+  "OutputPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/OutputPass"
+  ],
+  "SMAAPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/SMAAPass"
+  ],
+  "ShaderPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/ShaderPass"
+  ],
+  "SSAOPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/SSAOPass"
+  ],
+  "FilmPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/FilmPass"
+  ],
+  "BokehPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/BokehPass"
+  ],
+  "GTAOPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/GTAOPass"
+  ],
+  "SSRPass.mjs": [
+    "three",
+    "0.180.0",
+    "postprocessing/SSRPass"
+  ],
+  "FXAAShader.mjs": [
+    "three",
+    "0.180.0",
+    "shaders/FXAAShader"
+  ],
+  "RectAreaLightUniformsLib.mjs": [
+    "three",
+    "0.180.0",
+    "lights/RectAreaLightUniformsLib"
+  ],
+  "CSM.mjs": [
+    "three",
+    "0.180.0",
+    "csm/CSM"
+  ],
+  "RoomEnvironment.mjs": [
+    "three",
+    "0.180.0",
+    "environments/RoomEnvironment"
+  ],
+  "PointerLockControls.mjs": [
+    "three",
+    "0.180.0",
+    "controls/PointerLockControls"
+  ],
+  "Line2.mjs": [
+    "three",
+    "0.180.0",
+    "lines/Line2"
+  ],
+  "LineGeometry.mjs": [
+    "three",
+    "0.180.0",
+    "lines/LineGeometry"
+  ],
+  "LineMaterial.mjs": [
+    "three",
+    "0.180.0",
+    "lines/LineMaterial"
+  ],
+  "stats.module.mjs": [
+    "three",
+    "0.180.0",
+    "libs/stats.module"
+  ],
+  "OBJLoader.mjs": [
+    "three",
+    "0.180.0",
+    "loaders/OBJLoader"
+  ],
+  "DRACOLoader.mjs": [
+    "three",
+    "0.180.0",
+    "loaders/DRACOLoader"
+  ]
+}

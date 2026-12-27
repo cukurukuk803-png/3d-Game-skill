@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/recastnavigation/recastnavigation",
+  "revision": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+  "selected": [
+    "Detour/",
+    "Recast/",
+    "DetourCrowd/",
+    "DetourTileCache/"
+  ]
+}

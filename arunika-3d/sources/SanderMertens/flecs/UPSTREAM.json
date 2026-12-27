@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/SanderMertens/flecs",
+  "revision": "77d7b9ade28e577940ac7884620388d3f2e2c50c",
+  "selected": [
+    "include/",
+    "src/"
+  ]
+}

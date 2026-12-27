@@ -1,0 +1,21 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jejak Senja · Arunika</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#192220;color:#fff8e5;font:15px system-ui;overflow:hidden;user-select:none}canvas,#shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none}#shade{pointer-events:none;background:linear-gradient(0deg,#11171388,transparent 22%,transparent 88%,#10161655);box-shadow:inset 0 0 10vw #121b1838}
+button{color:inherit;font:600 13px system-ui;letter-spacing:.04em;background:#151d19a6;border:1px solid #fff6;border-radius:40px;padding:11px 19px;cursor:pointer;touch-action:none}button:hover,button:focus-visible{background:#f7e8c9;color:#17201e}button:disabled{opacity:.6;cursor:wait}
+#menu{position:fixed;inset:0;display:flex;align-items:center;padding:6vw;background:linear-gradient(90deg,#091719d9,#0f1d1a66 32%,transparent 67%);pointer-events:none}
+section,nav{pointer-events:auto}nav{position:fixed;right:3vw;top:4vh;display:flex;gap:8px}small{font:600 11px system-ui;letter-spacing:.3em;text-transform:uppercase;color:#ffd594}
+h1{font:normal clamp(69px,8vw,148px)/.91 Georgia,serif;letter-spacing:-.064em;margin:24px 0 26px}h1 i{font-weight:normal;color:#ffddac}p{max-width:290px;color:#fff4de;line-height:1.6;margin-bottom:32px}#start{background:#f9deb0;border:none;color:#1d2822;padding:16px 26px;min-width:171px;display:flex;align-items:center;justify-content:space-between;font-size:15px}#start:after{content:"→";margin-left:35px;font-size:19px}#start:hover{background:white}
+footer,#badge,#help,#subtitle,#skip,#touch{position:fixed}footer{left:6vw;bottom:5vh;font-size:12px;color:#fffbdccc}#badge{left:4vw;top:5vh;font-weight:600;font-size:14px;text-shadow:0 1px 4px #000}#badge b{color:#9bffde;letter-spacing:.3em}#help,#subtitle{left:50%;transform:translateX(-50%);bottom:4vh;white-space:nowrap;font-size:13px;text-shadow:0 2px 3px #121b13}#subtitle{bottom:13vh;white-space:normal;text-align:center;font-size:17px;width:max-content;max-width:82vw;background:#101918ba;border-radius:6px;padding:8px 14px}#subtitle:empty,[hidden],#touch{display:none!important}#skip{right:4vw;bottom:5vh}#touch{bottom:4vh;left:5vw;right:5vw;justify-content:space-between;align-items:center}#pad{display:grid;grid-template-columns:repeat(3,46px)}#pad button{padding:12px 0}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+@media(pointer:coarse),(max-width:740px){#touch:not([hidden]){display:flex!important}#help{display:none}#subtitle{bottom:24vh}p{max-width:220px}nav button{padding:9px 12px;font-size:11px}#menu{background:linear-gradient(90deg,#091719c9,transparent)}#badge{top:13vh}}
+@media(max-height:530px){h1{font-size:56px;margin:8px 0}p{margin:6px 0;font-size:13px}footer{display:none}#start{padding:10px 22px}}
+</style>
+<canvas id="view"></canvas><div id="shade"></div>
+<main id="menu"><section><small>◇ &nbsp; A R U N I K A</small><h1>Jejak<br><i>Senja</i></h1><p id="story">Temukan tiga serpih cahaya dan buka gerbang di ujung lembah.</p><button id="start" disabled>Memuat…</button></section>
+<footer>Rubah oleh PixelMannen, tomkranis, AsoboStudio &amp; scurest · CC BY 4.0</footer></main>
+<div id="badge" hidden><b>◇ ◇ ◇</b> <span>Serpih cahaya</span></div>
+<nav><button id="mute">Suara mati</button><button id="pause" hidden>Jeda</button></nav>
+<div id="help" hidden>WASD / panah &nbsp; · &nbsp; Shift lari &nbsp; · &nbsp; Spasi lompat &nbsp; · &nbsp; Geser untuk melihat &nbsp; · &nbsp; Esc jeda</div>
+<div id="touch" hidden><div id="pad"><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div><button data-key="Space">Lompat</button></div>
+<div id="subtitle" aria-live="polite"></div><button id="skip" hidden>Lewati →</button>
+<script type="module" src="./main.mjs"></script></html>

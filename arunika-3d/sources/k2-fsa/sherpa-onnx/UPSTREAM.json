@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/k2-fsa/sherpa-onnx",
+  "revision": "372085d359e260744843084ba9f5849a62ff96cb",
+  "selected": [
+    "sherpa-onnx/csrc/offline-tts",
+    "sherpa-onnx/csrc/vits",
+    "sherpa-onnx/csrc/kokoro"
+  ]
+}

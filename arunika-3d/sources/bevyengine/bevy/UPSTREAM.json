@@ -1,0 +1,12 @@
+{
+  "url": "https://github.com/bevyengine/bevy",
+  "revision": "257d66e43afe776153eedb680bbf9171cd712f27",
+  "selected": [
+    "crates/bevy_pbr/src/",
+    "crates/bevy_animation/src/",
+    "crates/bevy_light/src/",
+    "crates/bevy_post_process/src/",
+    "crates/bevy_camera/src/",
+    "crates/bevy_audio/src/"
+  ]
+}

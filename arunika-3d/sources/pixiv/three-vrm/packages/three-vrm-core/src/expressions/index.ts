@@ -1,0 +1,11 @@
+export { VRMExpression } from './VRMExpression.js';
+export type { VRMExpressionBind } from './VRMExpressionBind.js';
+export { VRMExpressionLoaderPlugin } from './VRMExpressionLoaderPlugin.js';
+export type { VRMExpressionLoaderPluginOptions } from './VRMExpressionLoaderPluginOptions.js';
+export { VRMExpressionManager } from './VRMExpressionManager.js';
+export { VRMExpressionMaterialColorBind } from './VRMExpressionMaterialColorBind.js';
+export { VRMExpressionMaterialColorType } from './VRMExpressionMaterialColorType.js';
+export { VRMExpressionMorphTargetBind } from './VRMExpressionMorphTargetBind.js';
+export { VRMExpressionOverrideType } from './VRMExpressionOverrideType.js';
+export { VRMExpressionPresetName } from './VRMExpressionPresetName.js';
+export { VRMExpressionTextureTransformBind } from './VRMExpressionTextureTransformBind.js';

@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/donmccurdy/glTF-Transform",
+  "revision": "c5cfdeb0d57162b4d920104d2e8c203331f2810b",
+  "selected": [
+    "packages/core/src/",
+    "packages/functions/src/"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/pixiv/three-vrm",
+  "revision": "d381848d37a6342b9e4b0c1dc94a91e0d0b95648",
+  "selected": [
+    "packages/three-vrm/src/",
+    "packages/three-vrm-core/src/",
+    "packages/three-vrm-animation/src/",
+    "packages/three-vrm-springbone/src/"
+  ]
+}

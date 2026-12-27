@@ -1,0 +1,10 @@
+{
+  "url": "https://github.com/raysan5/raylib",
+  "revision": "39d51f2d7a06db408b96a9e24e00f91179553c85",
+  "selected": [
+    "src/rcamera.h",
+    "src/rmodels.c",
+    "src/rlights.h",
+    "examples/shaders/resources/shaders/glsl330/"
+  ]
+}

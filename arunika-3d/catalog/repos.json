@@ -1,0 +1,1441 @@
+[
+ {
+  "repo": "BehaviorTree/BehaviorTree.CPP",
+  "topics": [],
+  "description": "Pohon perilaku dan blackboard untuk NPC",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 4355,
+  "pushed": "2026-12-25",
+  "category": "AI",
+  "tier": "source",
+  "url": "https://github.com/BehaviorTree/BehaviorTree.CPP",
+  "path": "sources/BehaviorTree/BehaviorTree.CPP",
+  "code": 128,
+  "files": 136,
+  "bytes": 1825581,
+  "sample": "sources/BehaviorTree/BehaviorTree.CPP/include/behaviortree_cpp/flatbuffers/bt_flatbuffer_helper.h",
+  "revision": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+  "licenseFiles": [
+   "sources/BehaviorTree/BehaviorTree.CPP/LICENSE"
+  ]
+ },
+ {
+  "repo": "Mugen87/yuka",
+  "topics": [],
+  "description": "Persepsi, steering, navigasi, fuzzy logic dan tujuan NPC",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 1490,
+  "pushed": "2026-12-03",
+  "category": "AI",
+  "tier": "source",
+  "url": "https://github.com/Mugen87/yuka",
+  "path": "sources/Mugen87/yuka",
+  "code": 98,
+  "files": 101,
+  "bytes": 461886,
+  "sample": "sources/Mugen87/yuka/src/yuka.js",
+  "revision": "10591304811222d6856020d5de129b39ef43b58d",
+  "licenseFiles": [
+   "sources/Mugen87/yuka/LICENSE"
+  ]
+ },
+ {
+  "repo": "donmccurdy/three-pathfinding",
+  "topics": [],
+  "description": "Jalur navmesh dan funnel di Three.js",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 1384,
+  "pushed": "2026-10-06",
+  "category": "AI",
+  "tier": "source",
+  "url": "https://github.com/donmccurdy/three-pathfinding",
+  "path": "sources/donmccurdy/three-pathfinding",
+  "code": 9,
+  "files": 12,
+  "bytes": 46810,
+  "sample": "sources/donmccurdy/three-pathfinding/src/Builder.js",
+  "revision": "b55cd7e825c5bd01965083f2543b13048a7d4127",
+  "licenseFiles": [
+   "sources/donmccurdy/three-pathfinding/LICENSE"
+  ]
+ },
+ {
+  "repo": "isaac-mason/recast-navigation-js",
+  "topics": [],
+  "description": "Binding navigasi Recast dan adaptor Three.js",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 466,
+  "pushed": "2026-10-30",
+  "category": "AI",
+  "tier": "source",
+  "url": "https://github.com/isaac-mason/recast-navigation-js",
+  "path": "sources/isaac-mason/recast-navigation-js",
+  "code": 27,
+  "files": 36,
+  "bytes": 204043,
+  "sample": "sources/isaac-mason/recast-navigation-js/packages/recast-navigation-core/src/arrays.ts",
+  "revision": "8a2ece9f8b4947fcb328e17c7ac76c41744021b3",
+  "licenseFiles": [
+   "sources/isaac-mason/recast-navigation-js/LICENSE"
+  ]
+ },
+ {
+  "repo": "libgdx/gdx-ai",
+  "topics": [],
+  "description": "Steering, perilaku dan pencarian jalur Java",
+  "branch": "master",
+  "spdx": "Apache-2.0",
+  "language": "Java",
+  "stars": 1304,
+  "pushed": "2024-10-01",
+  "category": "AI",
+  "tier": "source",
+  "url": "https://github.com/libgdx/gdx-ai",
+  "path": "sources/libgdx/gdx-ai",
+  "code": 167,
+  "files": 170,
+  "bytes": 668147,
+  "sample": "sources/libgdx/gdx-ai/gdx-ai/src/com/badlogic/gdx/ai/steer/proximities/FieldOfViewProximity.java",
+  "revision": "6726e345248ddcad7cec0737f6ad83e4e028266d",
+  "licenseFiles": [
+   "sources/libgdx/gdx-ai/LICENSE"
+  ]
+ },
+ {
+  "repo": "limbonaut/limboai",
+  "topics": [],
+  "description": "Behavior tree dan hierarki state Godot",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 3232,
+  "pushed": "2026-12-21",
+  "category": "AI",
+  "tier": "source",
+  "url": "https://github.com/limbonaut/limboai",
+  "path": "sources/limbonaut/limboai",
+  "code": 146,
+  "files": 149,
+  "bytes": 327137,
+  "sample": "sources/limbonaut/limboai/bt/bt_instance.cpp",
+  "revision": "fb3ff803e97c0f0fd49f57c9b7ffb1f949f2c048",
+  "licenseFiles": [
+   "sources/limbonaut/limboai/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "recastnavigation/recastnavigation",
+  "branch": "main",
+  "topics": [
+   "pathfinding navmesh"
+  ],
+  "description": "Baking navmesh, pencarian jalur dan simulasi kerumunan",
+  "spdx": "Zlib",
+  "language": "C++",
+  "stars": 8982,
+  "pushed": "2026-02-27",
+  "category": "AI",
+  "tier": "source",
+  "url": "https://github.com/recastnavigation/recastnavigation",
+  "path": "sources/recastnavigation/recastnavigation",
+  "code": 46,
+  "files": 56,
+  "bytes": 844757,
+  "sample": "sources/recastnavigation/recastnavigation/DetourTileCache/Include/DetourTileCacheBuilder.h",
+  "revision": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+  "licenseFiles": [
+   "sources/recastnavigation/recastnavigation/License.txt"
+  ]
+ },
+ {
+  "repo": "ValveSoftware/steam-audio",
+  "topics": [],
+  "description": "Akustik ruang, pantulan dan oklusi suara",
+  "branch": "master",
+  "spdx": "Apache-2.0",
+  "language": "C++",
+  "stars": 3061,
+  "pushed": "2026-12-02",
+  "category": "Audio",
+  "tier": "source",
+  "url": "https://github.com/ValveSoftware/steam-audio",
+  "path": "sources/ValveSoftware/steam-audio",
+  "code": 291,
+  "files": 296,
+  "bytes": 1965160,
+  "sample": "sources/ValveSoftware/steam-audio/core/src/core/custom_scene.h",
+  "revision": "b93101c9dc1c80c7489b15755aea3e2b69873077",
+  "licenseFiles": [
+   "sources/ValveSoftware/steam-audio/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "goldfire/howler.js",
+  "topics": [],
+  "description": "Pemutaran suara, pooling dan posisi spasial",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 25515,
+  "pushed": "2025-11-23",
+  "category": "Audio",
+  "tier": "source",
+  "url": "https://github.com/goldfire/howler.js",
+  "path": "sources/goldfire/howler.js",
+  "code": 2,
+  "files": 5,
+  "bytes": 136674,
+  "sample": "sources/goldfire/howler.js/src/plugins/howler.spatial.js",
+  "revision": "1d3053576a860e9854645493ad6c4a72c6cc6e45",
+  "licenseFiles": [
+   "sources/goldfire/howler.js/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "mackron/miniaudio",
+  "topics": [],
+  "description": "Mixer dan playback audio dalam C",
+  "branch": "master",
+  "spdx": "NOASSERTION",
+  "language": "C",
+  "stars": 7839,
+  "pushed": "2026-11-24",
+  "category": "Audio",
+  "tier": "source",
+  "url": "https://github.com/mackron/miniaudio",
+  "path": "sources/mackron/miniaudio",
+  "code": 2,
+  "files": 5,
+  "bytes": 4170991,
+  "sample": "sources/mackron/miniaudio/miniaudio.c",
+  "revision": "877ea4a7c2601c7b0f2a44e83dfac42e6470fea6",
+  "licenseFiles": [
+   "sources/mackron/miniaudio/LICENSE"
+  ]
+ },
+ {
+  "repo": "theatre-js/theatre",
+  "topics": [],
+  "description": "Timeline, keyframe dan interpolasi untuk cutscene",
+  "branch": "main",
+  "spdx": "Apache-2.0",
+  "language": "TypeScript",
+  "stars": 13448,
+  "pushed": "2024-08-14",
+  "category": "Cutscene",
+  "tier": "source",
+  "url": "https://github.com/theatre-js/theatre",
+  "path": "sources/theatre-js/theatre",
+  "code": 42,
+  "files": 58,
+  "bytes": 451738,
+  "sample": "sources/theatre-js/theatre/packages/core/src/sheets/TheatreSheet.ts",
+  "revision": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+  "licenseFiles": [
+   "sources/theatre-js/theatre/LICENSE"
+  ]
+ },
+ {
+  "repo": "tweenjs/tween.js",
+  "topics": [],
+  "description": "Easing dan transisi properti",
+  "branch": "main",
+  "spdx": "NOASSERTION",
+  "language": "TypeScript",
+  "stars": 10194,
+  "pushed": "2026-11-27",
+  "category": "Cutscene",
+  "tier": "source",
+  "url": "https://github.com/tweenjs/tween.js",
+  "path": "sources/tweenjs/tween.js",
+  "code": 14,
+  "files": 17,
+  "bytes": 201166,
+  "sample": "sources/tweenjs/tween.js/src/Easing.ts",
+  "revision": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+  "licenseFiles": [
+   "sources/tweenjs/tween.js/LICENSE"
+  ]
+ },
+ {
+  "repo": "Auburn/FastNoise2",
+  "topics": [],
+  "description": "Graf noise SIMD untuk medan prosedural",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 1713,
+  "pushed": "2026-11-10",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/Auburn/FastNoise2",
+  "path": "sources/Auburn/FastNoise2",
+  "code": 36,
+  "files": 40,
+  "bytes": 523450,
+  "sample": "sources/Auburn/FastNoise2/include/FastNoise/Generators/Perlin.inl",
+  "revision": "c35d6041ce7efc05bc84e26d762f6a38d2dcc71e",
+  "licenseFiles": [
+   "sources/Auburn/FastNoise2/LICENSE"
+  ]
+ },
+ {
+  "repo": "Auburn/FastNoiseLite",
+  "topics": [],
+  "description": "Noise lintas bahasa untuk medan dan awan",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "Rust",
+  "stars": 3690,
+  "pushed": "2026-10-17",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/Auburn/FastNoiseLite",
+  "path": "sources/Auburn/FastNoiseLite",
+  "code": 7,
+  "files": 16,
+  "bytes": 577606,
+  "sample": "sources/Auburn/FastNoiseLite/JavaScript/test/FastNoiseLite.test.ts",
+  "revision": "785f37a9ad76e283586a379675085f2063ae03f7",
+  "licenseFiles": [
+   "sources/Auburn/FastNoiseLite/LICENSE"
+  ]
+ },
+ {
+  "repo": "IceCreamYou/THREE.Terrain",
+  "branch": "gh-pages",
+  "topics": [
+   "terrain generation 3d",
+   "topic:procedural-generation 3d"
+  ],
+  "description": "Pembangkitan dan pelunakan terrain Three.js",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 944,
+  "pushed": "2026-12-24",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/IceCreamYou/THREE.Terrain",
+  "path": "sources/IceCreamYou/THREE.Terrain",
+  "code": 17,
+  "files": 21,
+  "bytes": 217166,
+  "sample": "sources/IceCreamYou/THREE.Terrain/src/brownian.js",
+  "revision": "cea97f08bd2bd259966d831a24bf52395d345f01",
+  "licenseFiles": [
+   "sources/IceCreamYou/THREE.Terrain/LICENSE.txt"
+  ]
+ },
+ {
+  "repo": "TokisanGames/Terrain3D",
+  "topics": [],
+  "description": "LOD, tekstur dan pengelolaan terrain Godot",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 5604,
+  "pushed": "2026-12-26",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/TokisanGames/Terrain3D",
+  "path": "sources/TokisanGames/Terrain3D",
+  "code": 50,
+  "files": 53,
+  "bytes": 671341,
+  "sample": "sources/TokisanGames/Terrain3D/src/godot_compat.h",
+  "revision": "ea9067bfcecf8f91d2db0cf96697b4ff7010f5a7",
+  "licenseFiles": [
+   "sources/TokisanGames/Terrain3D/LICENSE.txt"
+  ]
+ },
+ {
+  "repo": "Zylann/godot_voxel",
+  "topics": [],
+  "description": "Generator voxel dan pembuatan mesh per chunk",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 4545,
+  "pushed": "2026-12-26",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/Zylann/godot_voxel",
+  "path": "sources/Zylann/godot_voxel",
+  "code": 183,
+  "files": 189,
+  "bytes": 2071567,
+  "sample": "sources/Zylann/godot_voxel/generators/graph/program_graph.h",
+  "revision": "e2716bbb1a088b65af18ef2f85c4c7a3c20ded0f",
+  "licenseFiles": [
+   "sources/Zylann/godot_voxel/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "gkjohnson/three-bvh-csg",
+  "topics": [],
+  "description": "Operasi boolean pada geometri",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 974,
+  "pushed": "2026-11-24",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/gkjohnson/three-bvh-csg",
+  "path": "sources/gkjohnson/three-bvh-csg",
+  "code": 38,
+  "files": 41,
+  "bytes": 186221,
+  "sample": "sources/gkjohnson/three-bvh-csg/src/core/operations/operationsUtils.js",
+  "revision": "7d33b1885fce105694196af65ed9e9ba814b882a",
+  "licenseFiles": [
+   "sources/gkjohnson/three-bvh-csg/LICENSE"
+  ]
+ },
+ {
+  "repo": "jwagner/simplex-noise.js",
+  "topics": [],
+  "description": "Simplex noise 2D, 3D dan 4D",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 1863,
+  "pushed": "2024-07-26",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/jwagner/simplex-noise.js",
+  "path": "sources/jwagner/simplex-noise.js",
+  "code": 1,
+  "files": 4,
+  "bytes": 26149,
+  "sample": "sources/jwagner/simplex-noise.js/simplex-noise.ts",
+  "revision": "6bfff874f5f0efed6375a9bf27fbd39b3cec6b4e",
+  "licenseFiles": [
+   "sources/jwagner/simplex-noise.js/LICENSE"
+  ]
+ },
+ {
+  "repo": "mapbox/delatin",
+  "branch": "master",
+  "topics": [
+   "terrain generation 3d"
+  ],
+  "description": "Triangulasi adaptif heightmap",
+  "spdx": "ISC",
+  "language": "JavaScript",
+  "stars": 314,
+  "pushed": "2025-07-15",
+  "category": "Dunia",
+  "tier": "source",
+  "url": "https://github.com/mapbox/delatin",
+  "path": "sources/mapbox/delatin",
+  "code": 1,
+  "files": 4,
+  "bytes": 18030,
+  "sample": "sources/mapbox/delatin/index.js",
+  "revision": "9bb2f3455c0435bb66eafd9000a6f3161d8451a4",
+  "licenseFiles": [
+   "sources/mapbox/delatin/LICENSE"
+  ]
+ },
+ {
+  "repo": "mapbox/earcut",
+  "category": "Dunia",
+  "topics": [],
+  "description": "Triangulasi poligon dengan lubang",
+  "spdx": null,
+  "language": null,
+  "tier": "source",
+  "url": "https://github.com/mapbox/earcut",
+  "path": "sources/mapbox/earcut",
+  "code": 1,
+  "files": 4,
+  "bytes": 54565,
+  "sample": "sources/mapbox/earcut/src/earcut.js",
+  "revision": "90f0e763296627bc61213999a7595b5ee0492144",
+  "licenseFiles": [
+   "sources/mapbox/earcut/LICENSE"
+  ]
+ },
+ {
+  "repo": "SanderMertens/flecs",
+  "branch": "master",
+  "topics": [
+   "topic:game-development topic:ecs"
+  ],
+  "description": "Komponen, kueri dan scheduler sistem C/C++",
+  "spdx": "NOASSERTION",
+  "language": "C",
+  "stars": 8920,
+  "pushed": "2026-12-26",
+  "category": "ECS",
+  "tier": "source",
+  "url": "https://github.com/SanderMertens/flecs",
+  "path": "sources/SanderMertens/flecs",
+  "code": 424,
+  "files": 427,
+  "bytes": 5356008,
+  "sample": "sources/SanderMertens/flecs/src/addons/json/serialize_query_info.c",
+  "revision": "77d7b9ade28e577940ac7884620388d3f2e2c50c",
+  "licenseFiles": [
+   "sources/SanderMertens/flecs/LICENSE"
+  ]
+ },
+ {
+  "repo": "skypjack/entt",
+  "branch": "main",
+  "topics": [
+   "topic:game-development topic:ecs"
+  ],
+  "description": "Registry komponen dan dispatch event C++",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 13349,
+  "pushed": "2026-12-26",
+  "category": "ECS",
+  "tier": "source",
+  "url": "https://github.com/skypjack/entt",
+  "path": "sources/skypjack/entt",
+  "code": 96,
+  "files": 99,
+  "bytes": 872052,
+  "sample": "sources/skypjack/entt/src/entt/locator/locator.hpp",
+  "revision": "ace774301958a876175cf65e6987f8c9a922788a",
+  "licenseFiles": [
+   "sources/skypjack/entt/LICENSE"
+  ]
+ },
+ {
+  "repo": "DanielChappuis/reactphysics3d",
+  "branch": "master",
+  "topics": [
+   "3D physics engine"
+  ],
+  "description": "Rigid body, collider dan joint C++",
+  "spdx": "Zlib",
+  "language": "C++",
+  "stars": 1776,
+  "pushed": "2025-03-28",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/DanielChappuis/reactphysics3d",
+  "path": "sources/DanielChappuis/reactphysics3d",
+  "code": 198,
+  "files": 201,
+  "bytes": 2382342,
+  "sample": "sources/DanielChappuis/reactphysics3d/src/memory/SingleFrameAllocator.cpp",
+  "revision": "7000610a244ea85377e4f4c9bcdf68af0159b595",
+  "licenseFiles": [
+   "sources/DanielChappuis/reactphysics3d/LICENSE"
+  ]
+ },
+ {
+  "repo": "avianphysics/avian",
+  "branch": "main",
+  "topics": [
+   "3D physics engine",
+   "topic:bevy game 3d"
+  ],
+  "description": "Simulasi fisika berbasis ECS untuk Bevy",
+  "spdx": "Apache-2.0",
+  "language": "Rust",
+  "stars": 3351,
+  "pushed": "2026-11-30",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/avianphysics/avian",
+  "path": "sources/avianphysics/avian",
+  "code": 131,
+  "files": 136,
+  "bytes": 2083774,
+  "sample": "sources/avianphysics/avian/src/utils.rs",
+  "revision": "85e38751db4028363d02c683a8905da41f4edbaf",
+  "licenseFiles": [
+   "sources/avianphysics/avian/LICENSE-MIT",
+   "sources/avianphysics/avian/LICENSE-APACHE"
+  ]
+ },
+ {
+  "repo": "dimforge/rapier",
+  "branch": "master",
+  "topics": [
+   "3D physics engine"
+  ],
+  "description": "Solver rigid body Rust, collision, gravity dan kontrol karakter",
+  "spdx": "Apache-2.0",
+  "language": "Rust",
+  "stars": 6560,
+  "pushed": "2026-11-01",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/dimforge/rapier",
+  "path": "sources/dimforge/rapier",
+  "code": 425,
+  "files": 440,
+  "bytes": 4922679,
+  "sample": "sources/dimforge/rapier/crates/rapier2d/tests/speed_cap.rs",
+  "revision": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+  "licenseFiles": [
+   "sources/dimforge/rapier/LICENSE"
+  ]
+ },
+ {
+  "repo": "erincatto/box3d",
+  "branch": "main",
+  "topics": [
+   "3D physics engine"
+  ],
+  "description": "Pemecahan kendala dan kontak 3D",
+  "spdx": "MIT",
+  "language": "C",
+  "stars": 6951,
+  "pushed": "2026-12-25",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/erincatto/box3d",
+  "path": "sources/erincatto/box3d",
+  "code": 110,
+  "files": 116,
+  "bytes": 2461368,
+  "sample": "sources/erincatto/box3d/src/platform.h",
+  "revision": "804557eb957ae77454c33f09b34a23bd4ffb0708",
+  "licenseFiles": [
+   "sources/erincatto/box3d/LICENSE"
+  ]
+ },
+ {
+  "repo": "gkjohnson/three-mesh-bvh",
+  "topics": [],
+  "description": "Raycast, shapecast dan uji tumbukan mesh",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 3681,
+  "pushed": "2026-12-16",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/gkjohnson/three-mesh-bvh",
+  "path": "sources/gkjohnson/three-mesh-bvh",
+  "code": 78,
+  "files": 81,
+  "bytes": 454336,
+  "sample": "sources/gkjohnson/three-mesh-bvh/src/webgl/MeshBVHUniformStruct.js",
+  "revision": "37ea8d772c9260e73df9f9731a4935d6b015836d",
+  "licenseFiles": [
+   "sources/gkjohnson/three-mesh-bvh/LICENSE"
+  ]
+ },
+ {
+  "repo": "godot-jolt/godot-jolt",
+  "topics": [],
+  "description": "Integrasi Jolt dalam Godot",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 2622,
+  "pushed": "2026-03-16",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/godot-jolt/godot-jolt",
+  "path": "sources/godot-jolt/godot-jolt",
+  "code": 124,
+  "files": 127,
+  "bytes": 768185,
+  "sample": "sources/godot-jolt/godot-jolt/src/joints/jolt_joint_impl_3d.cpp",
+  "revision": "7f225894706bb923e9ab9e9c73152b71880c5a83",
+  "licenseFiles": [
+   "sources/godot-jolt/godot-jolt/LICENSE.txt"
+  ]
+ },
+ {
+  "repo": "jrouwe/JoltPhysics",
+  "topics": [],
+  "description": "Gravity, rigid body, kendaraan, constraint dan ragdoll",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 13678,
+  "pushed": "2026-12-26",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/jrouwe/JoltPhysics",
+  "path": "sources/jrouwe/JoltPhysics",
+  "code": 546,
+  "files": 551,
+  "bytes": 4547422,
+  "sample": "sources/jrouwe/JoltPhysics/Jolt/Physics/StateRecorder.h",
+  "revision": "71ce8f55cefc1abcbbf12b14cba87492583fcc2c",
+  "licenseFiles": [
+   "sources/jrouwe/JoltPhysics/LICENSE"
+  ]
+ },
+ {
+  "repo": "jrouwe/JoltPhysics.js",
+  "topics": [],
+  "description": "Binding JS dan contoh interaksi fisika",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 616,
+  "pushed": "2026-12-23",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/jrouwe/JoltPhysics.js",
+  "path": "sources/jrouwe/JoltPhysics.js",
+  "code": 11,
+  "files": 15,
+  "bytes": 852174,
+  "sample": "sources/jrouwe/JoltPhysics.js/Examples/js/object_stream.js",
+  "revision": "9ff0665b2fd97a53f929cd3b0e479c86a84bdce2",
+  "licenseFiles": [
+   "sources/jrouwe/JoltPhysics.js/LICENSE"
+  ]
+ },
+ {
+  "repo": "pmndrs/cannon-es",
+  "branch": "master",
+  "topics": [
+   "3D physics engine"
+  ],
+  "description": "Gravitasi, joint, bentuk collider dan kendaraan JS",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 2111,
+  "pushed": "2024-01-06",
+  "category": "Fisika",
+  "tier": "source",
+  "url": "https://github.com/pmndrs/cannon-es",
+  "path": "sources/pmndrs/cannon-es",
+  "code": 62,
+  "files": 65,
+  "bytes": 436943,
+  "sample": "sources/pmndrs/cannon-es/src/utils/Octree.ts",
+  "revision": "dd971c4a604acdbb211955382e7a80de1f31edfb",
+  "licenseFiles": [
+   "sources/pmndrs/cannon-es/LICENSE"
+  ]
+ },
+ {
+  "repo": "colyseus/colyseus",
+  "topics": [],
+  "description": "Server multiplayer berbasis room",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 7730,
+  "pushed": "2026-12-27",
+  "category": "Jaringan",
+  "tier": "source",
+  "url": "https://github.com/colyseus/colyseus",
+  "path": "sources/colyseus/colyseus",
+  "code": 43,
+  "files": 47,
+  "bytes": 503258,
+  "sample": "sources/colyseus/colyseus/packages/core/src/matchmaker/driver.ts",
+  "revision": "1b972b075b7ba8711734f3dc26010385f7d74a8b",
+  "licenseFiles": [
+   "sources/colyseus/colyseus/LICENSE"
+  ]
+ },
+ {
+  "repo": "raysan5/raylib",
+  "topics": [],
+  "description": "Kamera dan model 3D di C",
+  "branch": "master",
+  "spdx": "Zlib",
+  "language": "C",
+  "stars": 36130,
+  "pushed": "2026-12-26",
+  "category": "Kamera",
+  "tier": "source",
+  "url": "https://github.com/raysan5/raylib",
+  "path": "sources/raysan5/raylib",
+  "code": 2,
+  "files": 17,
+  "bytes": 401824,
+  "sample": "sources/raysan5/raylib/src/rcamera.h",
+  "revision": "39d51f2d7a06db408b96a9e24e00f91179553c85",
+  "licenseFiles": [
+   "sources/raysan5/raylib/LICENSE"
+  ]
+ },
+ {
+  "repo": "yomotsu/camera-controls",
+  "topics": [],
+  "description": "Orbit, dolly, pembatas kamera dan transisi",
+  "branch": "dev",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 2485,
+  "pushed": "2026-10-21",
+  "category": "Kamera",
+  "tier": "source",
+  "url": "https://github.com/yomotsu/camera-controls",
+  "path": "sources/yomotsu/camera-controls",
+  "code": 8,
+  "files": 11,
+  "bytes": 154117,
+  "sample": "sources/yomotsu/camera-controls/src/utils/math-utils.ts",
+  "revision": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+  "licenseFiles": [
+   "sources/yomotsu/camera-controls/LICENSE"
+  ]
+ },
+ {
+  "repo": "pmndrs/ecctrl",
+  "topics": [],
+  "description": "Kamera, penggerak karakter dan gravitasi kustom",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 828,
+  "pushed": "2026-09-06",
+  "category": "Karakter",
+  "tier": "source",
+  "url": "https://github.com/pmndrs/ecctrl",
+  "path": "sources/pmndrs/ecctrl",
+  "code": 34,
+  "files": 38,
+  "bytes": 259205,
+  "sample": "sources/pmndrs/ecctrl/src/input/Joystick.tsx",
+  "revision": "e2cab804f9f15661a642e76f52d09f0b2db63f35",
+  "licenseFiles": [
+   "sources/pmndrs/ecctrl/LICENSE",
+   "sources/pmndrs/ecctrl/NOTICE"
+  ]
+ },
+ {
+  "repo": "KhronosGroup/glTF-Sample-Renderer",
+  "category": "Lighting",
+  "topics": [],
+  "description": "Shader PBR dan pencahayaan lingkungan glTF",
+  "spdx": null,
+  "language": null,
+  "tier": "source",
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Renderer",
+  "path": "sources/KhronosGroup/glTF-Sample-Renderer",
+  "code": 35,
+  "files": 39,
+  "bytes": 383765,
+  "sample": "sources/KhronosGroup/glTF-Sample-Renderer/source/Renderer/shaders/animation.glsl",
+  "revision": "e7d11c9d02c747783915334ddb3927bc3891e24b",
+  "licenseFiles": [
+   "sources/KhronosGroup/glTF-Sample-Renderer/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "bevyengine/bevy",
+  "topics": [],
+  "description": "PBR, pencahayaan, animasi, kamera dan efek pascaproses",
+  "branch": "main",
+  "spdx": "Apache-2.0",
+  "language": "Rust",
+  "stars": 50881,
+  "pushed": "2026-12-27",
+  "category": "Lighting",
+  "tier": "source",
+  "url": "https://github.com/bevyengine/bevy",
+  "path": "sources/bevyengine/bevy",
+  "code": 116,
+  "files": 120,
+  "bytes": 2574154,
+  "sample": "sources/bevyengine/bevy/crates/bevy_light/src/volumetric.rs",
+  "revision": "257d66e43afe776153eedb680bbf9171cd712f27",
+  "licenseFiles": [
+   "sources/bevyengine/bevy/LICENSE-MIT",
+   "sources/bevyengine/bevy/LICENSE-APACHE"
+  ]
+ },
+ {
+  "repo": "godotengine/godot",
+  "topics": [],
+  "description": "Shader renderer Godot dan fisika objek 3D",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 122940,
+  "pushed": "2026-12-22",
+  "category": "Lighting",
+  "tier": "source",
+  "url": "https://github.com/godotengine/godot",
+  "path": "sources/godotengine/godot",
+  "code": 152,
+  "files": 212,
+  "bytes": 1940748,
+  "sample": "sources/godotengine/godot/servers/rendering/renderer_rd/shaders/effects/fsr_upscale.glsl",
+  "revision": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e",
+  "licenseFiles": [
+   "sources/godotengine/godot/LICENSE.txt"
+  ]
+ },
+ {
+  "repo": "AcademySoftwareFoundation/Imath",
+  "topics": [],
+  "description": "Vektor, matriks, transformasi dan angka half",
+  "branch": "main",
+  "spdx": "BSD-3-Clause",
+  "language": "C++",
+  "stars": 502,
+  "pushed": "2026-12-22",
+  "category": "Matematika",
+  "tier": "source",
+  "url": "https://github.com/AcademySoftwareFoundation/Imath",
+  "path": "sources/AcademySoftwareFoundation/Imath",
+  "code": 41,
+  "files": 45,
+  "bytes": 1621319,
+  "sample": "sources/AcademySoftwareFoundation/Imath/src/Imath/ImathFrame.h",
+  "revision": "a657a5160fbda640cda4e621d0e22184f9697dcc",
+  "licenseFiles": [
+   "sources/AcademySoftwareFoundation/Imath/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "YarnSpinnerTool/YarnSpinner",
+  "branch": "main",
+  "topics": [
+   "dialogue game engine"
+  ],
+  "description": "Runtime percakapan, variabel dan pilihan bercabang",
+  "spdx": "MIT",
+  "language": "C#",
+  "stars": 2908,
+  "pushed": "2026-12-23",
+  "category": "Narasi",
+  "tier": "source",
+  "url": "https://github.com/YarnSpinnerTool/YarnSpinner",
+  "path": "sources/YarnSpinnerTool/YarnSpinner",
+  "code": 35,
+  "files": 38,
+  "bytes": 739783,
+  "sample": "sources/YarnSpinnerTool/YarnSpinner/YarnSpinner/YarnSpinner.Markup/IAttributeMarkerProcessor.cs",
+  "revision": "be40c83ca03812590194fde354d216a44311c0c9",
+  "licenseFiles": [
+   "sources/YarnSpinnerTool/YarnSpinner/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "dialogic-godot/dialogic",
+  "topics": [],
+  "description": "Modul cerita, karakter dan dialog Godot",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "GDScript",
+  "stars": 6276,
+  "pushed": "2026-12-19",
+  "category": "Narasi",
+  "tier": "source",
+  "url": "https://github.com/dialogic-godot/dialogic",
+  "path": "sources/dialogic-godot/dialogic",
+  "code": 168,
+  "files": 173,
+  "bytes": 716890,
+  "sample": "sources/dialogic-godot/dialogic/addons/dialogic/Modules/Choice/node_choice_button.gd",
+  "revision": "d0f40633f25481b3dcd1871a76de850b26c10a1b",
+  "licenseFiles": [
+   "sources/dialogic-godot/dialogic/LICENSE"
+  ]
+ },
+ {
+  "repo": "inkle/ink",
+  "topics": [],
+  "description": "Runtime cerita interaktif C#",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "C#",
+  "stars": 5189,
+  "pushed": "2026-11-16",
+  "category": "Narasi",
+  "tier": "source",
+  "url": "https://github.com/inkle/ink",
+  "path": "sources/inkle/ink",
+  "code": 34,
+  "files": 37,
+  "bytes": 401646,
+  "sample": "sources/inkle/ink/ink-engine-runtime/ControlCommand.cs",
+  "revision": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+  "licenseFiles": [
+   "sources/inkle/ink/LICENSE.txt"
+  ]
+ },
+ {
+  "repo": "y-lohse/inkjs",
+  "topics": [],
+  "description": "Penerjemah Ink untuk web",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 695,
+  "pushed": "2026-12-22",
+  "category": "Narasi",
+  "tier": "source",
+  "url": "https://github.com/y-lohse/inkjs",
+  "path": "sources/y-lohse/inkjs",
+  "code": 149,
+  "files": 329,
+  "bytes": 900036,
+  "sample": "sources/y-lohse/inkjs/src/compiler/Parser/ParsedHierarchy/Variable/VariableReference.ts",
+  "revision": "2365d0b2869dcc080b6370d00f8ef352b645ebbc",
+  "licenseFiles": [
+   "sources/y-lohse/inkjs/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "101arrowz/fflate",
+  "category": "Pipeline",
+  "topics": [],
+  "description": "Kompresi ZIP dan DEFLATE untuk penyimpanan level",
+  "spdx": null,
+  "language": null,
+  "tier": "source",
+  "url": "https://github.com/101arrowz/fflate",
+  "path": "sources/101arrowz/fflate",
+  "code": 3,
+  "files": 6,
+  "bytes": 157103,
+  "sample": "sources/101arrowz/fflate/src/node-worker.ts",
+  "revision": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+  "licenseFiles": [
+   "sources/101arrowz/fflate/LICENSE"
+  ]
+ },
+ {
+  "repo": "donmccurdy/glTF-Transform",
+  "branch": "main",
+  "topics": [
+   "topic:gltf"
+  ],
+  "description": "Struktur dan optimasi aset glTF",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 2227,
+  "pushed": "2026-12-18",
+  "category": "Pipeline",
+  "tier": "source",
+  "url": "https://github.com/donmccurdy/glTF-Transform",
+  "path": "sources/donmccurdy/glTF-Transform",
+  "code": 95,
+  "files": 104,
+  "bytes": 565006,
+  "sample": "sources/donmccurdy/glTF-Transform/packages/core/src/utils/image-utils.ts",
+  "revision": "c5cfdeb0d57162b4d920104d2e8c203331f2810b",
+  "licenseFiles": [
+   "sources/donmccurdy/glTF-Transform/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "zeux/meshoptimizer",
+  "branch": "master",
+  "topics": [
+   "topic:gltf",
+   "mesh optimization"
+  ],
+  "description": "Penyederhanaan mesh serta optimasi vertex dan indeks",
+  "spdx": "MIT",
+  "language": "C++",
+  "stars": 9709,
+  "pushed": "2026-12-23",
+  "category": "Pipeline",
+  "tier": "source",
+  "url": "https://github.com/zeux/meshoptimizer",
+  "path": "sources/zeux/meshoptimizer",
+  "code": 22,
+  "files": 25,
+  "bytes": 760551,
+  "sample": "sources/zeux/meshoptimizer/src/allocator.cpp",
+  "revision": "67a14bf4845963b35b67f857234ab3baf62260d9",
+  "licenseFiles": [
+   "sources/zeux/meshoptimizer/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "BabylonJS/Spector.js",
+  "topics": [],
+  "description": "Pemeriksaan draw call dan state WebGL",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 1643,
+  "pushed": "2026-12-23",
+  "category": "QA",
+  "tier": "source",
+  "url": "https://github.com/BabylonJS/Spector.js",
+  "path": "sources/BabylonJS/Spector.js",
+  "code": 163,
+  "files": 167,
+  "bytes": 673385,
+  "sample": "sources/BabylonJS/Spector.js/src/backend/utils/originFunctionHelper.ts",
+  "revision": "0e8d1fc6d127ed03c1dcc457858682e7de5115d7",
+  "licenseFiles": [
+   "sources/BabylonJS/Spector.js/LICENSE.txt"
+  ]
+ },
+ {
+  "repo": "KhronosGroup/glTF-Validator",
+  "topics": [],
+  "description": "Validasi buffer, accessor dan struktur glTF",
+  "branch": "main",
+  "spdx": "Apache-2.0",
+  "language": "Dart",
+  "stars": 514,
+  "pushed": "2026-11-24",
+  "category": "QA",
+  "tier": "source",
+  "url": "https://github.com/KhronosGroup/glTF-Validator",
+  "path": "sources/KhronosGroup/glTF-Validator",
+  "code": 54,
+  "files": 58,
+  "bytes": 423956,
+  "sample": "sources/KhronosGroup/glTF-Validator/lib/src/gl.dart",
+  "revision": "40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200",
+  "licenseFiles": [
+   "sources/KhronosGroup/glTF-Validator/LICENSE",
+   "sources/KhronosGroup/glTF-Validator/NOTICES"
+  ]
+ },
+ {
+  "repo": "dataarts/dat.gui",
+  "topics": [],
+  "description": "Kontrol untuk mengatur parameter saat runtime",
+  "branch": "master",
+  "spdx": "Apache-2.0",
+  "language": "JavaScript",
+  "stars": 7728,
+  "pushed": "2026-06-21",
+  "category": "QA",
+  "tier": "source",
+  "url": "https://github.com/dataarts/dat.gui",
+  "path": "sources/dataarts/dat.gui",
+  "code": 22,
+  "files": 26,
+  "bytes": 116106,
+  "sample": "sources/dataarts/dat.gui/src/dat/color/interpret.js",
+  "revision": "19c4725d03456ce5049e7131907fc0470326d5ae",
+  "licenseFiles": [
+   "sources/dataarts/dat.gui/LICENSE",
+   "sources/dataarts/dat.gui/licenseBanner.txt"
+  ]
+ },
+ {
+  "repo": "georgealways/lil-gui",
+  "topics": [],
+  "description": "Panel tuning untuk lighting dan kamera",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 1675,
+  "pushed": "2025-10-12",
+  "category": "QA",
+  "tier": "source",
+  "url": "https://github.com/georgealways/lil-gui",
+  "path": "sources/georgealways/lil-gui",
+  "code": 12,
+  "files": 15,
+  "bytes": 51483,
+  "sample": "sources/georgealways/lil-gui/src/ColorController.js",
+  "revision": "fbd4c363c5c1b158525b111d2716e37e4e10d9b8",
+  "licenseFiles": [
+   "sources/georgealways/lil-gui/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "mrdoob/stats.js",
+  "topics": [],
+  "description": "Pengukuran frame time dan FPS",
+  "branch": "master",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 9163,
+  "pushed": "2024-10-11",
+  "category": "QA",
+  "tier": "source",
+  "url": "https://github.com/mrdoob/stats.js",
+  "path": "sources/mrdoob/stats.js",
+  "code": 1,
+  "files": 4,
+  "bytes": 6409,
+  "sample": "sources/mrdoob/stats.js/src/Stats.js",
+  "revision": "71e88f65280fd5c6e91d1f84f0f633d372ed7eae",
+  "licenseFiles": [
+   "sources/mrdoob/stats.js/LICENSE"
+  ]
+ },
+ {
+  "repo": "GPUOpen-Effects/FidelityFX-FSR",
+  "category": "Render",
+  "topics": [],
+  "description": "Upscaling spasial dan penajaman gambar",
+  "spdx": null,
+  "language": null,
+  "tier": "source",
+  "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+  "path": "sources/GPUOpen-Effects/FidelityFX-FSR",
+  "code": 2,
+  "files": 5,
+  "bytes": 246085,
+  "sample": "sources/GPUOpen-Effects/FidelityFX-FSR/ffx-fsr/ffx_fsr1.h",
+  "revision": "a21ffb8f6c13233ba336352bdff293894c706575",
+  "licenseFiles": [
+   "sources/GPUOpen-Effects/FidelityFX-FSR/license.txt"
+  ]
+ },
+ {
+  "repo": "mrdoob/three.js",
+  "branch": "dev",
+  "topics": [
+   "topic:webgpu 3d"
+  ],
+  "description": "Renderer, kamera, material, math dan skeletal animation",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 122871,
+  "pushed": "2026-12-26",
+  "category": "Render",
+  "tier": "source",
+  "url": "https://github.com/mrdoob/three.js",
+  "path": "sources/mrdoob/three.js",
+  "code": 710,
+  "files": 714,
+  "bytes": 4102199,
+  "sample": "sources/mrdoob/three.js/src/renderers/common/ClippingContext.js",
+  "revision": "npm three@0.180.0",
+  "licenseFiles": [
+   "sources/mrdoob/three.js/LICENSE"
+  ]
+ },
+ {
+  "repo": "KhronosGroup/glTF-Blender-IO",
+  "topics": [],
+  "description": "Impor dan ekspor glTF Blender, tulang serta animasi",
+  "branch": "main",
+  "spdx": "Apache-2.0",
+  "language": "Python",
+  "stars": 1726,
+  "pushed": "2026-12-19",
+  "category": "Rigging",
+  "tier": "source",
+  "url": "https://github.com/KhronosGroup/glTF-Blender-IO",
+  "path": "sources/KhronosGroup/glTF-Blender-IO",
+  "code": 132,
+  "files": 141,
+  "bytes": 1656321,
+  "sample": "sources/KhronosGroup/glTF-Blender-IO/addons/io_scene_gltf2/blender/exp/animation/sampled/shapekeys/sampler.py",
+  "revision": "18ed65a97898dd0d45f31ffca26513cf3460c2a6",
+  "licenseFiles": [
+   "sources/KhronosGroup/glTF-Blender-IO/LICENSE.txt"
+  ]
+ },
+ {
+  "repo": "guillaumeblanc/ozz-animation",
+  "branch": "master",
+  "topics": [
+   "skeletal animation"
+  ],
+  "description": "Animasi skeletal, blending, sampling dan IK",
+  "spdx": "NOASSERTION",
+  "language": "C++",
+  "stars": 3508,
+  "pushed": "2026-08-01",
+  "category": "Rigging",
+  "tier": "source",
+  "url": "https://github.com/guillaumeblanc/ozz-animation",
+  "path": "sources/guillaumeblanc/ozz-animation",
+  "code": 147,
+  "files": 160,
+  "bytes": 2463683,
+  "sample": "sources/guillaumeblanc/ozz-animation/include/ozz/base/maths/internal/simd_math_config.h",
+  "revision": "744eb9d99f606eda849acb0b1204f7a3dc20bca1",
+  "licenseFiles": [
+   "sources/guillaumeblanc/ozz-animation/LICENSE.md"
+  ]
+ },
+ {
+  "repo": "jsantell/THREE.IK",
+  "branch": "master",
+  "topics": [
+   "inverse kinematics"
+  ],
+  "description": "Rantai inverse kinematics Three.js",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 591,
+  "pushed": "2023-03-15",
+  "category": "Rigging",
+  "tier": "source",
+  "url": "https://github.com/jsantell/THREE.IK",
+  "path": "sources/jsantell/THREE.IK",
+  "code": 7,
+  "files": 10,
+  "bytes": 31725,
+  "sample": "sources/jsantell/THREE.IK/src/IKHelper.js",
+  "revision": "cdd3650247ca32155a5667a01e729a7ce38de1c4",
+  "licenseFiles": [
+   "sources/jsantell/THREE.IK/LICENSE"
+  ]
+ },
+ {
+  "repo": "lo-th/fullik",
+  "branch": "gh-pages",
+  "topics": [
+   "inverse kinematics"
+  ],
+  "description": "Solver IK FABRIK dan batas putaran tulang",
+  "spdx": "MIT",
+  "language": "JavaScript",
+  "stars": 481,
+  "pushed": "2026-12-18",
+  "category": "Rigging",
+  "tier": "source",
+  "url": "https://github.com/lo-th/fullik",
+  "path": "sources/lo-th/fullik",
+  "code": 32,
+  "files": 35,
+  "bytes": 205000,
+  "sample": "sources/lo-th/fullik/src/helper/BoneHelper.js",
+  "revision": "08854fbad90b466ef8a5f206175d6fed6a641011",
+  "licenseFiles": [
+   "sources/lo-th/fullik/LICENSE"
+  ]
+ },
+ {
+  "repo": "pixiv/three-vrm",
+  "branch": "dev",
+  "topics": [
+   "topic:gltf"
+  ],
+  "description": "Avatar humanoid, ekspresi wajah dan spring bones",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 2425,
+  "pushed": "2026-12-22",
+  "category": "Rigging",
+  "tier": "source",
+  "url": "https://github.com/pixiv/three-vrm",
+  "path": "sources/pixiv/three-vrm",
+  "code": 136,
+  "files": 139,
+  "bytes": 384105,
+  "sample": "sources/pixiv/three-vrm/packages/three-vrm-core/src/humanoid/VRMRig.ts",
+  "revision": "d381848d37a6342b9e4b0c1dc94a91e0d0b95648",
+  "licenseFiles": [
+   "sources/pixiv/three-vrm/LICENSE"
+  ]
+ },
+ {
+  "repo": "developit/mitt",
+  "category": "Sistem",
+  "topics": [],
+  "description": "Event bus kecil untuk input dan misi",
+  "spdx": null,
+  "language": null,
+  "tier": "source",
+  "url": "https://github.com/developit/mitt",
+  "path": "sources/developit/mitt",
+  "code": 1,
+  "files": 4,
+  "bytes": 11204,
+  "sample": "sources/developit/mitt/src/index.ts",
+  "revision": "6b41670516ed8e8b738612f60491995470aa63b3",
+  "licenseFiles": [
+   "sources/developit/mitt/LICENSE"
+  ]
+ },
+ {
+  "repo": "pmndrs/zustand",
+  "topics": [],
+  "description": "Penyimpanan state aplikasi dan UI",
+  "branch": "main",
+  "spdx": "MIT",
+  "language": "TypeScript",
+  "stars": 59172,
+  "pushed": "2026-12-24",
+  "category": "Sistem",
+  "tier": "source",
+  "url": "https://github.com/pmndrs/zustand",
+  "path": "sources/pmndrs/zustand",
+  "code": 16,
+  "files": 19,
+  "bytes": 74088,
+  "sample": "sources/pmndrs/zustand/src/vanilla.ts",
+  "revision": "6fd8b3920fcfeab8d3b977db40e548ff66e5264b",
+  "licenseFiles": [
+   "sources/pmndrs/zustand/LICENSE"
+  ]
+ },
+ {
+  "repo": "k2-fsa/sherpa-onnx",
+  "topics": [],
+  "description": "Implementasi TTS lokal termasuk VITS dan Kokoro",
+  "branch": "master",
+  "spdx": "Apache-2.0",
+  "language": "C++",
+  "stars": 16916,
+  "pushed": "2026-12-26",
+  "category": "Suara",
+  "tier": "source",
+  "url": "https://github.com/k2-fsa/sherpa-onnx",
+  "path": "sources/k2-fsa/sherpa-onnx",
+  "code": 57,
+  "files": 60,
+  "bytes": 666641,
+  "sample": "sources/k2-fsa/sherpa-onnx/sherpa-onnx/csrc/offline-tts-zipvoice-model-config.cc",
+  "revision": "372085d359e260744843084ba9f5849a62ff96cb",
+  "licenseFiles": [
+   "sources/k2-fsa/sherpa-onnx/LICENSE"
+  ]
+ },
+ {
+  "repo": "AcademySoftwareFoundation/OpenColorIO",
+  "topics": [],
+  "description": "Transformasi warna, exposure dan LUT",
+  "branch": "main",
+  "spdx": "BSD-3-Clause",
+  "language": "C++",
+  "stars": 2178,
+  "pushed": "2026-12-22",
+  "category": "Warna",
+  "tier": "source",
+  "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+  "path": "sources/AcademySoftwareFoundation/OpenColorIO",
+  "code": 214,
+  "files": 220,
+  "bytes": 1853960,
+  "sample": "sources/AcademySoftwareFoundation/OpenColorIO/src/OpenColorIO/ops/fixedfunction/FixedFunctionOpData.h",
+  "revision": "3bbdb9a5771cd6003a5fc0224a8c4564351b93db",
+  "licenseFiles": [
+   "sources/AcademySoftwareFoundation/OpenColorIO/LICENSE"
+  ]
+ },
+ {
+  "repo": "pmndrs/postprocessing",
+  "branch": "main",
+  "topics": [
+   "postprocessing three.js"
+  ],
+  "description": "Bloom, depth of field, LUT, vignette dan tone mapping",
+  "spdx": "Zlib",
+  "language": "JavaScript",
+  "stars": 3193,
+  "pushed": "2026-12-23",
+  "category": "Warna",
+  "tier": "source",
+  "url": "https://github.com/pmndrs/postprocessing",
+  "path": "sources/pmndrs/postprocessing",
+  "code": 244,
+  "files": 252,
+  "bytes": 719448,
+  "sample": "sources/pmndrs/postprocessing/src/passes/BoxBlurPass.js",
+  "revision": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+  "licenseFiles": [
+   "sources/pmndrs/postprocessing/LICENSE.md"
+  ]
+ }
+]

@@ -1,0 +1,146 @@
+// This fragment shader accumulates the front-surface lighting contribution used by the
+// screen-space subsurface scattering pass for KHR_materials_scatter volumetric mode.
+
+precision highp float;
+
+#include <textures.glsl>
+#include <functions.glsl>
+#include <brdf.glsl>
+#include <punctual.glsl>
+#include <ibl.glsl>
+#include <material_info.glsl>
+
+
+layout(location = 0) out vec4 frontColor;
+
+uniform int u_MaterialID;
+
+
+void main()
+{
+    frontColor = vec4(0.0, 0.0, 0.0, float(u_MaterialID) / 255.0);
+    vec4 baseColor = getBaseColor();
+    baseColor.a = 1.0;
+    vec3 color = vec3(0);
+    vec3 v = getViewDirection(v_Position);
+    NormalInfo normalInfo = getNormalInfo(v);
+    vec3 n = normalInfo.n;
+
+    float NdotV = clampedDot(n, v);
+
+    MaterialInfo materialInfo;
+    materialInfo.baseColor = baseColor.rgb;
+    
+    // The default index of refraction of 1.5 yields a dielectric normal incidence reflectance of 0.04.
+    materialInfo.ior = 1.5;
+    materialInfo.f0_dielectric = vec3(0.04);
+    materialInfo.specularWeight = 1.0;
+
+    // Anything less than 2% is physically impossible and is instead considered to be shadowing. Compare to "Real-Time-Rendering" 4th editon on page 325.
+    materialInfo.f90 = vec3(1.0);
+    materialInfo.f90_dielectric = materialInfo.f90;
+
+#ifdef MATERIAL_IOR
+    materialInfo = getIorInfo(materialInfo);
+#endif
+
+#ifdef MATERIAL_METALLICROUGHNESS
+    materialInfo = getMetallicRoughnessInfo(materialInfo);
+#endif
+
+#ifdef MATERIAL_SHEEN
+    materialInfo = getSheenInfo(materialInfo);
+#endif
+
+#ifdef MATERIAL_SPECULAR
+    materialInfo = getSpecularInfo(materialInfo);
+#endif
+
+#ifdef MATERIAL_TRANSMISSION
+    materialInfo = getTransmissionInfo(materialInfo);
+#endif
+
+#ifdef MATERIAL_VOLUME
+    materialInfo = getVolumeInfo(materialInfo);
+#endif
+
+#ifdef MATERIAL_SCATTER
+    materialInfo = getScatterInfo(materialInfo);
+#endif
+
+    materialInfo.perceptualRoughness = clamp(materialInfo.perceptualRoughness, 0.0, 1.0);
+
+    // Roughness is authored as perceptual roughness; as is convention,
+    // convert to material roughness by squaring the perceptual roughness.
+    materialInfo.alphaRoughness = materialInfo.perceptualRoughness * materialInfo.perceptualRoughness;
+
+
+    // LIGHTING
+    vec3 f_specular_dielectric = vec3(0.0);
+    vec3 f_diffuse = vec3(0.0);
+    vec3 f_dielectric_brdf_ibl = vec3(0.0);
+    float albedoSheenScaling = 1.0;
+
+    // Calculate lighting contribution from image based lighting source (IBL)
+
+#if defined(USE_IBL) || defined(MATERIAL_TRANSMISSION)
+
+    f_diffuse = getDiffuseLight(n) * baseColor.rgb;
+
+#ifdef MATERIAL_SHEEN
+    albedoSheenScaling = 1.0 - max3(materialInfo.sheenColorFactor) * albedoSheenScalingLUT(NdotV, materialInfo.sheenRoughnessFactor);
+#endif
+    // Calculate fresnel mix for IBL  
+ 
+    vec3 f_dielectric_fresnel_ibl = getIBLGGXFresnel(n, v, materialInfo.perceptualRoughness, materialInfo.f0_dielectric, materialInfo.specularWeight);
+    frontColor += vec4(mix(f_diffuse, f_specular_dielectric,  f_dielectric_fresnel_ibl), 0.0) * albedoSheenScaling;
+
+#endif //end USE_IBL
+
+#ifdef USE_PUNCTUAL
+    for (int i = 0; i < LIGHT_COUNT; ++i)
+    {
+        Light light = u_Lights[i];
+
+        vec3 pointToLight;
+        if (light.type != LightType_Directional)
+        {
+            pointToLight = light.position - v_Position;
+        }
+        else
+        {
+            pointToLight = -light.direction;
+        }
+
+        // BSTF
+        vec3 l = normalize(pointToLight);   // Direction from surface point to light
+        vec3 h = normalize(l + v);          // Direction of the vector between l and v, called halfway vector
+        float NdotL = clampedDot(n, l);
+        float NdotH = clampedDot(n, h);
+        float VdotH = clampedDot(v, h);
+
+        vec3 dielectric_fresnel = F_Schlick(materialInfo.f0_dielectric * materialInfo.specularWeight, materialInfo.f90_dielectric, VdotH);
+        
+        vec3 lightIntensity = getLighIntensity(light, pointToLight);
+        
+        vec3 l_diffuse = vec3(0.0);
+        vec3 l_specular_dielectric = vec3(0.0);
+        vec3 l_dielectric_brdf = vec3(0.0);
+
+        
+        l_diffuse = lightIntensity * NdotL * BRDF_lambertian(baseColor.rgb);
+        
+
+// We need to multiply with sheen scaling, since we aggregate all lights in one texture, for IBL this can be done in the normal PBR shader
+#ifdef MATERIAL_SHEEN
+        albedoSheenScaling = min(1.0 - max3(materialInfo.sheenColorFactor) * albedoSheenScalingLUT(NdotV, materialInfo.sheenRoughnessFactor),
+            1.0 - max3(materialInfo.sheenColorFactor) * albedoSheenScalingLUT(NdotL, materialInfo.sheenRoughnessFactor));
+#endif
+
+        l_dielectric_brdf = mix(l_diffuse, l_specular_dielectric, dielectric_fresnel);
+        color += l_dielectric_brdf * albedoSheenScaling;
+    }
+    
+    frontColor += vec4(color.rgb, 0.0);
+#endif // USE_PUNCTUAL
+}

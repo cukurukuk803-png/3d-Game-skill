@@ -1,0 +1,5 @@
+* -text
+arunika-3d/sources/** linguist-vendored
+arunika-3d/vendor/** linguist-vendored
+arunika-3d/MAIN.html linguist-generated
+arunika-3d/scripts/asset-scout.mjs linguist-generated

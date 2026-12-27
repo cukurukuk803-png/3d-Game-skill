@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/godotengine/godot",
+  "revision": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e",
+  "selected": [
+    "servers/rendering/renderer_rd/shaders/",
+    "scene/3d/physics/"
+  ]
+}

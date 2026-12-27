@@ -1,0 +1,489 @@
+{
+ "erincatto/box3d": {
+  "url": "https://github.com/erincatto/box3d",
+  "revision": "804557eb957ae77454c33f09b34a23bd4ffb0708",
+  "selected": [
+   "include/",
+   "src/"
+  ]
+ },
+ "Mugen87/yuka": {
+  "url": "https://github.com/Mugen87/yuka",
+  "revision": "10591304811222d6856020d5de129b39ef43b58d",
+  "selected": [
+   "src/"
+  ]
+ },
+ "libgdx/gdx-ai": {
+  "url": "https://github.com/libgdx/gdx-ai",
+  "revision": "6726e345248ddcad7cec0737f6ad83e4e028266d",
+  "selected": [
+   "gdx-ai/src/"
+  ]
+ },
+ "TokisanGames/Terrain3D": {
+  "url": "https://github.com/TokisanGames/Terrain3D",
+  "revision": "ea9067bfcecf8f91d2db0cf96697b4ff7010f5a7",
+  "selected": [
+   "src/"
+  ]
+ },
+ "mackron/miniaudio": {
+  "url": "https://github.com/mackron/miniaudio",
+  "revision": "877ea4a7c2601c7b0f2a44e83dfac42e6470fea6",
+  "selected": [
+   "miniaudio.h",
+   "miniaudio.c"
+  ]
+ },
+ "lo-th/fullik": {
+  "url": "https://github.com/lo-th/fullik",
+  "revision": "08854fbad90b466ef8a5f206175d6fed6a641011",
+  "selected": [
+   "src/"
+  ]
+ },
+ "dataarts/dat.gui": {
+  "url": "https://github.com/dataarts/dat.gui",
+  "revision": "19c4725d03456ce5049e7131907fc0470326d5ae",
+  "selected": [
+   "src/"
+  ]
+ },
+ "jwagner/simplex-noise.js": {
+  "url": "https://github.com/jwagner/simplex-noise.js",
+  "revision": "6bfff874f5f0efed6375a9bf27fbd39b3cec6b4e",
+  "selected": [
+   "simplex-noise.ts"
+  ]
+ },
+ "BabylonJS/Spector.js": {
+  "url": "https://github.com/BabylonJS/Spector.js",
+  "revision": "0e8d1fc6d127ed03c1dcc457858682e7de5115d7",
+  "selected": [
+   "src/"
+  ]
+ },
+ "georgealways/lil-gui": {
+  "url": "https://github.com/georgealways/lil-gui",
+  "revision": "fbd4c363c5c1b158525b111d2716e37e4e10d9b8",
+  "selected": [
+   "src/"
+  ]
+ },
+ "IceCreamYou/THREE.Terrain": {
+  "url": "https://github.com/IceCreamYou/THREE.Terrain",
+  "revision": "cea97f08bd2bd259966d831a24bf52395d345f01",
+  "selected": [
+   "src/"
+  ]
+ },
+ "godot-jolt/godot-jolt": {
+  "url": "https://github.com/godot-jolt/godot-jolt",
+  "revision": "7f225894706bb923e9ab9e9c73152b71880c5a83",
+  "selected": [
+   "src/"
+  ]
+ },
+ "dimforge/rapier": {
+  "url": "https://github.com/dimforge/rapier",
+  "revision": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+  "selected": [
+   "src/",
+   "crates/"
+  ]
+ },
+ "jsantell/THREE.IK": {
+  "url": "https://github.com/jsantell/THREE.IK",
+  "revision": "cdd3650247ca32155a5667a01e729a7ce38de1c4",
+  "selected": [
+   "src/"
+  ]
+ },
+ "pmndrs/ecctrl": {
+  "url": "https://github.com/pmndrs/ecctrl",
+  "revision": "e2cab804f9f15661a642e76f52d09f0b2db63f35",
+  "selected": [
+   "src/"
+  ]
+ },
+ "pmndrs/zustand": {
+  "url": "https://github.com/pmndrs/zustand",
+  "revision": "6fd8b3920fcfeab8d3b977db40e548ff66e5264b",
+  "selected": [
+   "src/"
+  ]
+ },
+ "pmndrs/postprocessing": {
+  "url": "https://github.com/pmndrs/postprocessing",
+  "revision": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+  "selected": [
+   "src/"
+  ]
+ },
+ "pmndrs/cannon-es": {
+  "url": "https://github.com/pmndrs/cannon-es",
+  "revision": "dd971c4a604acdbb211955382e7a80de1f31edfb",
+  "selected": [
+   "src/"
+  ]
+ },
+ "y-lohse/inkjs": {
+  "url": "https://github.com/y-lohse/inkjs",
+  "revision": "2365d0b2869dcc080b6370d00f8ef352b645ebbc",
+  "selected": [
+   "src/"
+  ]
+ },
+ "godotengine/godot": {
+  "url": "https://github.com/godotengine/godot",
+  "revision": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e",
+  "selected": [
+   "servers/rendering/renderer_rd/shaders/",
+   "scene/3d/physics/"
+  ]
+ },
+ "developit/mitt": {
+  "url": "https://github.com/developit/mitt",
+  "revision": "6b41670516ed8e8b738612f60491995470aa63b3",
+  "selected": [
+   "src/"
+  ]
+ },
+ "bevyengine/bevy": {
+  "url": "https://github.com/bevyengine/bevy",
+  "revision": "257d66e43afe776153eedb680bbf9171cd712f27",
+  "selected": [
+   "crates/bevy_pbr/src/",
+   "crates/bevy_animation/src/",
+   "crates/bevy_light/src/",
+   "crates/bevy_post_process/src/",
+   "crates/bevy_camera/src/",
+   "crates/bevy_audio/src/"
+  ]
+ },
+ "mrdoob/stats.js": {
+  "url": "https://github.com/mrdoob/stats.js",
+  "revision": "71e88f65280fd5c6e91d1f84f0f633d372ed7eae",
+  "selected": [
+   "src/"
+  ]
+ },
+ "mrdoob/three.js": {
+  "url": "https://github.com/mrdoob/three.js",
+  "revision": "npm three@0.180.0",
+  "selected": [
+   "src/"
+  ]
+ },
+ "Auburn/FastNoiseLite": {
+  "url": "https://github.com/Auburn/FastNoiseLite",
+  "revision": "785f37a9ad76e283586a379675085f2063ae03f7",
+  "selected": [
+   "Cpp/",
+   "CSharp/",
+   "GLSL/",
+   "JavaScript/",
+   "Python/"
+  ]
+ },
+ "Auburn/FastNoise2": {
+  "url": "https://github.com/Auburn/FastNoise2",
+  "revision": "c35d6041ce7efc05bc84e26d762f6a38d2dcc71e",
+  "selected": [
+   "include/",
+   "src/"
+  ]
+ },
+ "tweenjs/tween.js": {
+  "url": "https://github.com/tweenjs/tween.js",
+  "revision": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
+  "selected": [
+   "src/"
+  ]
+ },
+ "Zylann/godot_voxel": {
+  "url": "https://github.com/Zylann/godot_voxel",
+  "revision": "e2716bbb1a088b65af18ef2f85c4c7a3c20ded0f",
+  "selected": [
+   "generators/",
+   "meshers/",
+   "terrain/"
+  ]
+ },
+ "guillaumeblanc/ozz-animation": {
+  "url": "https://github.com/guillaumeblanc/ozz-animation",
+  "revision": "744eb9d99f606eda849acb0b1204f7a3dc20bca1",
+  "selected": [
+   "src/animation/",
+   "src/base/",
+   "include/ozz/"
+  ]
+ },
+ "pixiv/three-vrm": {
+  "url": "https://github.com/pixiv/three-vrm",
+  "revision": "d381848d37a6342b9e4b0c1dc94a91e0d0b95648",
+  "selected": [
+   "packages/three-vrm/src/",
+   "packages/three-vrm-core/src/",
+   "packages/three-vrm-animation/src/",
+   "packages/three-vrm-springbone/src/"
+  ]
+ },
+ "inkle/ink": {
+  "url": "https://github.com/inkle/ink",
+  "revision": "4011b8c0a01828c61dd2331613c1038a3a5f294b",
+  "selected": [
+   "ink-engine-runtime/"
+  ]
+ },
+ "skypjack/entt": {
+  "url": "https://github.com/skypjack/entt",
+  "revision": "ace774301958a876175cf65e6987f8c9a922788a",
+  "selected": [
+   "src/entt/"
+  ]
+ },
+ "donmccurdy/three-pathfinding": {
+  "url": "https://github.com/donmccurdy/three-pathfinding",
+  "revision": "b55cd7e825c5bd01965083f2543b13048a7d4127",
+  "selected": [
+   "src/"
+  ]
+ },
+ "donmccurdy/glTF-Transform": {
+  "url": "https://github.com/donmccurdy/glTF-Transform",
+  "revision": "c5cfdeb0d57162b4d920104d2e8c203331f2810b",
+  "selected": [
+   "packages/core/src/",
+   "packages/functions/src/"
+  ]
+ },
+ "GPUOpen-Effects/FidelityFX-FSR": {
+  "url": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+  "revision": "a21ffb8f6c13233ba336352bdff293894c706575",
+  "selected": [
+   "ffx-fsr/"
+  ]
+ },
+ "k2-fsa/sherpa-onnx": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx",
+  "revision": "372085d359e260744843084ba9f5849a62ff96cb",
+  "selected": [
+   "sherpa-onnx/csrc/offline-tts",
+   "sherpa-onnx/csrc/vits",
+   "sherpa-onnx/csrc/kokoro"
+  ]
+ },
+ "jrouwe/JoltPhysics": {
+  "url": "https://github.com/jrouwe/JoltPhysics",
+  "revision": "71ce8f55cefc1abcbbf12b14cba87492583fcc2c",
+  "selected": [
+   "Jolt/"
+  ]
+ },
+ "jrouwe/JoltPhysics.js": {
+  "url": "https://github.com/jrouwe/JoltPhysics.js",
+  "revision": "9ff0665b2fd97a53f929cd3b0e479c86a84bdce2",
+  "selected": [
+   "JoltJS.idl",
+   "Examples/js/"
+  ]
+ },
+ "gkjohnson/three-mesh-bvh": {
+  "url": "https://github.com/gkjohnson/three-mesh-bvh",
+  "revision": "37ea8d772c9260e73df9f9731a4935d6b015836d",
+  "selected": [
+   "src/"
+  ]
+ },
+ "gkjohnson/three-bvh-csg": {
+  "url": "https://github.com/gkjohnson/three-bvh-csg",
+  "revision": "7d33b1885fce105694196af65ed9e9ba814b882a",
+  "selected": [
+   "src/"
+  ]
+ },
+ "dialogic-godot/dialogic": {
+  "url": "https://github.com/dialogic-godot/dialogic",
+  "revision": "d0f40633f25481b3dcd1871a76de850b26c10a1b",
+  "selected": [
+   "addons/dialogic/Modules/",
+   "addons/dialogic/Core/"
+  ]
+ },
+ "goldfire/howler.js": {
+  "url": "https://github.com/goldfire/howler.js",
+  "revision": "1d3053576a860e9854645493ad6c4a72c6cc6e45",
+  "selected": [
+   "src/"
+  ]
+ },
+ "theatre-js/theatre": {
+  "url": "https://github.com/theatre-js/theatre",
+  "revision": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
+  "selected": [
+   "packages/core/src/"
+  ]
+ },
+ "BehaviorTree/BehaviorTree.CPP": {
+  "url": "https://github.com/BehaviorTree/BehaviorTree.CPP",
+  "revision": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+  "selected": [
+   "src/",
+   "include/"
+  ]
+ },
+ "ValveSoftware/steam-audio": {
+  "url": "https://github.com/ValveSoftware/steam-audio",
+  "revision": "b93101c9dc1c80c7489b15755aea3e2b69873077",
+  "selected": [
+   "core/src/core/"
+  ]
+ },
+ "101arrowz/fflate": {
+  "url": "https://github.com/101arrowz/fflate",
+  "revision": "cdd3dcc97a2441145b8195fdf11119e9275e95c4",
+  "selected": [
+   "src/"
+  ]
+ },
+ "isaac-mason/recast-navigation-js": {
+  "url": "https://github.com/isaac-mason/recast-navigation-js",
+  "revision": "8a2ece9f8b4947fcb328e17c7ac76c41744021b3",
+  "selected": [
+   "packages/recast-navigation-core/src/",
+   "packages/recast-navigation-three/src/"
+  ]
+ },
+ "colyseus/colyseus": {
+  "url": "https://github.com/colyseus/colyseus",
+  "revision": "1b972b075b7ba8711734f3dc26010385f7d74a8b",
+  "selected": [
+   "packages/core/src/"
+  ]
+ },
+ "DanielChappuis/reactphysics3d": {
+  "url": "https://github.com/DanielChappuis/reactphysics3d",
+  "revision": "7000610a244ea85377e4f4c9bcdf68af0159b595",
+  "selected": [
+   "include/",
+   "src/"
+  ]
+ },
+ "yomotsu/camera-controls": {
+  "url": "https://github.com/yomotsu/camera-controls",
+  "revision": "c51601107e266097edf6a9caa57bfa9eaa77427c",
+  "selected": [
+   "src/"
+  ]
+ },
+ "SanderMertens/flecs": {
+  "url": "https://github.com/SanderMertens/flecs",
+  "revision": "77d7b9ade28e577940ac7884620388d3f2e2c50c",
+  "selected": [
+   "include/",
+   "src/"
+  ]
+ },
+ "zeux/meshoptimizer": {
+  "url": "https://github.com/zeux/meshoptimizer",
+  "revision": "67a14bf4845963b35b67f857234ab3baf62260d9",
+  "selected": [
+   "src/"
+  ]
+ },
+ "mapbox/earcut": {
+  "url": "https://github.com/mapbox/earcut",
+  "revision": "90f0e763296627bc61213999a7595b5ee0492144",
+  "selected": [
+   "src/"
+  ]
+ },
+ "mapbox/delatin": {
+  "url": "https://github.com/mapbox/delatin",
+  "revision": "9bb2f3455c0435bb66eafd9000a6f3161d8451a4",
+  "selected": [
+   "index.js"
+  ]
+ },
+ "limbonaut/limboai": {
+  "url": "https://github.com/limbonaut/limboai",
+  "revision": "fb3ff803e97c0f0fd49f57c9b7ffb1f949f2c048",
+  "selected": [
+   "blackboard/",
+   "bt/",
+   "hsm/"
+  ]
+ },
+ "KhronosGroup/glTF-Validator": {
+  "url": "https://github.com/KhronosGroup/glTF-Validator",
+  "revision": "40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200",
+  "selected": [
+   "lib/"
+  ]
+ },
+ "KhronosGroup/glTF-Sample-Renderer": {
+  "url": "https://github.com/KhronosGroup/glTF-Sample-Renderer",
+  "revision": "e7d11c9d02c747783915334ddb3927bc3891e24b",
+  "selected": [
+   "source/Renderer/"
+  ]
+ },
+ "KhronosGroup/glTF-Blender-IO": {
+  "url": "https://github.com/KhronosGroup/glTF-Blender-IO",
+  "revision": "18ed65a97898dd0d45f31ffca26513cf3460c2a6",
+  "selected": [
+   "addons/io_scene_gltf2/"
+  ]
+ },
+ "AcademySoftwareFoundation/OpenColorIO": {
+  "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+  "revision": "3bbdb9a5771cd6003a5fc0224a8c4564351b93db",
+  "selected": [
+   "src/OpenColorIO/ops/",
+   "src/OpenColorIO/transforms/"
+  ]
+ },
+ "AcademySoftwareFoundation/Imath": {
+  "url": "https://github.com/AcademySoftwareFoundation/Imath",
+  "revision": "a657a5160fbda640cda4e621d0e22184f9697dcc",
+  "selected": [
+   "src/Imath/"
+  ]
+ },
+ "avianphysics/avian": {
+  "url": "https://github.com/avianphysics/avian",
+  "revision": "85e38751db4028363d02c683a8905da41f4edbaf",
+  "selected": [
+   "src/"
+  ]
+ },
+ "recastnavigation/recastnavigation": {
+  "url": "https://github.com/recastnavigation/recastnavigation",
+  "revision": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
+  "selected": [
+   "Detour/",
+   "Recast/",
+   "DetourCrowd/",
+   "DetourTileCache/"
+  ]
+ },
+ "YarnSpinnerTool/YarnSpinner": {
+  "url": "https://github.com/YarnSpinnerTool/YarnSpinner",
+  "revision": "be40c83ca03812590194fde354d216a44311c0c9",
+  "selected": [
+   "YarnSpinner/"
+  ]
+ },
+ "raysan5/raylib": {
+  "url": "https://github.com/raysan5/raylib",
+  "revision": "39d51f2d7a06db408b96a9e24e00f91179553c85",
+  "selected": [
+   "src/rcamera.h",
+   "src/rmodels.c",
+   "src/rlights.h",
+   "examples/shaders/resources/shaders/glsl330/"
+  ]
+ }
+}

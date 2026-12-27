@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/Zylann/godot_voxel",
+  "revision": "e2716bbb1a088b65af18ef2f85c4c7a3c20ded0f",
+  "selected": [
+    "generators/",
+    "meshers/",
+    "terrain/"
+  ]
+}

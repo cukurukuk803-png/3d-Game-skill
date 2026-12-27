@@ -1,0 +1,2047 @@
+[
+ {
+  "name": "ArunaBot",
+  "path": "assets/rigs/ArunaBot.glb",
+  "kind": "rig",
+  "joints": 19,
+  "clips": [
+   "Joint_Check"
+  ],
+  "tags": [
+   "humanoid",
+   "robot",
+   "character",
+   "karakter",
+   "rigged",
+   "contoh",
+   "blender",
+   "training",
+   "animasi"
+  ],
+  "license": "CC0-1.0"
+ },
+ {
+  "name": "arrow",
+  "path": "assets/props/arrow.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/arrow.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/arrow.bin",
+   "assets/props/rogue_texture.png"
+  ]
+ },
+ {
+  "name": "arrow_bundle",
+  "path": "assets/props/arrow_bundle.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/arrow_bundle.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/arrow_bundle.bin",
+   "assets/props/rogue_texture.png"
+  ]
+ },
+ {
+  "name": "axe_1handed",
+  "path": "assets/props/axe_1handed.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/axe_1handed.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/axe_1handed.bin",
+   "assets/props/barbarian_texture.png"
+  ]
+ },
+ {
+  "name": "axe_2handed",
+  "path": "assets/props/axe_2handed.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/axe_2handed.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/axe_2handed.bin",
+   "assets/props/barbarian_texture.png"
+  ]
+ },
+ {
+  "name": "crossbow_1handed",
+  "path": "assets/props/crossbow_1handed.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/crossbow_1handed.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/crossbow_1handed.bin",
+   "assets/props/rogue_texture.png"
+  ]
+ },
+ {
+  "name": "crossbow_2handed",
+  "path": "assets/props/crossbow_2handed.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/crossbow_2handed.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/crossbow_2handed.bin",
+   "assets/props/rogue_texture.png"
+  ]
+ },
+ {
+  "name": "dagger",
+  "path": "assets/props/dagger.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/dagger.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/dagger.bin",
+   "assets/props/rogue_texture.png"
+  ]
+ },
+ {
+  "name": "mug_empty",
+  "path": "assets/props/mug_empty.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/mug_empty.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/mug_empty.bin",
+   "assets/props/barbarian_texture.png"
+  ]
+ },
+ {
+  "name": "mug_full",
+  "path": "assets/props/mug_full.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/mug_full.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/mug_full.bin",
+   "assets/props/barbarian_texture.png"
+  ]
+ },
+ {
+  "name": "quiver",
+  "path": "assets/props/quiver.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/quiver.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/quiver.bin",
+   "assets/props/rogue_texture.png"
+  ]
+ },
+ {
+  "name": "shield_badge",
+  "path": "assets/props/shield_badge.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_badge.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_badge.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "shield_badge_color",
+  "path": "assets/props/shield_badge_color.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_badge_color.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_badge_color.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "shield_round",
+  "path": "assets/props/shield_round.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_round.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_round.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "shield_round_barbarian",
+  "path": "assets/props/shield_round_barbarian.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_round_barbarian.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_round_barbarian.bin",
+   "assets/props/barbarian_texture.png"
+  ]
+ },
+ {
+  "name": "shield_round_color",
+  "path": "assets/props/shield_round_color.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_round_color.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_round_color.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "shield_spikes",
+  "path": "assets/props/shield_spikes.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_spikes.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_spikes.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "shield_spikes_color",
+  "path": "assets/props/shield_spikes_color.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_spikes_color.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_spikes_color.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "shield_square",
+  "path": "assets/props/shield_square.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_square.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_square.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "shield_square_color",
+  "path": "assets/props/shield_square_color.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/shield_square_color.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/shield_square_color.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "smokebomb",
+  "path": "assets/props/smokebomb.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/smokebomb.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/smokebomb.bin",
+   "assets/props/rogue_texture.png"
+  ]
+ },
+ {
+  "name": "spellbook_closed",
+  "path": "assets/props/spellbook_closed.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/spellbook_closed.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/spellbook_closed.bin",
+   "assets/props/mage_texture.png"
+  ]
+ },
+ {
+  "name": "spellbook_open",
+  "path": "assets/props/spellbook_open.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/spellbook_open.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/spellbook_open.bin",
+   "assets/props/mage_texture.png"
+  ]
+ },
+ {
+  "name": "staff",
+  "path": "assets/props/staff.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/staff.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/staff.bin",
+   "assets/props/mage_texture.png"
+  ]
+ },
+ {
+  "name": "sword_1handed",
+  "path": "assets/props/sword_1handed.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/sword_1handed.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/sword_1handed.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "sword_2handed",
+  "path": "assets/props/sword_2handed.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/sword_2handed.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/sword_2handed.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "sword_2handed_color",
+  "path": "assets/props/sword_2handed_color.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/sword_2handed_color.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/sword_2handed_color.bin",
+   "assets/props/knight_texture.png"
+  ]
+ },
+ {
+  "name": "wand",
+  "path": "assets/props/wand.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Assets/gltf/wand.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/wand.bin",
+   "assets/props/mage_texture.png"
+  ]
+ },
+ {
+  "name": "Barbarian",
+  "path": "assets/rigs/Barbarian.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Barbarian.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "manusia"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcasting",
+   "T-Pose",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C"
+  ]
+ },
+ {
+  "name": "Knight",
+  "path": "assets/rigs/Knight.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "manusia"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcasting",
+   "T-Pose",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C"
+  ]
+ },
+ {
+  "name": "Mage",
+  "path": "assets/rigs/Mage.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "manusia"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcasting",
+   "T-Pose",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C"
+  ]
+ },
+ {
+  "name": "Rogue",
+  "path": "assets/rigs/Rogue.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "manusia"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcasting",
+   "T-Pose",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C"
+  ]
+ },
+ {
+  "name": "Rogue_Hooded",
+  "path": "assets/rigs/Rogue_Hooded.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Rogue_Hooded.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "manusia"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcasting",
+   "T-Pose",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C"
+  ]
+ },
+ {
+  "name": "Skeleton_Arrow",
+  "path": "assets/props/Skeleton_Arrow.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Arrow.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Arrow.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Arrow_Broken",
+  "path": "assets/props/Skeleton_Arrow_Broken.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Arrow_Broken.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Arrow_Broken.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Arrow_Broken_Half",
+  "path": "assets/props/Skeleton_Arrow_Broken_Half.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Arrow_Broken_Half.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Arrow_Broken_Half.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Arrow_Half",
+  "path": "assets/props/Skeleton_Arrow_Half.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Arrow_Half.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Arrow_Half.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Axe",
+  "path": "assets/props/Skeleton_Axe.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Axe.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Axe.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Blade",
+  "path": "assets/props/Skeleton_Blade.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Blade.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Blade.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Crossbow",
+  "path": "assets/props/Skeleton_Crossbow.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Crossbow.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Crossbow.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Quiver",
+  "path": "assets/props/Skeleton_Quiver.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Quiver.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Quiver.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Shield_Large_A",
+  "path": "assets/props/Skeleton_Shield_Large_A.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Shield_Large_A.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Shield_Large_A.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Shield_Large_B",
+  "path": "assets/props/Skeleton_Shield_Large_B.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Shield_Large_B.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Shield_Large_B.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Shield_Small_A",
+  "path": "assets/props/Skeleton_Shield_Small_A.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Shield_Small_A.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Shield_Small_A.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Shield_Small_B",
+  "path": "assets/props/Skeleton_Shield_Small_B.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Shield_Small_B.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Shield_Small_B.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Staff",
+  "path": "assets/props/Skeleton_Staff.gltf",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Assets/gltf/Skeleton_Staff.gltf",
+  "kind": "prop",
+  "license": "CC0-1.0",
+  "tags": [
+   "kaykit",
+   "peralatan",
+   "fantasy",
+   "item"
+  ],
+  "dependencies": [
+   "assets/props/Skeleton_Staff.bin",
+   "assets/props/skeleton_texture.png"
+  ]
+ },
+ {
+  "name": "Skeleton_Mage",
+  "path": "assets/rigs/Skeleton_Mage.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Characters/gltf/Skeleton_Mage.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "musuh"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Jump_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Death_C_Pose",
+   "Death_C_Skeletons",
+   "Death_C_Skeletons_Resurrect",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Idle_B",
+   "Idle_Combat",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_C",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Skeleton_Inactive_Standing_Pose",
+   "Skeletons_Awaken_Floor",
+   "Skeletons_Awaken_Floor_Long",
+   "Skeletons_Awaken_Standing",
+   "Skeletons_Inactive_Floor_Pose",
+   "Spawn_Air",
+   "Spawn_Ground",
+   "Spawn_Ground_Skeletons",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcast_Summon",
+   "Spellcasting",
+   "T-Pose",
+   "Taunt",
+   "Taunt_Longer",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C",
+   "Walking_D_Skeletons"
+  ]
+ },
+ {
+  "name": "Skeleton_Minion",
+  "path": "assets/rigs/Skeleton_Minion.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Characters/gltf/Skeleton_Minion.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "musuh"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Jump_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Death_C_Pose",
+   "Death_C_Skeletons",
+   "Death_C_Skeletons_Resurrect",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Idle_B",
+   "Idle_Combat",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_C",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Skeleton_Inactive_Standing_Pose",
+   "Skeletons_Awaken_Floor",
+   "Skeletons_Awaken_Floor_Long",
+   "Skeletons_Awaken_Standing",
+   "Skeletons_Inactive_Floor_Pose",
+   "Spawn_Air",
+   "Spawn_Ground",
+   "Spawn_Ground_Skeletons",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcast_Summon",
+   "Spellcasting",
+   "T-Pose",
+   "Taunt",
+   "Taunt_Longer",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C",
+   "Walking_D_Skeletons"
+  ]
+ },
+ {
+  "name": "Skeleton_Rogue",
+  "path": "assets/rigs/Skeleton_Rogue.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Characters/gltf/Skeleton_Rogue.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "musuh"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Jump_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Death_C_Pose",
+   "Death_C_Skeletons",
+   "Death_C_Skeletons_Resurrect",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Idle_B",
+   "Idle_Combat",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_C",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Skeleton_Inactive_Standing_Pose",
+   "Skeletons_Awaken_Floor",
+   "Skeletons_Awaken_Floor_Long",
+   "Skeletons_Awaken_Standing",
+   "Skeletons_Inactive_Floor_Pose",
+   "Spawn_Air",
+   "Spawn_Ground",
+   "Spawn_Ground_Skeletons",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcast_Summon",
+   "Spellcasting",
+   "T-Pose",
+   "Taunt",
+   "Taunt_Longer",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C",
+   "Walking_D_Skeletons"
+  ]
+ },
+ {
+  "name": "Skeleton_Warrior",
+  "path": "assets/rigs/Skeleton_Warrior.glb",
+  "url": "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/main/addons/kaykit_character_pack_skeletons/Characters/gltf/Skeleton_Warrior.glb",
+  "kind": "rig",
+  "license": "CC0-1.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "kaykit",
+   "fantasy",
+   "humanoid",
+   "musuh"
+  ],
+  "joints": 41,
+  "clips": [
+   "1H_Melee_Attack_Chop",
+   "1H_Melee_Attack_Jump_Chop",
+   "1H_Melee_Attack_Slice_Diagonal",
+   "1H_Melee_Attack_Slice_Horizontal",
+   "1H_Melee_Attack_Stab",
+   "1H_Ranged_Aiming",
+   "1H_Ranged_Reload",
+   "1H_Ranged_Shoot",
+   "1H_Ranged_Shooting",
+   "2H_Melee_Attack_Chop",
+   "2H_Melee_Attack_Slice",
+   "2H_Melee_Attack_Spin",
+   "2H_Melee_Attack_Spinning",
+   "2H_Melee_Attack_Stab",
+   "2H_Melee_Idle",
+   "2H_Ranged_Aiming",
+   "2H_Ranged_Reload",
+   "2H_Ranged_Shoot",
+   "2H_Ranged_Shooting",
+   "Block",
+   "Block_Attack",
+   "Block_Hit",
+   "Blocking",
+   "Cheer",
+   "Death_A",
+   "Death_A_Pose",
+   "Death_B",
+   "Death_B_Pose",
+   "Death_C_Pose",
+   "Death_C_Skeletons",
+   "Death_C_Skeletons_Resurrect",
+   "Dodge_Backward",
+   "Dodge_Forward",
+   "Dodge_Left",
+   "Dodge_Right",
+   "Dualwield_Melee_Attack_Chop",
+   "Dualwield_Melee_Attack_Slice",
+   "Dualwield_Melee_Attack_Stab",
+   "Hit_A",
+   "Hit_B",
+   "Idle",
+   "Idle_B",
+   "Idle_Combat",
+   "Interact",
+   "Jump_Full_Long",
+   "Jump_Full_Short",
+   "Jump_Idle",
+   "Jump_Land",
+   "Jump_Start",
+   "Lie_Down",
+   "Lie_Idle",
+   "Lie_Pose",
+   "Lie_StandUp",
+   "PickUp",
+   "Running_A",
+   "Running_B",
+   "Running_C",
+   "Running_Strafe_Left",
+   "Running_Strafe_Right",
+   "Sit_Chair_Down",
+   "Sit_Chair_Idle",
+   "Sit_Chair_Pose",
+   "Sit_Chair_StandUp",
+   "Sit_Floor_Down",
+   "Sit_Floor_Idle",
+   "Sit_Floor_Pose",
+   "Sit_Floor_StandUp",
+   "Skeleton_Inactive_Standing_Pose",
+   "Skeletons_Awaken_Floor",
+   "Skeletons_Awaken_Floor_Long",
+   "Skeletons_Awaken_Standing",
+   "Skeletons_Inactive_Floor_Pose",
+   "Spawn_Air",
+   "Spawn_Ground",
+   "Spawn_Ground_Skeletons",
+   "Spellcast_Long",
+   "Spellcast_Raise",
+   "Spellcast_Shoot",
+   "Spellcast_Summon",
+   "Spellcasting",
+   "T-Pose",
+   "Taunt",
+   "Taunt_Longer",
+   "Throw",
+   "Unarmed_Idle",
+   "Unarmed_Melee_Attack_Kick",
+   "Unarmed_Melee_Attack_Punch_A",
+   "Unarmed_Melee_Attack_Punch_B",
+   "Unarmed_Pose",
+   "Use_Item",
+   "Walking_A",
+   "Walking_B",
+   "Walking_Backwards",
+   "Walking_C",
+   "Walking_D_Skeletons"
+  ]
+ },
+ {
+  "name": "Fox",
+  "path": "assets/rigs/Fox.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/Fox/glTF-Binary/Fox.glb",
+  "kind": "rig",
+  "license": "CC-BY-4.0 + CC0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi",
+   "rubah",
+   "animal",
+   "hewan"
+  ],
+  "joints": 24,
+  "clips": [
+   "Survey",
+   "Walk",
+   "Run"
+  ]
+ },
+ {
+  "name": "RiggedFigure",
+  "path": "assets/rigs/RiggedFigure.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/RiggedFigure/glTF-Binary/RiggedFigure.glb",
+  "kind": "rig",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi"
+  ],
+  "joints": 19,
+  "clips": [
+   "clip-0"
+  ]
+ },
+ {
+  "name": "RiggedSimple",
+  "path": "assets/rigs/RiggedSimple.glb",
+  "url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/RiggedSimple/glTF-Binary/RiggedSimple.glb",
+  "kind": "rig",
+  "license": "CC-BY-4.0",
+  "tags": [
+   "rigged",
+   "karakter",
+   "character",
+   "skinned",
+   "animated",
+   "animasi"
+  ],
+  "joints": 2,
+  "clips": [
+   "clip-0"
+  ]
+ },
+ {
+  "name": "qwantani_sunset",
+  "path": "assets/sky/qwantani_sunset.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_sunset_1k.hdr",
+  "kind": "hdri",
+  "license": "CC0-1.0",
+  "tags": [
+   "langit",
+   "lighting",
+   "cahaya",
+   "pencahayaan",
+   "sky",
+   "environment",
+   "poly haven"
+  ]
+ },
+ {
+  "name": "kloofendal_misty_morning",
+  "path": "assets/sky/kloofendal_misty_morning.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_misty_morning_1k.hdr",
+  "kind": "hdri",
+  "license": "CC0-1.0",
+  "tags": [
+   "langit",
+   "lighting",
+   "cahaya",
+   "pencahayaan",
+   "sky",
+   "environment",
+   "poly haven"
+  ]
+ },
+ {
+  "name": "kiara_9_dusk",
+  "path": "assets/sky/kiara_9_dusk.hdr",
+  "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kiara_9_dusk_1k.hdr",
+  "kind": "hdri",
+  "license": "CC0-1.0",
+  "tags": [
+   "langit",
+   "lighting",
+   "cahaya",
+   "pencahayaan",
+   "sky",
+   "environment",
+   "poly haven"
+  ]
+ },
+ {
+  "name": "dry_ground_rocks",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "batu"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/dry_ground_rocks",
+  "path": "assets/pbr/dry_ground_rocks_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/dry_ground_rocks_nor_gl_1k.jpg",
+   "assets/pbr/dry_ground_rocks_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "forest_ground_04",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "permukaan"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/forest_ground_04",
+  "path": "assets/pbr/forest_ground_04_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/forest_ground_04_nor_gl_1k.jpg",
+   "assets/pbr/forest_ground_04_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "gravel_road",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "permukaan"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/gravel_road",
+  "path": "assets/pbr/gravel_road_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/gravel_road_nor_gl_1k.jpg",
+   "assets/pbr/gravel_road_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "mossy_rock",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "batu"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/mossy_rock",
+  "path": "assets/pbr/mossy_rock_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/mossy_rock_nor_gl_1k.jpg",
+   "assets/pbr/mossy_rock_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "rock_face_03",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "batu"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/rock_face_03",
+  "path": "assets/pbr/rock_face_03_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/rock_face_03_nor_gl_1k.jpg",
+   "assets/pbr/rock_face_03_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "rusty_metal_02",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "permukaan"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/rusty_metal_02",
+  "path": "assets/pbr/rusty_metal_02_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/rusty_metal_02_nor_gl_1k.jpg",
+   "assets/pbr/rusty_metal_02_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "snow_02",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "permukaan"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/snow_02",
+  "path": "assets/pbr/snow_02_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/snow_02_nor_gl_1k.jpg",
+   "assets/pbr/snow_02_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "wood_table_001",
+  "kind": "pbr",
+  "tags": [
+   "texture",
+   "tekstur",
+   "material",
+   "poly haven",
+   "permukaan"
+  ],
+  "license": "CC0-1.0",
+  "url": "https://polyhaven.com/a/wood_table_001",
+  "path": "assets/pbr/wood_table_001_diff_1k.jpg",
+  "dependencies": [
+   "assets/pbr/wood_table_001_nor_gl_1k.jpg",
+   "assets/pbr/wood_table_001_rough_1k.jpg"
+  ]
+ },
+ {
+  "name": "Meadow",
+  "kind": "sfx",
+  "tags": [
+   "angin",
+   "burung",
+   "bird",
+   "wind",
+   "ambience"
+  ],
+  "license": "Generated audio • Sound",
+  "path": "assets/audio/meadow.mp3"
+ },
+ {
+  "name": "Barrel 03",
+  "kind": "prop",
+  "path": "assets/scans/barrel_03.glb",
+  "license": "CC0-1.0",
+  "authors": [
+   "Serhii Khromov"
+  ],
+  "url": "https://polyhaven.com/a/barrel_03",
+  "tags": [
+   "poly haven",
+   "realistic",
+   "realistis",
+   "pbr",
+   "barrel_03"
+  ]
+ },
+ {
+  "name": "Boulder 01",
+  "kind": "prop",
+  "path": "assets/scans/boulder_01.glb",
+  "license": "CC0-1.0",
+  "authors": [
+   "Rico Cilliers"
+  ],
+  "url": "https://polyhaven.com/a/boulder_01",
+  "tags": [
+   "poly haven",
+   "realistic",
+   "realistis",
+   "pbr",
+   "boulder_01"
+  ]
+ },
+ {
+  "name": "Old Military Crate",
+  "kind": "prop",
+  "path": "assets/scans/old_military_crate.glb",
+  "license": "CC0-1.0",
+  "authors": [
+   "Jack Mavar"
+  ],
+  "url": "https://polyhaven.com/a/old_military_crate",
+  "tags": [
+   "poly haven",
+   "realistic",
+   "realistis",
+   "pbr",
+   "old_military_crate"
+  ]
+ },
+ {
+  "name": "Signal Flashlight",
+  "kind": "prop",
+  "path": "assets/scans/signal_flashlight.glb",
+  "license": "CC0-1.0",
+  "authors": [
+   "Jiří Ptáček"
+  ],
+  "url": "https://polyhaven.com/a/signal_flashlight",
+  "tags": [
+   "poly haven",
+   "realistic",
+   "realistis",
+   "pbr",
+   "signal_flashlight"
+  ]
+ },
+ {
+  "name": "Tree Stump 01",
+  "kind": "prop",
+  "path": "assets/scans/tree_stump_01.glb",
+  "license": "CC0-1.0",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "url": "https://polyhaven.com/a/tree_stump_01",
+  "tags": [
+   "poly haven",
+   "realistic",
+   "realistis",
+   "pbr",
+   "tree_stump_01"
+  ]
+ },
+ {
+  "name": "Vintage Oil Lamp",
+  "kind": "prop",
+  "path": "assets/scans/vintage_oil_lamp.glb",
+  "license": "CC0-1.0",
+  "authors": [
+   "Monsta3D"
+  ],
+  "url": "https://polyhaven.com/a/vintage_oil_lamp",
+  "tags": [
+   "poly haven",
+   "realistic",
+   "realistis",
+   "pbr",
+   "vintage_oil_lamp"
+  ]
+ },
+ {
+  "name": "Vintage Radio Transceiver",
+  "kind": "prop",
+  "path": "assets/scans/vintage_radio_transceiver.glb",
+  "license": "CC0-1.0",
+  "authors": [
+   "Mateusz Sadek"
+  ],
+  "url": "https://polyhaven.com/a/vintage_radio_transceiver",
+  "tags": [
+   "poly haven",
+   "realistic",
+   "realistis",
+   "pbr",
+   "vintage_radio_transceiver"
+  ]
+ }
+]

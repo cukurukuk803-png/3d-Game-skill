@@ -1,0 +1,60 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arunika · Studio 3D</title>
+<script type="module" src="vendor/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:dark;font:15px system-ui;color:#eff0e9;background:#121615;--line:#333c38;--lime:#dbfa9c}*{box-sizing:border-box}body{margin:auto;max-width:1550px;padding:0 4.2vw}header,nav,.row{display:flex;align-items:center;gap:12px}header{height:86px;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:32px}strong{font-size:14px;letter-spacing:.22em}strong i{font-size:24px;color:var(--lime);vertical-align:middle}a{color:var(--lime);text-decoration:none}button,input,select,.go{font:inherit;color:inherit;background:#232a26;border:1px solid var(--line);padding:11px 16px;border-radius:8px}button,.go,select{cursor:pointer}button:hover{border-color:#c1d4ca}.go,button[aria-pressed=true]{background:var(--lime);color:#142119;font-weight:600;border-color:transparent}.go{white-space:nowrap}main{display:grid;grid-template-columns:minmax(300px,34%) 1fr;gap:34px}h1{font:400 42px Georgia,serif;margin:0 0 18px}small{font:12px ui-monospace,monospace;color:#a6b5aa}nav{margin:22px 0 12px;gap:6px}nav button{padding:9px 12px;font-size:14px}input{width:100%;background:transparent;margin-bottom:12px}#list{height:calc(100dvh - 360px);min-height:340px;overflow:auto;padding-right:5px}#list button{width:100%;display:flex;flex-direction:column;gap:5px;text-align:left;padding:14px 11px;border-radius:0;border-width:0 0 1px;background:transparent;overflow-wrap:anywhere}#list button.active{color:var(--lime);background:#273028;border-left:3px solid}#list button:hover{background:#202622}section{min-width:0}#stage{height:clamp(280px,56vh,710px);background:radial-gradient(ellipse at 50% 48%,#465650,#2a3530 67%,#262f2b);border-radius:15px;overflow:hidden;display:grid;place-items:center}model-viewer,img{width:100%;height:100%;max-height:100%;object-fit:contain;--poster-color:transparent}model-viewer{min-height:100%;height:clamp(280px,56vh,710px)}.row{justify-content:space-between;flex-wrap:wrap;margin:16px 0}h2{font-size:24px;letter-spacing:-.03em;margin:0;overflow-wrap:anywhere}select{max-width:100%}p{color:#cad4ca;font-size:14px;line-height:1.6;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;align-self:stretch;width:100%;height:100%;margin:0;overflow:auto;max-height:56vh;padding:22px;background:#1b211f;font:13px/1.6 monospace;color:#cde6d4}
+@media(max-width:780px){header{height:68px;margin-bottom:17px}main{display:flex;flex-direction:column;gap:15px}h1{font-size:30px;margin:0}nav{margin:10px 0;flex-wrap:wrap}#list{height:128px;min-height:0}#stage,model-viewer{height:36vh}pre{max-height:36vh}strong{font-size:11px;letter-spacing:.06em}header .row{font-size:12px;gap:7px}.go{font-size:13px}}
+</style>
+<header><strong><i>◇</i> ARUNIKA</strong><div class="row"><a href="game/studio.html">Studio cahaya</a><a class="go" href="game/index.html">Mainkan →</a></div></header>
+<main><aside><h1>Pustaka 3D</h1><small id="count">Memuat data lokal…</small><nav><button>Karakter</button><button>Properti</button><button>Material</button><button>Kode</button></nav><input type="search" aria-label="Cari koleksi" placeholder="Cari nama, klip, atau sistem…" id="query"><div id="list"></div></aside>
+<section><div id="stage"></div><div class="row"><h2 id="name"></h2><div id="controls"></div></div><p id="info"></p><div class="row"><a id="get" download>Unduh file ↓</a><a href="ISI-KODE.md">Indeks source ↗</a></div><p id="credit"></p></section></main>
+<script type="module">
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('nav button')]
+async function load(file){return (await fetch(file)).json()}
+async function init(){
+ const [assets,repos]=await Promise.all(['catalog/assets.json','catalog/repos.json'].map(load))
+ let cat=0,current
+ const stage=el('stage'),controls=el('controls')
+ async function open(item,button){
+  current=item;controls.replaceChildren();stage.replaceChildren()
+  document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('active',b===button))
+  el('name').textContent=item.name||item.repo
+  el('get').href=item.sample||item.path
+  el('info').textContent=item.repo?item.description+' · '+item.code+' file kode · '+item.path+' · '+item.revision.slice(0,16):item.path+' · '+item.license+(item.clips?' · '+item.joints+' sendi · '+item.clips.length+' klip':'')
+  el('credit').textContent=item.repo?'Contoh file lokal dari '+item.repo+'. Periksa lisensi di folder sumber.':item.name==='Fox'?'Model PixelMannen. Rig dan animasi tomkranis. Konversi AsoboStudio dan scurest. CC BY 4.0.':item.name.startsWith('Rigged')?'Cesium · CC BY 4.0':item.authors?'Poly Haven · '+item.authors.join(', ')+' · CC0':item.kind==='pbr'?'Poly Haven · CC0':item.name==='ArunaBot'?'Dibuat dengan scripts/rig_blender.py.':'KayKit oleh Kay Lousberg · CC0'+(item.kind==='prop'?' · Untuk ekspor, bawa juga file .bin dan tekstur dari assets/props/.':'')
+  if(item.repo){const pre=document.createElement('pre');stage.append(pre);pre.textContent=(await (await fetch(item.sample)).text()).slice(0,65000);return}
+  const select=document.createElement('select');select.setAttribute('aria-label','Pilih klip atau tekstur')
+  if(item.kind==='pbr'){
+   const img=document.createElement('img');stage.append(img)
+   for(const p of [item.path,...item.dependencies])select.add(new Option(p.split('/').pop(),p))
+   select.onchange=()=>{img.src=select.value;el('get').href=select.value};select.onchange();controls.append(select);return
+  }
+  const view=document.createElement('model-viewer')
+  view.setAttribute('camera-controls','');view.setAttribute('shadow-intensity','1');view.setAttribute('autoplay','')
+  view.setAttribute('camera-orbit','25deg 78deg auto');view.setAttribute('alt',item.name)
+  view.addEventListener('load',()=>{
+    if(current!==item||!view.availableAnimations.length)return
+    for(const name of view.availableAnimations)select.add(new Option(name,name))
+    select.onchange=()=>{view.animationName=select.value;view.play()}
+    select.value=view.availableAnimations.find(n=>['Idle','Survey','Joint_Check'].includes(n))||view.availableAnimations[0];select.onchange();controls.append(select)
+  })
+  view.src=item.path;stage.append(view)
+ }
+ function draw(){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',cat===i))
+  let rows=cat===3?repos:assets.filter(x=>x.kind===['rig','prop','pbr'][cat])
+  const value=el('query').value.trim().toLowerCase()
+  const all=rows.length;rows=rows.filter(x=>JSON.stringify(x).toLowerCase().includes(value))
+  el('count').textContent=rows.length+' dari '+all+' entri lokal'
+  el('list').replaceChildren();el('list').scrollTop=0
+  rows.forEach((r,i)=>{
+   const b=document.createElement('button'),meta=document.createElement('small')
+   b.textContent=r.name||r.repo;meta.textContent=r.repo?r.category+' / '+r.code+' file':r.clips?r.joints+' sendi / '+r.clips.length+' klip':r.license
+   b.append(meta);b.onclick=()=>open(r,b);el('list').append(b);if(i===0)b.click()
+  })
+  if(!rows.length)el('list').textContent='Tidak ada hasil. Coba kata lain.'
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>{cat=i;el('query').value='';draw()})
+ el('query').oninput=draw;draw()
+}
+init().catch(e=>el('count').textContent='Jalankan python3 scripts/kit.py serve dari folder skill. '+e.message)
+</script></html>

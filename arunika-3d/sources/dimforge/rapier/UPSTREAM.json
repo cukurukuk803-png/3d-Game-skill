@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/dimforge/rapier",
+  "revision": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+  "selected": [
+    "src/",
+    "crates/"
+  ]
+}

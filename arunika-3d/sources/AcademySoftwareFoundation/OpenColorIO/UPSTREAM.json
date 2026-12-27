@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/AcademySoftwareFoundation/OpenColorIO",
+  "revision": "3bbdb9a5771cd6003a5fc0224a8c4564351b93db",
+  "selected": [
+    "src/OpenColorIO/ops/",
+    "src/OpenColorIO/transforms/"
+  ]
+}

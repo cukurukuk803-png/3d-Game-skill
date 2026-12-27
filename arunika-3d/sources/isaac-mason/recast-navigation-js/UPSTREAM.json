@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/isaac-mason/recast-navigation-js",
+  "revision": "8a2ece9f8b4947fcb328e17c7ac76c41744021b3",
+  "selected": [
+    "packages/recast-navigation-core/src/",
+    "packages/recast-navigation-three/src/"
+  ]
+}
