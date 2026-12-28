@@ -1,5 +1,11 @@
 # Riwayat rilis
 
+## 3.1.0 · 28 Desember 2026
+
+- Pencarian aset wajib per kategori, jurnal sumber dan pemeriksaan build. Tambahan 11 SFX OGG dan 6 tekstur VFX PNG CC0. Tujuh contoh dikemas ulang dengan efek lokal dan kontrol lanskap yang diperbaiki.
+- Manifest npm dan build ulang Asset Scout serta Rapier, perbaikan tautan Khronos, pemeriksaan sinkronisasi gerak Teluk Bara.
+- Panduan penambahan fitur, pelacakan bug dan optimasi diperluas. Evaluasi tambahan dan batasnya tersedia di eval/README.md.
+
 ## 3.0.0 · 28 Desember 2026
 
 ### Generator dan permainan

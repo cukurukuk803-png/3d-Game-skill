@@ -1,6 +1,6 @@
 # Arunika 3D · Skill sandbox
 
-## Versi 3.0.0 · Tujuh preset yang bisa dimainkan
+## Versi 3.1.0 · Tujuh preset yang bisa dimainkan
 
 Ekstrak paket dan masuk ke folder arunika-3d. **PENJAGA-PIJAR.html** adalah game RPG contoh mandiri. Dekati kristal, tekan E untuk menyalakan, F untuk menyerang dan I untuk membuka tas. Pilih hadiah di depan mercusuar. Esc membuka jeda dan pengaturan. K menyimpan progres. Pada layar sentuh gunakan joystick dan tombol aksi.
 
@@ -30,7 +30,7 @@ Buka ../pulau/dist/web/index.html. Generator membuat titik awal berdasarkan pres
 | puzzle | Aktifkan ubin bernomor dengan E sesuai urutan HUD | [Kode Prisma](KODE-PRISMA.html) |
 | blank | Masuk zona finis tanpa keluar arena atau kehabisan waktu | [Titik Awal](TITIK-AWAL.html) |
 
-Genre yang belum dikenali menghasilkan warning dan blank. Contoh "game balapan mobil 3 putaran 90 detik" memilih racing. Pengguna dapat menentukan --name, --preset dan --app-id. Nomor versi ada di VERSION. Lihat [perubahan](CHANGELOG.md), [migrasi](workflows/migrate.md), [contoh melesat](workflows/new-mechanic.md) dan [hasil evaluasi enam prompt](eval/README.md).
+Genre yang belum dikenali menghasilkan warning dan blank. Contoh "game balapan mobil 3 putaran 90 detik" memilih racing. Pengguna dapat menentukan --name, --preset dan --app-id. Nomor versi ada di VERSION. Lihat [perubahan](CHANGELOG.md), [migrasi](workflows/migrate.md), [contoh melesat](workflows/new-mechanic.md) dan [hasil evaluasi pemilihan preset](eval/README.md).
 
 ### Melanjutkan sesi
 
@@ -124,3 +124,19 @@ python3 -B tests/teluk.py
 Semua preset dijalankan di browser sampai HUD muncul. Skenario blank menguji menang, kalah, perubahan tombol, simpan, muat, konfirmasi ulang, sentuhan dan kehilangan WebGL. Tes simulasi Node memakai input serta penempatan terkontrol untuk memeriksa hasil akhir tiap preset. Tes Teluk Bara mencakup gerak mobil, jeda, pemuatan ulang, suara dan pemulihan WebGL. Browser perangkat lunak tidak mengukur performa GPU atau menggantikan uji perangkat fisik.
 
 [Definisi GitHub Actions](ci/arunika.yml) dipasang di .github/workflows/arunika.yml pada root repo untuk menjalankan rangkaian ini. Tes arsip memerlukan checkout Git lengkap dengan Skill.zip. Pengujian model bahasa bersifat opsional dan terpisah dari CI.
+
+## Pencarian wajib dan audit
+
+Katalog memuat 111 entri. Ikuti [urutan pencarian](references/aset.md), [suara gameplay](references/suara.md) dan [partikel](references/vfx.md). Build proyek baru memeriksa jurnal sumber. Agen tetap harus memeriksa hasil pencarian dan lisensi secara langsung.
+
+Untuk pengembang alat, jalankan dari arunika-3d dengan Node 22+ dan npm. Pemakaian paket offline tidak membutuhkan instalasi ini.
+
+```sh
+npm ci --ignore-scripts
+npm audit
+npm run check:tools
+npm test
+python3 scripts/sync-motion.py
+```
+
+Gunakan npm run build:tools untuk membangun ulang Asset Scout dan Rapier. Audit npm hanya mencakup dependensi lockfile.

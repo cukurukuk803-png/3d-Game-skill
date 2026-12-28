@@ -23,3 +23,7 @@ Perencanaan, preset, sistem permainan, impor aset, pengaturan perangkat dan tiga
 Tujuh modul gameplay, identitas Android, pemisahan data, simpanan, kontrol dan pemulihan WebGL telah terhubung. Proyek baru memakai skema metadata 2 dan snapshot sesi 3. Simpanan dua demo yang mengganti tujuan memakai ID baru. Kode orisinal memakai MIT. Lisensi pihak ketiga dipertahankan.
 
 Gunakan tests/generator.py untuk menguji hasil generator, tests/browser.py untuk HTML produksi dan tests/teluk.py untuk Teluk Bara. Evaluasi pemilihan genre memakai enam prompt dan dua format jawaban. Prioritas lanjutan mencakup pengujian perangkat fisik, penandatanganan Android serta cakupan alur bermain penuh di browser untuk preset lain.
+
+## Rilis 3.1.0
+
+111 entri aset. Jurnal pencarian aktif untuk proyek baru. Pertahankan lisensi efek dan periksa salinan gerak saat mengubah fisika. Evaluasi model besar masih terbatas. Lanjutkan dari eval/extended.json untuk pengukuran lengkap.

@@ -88,3 +88,27 @@ test('controller lands and fixed step limits catch-up work', () => {
   assert.ok(b.p.grounded)
   assert.equal(b.p.y, 0)
 })
+
+test('both game entry points follow the canonical motion implementation', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const canonical = await import('../engine/physics/motion.mjs')
+  const legacy = await import('../game/systems/motion.mjs')
+  for (const key of Object.keys(canonical)) assert.equal(legacy[key], canonical[key])
+  const source = (path) => readFile(new URL(path, import.meta.url), 'utf8')
+  assert.equal(
+    await source('../teluk-bara/lib/motion.mjs'),
+    await source('../engine/physics/motion.mjs'),
+  )
+})
+test('Khronos model metadata resolves to the right upstream folders', async () => {
+  const { readFile } = await import('node:fs/promises')
+  for (const name of ['Fox', 'RiggedFigure', 'RiggedSimple']) {
+    const doc = await readFile(
+      new URL('../licenses/' + name + '.md', import.meta.url),
+      'utf8',
+    )
+    assert.ok(doc.includes('Models/' + name + '/screenshot/screenshot.'))
+    for (const m of doc.matchAll(/\]\(([^)]+)\)/g)) assert.ok(m[1].startsWith('https://'))
+    assert.match(doc, /## Legal/)
+  }
+})

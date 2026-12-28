@@ -26,3 +26,5 @@ Serahkan aset turunan, dokumentasi orientasi dan pivot, hash, daftar klip, izin 
 Gunakan [format tim](../workflows/team.md) dan tambahkan rincian khusus peran seperti contoh berikut.
 
 > T04 | karakter Knight | Kay Lousberg | CC0 | skala 0,84 | sumbu +Y | klip Idle | manifest data/assets.json | cek bayangan oleh integrator
+
+Ikuti prioritas wajib di SKILL.md untuk model, SFX dan VFX. Serahkan ID jurnal, lisensi redistribusi, sumber, perubahan dan biaya memori untuk setiap kandidat terpilih. Pisahkan mood board dari aset build. Baca references/vfx.md dan references/suara.md untuk integrasi efek.

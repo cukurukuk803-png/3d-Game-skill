@@ -152,6 +152,17 @@ def main():
                 page.wait_for_function(
                     "document.querySelector('#objective').textContent.length>0"
                 )
+                # In landscape the hint must leave the player and touch controls visible.
+                hint = page.locator("#prompt").bounding_box()
+                if hint:
+                    assert hint["height"] < 96 and hint["y"] > 336, (kind, hint)
+                    for selector in ("#buttons", "#stick"):
+                        control = page.locator(selector).bounding_box()
+                        if control and control["width"]:
+                            assert (
+                                hint["x"] + hint["width"] <= control["x"]
+                                or control["x"] + control["width"] <= hint["x"]
+                            ), (kind, hint, control)
                 if kind == "blank":
                     exercise(page)
                 if kind == "rpg" and os.environ.get("ARUNIKA_SCREENSHOT"):

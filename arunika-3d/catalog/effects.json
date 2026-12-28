@@ -1,0 +1,172 @@
+{
+  "sfx_foot": {
+    "path": "assets/sfx/footstep00.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/footstep00.ogg",
+    "sha256": "6fe61ef1fc3bcf0e253bf2eb64759db6cb69e2fe452f4d88cc597ecf78a3d601",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_foot_alt": {
+    "path": "assets/sfx/footstep01.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/footstep01.ogg",
+    "sha256": "313472dba31fd0c855376069fa368bb5a198c27251cc8398ef464578b7047a4c",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_swing": {
+    "path": "assets/sfx/knifeSlice.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/knifeSlice.ogg",
+    "sha256": "4cd96dc630bed9840c15f1dd2306da2cc56a4da26a5d3f1a03c5a7265ac5e54f",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_ouch": {
+    "path": "assets/sfx/cloth1.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/cloth1.ogg",
+    "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_light": {
+    "path": "assets/sfx/handleCoins.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/handleCoins.ogg",
+    "sha256": "8a91f969e932df709df80ee124d86a51389eed9b67f22e5e716bc2bbf60d8dab",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_door_open": {
+    "path": "assets/sfx/doorOpen_1.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/doorOpen_1.ogg",
+    "sha256": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_door_close": {
+    "path": "assets/sfx/doorClose_1.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/doorClose_1.ogg",
+    "sha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_hit": {
+    "path": "assets/sfx/metalClick.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "kind": "sfx",
+    "changes": "Berkas asli OGG/metalClick.ogg",
+    "sha256": "9851a69d0c613e13bceef08060ecc4148f098ef487927cbebe270d642398a3b3",
+    "pack": "50-rpg-sound-effects"
+  },
+  "sfx_click": {
+    "path": "assets/sfx/click_001.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/interface-sounds",
+    "kind": "sfx",
+    "changes": "Berkas asli Audio/click_001.ogg",
+    "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+    "pack": "interface-sounds"
+  },
+  "sfx_defeat": {
+    "path": "assets/sfx/close_001.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/interface-sounds",
+    "kind": "sfx",
+    "changes": "Berkas asli Audio/close_001.ogg",
+    "sha256": "44af8249b933e0fd35ec957a638bb1a0b01f85b53fbe9674bf77bd3ca3168ef4",
+    "pack": "interface-sounds"
+  },
+  "sfx_wrong": {
+    "path": "assets/sfx/error_001.ogg",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/interface-sounds",
+    "kind": "sfx",
+    "changes": "Berkas asli Audio/error_001.ogg",
+    "sha256": "46e67425d16339772e8d328fb36a49426c9467418686e11beeb71ff84b0f6433",
+    "pack": "interface-sounds"
+  },
+  "vfx_fire": {
+    "path": "assets/vfx/flame_05.png",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/particle-pack-80-sprites",
+    "kind": "vfx",
+    "changes": "Berkas asli PNG/flame_05.png",
+    "sha256": "3c3dcda87c882027e268cc7dbae9aa121eb6af6ef24a51b140a794a7212d183a",
+    "pack": "particle-pack-80-sprites"
+  },
+  "vfx_smoke": {
+    "path": "assets/vfx/smoke_01.png",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/particle-pack-80-sprites",
+    "kind": "vfx",
+    "changes": "Berkas asli PNG/smoke_01.png",
+    "sha256": "288b7a29b659030fe7da333159c641e2325e41e704c05b8c6db1531b59c09897",
+    "pack": "particle-pack-80-sprites"
+  },
+  "vfx_spark": {
+    "path": "assets/vfx/spark_01.png",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/particle-pack-80-sprites",
+    "kind": "vfx",
+    "changes": "Berkas asli PNG/spark_01.png",
+    "sha256": "d74634d80aed77812c69e071c92f6ea7e81e54b86e8d4310407a15fcc8a0afb7",
+    "pack": "particle-pack-80-sprites"
+  },
+  "vfx_magic": {
+    "path": "assets/vfx/magic_01.png",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/particle-pack-80-sprites",
+    "kind": "vfx",
+    "changes": "Berkas asli PNG/magic_01.png",
+    "sha256": "ba25d57c52ba4bfe83953acac9ef697135ecdf75aa27b75811380f9771070c36",
+    "pack": "particle-pack-80-sprites"
+  },
+  "vfx_slash": {
+    "path": "assets/vfx/slash_04.png",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/particle-pack-80-sprites",
+    "kind": "vfx",
+    "changes": "Berkas asli PNG/slash_04.png",
+    "sha256": "74a2c6f8c91a237287ceca611d6710c88f226ed1a6784bae7aaa34eddcee721b",
+    "pack": "particle-pack-80-sprites"
+  },
+  "vfx_muzzle": {
+    "path": "assets/vfx/muzzle_01.png",
+    "creator": "Kenney",
+    "license": "CC0-1.0",
+    "source": "https://opengameart.org/content/particle-pack-80-sprites",
+    "kind": "vfx",
+    "changes": "Berkas asli PNG/muzzle_01.png",
+    "sha256": "93bc6bad029daf7a67f4933f3ece8c306a0ab62cafc454cad25bcf512bd0a7a4",
+    "pack": "particle-pack-80-sprites"
+  }
+}

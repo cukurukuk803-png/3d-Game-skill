@@ -20,3 +20,5 @@ HUD menampilkan aksi untuk preset aktif. Buka Jeda untuk mengatur tombol keyboar
 Simpanan otomatis dibuat saat tujuan berubah, setiap 15 detik permainan dan saat meninggalkan tab. Muat mengembalikan simpanan aktif atau satu cadangan yang masih valid. Ulang dari awal meminta konfirmasi sebelum menghapus keduanya.
 
 Ubah data/config.mjs untuk aturan, data/story.mjs untuk teks khusus preset, data/language.mjs untuk UI bersama dan data/items.mjs untuk isi inventaris. Gunakan scripts/arunika.py docs setelah mengubah ekspor modul. Perintah build mengemas HTML bersama kredit dan hash. Aset yang dipakai tercantum di data/assets.json. Kode orisinal memakai LICENSE dan komponen lain memakai lisensi masing-masing di licenses/.
+
+Untuk setiap aset baru ikuti SKILL.md di toolkit. Gunakan scripts/sourcing.py dari sana untuk mencatat pencarian di data/asset-search.json sebelum impor. Build memeriksa kecocokan jurnal dengan data/assets.json. Knight bawaan dikenali melalui hash dan kredit asli.

@@ -1,3 +1,37 @@
+# Efek suara gameplay
+
+## Wajib cari SFX sebelum sintesis
+
+Pisahkan kebutuhan non-dialog dari TTS. Buat daftar event dengan jarak, permukaan, karakter bunyi, volume relatif dan durasi maksimum. Periksa [Freesound](https://freesound.org/search/) dahulu, kemudian Mixkit, [OpenGameArt](https://opengameart.org/) lalu [Kenney Audio](https://kenney.nl/assets/category:Audio). Cari rekaman bersih tanpa musik, dialog atau suara orang yang dapat dikenali. Cek lisensi per klip, bukan hanya halaman hasil. Untuk ZIP berisi materi mentah, tolak pembatasan redistribusi file asli. Hindari NC jika hak komersial dibutuhkan dan ND untuk klip yang perlu diedit. CC BY membutuhkan atribusi lengkap.
+
+~~~sh
+python3 scripts/sourcing.py ../proyek start boots sfx "single footstep stone boots"
+node scripts/asset-scout.mjs local "footstep" --kind sfx
+node scripts/asset-scout.mjs search "footsteps" --sources mixkit --kind sfx --limit 5
+node scripts/asset-scout.mjs search "impact" --sources kenney --kind sfx --limit 5
+python3 scripts/kit.py assets door --kind sfx
+~~~
+
+Ikuti sumber next di [jurnal aset](aset.md) dan catat alasan penolakan secara terpisah. Freesound dan OpenGameArt memerlukan pemeriksaan situs atau arsip berlisensi. Jangan memakai token dalam argumen. Bila belum ada pilihan setelah empat sumber, catat fallback, alasan spesifik dan berkas implementasi sebelum memakai noise sintetis Web Audio. Jika audio tidak dapat diputar, pertahankan teks dan informasi visual.
+
+## Pemetaan event
+
+| Bunyi | Pemicu dan penyaring | Contoh lokal dan penempatan |
+|---|---|---|
+| Langkah kaki | Saat kaki menyentuh tanah di marker klip jalan atau lari. Jangan memutar saat melayang. | footstep00.ogg dan footstep01.ogg bergantian, dekat kaki |
+| Serangan dan benturan | Putar ayunan saat gerak dimulai, benturan hanya setelah hitbox mengenai sasaran. Hindari hit dua kali saat frame terlambat. | knifeSlice.ogg untuk ayunan dan metalClick.ogg untuk kontak logam |
+| Item | Setelah transaksi inventaris berhasil. Satu bunyi per ID transaksi. | handleCoins.ogg pada posisi pengambilan |
+| Klik dan penolakan UI | Gunakan click atau aktivasi keyboard, jangan menggandakan pointerdown dan click. | click_001.ogg dan error_001.ogg pada bus effects, tanpa atenuasi posisi |
+| Pintu | Saat status berganti dari tertutup ke terbuka atau sebaliknya. Sinkronkan engsel dan kunci. | doorOpen_1.ogg dan doorClose_1.ogg di sumber ruang |
+| Ambience | Satu loop untuk tiap zona aktif, crossfade saat melewati batas, lepaskan loop lama. | Cari rekaman angin, hujan atau ruang yang menyambung tanpa klik. meadow.mp3 merupakan materi lama Jejak Senja. |
+
+## Integrasi
+
+- Periksa audio terdekompresi, durasi, laju sampel, kanal, clipping dan awal transien. Klip satu tembakan biasanya cukup mono. Potong ruang hening berlebih dan gunakan fade pendek di ujung bila lisensi mengizinkan.
+- Daftar lengkap ada di catalog/effects.json. Generator menyalin pilihan untuk preset ke assets/sfx, data/assets.json dan config.effects. Event dipetakan ke sfx_ di templates/base/src/main.mjs. Untuk efek lokal tambahan, salin berkas pilihan, catat metadata dan hash, masukkan jalur ke config.effects, lalu panggil event sesuai nama tanpa awalan sfx_. Sertakan kredit. Build standar menerima OGG Vorbis berlisensi CC0-1.0 atau CC BY 4.0 untuk SFX.
+- Jalankan atau lanjutkan AudioContext sesudah interaksi. Decode setiap klip satu kali. Gunakan mixer di engine/audio/index.mjs untuk membatasi suara serentak. AudioBuffer dapat dipakai ulang, AudioBufferSourceNode dipakai sekali. Hentikan loop ketika meninggalkan area dan lepas koneksi sumber pada akhir playback.
+- Uji berjalan, berlari, mendarat, gagal mengambil item, klik berulang, dua suara bersamaan, jeda dan muat ulang. Jika browser tidak mendukung format, laporkan kegagalan decode, pertahankan petunjuk visual dan pilih varian berizin yang kompatibel. Jangan beralih diam-diam ke noise.
+
 # Voice, subtitle dan tata suara
 
 ## Dari naskah ke hasil

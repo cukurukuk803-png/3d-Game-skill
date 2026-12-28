@@ -279,6 +279,69 @@ def docs(p):
     save(p / "ARCHITECTURE.md", "\n".join(rows) + "\n")
 
 
+def install_effects(d, kind, rig, cfg, assets):
+    from sourcing import empty, check
+
+    library = load(ROOT / "catalog/effects.json")
+    names = ["sfx_click", "sfx_light", "vfx_slash"]
+    if rig:
+        names.extend(["sfx_foot", "sfx_foot_alt"])
+    if kind in ("rpg", "platformer"):
+        names.append("sfx_ouch")
+    if kind in ("rpg", "shooter"):
+        names.append("sfx_swing")
+    if kind == "rpg":
+        names.append("sfx_defeat")
+    if kind == "puzzle":
+        names.append("sfx_wrong")
+    cfg["effects"] = {}
+    journal = empty()
+    # Provenance of the kit's curated packs. Creating projects performs no network requests.
+    for name in names:
+        item = library[name]
+        src = ROOT / item["path"]
+        if sha(src) != item["sha256"]:
+            raise ValueError("Hash efek berubah " + name)
+        dest = d / item["path"]
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+        license_path = "licenses/Kenney-" + item["pack"] + ".txt"
+        shutil.copy2(ROOT / license_path, d / license_path)
+        cfg["effects"][name] = item["path"]
+        assets[name] = {**item, "scenes": [kind]}
+        if item["kind"] == "sfx":
+            query = "footstep impact click"
+            reasons = [
+                (
+                    "freesound",
+                    "Pencarian paket menghasilkan kompilasi yang belum terpisah dan loop yang tidak cocok.",
+                ),
+                ("mixkit", "Efek tersedia tetapi standaloneRedistribution bernilai false."),
+            ]
+        else:
+            query = "particle pack"
+            reasons = [
+                ("kenney", "Halaman Kenney Particle Pack mengembalikan HTTP 403."),
+                (
+                    "mixkit",
+                    "Adapter Mixkit hanya mendukung SFX. Perlu sprite PNG dengan izin distribusi file asli.",
+                ),
+            ]
+        row = dict(
+            kind=item["kind"],
+            query=query,
+            attempts=[dict(provider=a, reason=b, date="2026-12-28") for a, b in reasons],
+        )
+        row["decision"] = dict(
+            mode="selected",
+            provider="opengameart",
+            date="2026-12-28",
+            **{k: item[k] for k in ["creator", "license", "changes", "source"]},
+        )
+        journal["entries"][name] = row
+    save(d / "data/asset-search.json", dump(check(journal, assets, True)))
+
+
 def create(p, idea, kind, target, name, app_id):
     if p.exists():
         raise ValueError("Folder sudah ada. Lanjutkan lewat route, add, note atau done.")
@@ -367,7 +430,7 @@ def create(p, idea, kind, target, name, app_id):
             d / "README.md",
             read(d / "README.md").replace("<!-- objective -->", cfg["goal"]),
         )
-        save(d / "data/config.mjs", "export const config=" + dump(cfg))
+
         assets = {}
         if cfg["rig"]:
             src = next(
@@ -382,6 +445,8 @@ def create(p, idea, kind, target, name, app_id):
                 "sha256": sha(d / src["path"]),
                 "scenes": [kind],
             }
+        install_effects(d, kind, cfg["rig"], cfg, assets)
+        save(d / "data/config.mjs", "export const config=" + dump(cfg))
         save(d / "data/assets.json", dump(assets))
         save(
             d / "build.json",
@@ -396,6 +461,7 @@ def create(p, idea, kind, target, name, app_id):
         save(d / "NOTES.md", "# Catatan manual\n")
         state = dict(
             version=2,
+            assetPolicy=1,
             goal=cfg["goal"],
             projectId=project_id,
             title=title,

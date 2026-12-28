@@ -24,3 +24,9 @@ node ../eval-env/paired.mjs ../eval-env/model.gguf --enum > ../enum.json
 ```
 
 Peringatan genre tak dikenal untuk prompt akuntansi dicetak ke stderr. Hasil JSON tetap berada di stdout. Tes otomatis generator memeriksa perilaku fallback ini tanpa memerlukan bobot.
+
+## Perluasan 3.1
+
+[35 brief](extended.json) mencakup lima per preset. [Run parsial Qwen2.5 7B Q4_K_S](extended-7b.json) memakai llama.cpp b13747 CPU dengan grammar tujuh label. Hanya enam pasangan pertama selesai sebelum batas sesi, lima racing dan satu RPG. Skor tanpa dan dengan rekomendasi masing-masing 6/6 dan 6/6. Sampel ini berat sebelah dan tidak mengukur kemampuan model produksi atau mutu game.
+
+Reproduksi dengan server llama.cpp lokal pada 127.0.0.1 port 19572 dan bobot bartowski/Qwen2.5-7B-Instruct-GGUF sesuai hash. Jalankan `python3 eval/local.py --model Qwen2.5-7B-Instruct-Q4_K_S` untuk seluruh set. Untuk model kecil tambahkan `--extended --enum` ke perintah paired.mjs di atas.

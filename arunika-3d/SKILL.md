@@ -1,6 +1,6 @@
 ---
 name: arunika-3d
-description: Bikin game 3D, bikin game 3D di sandbox, buat game Three.js, perbaiki game, buat simulasi gravitasi, animasi, kendaraan, kamera atau ekspor Android. Build, review, debug and package original 3D games in a sandbox. Use for Three.js, WebGL, game physics, gravity, PBR lighting, color, animation, rigging, camera, cutscenes, gameplay, dialogue, voice generation, asset search, offline demos or game design critique. Includes Indonesian playbooks, local source trees, executable modules and licensed assets.
+description: Untuk bikin game 3D di sandbox, buat game Three.js, perbaiki game, buat simulasi gravitasi, animasi, kendaraan, kamera atau ekspor Android. Build, review, debug and package original 3D games in a sandbox. Use for Three.js, WebGL, game physics, gravity, PBR lighting, color, animation, rigging, camera, cutscenes, gameplay, dialogue, voice generation, asset search, offline demos or game design critique. Includes Indonesian playbooks, local source trees, executable modules and licensed assets.
 ---
 
 # Arunika 3D
@@ -33,6 +33,21 @@ Gunakan teluk-bara/Koleksi-3D.html untuk meninjau 22 aset Sketchfab lokal dan em
 
 ## Cara membuat game
 
+### Wajib cari dulu sebelum membuat aset baru
+
+Untuk setiap kebutuhan baru, sebutkan kategori, fungsi, gaya, ukuran, format, izin redistribusi dan ID. Gunakan Asset Scout atau kit.py untuk memeriksa koleksi lokal dan ikuti urutan sumber di bawah. Jika perangkat offline, cari salinan berlisensi yang tersedia untuk sumber itu. Catat keterbatasan akses dengan jujur. Jangan mengaku sudah mencari secara daring jika pencarian belum berjalan. Aset pengguna dan materi proyek yang sudah ada dapat dipakai kembali sesuai haknya. Aturan ini berlaku sebelum membuat pengganti baru.
+
+| Kategori | Urutan pemeriksaan wajib | Jalan terakhir |
+|---|---|---|
+| Model 3D, prop, karakter | 1. `node scripts/asset-scout.mjs search "nama" --sources sketchfab --kind model` 2. Poly Haven 3. Kenney lalu Quaternius 4. Khronos untuk uji format | Geometri prosedural atau primitif hanya setelah semua tahap gagal. Wajib simpan alasan kegagalan tiap tahap dan alasan akhir dalam manifest proyek. |
+| VFX, api, asap, ledakan, partikel sihir | 1. Paket siap pakai dari Kenney, Mixkit, OpenGameArt 2. THREE.Points atau THREE.Sprite dengan tekstur yang diperoleh dari sumber tersebut | Shader atau partikel kustom sepenuhnya hanya jika kedua jalur gagal. |
+| SFX gameplay non-dialog, langkah, pukulan, antarmuka, pintu, ambience | 1. Freesound.org 2. Mixkit 3. OpenGameArt lalu Kenney Audio | Noise sintetis Web Audio hanya setelah pencarian gagal dan tercatat. |
+| Referensi visual dan mood board | Pinterest, Openverse, Wikimedia | Hanya untuk riset. Jangan masukkan gambar referensi ke tekstur, aset final, game atau ZIP distribusi. |
+
+- Ikuti [prosedur pencarian dan pencatatan](references/aset.md), [SFX](references/suara.md) dan [VFX](references/vfx.md). Mulai dengan `python3 scripts/sourcing.py ../proyek start ID model "kata pencarian"`. Untuk kategori lain ganti model dengan sfx, vfx atau reference. Ikuti sumber next sampai menemukan kandidat yang sah atau urutan habis.
+- Pencarian metadata belum memberi hak distribusi. Catat penolakan dengan reject untuk setiap sumber. select harus menyertakan pencipta, URL kanonis, lisensi dan perubahan aset produksi. fallback membutuhkan semua penolakan, alasan akhir, pencipta, jalur implementasi, lisensi dan perubahan. Gunakan omit bila kebutuhan dibatalkan. Jangan mengarang alasan atau hasil. Tanpa alat, berikan rencana pencarian kepada pengguna dan tandai pencarian belum dilakukan.
+- Simpan jurnal di data/asset-search.json dan berkas final di data/assets.json. Jalankan audit sebelum build. Untuk proyek engine lain gunakan skema jurnal yang sama di manifest proyek. Jangan menjadikan bentuk sementara, shader atau noise yang sudah ada di demo sebagai alasan melewati pencarian aset baru.
+
 - Simpulkan fantasi pemain, aksi inti, tujuan, halangan dan kondisi selesai dalam satu kalimat. Pilih kamera, perangkat target dan anggaran frame. Ikuti permintaan spesifik, jangan otomatis memakai rubah atau gaya demo.
 - Buat satu level kecil yang bisa diselesaikan. Implementasikan input, simulasi bertahap, kontak permukaan, reaksi terhadap tindakan, jeda, gagal/menang dan pengulangan. Prioritaskan kontrol sebelum memperluas peta.
 - Tetapkan skala meter dan detik. Muat aset dengan penanganan gagal. Gunakan animasi tulang untuk karakter, collider sederhana untuk gerak, geometri detail untuk visual. Pisahkan transform visual dan posisi otoritatif.
@@ -51,7 +66,8 @@ Gunakan teluk-bara/Koleksi-3D.html untuk meninjau 22 aset Sketchfab lokal dan em
 | Rig, skin, IK, retarget, Blender, animasi | [Karakter](references/rig.md) | engine/animation/actor.mjs, scripts/rig_blender.py |
 | Kamera, penyutradaraan dan skip | [Cutscene](references/sinema.md) | engine/audio/director.mjs |
 | Dialog, humor manusia, ritme dan rasa | [Penulisan dan kritik](references/selera.md) | systems/dialogue/index.mjs, assets/dialogue.json |
-| TTS, mixing, suara 3D dan lip sync | [Suara](references/suara.md) | engine/audio/voice.mjs, scripts/voice.py |
+| VFX, asap, api, partikel | [VFX](references/vfx.md) | catalog/effects.json, templates/base/src/rendering.mjs |
+| SFX, TTS, mixing, suara 3D dan lip sync | [Suara](references/suara.md) | engine/audio/voice.mjs, scripts/voice.py |
 | QA, performa, ekspor dan porting | [Pengiriman](references/kirim.md) | tests/systems.mjs, scripts/pack.py |
 | Hanya bisa menjawab teks | [Mode teks](references/teks.md) | Potongan kode mandiri dan urutan file |
 

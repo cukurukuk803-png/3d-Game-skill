@@ -4,6 +4,12 @@ import base64, json, re
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
+# The standalone source tree keeps a byte-for-byte mirror for serving from its own root.
+canonical = D.parent / "engine/physics/motion.mjs"
+if canonical.exists() and (D / "lib/motion.mjs").read_bytes() != canonical.read_bytes():
+    raise SystemExit(
+        "Modul gerak berbeda. Jalankan python3 scripts/sync-motion.py --write dari folder skill."
+    )
 modules = {}
 
 

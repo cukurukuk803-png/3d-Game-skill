@@ -4,7 +4,7 @@ Paket ini memuat karya dengan lisensi berbeda. Pertahankan atribusi dan lisensi 
 
 ## Penjaga Pijar dan kerangka proyek
 
-PENJAGA-PIJAR.html memakai model Knight oleh Kay Lousberg dari [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0), CC0. Pemutar menyesuaikan skala, orientasi, pilihan peralatan dan animasi. Lihat licenses/KayKit-Adventures.txt. Three.js dan addon GLTFLoader, SkeletonUtils, CCDIKSolver serta post-processing memakai [MIT](licenses/npm/three-0.180.0-LICENSE.txt). Navigator tambahan memakai [three-pathfinding](licenses/npm/three-pathfinding-1.3.0-LICENSE.txt). Efek suara berasal dari noise sintetis saat game berjalan.
+PENJAGA-PIJAR.html memakai model Knight oleh Kay Lousberg dari [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0), CC0. Pemutar menyesuaikan skala, orientasi, pilihan peralatan dan animasi. Lihat licenses/KayKit-Adventures.txt. Three.js dan addon GLTFLoader, SkeletonUtils, CCDIKSolver serta post-processing memakai [MIT](licenses/npm/three-0.180.0-LICENSE.txt). Navigator tambahan memakai [three-pathfinding](licenses/npm/three-pathfinding-1.3.0-LICENSE.txt). Efek lokal berasal dari Kenney (CC0) melalui [50 RPG Sound Effects](https://opengameart.org/content/50-rpg-sound-effects), [Interface Sounds](https://opengameart.org/content/interface-sounds) dan [Particle Pack](https://opengameart.org/content/particle-pack-80-sprites). Lihat catalog/effects.json dan licenses/Kenney-*.txt untuk 11 klip OGG dan 6 sprite PNG. Setiap preset hanya menyertakan pilihan yang diperlukan.
 
 Kode orisinal Arunika menggunakan [lisensi MIT](LICENSE). Komponen pihak ketiga tetap memakai lisensi masing-masing. Dependensi eksternal wrapper Android diunduh terpisah.
 
@@ -59,3 +59,5 @@ File sumber bertanda Zlib seperti Recast, postprocessing dan raylib mempertahank
 
 Fox model by PixelMannen (CC0), rig and animation by tomkranis, glTF conversion by @AsoboStudio and @scurest (CC BY 4.0). [Source](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox) · [License](https://creativecommons.org/licenses/by/4.0/). Runtime scale, orientation and playback adjusted. Environment and textures by Poly Haven contributors (CC0). Three.js and simplex-noise under MIT. Wind and birds generated with Sound.
 
+
+Rapier compat 0.18.2 memakai penyesuaian pada pemanggilan internal WASM melalui scripts/build-tools.mjs. API publik init() tetap sama. Lihat package-lock.json dan licenses/npm/ untuk dependensi build.

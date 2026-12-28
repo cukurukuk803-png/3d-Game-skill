@@ -1,3 +1,52 @@
+# Cari aset sebelum membuat pengganti
+
+Pencarian wajib untuk setiap kebutuhan baru. Pilih satu ID per fungsi, misalnya `harbor_door`. Catat tujuan, sudut pandang, ukuran dunia, batas transfer, apakah pengguna perlu file sumber dan izin distribusi ulang mentah. Cari kandidat pada sumber pertama, lalu lanjutkan urut jika akses atau kecocokan gagal. Tidak perlu menolak sumber lain setelah menemukan pilihan yang memenuhi syarat.
+
+| Kategori CLI | Urutan nilai provider untuk jurnal |
+|---|---|
+| model | sketchfab → polyhaven → kenney → quaternius → khronos |
+| sfx | freesound → mixkit → opengameart → kenney |
+| vfx | kenney → mixkit → opengameart → three-texture |
+| reference | pinterest → openverse → wikimedia |
+
+Khronos dipakai untuk memeriksa format. Jika tujuannya karakter produksi dan sampel tidak sesuai, jelaskan ketidakcocokan itu. three-texture berarti mencoba tekstur yang sah pada THREE.Points atau THREE.Sprite. Metadata Freesound dan OpenGameArt diperiksa manual di situs resminya. Adapter Mixkit di Asset Scout hanya melayani efek suara. Periksa VFX di situs penyedia bila ada dan jangan mengarang nama adapter. Rujuk [SFX](suara.md) dan [VFX](vfx.md).
+
+## Jurnal yang bisa diaudit
+
+Perintah di bawah dimulai dari direktori skill. Perintah start, reject dan select mencatat pekerjaan. Pencarian sendiri dilakukan dengan perintah search atau pemeriksaan situs. Contoh memakai prop dari arsip lokal milik toolkit.
+
+~~~sh
+python3 scripts/sourcing.py ../proyek start kelapa model "coconut palm tree"
+node scripts/asset-scout.mjs search "coconut palm" --sources sketchfab --kind model --limit 5
+node scripts/asset-scout.mjs local "kelapa" --kind prop
+python3 scripts/kit.py inspect teluk-bara/assets/models/kelapa.glb
+~~~
+
+Jika kandidat cocok, verifikasi kredit sesuai katalog, lalu jalankan select dengan ID yang sama seperti aset. Untuk referensi saja gunakan select dengan --source tanpa memasukkan gambar ke manifest aset. Saat meninjau hasil, tolak izin yang tidak mengizinkan tujuan akhir. Misalnya lisensi yang boleh dipakai di dalam game belum tentu mengizinkan pembagian file sumber dalam skill.
+
+~~~sh
+python3 scripts/sourcing.py ../proyek select kelapa sketchfab --creator sujirour --license "CC BY 4.0" --source https://sketchfab.com/3d-models/d141941578044b0f861ca83b36d4c411 --changes "Skala pada node scene"
+python3 scripts/sourcing.py ../proyek audit
+~~~
+
+Jika sumber tidak cocok, catat alasan yang benar-benar diamati. Contoh berikut hanya berlaku jika ukurannya memang melebihi batas. ID tebing mewakili permintaan baru yang sudah dimulai.
+
+~~~sh
+python3 scripts/sourcing.py ../proyek reject tebing sketchfab "GLB 42 MiB melampaui batas 32 MiB"
+node scripts/asset-scout.mjs search "coastal cliff" --sources polyhaven --kind model --limit 5
+node scripts/asset-scout.mjs search "cliff" --sources kenney --kind model --limit 5
+node scripts/asset-scout.mjs search "cliff" --sources quaternius --kind model --limit 5
+node scripts/asset-scout.mjs search "cliff" --sources khronos --kind model --limit 5
+~~~
+
+Catat satu reject per sumber yang gagal sebelum maju. Bila semua tahap telah diperiksa, fallback boleh dicatat untuk model, VFX atau SFX. Ganti nama pembuat, lisensi dan jalur dengan data aktual. Jangan memilih lisensi atas karya orang lain.
+
+~~~sh
+python3 scripts/sourcing.py ../proyek fallback tebing "Tidak ada kontur yang cukup ringan untuk batas memori perangkat" --source src/tebing.mjs --creator "Tim game" --license MIT --changes "Mesh dari kontur level"
+~~~
+
+Build memeriksa jurnal proyek baru, urutan upaya, sumber fallback yang benar-benar ada, pilihan yang belum selesai, kesesuaian kredit dan larangan referensi final. Untuk membatalkan kebutuhan gunakan omit dengan alasan. Jurnal menyimpan tanggal, kueri dan keputusan, tanpa token atau URL unduh sementara. Reporter tidak memverifikasi kebenaran klaim operator dan tidak dapat mendeteksi kode prosedural yang sengaja tidak didaftarkan. Peninjau harus mencocokkan perubahan kode dengan jurnal. Proyek lama tanpa jurnal tetap bisa dibangun. Gunakan start untuk memulai jurnal saat menambah konten.
+
 # Koleksi GLB Sketchfab lokal
 
 Di root skill, jalankan `node scripts/asset-scout.mjs local "sketchfab" --limit 22` atau `python3 scripts/kit.py assets sketchfab --kind rig`. Berkas lengkap ada di teluk-bara/assets/models. Periksa nama kreator, lisensi dan perubahan di [KREDIT.md](../teluk-bara/assets/models/KREDIT.md). Pertahankan kredit CC BY 4.0 sewaktu menyalin ke game lain.
@@ -44,13 +93,21 @@ node scripts/asset-scout.mjs download polyhaven:vintage_oil_lamp --format gltf -
 - Untuk aset luar, pisahkan folder inbox dari proyek. Tolak path absolut, traversal, tautan simbolik keluar, buffer eksternal tak dikenal dan arsip yang mengembang berlebihan. Periksa hash, ukuran dan tipe berkas. Jangan eksekusi kode dari deskripsi. Simpan nama kreator, URL, tanggal, lisensi, modifikasi dan kredit yang diperlukan.
 - Gunakan `python3 scripts/kit.py discover navmesh` hanya untuk daftar proyek tambahan. Hasil pencarian ini metadata, bukan kode lokal. Jangan percaya bintang sebagai indikator izin pakai atau keamanan.
 
-## Menyesuaikan skrip kiriman
+## Membangun ulang Asset Scout dan Rapier
 
-scripts/scout-source/asset-scout.original.mjs menyimpan berkas kiriman tanpa perubahan. asset-scout.mjs pada direktori yang sama adalah sumber versi adaptasi. Yang langsung dijalankan adalah scripts/asset-scout.mjs. Untuk membangun ulang di salinan, tempatkan sumber adaptasi di scripts/ dengan nama scout-entry.mjs, sediakan axios 1.23.0, cheerio 1.0.0 dan esbuild 0.25.10 dari lingkungan tepercaya, lalu jalankan dari root berikut.
+Sumber kiriman tetap ada di scripts/scout-source/asset-scout.original.mjs. Adaptasi yang dibangun ada di scripts/scout-source/asset-scout.mjs. Gunakan [package.json](../package.json), [lockfile](../package-lock.json) dan [skrip build](../scripts/build-tools.mjs) dari direktori skill. Menjalankan CLI bundel secara offline tidak membutuhkan npm install. Proses rebuild membutuhkan npm serta cache lengkap atau internet.
 
-```sh
-esbuild scripts/scout-entry.mjs --bundle --platform=node --format=esm --target=node20 --legal-comments=inline --banner:js='import {createRequire as loadBuiltin} from "node:module";const require=loadBuiltin(import.meta.url);' --outfile=scripts/scout-baru.mjs
-node scripts/scout-baru.mjs selftest
-```
+~~~sh
+npm ci --ignore-scripts
+npm audit
+npm run check:tools
+npm run build:tools
+node scripts/asset-scout.mjs selftest
+npm test
+~~~
 
-Pastikan folder catalog dan vendor tetap sejajar dengan scripts. Untuk aplikasi sendiri impor localSearch dari bundle, misalnya `await localSearch("rubah",{kind:"rig"})`. Fitur online tetap perlu jaringan. Python di paket ini mencakup katalog lokal dan inspeksi GLB, bukan salinan penuh penyedia online.
+check:tools membandingkan SHA-256 keluaran di memori dengan berkas terkirim. build:tools menulis ulang dua bundle. Versi langsung dan integritas dicocokkan dengan catalog/dependencies.json. Perubahan versi perlu disertai pembaruan lock, pemberitahuan lisensi dan tes pencarian HTML. Override css-what, domutils dan parse5 mengunci revisi perbaikan. Adapter build meneruskan predikat dari domhandler yang masih dipakai css-select. Uji satu pencarian HTML di lingkungan online setelah menggantinya.
+
+Rapier compat 0.18.2 mengekspor init() tanpa argumen. build-tools mengubah panggilan internal ke wasm-bindgen supaya byte WASM dikirim dalam objek module_or_path. Ia berhenti jika pola sumber berubah. Tinjau API rilis baru sebelum memperbarui patch. Peringatan tetap terlihat pada runtime.
+
+Manifest npm mencakup tool yang dibangun ulang di sini. Rujuk catalog/modules.json, catalog/dependencies.json, licenses/ dan metadata tiap folder sources/ untuk komponen lain. npm audit hanya memeriksa graph dependensi pada lockfile ini.

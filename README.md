@@ -1,8 +1,8 @@
-# Arunika 3D 3.0.0
+# Arunika 3D 3.1.0
 
-Skill berbahasa Indonesia untuk membuat game 3D di sandbox. Tujuh preset Three.js punya aturan main, cara menang dan kondisi kalah masing-masing. Paket mencakup kode, aset, rig, generator, tes dan game HTML offline. [Catatan rilis](arunika-3d/CHANGELOG.md) · [Panduan tambah mekanik](arunika-3d/workflows/new-mechanic.md) · [Evaluasi enam prompt](arunika-3d/eval/README.md)
+Skill berbahasa Indonesia untuk membuat game 3D di sandbox. Tujuh preset Three.js punya aturan main, cara menang dan kondisi kalah masing-masing. Paket mencakup kode, aset, rig, generator, tes dan game HTML offline. [Catatan rilis](arunika-3d/CHANGELOG.md) · [Panduan tambah mekanik](arunika-3d/workflows/new-mechanic.md) · [Evaluasi pemilihan preset](arunika-3d/eval/README.md)
 
-**[Unduh Skill.zip (95,8 MiB)](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
+**[Unduh Skill.zip (96,7 MiB)](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
 
 ![Penjaga Pijar, contoh RPG dengan tiga lentera dan mercusuar](examples/Penjaga-Pijar.png)
 
@@ -45,7 +45,7 @@ Buka `../pulau/dist/web/index.html`. Untuk melanjutkan pekerjaan, gunakan memori
 Dari direktori `arunika-3d` jalankan `python3 scripts/kit.py serve`. Alternatif dengan Node.js 20.18+ adalah `node scripts/asset-scout.mjs serve --dir . --port 3000`. Buka [galeri lokal](http://127.0.0.1:3000/), [Studio Cahaya](http://127.0.0.1:3000/game/studio.html) atau [koleksi Sketchfab](http://127.0.0.1:3000/teluk-bara/Koleksi-3D.html).
 
 - [Indeks kode](arunika-3d/ISI-KODE.md) mencakup 6.398 file kode dan shader terpilih dari 64 proyek.
-- [Katalog aset](arunika-3d/catalog/assets.json) mencakup 94 entri, termasuk 17 model ber-rig dengan 777 entri klip. Beberapa animasi dipakai bersama.
+- [Katalog aset](arunika-3d/catalog/assets.json) mencakup 111 entri, termasuk 17 model ber-rig dengan 777 entri klip. Beberapa animasi dipakai bersama.
 - [Koleksi Sketchfab](arunika-3d/teluk-bara/assets/models/KREDIT.md) memuat 22 GLB berlisensi CC BY 4.0 beserta kredit tiap kreator.
 - [Modul lokal](arunika-3d/vendor/) mencakup Three.js, Rapier dan Cannon. [Skrip](arunika-3d/scripts/) mencakup Asset Scout, pengemas HTML dan GLB, rigging Blender dan TTS lokal.
 
@@ -65,4 +65,4 @@ python3 -B tests/archive.py
 
 [Tes browser dan CI](arunika-3d/README.md#tes-browser-dan-ci) · [Lisensi MIT untuk kode orisinal](LICENSE) · [Lisensi komponen pihak ketiga](arunika-3d/KREDIT.md)
 
-SHA-256 untuk `Skill.zip` 3.0.0 adalah `9a45fa07b6539f7bd03d48663111786ee3837aa0ad1248f3f7f8e96405d2266c`.
+SHA-256 untuk `Skill.zip` 3.1.0 adalah `776d30140b2dd924bde45dc02df77e339151d7ec116aca5ee2387847696bd9d4`.

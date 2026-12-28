@@ -1,0 +1,113 @@
+{
+  "model": "Qwen2.5-7B-Instruct-Q4_K_S",
+  "modelHash": "55ed9714c0063d22cc5ac1b3ad9330c88a6d6781c7d6e0cc58195351da8b18a3",
+  "partial": true,
+  "results": [
+    {
+      "idea": "Game balap perahu melewati gerbang dalam 2 putaran.",
+      "expected": "racing",
+      "topic": "Kendaraan",
+      "plan": "racing",
+      "routes": [
+        "Kendaraan"
+      ],
+      "without": {
+        "answer": "racing",
+        "correct": true
+      },
+      "with": {
+        "answer": "racing",
+        "correct": true
+      }
+    },
+    {
+      "idea": "Circuit racing with a follow camera and a 60 second timer.",
+      "expected": "racing",
+      "topic": "Kamera",
+      "plan": "racing",
+      "routes": [
+        "Kamera",
+        "Kendaraan"
+      ],
+      "without": {
+        "answer": "racing",
+        "correct": true
+      },
+      "with": {
+        "answer": "racing",
+        "correct": true
+      }
+    },
+    {
+      "idea": "Bikin adu cepat sepeda keliling kampung, ada kemudi dan rem.",
+      "expected": "racing",
+      "topic": "Kendaraan",
+      "plan": "racing",
+      "routes": [
+        "Kendaraan"
+      ],
+      "without": {
+        "answer": "racing",
+        "correct": true
+      },
+      "with": {
+        "answer": "racing",
+        "correct": true
+      }
+    },
+    {
+      "idea": "Drive a car against the clock over three laps.",
+      "expected": "racing",
+      "topic": "Kendaraan",
+      "plan": "blank",
+      "routes": [
+        "Kendaraan"
+      ],
+      "without": {
+        "answer": "racing",
+        "correct": true
+      },
+      "with": {
+        "answer": "racing",
+        "correct": true
+      }
+    },
+    {
+      "idea": "Game drift di sirkuit tertutup, simpan rekor.",
+      "expected": "racing",
+      "topic": "Simpanan",
+      "plan": "racing",
+      "routes": [
+        "Kendaraan",
+        "Simpanan"
+      ],
+      "without": {
+        "answer": "racing",
+        "correct": true
+      },
+      "with": {
+        "answer": "racing",
+        "correct": true
+      }
+    },
+    {
+      "idea": "Buat RPG tentang penjaga malam yang bisa memilih faksi.",
+      "expected": "rpg",
+      "topic": "NPC",
+      "plan": "rpg",
+      "routes": [
+        "Lingkungan",
+        "Pertarungan",
+        "NPC"
+      ],
+      "without": {
+        "answer": "rpg",
+        "correct": true
+      },
+      "with": {
+        "answer": "rpg",
+        "correct": true
+      }
+    }
+  ]
+}

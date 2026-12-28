@@ -1,0 +1,28 @@
+{
+  "name": "arunika-3d",
+  "private": true,
+  "version": "3.1.0",
+  "description": "Reproducible builds for Asset Scout and the embedded Rapier compatibility module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "build:tools": "node scripts/build-tools.mjs --write",
+    "check:tools": "node scripts/build-tools.mjs --check",
+    "test": "node --test tests/systems.mjs tests/runtime.mjs teluk-bara/tests/*.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.18.2",
+    "axios": "1.23.0",
+    "cheerio": "1.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
+    "parse5": "8.1.1"
+  }
+}

@@ -22,8 +22,12 @@ kbd{border:1px solid #fff8;border-radius:5px;font:700 .74rem system-ui;display:i
 #stick i{width:46px;height:46px;border-radius:50%;background:#fffbea99}
 body.contrast{--glass:#04121c;--paper:white;--line:#c8f5fa}
 @media(pointer:coarse),(max-width:790px){#stick,#buttons{display:grid}#hints{display:none}#stats{bottom:auto;top:calc(3vh + 102px);min-width:135px;font-size:.67rem}#quest{top:3vh;padding:.65em .9em;max-width:68vw}h1{font-size:1.15rem}small{font-size:.58rem}nav{top:3vh;gap:5px}nav button{width:39px;height:39px}#buttons button{padding:.72rem .77rem;font-size:.82rem}#prompt{bottom:auto;top:41vh}#toast{top:32vh}#counter{font-size:.74rem}}
-@media(max-height:530px){#stats{top:110px}#stick,#buttons{bottom:3vh}#prompt{bottom:6vh}#toast{top:15vh}}
+@media(max-height:530px){#stats{top:110px}#stick,#buttons{bottom:3vh}#toast{top:15vh}}
 details{margin:.9rem 0}summary{cursor:pointer;color:var(--gold);padding:.45rem 0}#prompt{max-width:min(80vw,560px);white-space:normal;text-align:center}#objective{white-space:normal}#counter{flex-wrap:wrap}
+@media(max-height:530px) and (orientation:landscape){
+  #prompt{top:auto;bottom:4vh;width:max-content;max-width:40vw;font-size:.8rem;padding:.42em .7em}
+  #buttons button{padding:.6rem .57rem}
+}
 </style></head><body><canvas id="world"></canvas>
 <main>
 <div data-panel="loading"><section><small>Arunika · 3D</small><h2 id="loadingText">Memuat permainan</h2><progress id="loading" max="100" value="8"></progress></section></div>

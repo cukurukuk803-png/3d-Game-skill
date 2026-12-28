@@ -18,29 +18,46 @@ async function boot() {
   pref.apply()
   const canvas = el('world'),
     input = controls(canvas, el('stick'), pref.data)
-  let sound, noise
+  let sound,
+    foot = 0,
+    graphics
+  const buffers = new Map()
   function enable() {
     if (sound || !window.AudioContext) return
     const ctx = new AudioContext()
     ctx.resume().catch(() => {})
     sound = mixer(ctx, 6)
     sound.level('master', pref.data.volume)
-    noise = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.1), ctx.sampleRate)
-    const data = noise.getChannelData(0)
-    for (let i = 0; i < data.length; i++)
-      data[i] = (Math.random() - 0.5) * (1 - i / data.length) ** 3
+    for (const [id, path] of Object.entries(config.effects)) {
+      if (!id.startsWith('sfx_')) continue
+      const url = window.ASSETS?.[id] ?? path
+      fetch(url)
+        .then((r) => {
+          if (!r.ok) throw Error(id)
+          return r.arrayBuffer()
+        })
+        .then((bytes) => ctx.decodeAudioData(bytes))
+        .then((buffer) => buffers.set(id.slice(4), buffer))
+        .catch(() => console.warn('Audio unavailable', id))
+    }
   }
   window.addEventListener('pointerdown', enable, { once: true })
   window.addEventListener('keydown', enable, { once: true })
   function event(k) {
-    if (['foot', 'swing', 'light', 'ouch', 'defeat'].includes(k))
-      sound?.play(noise, 'effects', {
+    if (k === 'light' || k === 'swing') graphics?.burst()
+    const buffer =
+      buffers.get(k === 'foot' && foot++ % 2 ? 'foot_alt' : k) ?? buffers.get(k)
+    if (buffer)
+      sound?.play(buffer, 'effects', {
         blocked: k === 'foot',
         volume: k === 'foot' ? 0.3 : 0.7,
       })
     if (['dialogue', 'result'].includes(k)) view.show(k)
     else if (['defeat', 'ouch', 'checkpoint', 'wrong', 'fail'].includes(k)) view.notice(k)
   }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('button')) event('click')
+  })
   const g = game(config, storage, event)
   let prior = 'pause',
     resetting = false,
@@ -132,6 +149,7 @@ async function boot() {
       this.graphics.dispose()
     },
   }))
+  graphics = manager.active.graphics
   ready = true
   if (!lost) {
     view.show('play')

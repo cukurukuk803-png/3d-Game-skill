@@ -354,14 +354,23 @@
       "pbr",
       "rigged",
       "tekstur",
-      "texture"
+      "texture",
+      "sketchfab",
+      "kenney",
+      "polyhaven",
+      "quaternius",
+      "scout",
+      "khronos",
+      "opengameart",
+      "sourcing"
     ],
     "owner": "Technical artist",
     "deliverable": "Proses turunan aset lokal dan lampirkan asal serta lisensi.",
     "files": [
       "pipelines/assets/README.md",
       "scripts/assets.py",
-      "references/aset.md"
+      "references/aset.md",
+      "scripts/sourcing.py"
     ]
   },
   {
@@ -406,14 +415,24 @@
       "suara",
       "subtitle",
       "tts",
-      "voice"
+      "voice",
+      "sfx",
+      "footstep",
+      "langkah",
+      "ambience",
+      "click",
+      "audio",
+      "mixkit",
+      "freesound"
     ],
     "owner": "Technical artist",
     "deliverable": "Hubungkan mixer, subtitle dan kamera ke waktu adegan.",
     "files": [
+      "references/suara.md",
       "engine/audio/index.mjs",
       "engine/audio/director.mjs",
-      "references/suara.md"
+      "references/suara.md",
+      "catalog/effects.json"
     ]
   },
   {
@@ -458,6 +477,31 @@
     "files": [
       "workflows/fix-bug.md",
       "ARCHITECTURE.md"
+    ]
+  },
+  {
+    "topic": "VFX",
+    "terms": [
+      "vfx",
+      "smoke",
+      "flame",
+      "partikel",
+      "particle",
+      "sprite",
+      "asap",
+      "api",
+      "ledakan",
+      "kilatan",
+      "sihir",
+      "spark"
+    ],
+    "owner": "Technical artist",
+    "deliverable": "Cari paket VFX, cek lisensi, catat hasil dan uji keterbacaan efek.",
+    "files": [
+      "references/vfx.md",
+      "catalog/effects.json",
+      "templates/base/src/rendering.mjs",
+      "scripts/sourcing.py"
     ]
   }
 ]

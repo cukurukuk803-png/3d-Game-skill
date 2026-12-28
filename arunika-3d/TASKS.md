@@ -21,7 +21,7 @@
 | 15 | Save & Persistence | Terhubung. Snapshot JSON pemain, progres, jam, kelompok dan NPC. Validasi berbasis preset, migrasi eksplisit dan satu cadangan. |
 | 16 | Asset Pipeline | Terhubung. Asset Scout lama, import GLB lokal, audit per scene, manifest, asal dan kredit. Dekimasi eksternal lewat Blender. Atlas dan variasi tersedia di JS. |
 | 17 | UI & Input | Terhubung. Panel, HUD, pengaturan, tutorial, teks ID/EN, joystick, gamepad, keyboard dan kamera. Semua 11 aksi keyboard dapat diubah dari panel jeda. Tombol ganda ditolak. |
-| 18 | Audio & Cinematic | Terhubung untuk efek sintetis dan mixer. Timeline, ducking, layer, subtitle, lip sync dan kamera tersedia melalui modul. Pengembang memasok rekaman dan cue. |
+| 18 | Audio & Cinematic | Terhubung untuk SFX OGG lokal dan mixer. Timeline, ducking, layer, subtitle, lip sync dan kamera tersedia melalui modul. Pengembang memasok rekaman dan cue. |
 | 19 | Mobile Optimization | Terhubung. Profil grafis, resolusi adaptif dan batas chunk. Alokasi resource umum menggunakan perkiraan biaya dari pemanggil. |
 | 20 | Build & Distribution | Terhubung. Web mandiri, desktop dengan launcher browser dan ekspor proyek Capacitor. Kompilasi native dan penandatanganan eksternal. |
 

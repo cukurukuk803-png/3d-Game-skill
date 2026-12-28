@@ -5,6 +5,10 @@ Cari kandidat dengan `node scripts/asset-scout.mjs local "sketchfab" --limit 22`
 ### Contoh perintah dari root skill
 
 ```sh
+python3 scripts/sourcing.py ../proyek start kelapa_pantai_mobile model "palm tree"
+node scripts/asset-scout.mjs search "palm tree" --sources sketchfab
+# Setelah memverifikasi kandidat lokal dan lisensi di halaman kreator
+python3 scripts/sourcing.py ../proyek select kelapa_pantai_mobile sketchfab --creator sujirour --source https://sketchfab.com/3d-models/d141941578044b0f861ca83b36d4c411 --license "CC BY 4.0" --changes "Dekimasi 0.65, batas tekstur 512"
 python3 scripts/assets.py inspect teluk-bara/assets/models/kelapa.glb
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python pipelines/assets/optimize.py -- teluk-bara/assets/models/kelapa.glb ../kelapa_pantai_mobile.glb --ratio .65 --size 512
 python3 scripts/assets.py import ../proyek ../kelapa_pantai_mobile.glb --id kelapa_pantai_mobile --creator sujirour --source https://sketchfab.com/3d-models/d141941578044b0f861ca83b36d4c411 --license "CC BY 4.0" --changes "Dekimasi 0.65, batas tekstur 512" --scene island

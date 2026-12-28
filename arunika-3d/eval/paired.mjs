@@ -2,20 +2,30 @@
 import { execFileSync } from 'node:child_process'
 import { getLlama, LlamaChatSession } from 'node-llama-cpp'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-const cases = [
-  ['Bikin game balapan mobil 3 putaran dengan kamera kejar.', 'racing', 'Kendaraan'],
-  ['Buat teka-teki tiga ubin dengan beberapa level.', 'puzzle', 'Level'],
-  ['Game akuntansi untuk belajar mengatur inventaris.', 'blank', 'Barang'],
-  ['Buat game parkour dengan lompatan dan pos penyimpanan.', 'platformer', 'Simpanan'],
-  [
-    'Create an open world with streamed regions and an orbit camera.',
-    'open-world',
-    'Kamera',
-  ],
-  ['Buat RPG dengan percakapan bercabang dan misi.', 'rpg', 'Cerita'],
-]
+import { readFileSync, createReadStream } from 'node:fs'
+const extended = process.argv.includes('--extended')
+const cases = extended
+  ? JSON.parse(readFileSync('eval/extended.json', 'utf8'))
+  : [
+      ['Bikin game balapan mobil 3 putaran dengan kamera kejar.', 'racing', 'Kendaraan'],
+      ['Buat teka-teki tiga ubin dengan beberapa level.', 'puzzle', 'Level'],
+      ['Game akuntansi untuk belajar mengatur inventaris.', 'blank', 'Barang'],
+      [
+        'Buat game parkour dengan lompatan dan pos penyimpanan.',
+        'platformer',
+        'Simpanan',
+      ],
+      [
+        'Create an open world with streamed regions and an orbit camera.',
+        'open-world',
+        'Kamera',
+      ],
+      ['Buat RPG dengan percakapan bercabang dan misi.', 'rpg', 'Cerita'],
+    ]
 const modelPath = process.argv[2]
+const digest = createHash('sha256')
+for await (const chunk of createReadStream(modelPath)) digest.update(chunk)
+const modelHash = digest.digest('hex')
 const llama = await getLlama({ gpu: false, build: 'never' })
 const model = await llama.loadModel({ modelPath })
 const cli = (cmd, idea) =>
@@ -52,12 +62,16 @@ for (const [idea, expected, topic] of cases) {
     row[condition] = { answer, correct: answer.trim().toLowerCase() === expected }
     await context.dispose()
   }
+  if (extended) {
+    row.plan = plan.preset
+    console.error(results.length + 1, cases.length)
+  }
   results.push(row)
 }
 console.log(
   JSON.stringify(
     {
-      modelHash: createHash('sha256').update(readFileSync(modelPath)).digest('hex'),
+      modelHash,
       systemPrompt,
       results,
     },

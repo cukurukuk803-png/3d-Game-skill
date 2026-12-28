@@ -60,6 +60,7 @@ def check():
         if not path.is_file():failures.append(str(path));continue
         for dep in row.get('dependencies',[]):
             if not (ROOT/dep).is_file():failures.append(dep)
+        if row.get('sha256') and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()!=row['sha256']:failures.append(row['path'])
         if row['kind'] in ['rig','prop']:
             result=inspect(path)
             if result['warnings']:failures.extend(result['warnings'])

@@ -34,6 +34,11 @@ def build(project, target, mode, root):
     info = json.loads(read(checked(project / "project.json")))
     if target == "android" and conf.get("appId") in (None, "", "id.arunika.pijar"):
         raise ValueError("appId bawaan ditolak. Pilih ID aplikasi unik di build.json.")
+    journal = None
+    if info.get("assetPolicy") or (project / "data/asset-search.json").exists():
+        from sourcing import audit
+
+        journal = audit(project, assets)
     imports = {}
     files = {}
     licenses = []
@@ -82,8 +87,14 @@ def build(project, target, mode, root):
             item.get(k) for k in ("creator", "source", "changes")
         ):
             raise ValueError("Periksa izin distribusi " + name)
-        inspect_glb(p)
-        files[name] = "data:model/gltf-binary;base64," + encode(p.read_bytes())
+        if item.get("kind") in ("sfx", "vfx"):
+            from sourcing import media_type
+
+            mime = media_type(p, item["kind"])
+        else:
+            inspect_glb(p)
+            mime = "model/gltf-binary"
+        files[name] = "data:" + mime + ";base64," + encode(p.read_bytes())
         licenses.append(
             " · ".join(
                 [name, item["creator"], item["source"], item["license"], item["changes"]]
@@ -98,6 +109,17 @@ def build(project, target, mode, root):
     licenses.append(
         "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · CC0 https://creativecommons.org/publicdomain/zero/1.0/"
     )
+    for credit in sorted((project / "licenses").glob("Kenney-*.txt")):
+        licenses.append(read(checked(credit)))
+    if journal:
+        for key, row in journal["entries"].items():
+            dec = row["decision"]
+            if dec["mode"] == "fallback":
+                licenses.append(
+                    " · ".join(
+                        [key, dec["creator"], dec["license"], dec["source"], dec["changes"]]
+                    )
+                )
     if (project / "LICENSE").exists():
         licenses.append(read(checked(project / "LICENSE")))
     credits = "\n\n".join(licenses)
@@ -153,6 +175,7 @@ def build(project, target, mode, root):
                     target=target,
                     modules=list(imports),
                     assets=assets,
+                    assetSearch=journal,
                     packages=lock["packages"],
                     sha256=digest(site / "index.html"),
                 )

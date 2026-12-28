@@ -18,3 +18,7 @@ python3 scripts/arunika.py route "dialog npc" --project ../proyek
 Gunakan plan untuk membaca design, warning dan tasks. Contoh brief "game balapan mobil berjudul Lintas Teluk 3 putaran 90 detik" memilih racing dan mengubah laps serta seconds. Istilah pencarian tidak mengubah mesin render. Untuk genre campuran, tentukan mekanik utama lewat --preset lalu tambahkan aturan lainnya melalui [contoh mekanik](new-mechanic.md). Gunakan --name untuk judul eksplisit. Jika tidak ditemukan judul, generator memakai bagian awal brief atau nama contoh saat brief persis sama dengan nama preset.
 
 Perintah route menerima kata seperti pencahayaan, menyimpan, jumping, vehicles atau kamera. Router memakai pencocokan istilah, awalan dan akhiran. Tinjau warning saat hasil kosong. Jalur templates/ pada hasil route merujuk ke toolkit. Setelah new, implementasi permainan yang dapat disunting berada di src/ milik proyek.
+
+## Sebelum membuat aset
+
+Ikuti [urutan wajib](../SKILL.md) per kategori dan [catat pencarian](../references/aset.md) di proyek. Gunakan ID yang sama pada jurnal, impor dan kredit. Jalankan `python3 scripts/sourcing.py ../proyek audit` sebelum distribusi. Aset bawaan yang sudah diverifikasi bisa dipakai ulang secara offline.

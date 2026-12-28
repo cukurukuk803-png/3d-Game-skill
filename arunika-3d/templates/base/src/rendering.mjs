@@ -421,6 +421,26 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
     })),
   )
   scene.add(spark)
+  const flashMap = await new T.TextureLoader().loadAsync(
+    window.ASSETS?.vfx_slash ?? cfg.effects.vfx_slash,
+  )
+  flashMap.colorSpace = T.SRGBColorSpace
+  const flash = new T.Sprite(
+    new T.SpriteMaterial({
+      map: flashMap,
+      transparent: true,
+      depthWrite: false,
+      color: 0xffe68a,
+    }),
+  )
+  flash.visible = false
+  scene.add(flash)
+  let burstAge = 1
+  function burst() {
+    burstAge = 0
+    flash.position.set(p.x + Math.sin(p.yaw), p.y + 1.2, p.z + Math.cos(p.yaw))
+    flash.material.rotation = p.yaw
+  }
   const shadow = new T.Mesh(
     new T.CircleGeometry(0.57, 24),
     new T.MeshBasicMaterial({
@@ -437,6 +457,12 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
     goal = new V()
   let smoothY = p.y
   function frame(dt, yaw) {
+    burstAge += dt
+    flash.visible = burstAge < 0.25
+    if (flash.visible) {
+      flash.scale.setScalar(1.1 + burstAge * 6)
+      flash.material.opacity = 1 - burstAge * 4
+    }
     profile.sample(dt)
     if (hills) land.center(p.x, p.z)
     const t = g.state.time,
@@ -526,6 +552,7 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
   }
   return {
     frame,
+    burst,
     profile,
     dispose() {
       removeEventListener('resize', resize)
@@ -538,6 +565,7 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
         if (o.isInstancedMesh) o.dispose()
       })
       labels.forEach((m) => m.material.map.dispose())
+      flashMap.dispose()
       r.dispose()
     },
   }
