@@ -1,3 +1,7 @@
+# Pengujian Teluk Bara
+
+Dari subfolder teluk-bara jalankan `node --test tests/*.mjs`. Delapan tes mencakup hasil akhir misi dengan kontrol yang disimulasikan dan validasi semua GLB Sketchfab. Browser Chromium headless dengan SwiftShader memuat 22 model, menguji unduhan GLB, kredit, jeda, pengaktifan audio, masuk dan keluar mobil serta peta sentuh. HTML mandiri diuji dengan jaringan dimatikan melalui set_content. Browser cloud memblokir navigasi file langsung. Belum diukur pada ponsel fisik.
+
 # Catatan pengujian
 
 Hasil yang diamati saat paket dibuat di Linux, Python 3.12, Node 24, Blender 4.3 dan Chromium headless dengan renderer software. Gunakan perintah README untuk mengulangi tes lokal.

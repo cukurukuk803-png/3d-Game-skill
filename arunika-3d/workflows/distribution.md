@@ -1,0 +1,15 @@
+# Distribusi
+
+```sh
+python3 scripts/assets.py audit ../proyek
+python3 scripts/arunika.py docs ../proyek
+python3 scripts/arunika.py build ../proyek --target web --mode production
+python3 scripts/arunika.py build ../proyek --target desktop
+python3 scripts/arunika.py build ../proyek --target android
+```
+
+Pilih target yang diperlukan saja. Folder dist/web berisi index.html mandiri, CREDITS.txt dan manifest.json. Build selanjutnya memakai nama baru agar hasil lama tidak hilang. Berkas development memakai profil di build.json bagian development. Hasil produksi membaca bagian production. Pengaturan pemain dapat menimpa profil bawaan.
+
+Pengemas mendukung pola modul lokal statis .mjs milik template dan GLB internal yang terdaftar. Untuk aset tambahan pakai `window.ASSETS?.id_aset || 'assets/imported/id_aset.glb'`. Dynamic import, shader via fetch, audio eksternal, package specifier dan WASM perlu registrasi atau bundler terpisah. Komponen tersebut tidak otomatis menjadi offline. Tinjau kode proyek sebelum menjalankan build dari pengguna lain.
+
+Target [desktop](../platforms/desktop/README.md) menggunakan browser lokal. Target [Android](../platforms/android/README.md) berisi wrapper Capacitor. Saat membagikan hasil, sertakan atribusi dan izin materi. Tidak ada unggahan otomatis.

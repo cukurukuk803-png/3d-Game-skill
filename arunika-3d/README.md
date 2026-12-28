@@ -1,6 +1,53 @@
 # Arunika 3D · Skill sandbox
 
+## Edisi 2 · Pengembangan proyek bertahap
+
+Ekstrak paket dan masuk ke folder arunika-3d. **PENJAGA-PIJAR.html** adalah game RPG contoh mandiri. Dekati kristal, tekan E untuk menyalakan, F untuk menyerang dan I untuk membuka tas. Pilih hadiah di depan mercusuar. Esc membuka jeda dan pengaturan. K menyimpan progres. Pada layar sentuh gunakan joystick dan tombol aksi.
+
+[Instruksi AI](SKILL.md) · [20 sistem dan batasnya](TASKS.md) · [Arsitektur](ARCHITECTURE.md) · [Peran](workflows/team.md) · [Aset](pipelines/assets/README.md) · [Distribusi](workflows/distribution.md)
+
+### Dalam lima langkah
+
+Jalankan dari folder yang memuat SKILL.md. Python 3.9+ cukup untuk generator dan pengemas web. Ganti ../pulau dengan jalur proyek yang diinginkan.
+
+```sh
+python3 scripts/arunika.py plan "RPG pulau dengan patroli NPC dan pilihan dialog"
+python3 scripts/arunika.py new ../pulau "RPG pulau dengan patroli NPC dan pilihan dialog" --preset rpg
+python3 scripts/arunika.py route "npc patroli" --project ../pulau
+python3 scripts/arunika.py docs ../pulau
+python3 scripts/arunika.py build ../pulau --target web
+```
+
+Buka ../pulau/dist/web/index.html. Generator membuat titik awal berdasarkan preset dan kata kunci. AI tetap bertugas menyesuaikan isi game terhadap brief. Untuk pengembangan lanjut, sunting src/ dan data/config.mjs di proyek yang terbentuk. Lihat templates/base/README.md untuk kontrol dan alur misi.
+
+| Preset | Mekanik awal | Titik awal desain |
+|---|---|---|
+| rpg | Pertarungan, XP, tas, keterampilan dan dua pilihan hadiah | [Penjaga Pijar](PENJAGA-PIJAR.html) |
+| platformer | Empat platform naik, lompat dan lari | [Tangga Awan](TANGGA-AWAN.html) |
+| open-world | Lima pos lintas area, hujan dan patroli | [Kepulauan Embun](KEPULAUAN-EMBUN.html) |
+
+### Melanjutkan sesi
+
+Gunakan ID sebenarnya saat menandai pekerjaan selesai. Perintah note dan done menyimpan revisi di project.json serta memperbarui dua dokumen Markdown. Simpan teks bebas dalam NOTES.md. Ubah metadata dan kode di satu sesi penulis pada satu waktu.
+
+```sh
+python3 scripts/arunika.py add ../pulau "Pilih tempat berteduh saat badai"
+python3 scripts/arunika.py note ../pulau "Jadwal patroli mengikuti jam dunia."
+python3 scripts/arunika.py done ../pulau T01 "Tujuan dan syarat gagal sudah disepakati."
+python3 scripts/assets.py audit ../pulau
+```
+
+Jangan menyertakan token dalam brief atau catatan. Manifes dependensi mencatat versi dan integritas modul. Keluaran desktop memakai launcher browser. Keluaran Android menyediakan wrapper Capacitor dan panduan SDK. Tidak ada APK bertanda tangan di paket. Alur Unity, Godot dan Unreal berupa panduan porting.
+
+## Koleksi dan demo sebelumnya
+
 **Mulai dengan mengekstrak ZIP.** Buka MAIN.html di browser modern yang mendukung WebGL 2 dan import map. File ini menyimpan semua yang dibutuhkan demo Jejak Senja. Internet dan server tidak diperlukan jika browser mengizinkan HTML lokal. Bila kebijakan perangkat memblokir file lokal, gunakan server berikut.
+
+### Tambahan Teluk Bara
+
+Buka **teluk-bara/Teluk-Bara.html** untuk memainkan kontrak kurir empat tahap dan mode bebas. Buka **teluk-bara/Koleksi-3D.html** untuk galeri putar dengan 22 model Sketchfab CC BY 4.0. Keduanya tersedia dalam bentuk satu HTML mandiri. Sumber serta tes ada di [teluk-bara/](teluk-bara/README.md). Jika file lokal diblokir, gunakan peladen di bawah dan pilih [game](http://127.0.0.1:3000/teluk-bara/) atau [galeri](http://127.0.0.1:3000/teluk-bara/gallery.html).
+
+Asset Scout kini mencakup aset kota. Perintah `node scripts/asset-scout.mjs local "sketchfab" --limit 22` mencari semuanya secara lokal. Total kedua koleksi di katalog mencapai 17 model ber-rig dengan 777 entri klip, termasuk animasi yang dipakai ulang dan pose statis. Kredit wajib ada dalam [KREDIT.md](teluk-bara/assets/models/KREDIT.md).
 
 ### Pilih kebutuhan
 

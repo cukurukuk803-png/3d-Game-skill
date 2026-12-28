@@ -2,6 +2,16 @@
 
 Paket ini memuat karya dengan lisensi berbeda. Pertahankan atribusi dan lisensi yang berlaku untuk setiap komponen di produk turunan. Satu lisensi tidak otomatis mencakup paket ini. Metadata GitHub dan nama lisensi dalam katalog merupakan petunjuk. Baca teks lisensi sumber dan periksa ulang lisensi aset, dependensi, model suara, hak merek serta format distribusi sebelum rilis.
 
+## Penjaga Pijar dan kerangka proyek
+
+PENJAGA-PIJAR.html memakai model Knight oleh Kay Lousberg dari [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0), CC0. Pemutar menyesuaikan skala, orientasi, pilihan peralatan dan animasi. Lihat licenses/KayKit-Adventures.txt. Three.js dan addon GLTFLoader, SkeletonUtils, CCDIKSolver serta post-processing memakai [MIT](licenses/npm/three-0.180.0-LICENSE.txt). Navigator tambahan memakai [three-pathfinding](licenses/npm/three-pathfinding-1.3.0-LICENSE.txt). Efek suara berasal dari noise sintetis saat game berjalan.
+
+Kode orisinal untuk generator, runtime dan preset ini dapat digunakan dan disesuaikan untuk proyek game. Komponen pihak ketiga tetap memakai lisensi masing-masing. Dependensi eksternal wrapper Android diunduh terpisah.
+
+## Teluk Bara
+
+Sumber, lisensi dan perubahan tiap model tersedia di [kredit Sketchfab](teluk-bara/assets/models/KREDIT.md). Semua 22 GLB memakai CC BY 4.0. Lihat [README game](teluk-bara/README.md) untuk atribusi Three.js, font, tekstur dan bagian lain.
+
 ## Model dan aktivitas kreatif
 
 - Fox.glb dari [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox). Model oleh PixelMannen (2014, CC0), rigging dan animasi oleh tomkranis (2014, CC BY 4.0), konversi glTF oleh @AsoboStudio dan @scurest (2017, CC BY 4.0). Berkas asli dipertahankan. Demo mengubah skala, orientasi dan playback di runtime. Lihat licenses/Fox.md.

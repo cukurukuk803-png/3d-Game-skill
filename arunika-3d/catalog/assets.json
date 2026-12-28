@@ -2043,5 +2043,496 @@
    "pbr",
    "vintage_radio_transceiver"
   ]
+ },
+ {
+  "name": "Low-poly Man · kurir",
+  "path": "teluk-bara/assets/models/kurir.glb",
+  "kind": "rig",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/7b93db2d46d847f191cf5e841b322856",
+  "creator": "Razvan Savescu",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "kurir",
+   "Razvan Savescu",
+   "pria",
+   "lelaki",
+   "laki",
+   "laki",
+   "man",
+   "cowok",
+   "male",
+   "lari",
+   "run",
+   "walk",
+   "rigged",
+   "karakter",
+   "character",
+   "manusia",
+   "human",
+   "animasi",
+   "jalan",
+   "humanoid"
+  ],
+  "joints": 53,
+  "clips": [
+   "Walk",
+   "Run",
+   "Idle",
+   "Idle2"
+  ]
+ },
+ {
+  "name": "Low-poly Woman · warga",
+  "path": "teluk-bara/assets/models/warga.glb",
+  "kind": "rig",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/752778128b9a4b578586dbce40c0366f",
+  "creator": "Razvan Savescu",
+  "changes": "Konversi material specular-glossiness ke metallic-roughness untuk Three.js",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "warga",
+   "Razvan Savescu",
+   "wanita",
+   "perempuan",
+   "woman",
+   "cewek",
+   "female",
+   "rigged",
+   "karakter",
+   "character",
+   "manusia",
+   "human",
+   "animasi",
+   "jalan",
+   "humanoid"
+  ],
+  "joints": 57,
+  "clips": [
+   "Armature|idle",
+   "Armature|idle2",
+   "Armature|standard",
+   "Armature|walk",
+   "Armature|walk2"
+  ]
+ },
+ {
+  "name": "Low Poly Bus Stop · halte",
+  "path": "teluk-bara/assets/models/halte.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/d25754ed80dc457aaddefbc0170004b9",
+  "creator": "@Samyak Jain",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "halte",
+   "@Samyak Jain",
+   "halte",
+   "bus",
+   "shelter"
+  ]
+ },
+ {
+  "name": "Coconut Tree · kelapa",
+  "path": "teluk-bara/assets/models/kelapa.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/d141941578044b0f861ca83b36d4c411",
+  "creator": "sujirour",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "kelapa",
+   "sujirour",
+   "palem",
+   "pohon",
+   "tropis",
+   "vegetasi",
+   "pantai"
+  ]
+ },
+ {
+  "name": "Low-Poly Sailboat · layar",
+  "path": "teluk-bara/assets/models/layar.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/fdf38588937242f5b85efc87e028a876",
+  "creator": "Kenepin",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "layar",
+   "Kenepin",
+   "kapal",
+   "yacht",
+   "laut",
+   "perahu"
+  ]
+ },
+ {
+  "name": "Low Poly Bench #3 · bangku",
+  "path": "teluk-bara/assets/models/bangku.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/4408281074eb4c30afafd96c7c421193",
+  "creator": "JustBlender",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "bangku",
+   "JustBlender",
+   "kursi",
+   "taman"
+  ]
+ },
+ {
+  "name": "Trash Can and Garbage Bag low poly · tong",
+  "path": "teluk-bara/assets/models/tong.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/63cdc7dbfa8741d7b65a856f7acca148",
+  "creator": "daniel.2U",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "tong",
+   "daniel.2U",
+   "tempat",
+   "sampah"
+  ]
+ },
+ {
+  "name": "Low-poly Traffic Light · lampu",
+  "path": "teluk-bara/assets/models/lampu.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/545418af0cb74ca6a0b302c8cad047e2",
+  "creator": "Jacobie.Fiaola",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "lampu",
+   "Jacobie.Fiaola",
+   "lampu",
+   "jalan",
+   "lalu",
+   "lintas"
+  ]
+ },
+ {
+  "name": "Parasol lowpoly - beach umbrella · payung",
+  "path": "teluk-bara/assets/models/payung.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/bac8486298ab41ab884fccb867f1527b",
+  "creator": "Harold.Llanos",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "payung",
+   "Harold.Llanos",
+   "pantai",
+   "pesisir"
+  ]
+ },
+ {
+  "name": "Sports Car · sport",
+  "path": "teluk-bara/assets/models/sport.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/6fb6beda7b594707867c924a0e46ad53",
+  "creator": "samcurtiswright",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "sport",
+   "samcurtiswright",
+   "mobil",
+   "kendaraan",
+   "sport"
+  ]
+ },
+ {
+  "name": "Sailboat for 4 (low-poly) · sampan",
+  "path": "teluk-bara/assets/models/sampan.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/82d0d383d9ec41a18d6ac8accb597fdd",
+  "creator": "John Carroll",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "sampan",
+   "John Carroll",
+   "kapal",
+   "layar",
+   "laut",
+   "perahu"
+  ]
+ },
+ {
+  "name": "Low-poly speedboat · speedboat",
+  "path": "teluk-bara/assets/models/speedboat.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/5f24697f41de4eabb18f27a4bd275534",
+  "creator": "Mrelectro09",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "speedboat",
+   "Mrelectro09",
+   "perahu",
+   "motor",
+   "laut",
+   "kapal"
+  ]
+ },
+ {
+  "name": "simple low poly street props v2 · jalan",
+  "path": "teluk-bara/assets/models/jalan.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/7734db54cba144c9b5a7020bc341daf3",
+  "creator": "lupas",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "jalan",
+   "lupas",
+   "furnitur",
+   "kota",
+   "jalan",
+   "tiang"
+  ]
+ },
+ {
+  "name": "Low-poly Urban Street Props Pack (PS1 Style) · retro",
+  "path": "teluk-bara/assets/models/retro.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/381b65d98a5b4e3886ac2acace7e5c74",
+  "creator": "S1lMoon",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "retro",
+   "S1lMoon",
+   "jalan",
+   "kota",
+   "perkotaan"
+  ]
+ },
+ {
+  "name": "Bus Stop [Low Poly] · shelter",
+  "path": "teluk-bara/assets/models/shelter.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/6c129121b1474f24816fa5244394f4a0",
+  "creator": "Islide",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "shelter",
+   "Islide",
+   "halte",
+   "bus"
+  ]
+ },
+ {
+  "name": "Traffic Light [Low Poly] · tiang",
+  "path": "teluk-bara/assets/models/tiang.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/268a0c7e9cc7423ca612bdd7a780e1bb",
+  "creator": "Islide / Jérôme dari Objectif3D",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "tiang",
+   "Islide / Jérôme dari Objectif3D",
+   "lampu",
+   "jalan",
+   "lalu",
+   "lintas"
+  ]
+ },
+ {
+  "name": "Low Poly Beach Assets · pantai",
+  "path": "teluk-bara/assets/models/pantai.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/66c18ecd7a834d4a99dabc46b5ee6e4a",
+  "creator": "EdwiixGG",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "pantai",
+   "EdwiixGG",
+   "pesisir",
+   "pulau"
+  ]
+ },
+ {
+  "name": "Low Poly Male · pria",
+  "path": "teluk-bara/assets/models/pria.glb",
+  "kind": "rig",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/7d601a034c1c45e68151bddf386e48b3",
+  "creator": "Loves_Art",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "pria",
+   "Loves_Art",
+   "pria",
+   "laki",
+   "laki",
+   "cowok",
+   "man",
+   "mixamo",
+   "rigged",
+   "karakter",
+   "character",
+   "manusia",
+   "human",
+   "animasi",
+   "jalan",
+   "humanoid"
+  ],
+  "joints": 66,
+  "clips": [
+   "walking"
+  ]
+ },
+ {
+  "name": "Low Poly Female · wanita",
+  "path": "teluk-bara/assets/models/wanita.glb",
+  "kind": "rig",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/07eeb124d210402bbc061e543d0b97a1",
+  "creator": "Loves_Art",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "wanita",
+   "Loves_Art",
+   "wanita",
+   "perempuan",
+   "cewek",
+   "woman",
+   "mixamo",
+   "rigged",
+   "karakter",
+   "character",
+   "manusia",
+   "human",
+   "animasi",
+   "jalan",
+   "humanoid"
+  ],
+  "joints": 71,
+  "clips": [
+   "walking"
+  ]
+ },
+ {
+  "name": "Low poly sports car · coupe",
+  "path": "teluk-bara/assets/models/coupe.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/b1029525bb7449709c0a2e10d024ffbe",
+  "creator": "rothan",
+  "changes": "Konversi material specular-glossiness ke metallic-roughness untuk Three.js",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "coupe",
+   "rothan",
+   "mobil",
+   "kendaraan",
+   "sport"
+  ]
+ },
+ {
+  "name": "Low Poly Sports Car · sport2",
+  "path": "teluk-bara/assets/models/sport2.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/8e010755ffd646f6a7245f2a0fb52796",
+  "creator": "teein3D",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "sport2",
+   "teein3D",
+   "mobil",
+   "kendaraan",
+   "sport"
+  ]
+ },
+ {
+  "name": "Low Poly Delivery Van - 3D Model · van",
+  "path": "teluk-bara/assets/models/van.glb",
+  "kind": "prop",
+  "license": "CC BY 4.0",
+  "url": "https://sketchfab.com/3d-models/cae18f3392e04b8089ac436b77cdfd5c",
+  "creator": "Tiberiu_Muntean",
+  "changes": "Berkas asli",
+  "tags": [
+   "sketchfab",
+   "teluk bara",
+   "low poly",
+   "van",
+   "Tiberiu_Muntean",
+   "mobil",
+   "kendaraan",
+   "truk",
+   "pengiriman"
+  ]
  }
 ]

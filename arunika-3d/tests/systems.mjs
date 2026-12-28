@@ -69,7 +69,10 @@ test('independent animation and deterministic world',()=>{
  assert.equal(seed(0)(),seed(0)())
 })
 test('local mode has rigs, clips, PBR and readable files',async()=>{
- const a=await localSearch('',{kind:'rig'});assert.equal(a.total,13)
+ const a=await localSearch('',{kind:'rig'});assert.equal(a.total,17)
+ assert.equal((await localSearch('sketchfab')).total,22)
+ assert.equal((await localSearch('sketchfab',{kind:'rig'})).total,4)
+ assert.equal(a.results.reduce((n,r)=>n+r.clips.length,0),777)
  for(const x of a.results)assert(x.clips.length&&x.joints&&fs.existsSync(x.absolutePath))
  assert.equal((await localSearch('rubah')).total,1)
  assert.equal((await localSearch('',{kind:'pbr'})).total,8)

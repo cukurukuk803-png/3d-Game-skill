@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Arunika</title>
+<style>
+:root{color-scheme:dark;--paper:#fffae9;--gold:#ffda75;--ink:#102738;--glass:#10293bf2;--line:#fff5d537}
+*{box-sizing:border-box}body{margin:0;background:#102738;color:var(--paper);font:1rem/1.35 system-ui,sans-serif;overflow:hidden;user-select:none}button,select,input{font:inherit;color:inherit;accent-color:var(--gold)}button,select{cursor:pointer;font-weight:650;border:1px solid var(--line);border-radius:11px;padding:.68em .96em;background:var(--glass)}button:hover{border-color:var(--gold);filter:brightness(1.16)}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid var(--gold)}button:disabled{opacity:.55}button.main{background:var(--gold);color:var(--ink)}[hidden]{display:none!important}
+canvas,main,[data-panel]{position:fixed;inset:0;width:100%;height:100%;height:100dvh}main{pointer-events:none}button,select,section{pointer-events:auto}canvas,#stick,[data-action]{touch-action:none}
+[data-panel]:not([data-panel=play]){background:#071927a6;display:grid;place-items:center;backdrop-filter:blur(6px);pointer-events:auto}
+section{width:min(92vw,420px);max-height:90dvh;overflow:auto;padding:1.65rem;background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:0 15px 40px #081e3040}
+h1,h2,p{margin:0 0 .8rem}h2{font:700 1.8rem/1.2 Georgia,serif}.row,nav{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.row{margin-top:1rem}small{color:var(--gold);font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}label{display:flex;align-items:center;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--line)}
+#quest,#stats,nav,#hints,#stick,#buttons{position:absolute}#quest{top:4vh;left:3vw;background:var(--glass);padding:1rem 1.3rem;border-radius:17px;box-shadow:0 4px 20px #051e3029;border:1px solid var(--line)}h1{font:700 1.54rem Georgia,serif;margin:.2rem 0 .42rem}
+#counter{font-size:.85rem;display:flex;align-items:center;gap:.64rem;color:#fff0bc}#dots{display:flex;gap:6px}
+#dots i{display:block;width:10px;height:10px;transform:rotate(45deg);border:1px solid #f0ce72;border-radius:2px}#dots .lit{background:var(--gold);box-shadow:0 0 10px #ffc6529e}
+nav{top:4vh;right:3vw}nav button{border-radius:50%;height:47px;width:47px;padding:0;display:grid;place-items:center}svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#stats{left:3vw;bottom:4vh;padding:.83em 1em;border-radius:15px;background:var(--glass);font:bold .78rem system-ui;min-width:185px}
+progress{width:100%;display:block;height:9px;border:0;background:#47626a;border-radius:5px;overflow:hidden;margin:6px 0 0}
+progress::-webkit-progress-bar{background:#3e5864}progress::-webkit-progress-value{background:var(--fill,#ffcf5e)}#hp{--fill:#ff8265}#energy{--fill:#72e3bd}
+#hints{bottom:4vh;right:3vw;display:flex;align-items:center;gap:.87rem;background:var(--glass);padding:.84rem;border-radius:12px;font-size:.76rem}
+kbd{border:1px solid #fff8;border-radius:5px;font:700 .74rem system-ui;display:inline-block;min-width:1.65rem;text-align:center;padding:.21rem .29rem;margin-right:.28rem}
+#prompt,#toast,#target{position:absolute;left:50%;transform:translateX(-50%);font-weight:700;background:var(--glass);border-radius:12px;padding:.54em 1em;max-width:75vw;text-align:center}#prompt{bottom:12vh;color:var(--gold)}#toast{top:21vh}#prompt:empty,#toast:empty{display:none}#target{font-size:.76rem;color:#ffe9a0;white-space:nowrap;transform:translate(-50%,-100%);border-radius:18px;padding:.4em .83em}
+#stick,#buttons{display:none;bottom:5vh;pointer-events:auto}#buttons{right:4vw;gap:8px;grid-template-columns:repeat(2,auto)}
+#stick{left:5vw;width:105px;height:105px;border-radius:50%;background:#0a263b69;border:2px solid var(--line);place-items:center}
+#stick i{width:46px;height:46px;border-radius:50%;background:#fffbea99}
+body.contrast{--glass:#04121c;--paper:white;--line:#c8f5fa}
+@media(pointer:coarse),(max-width:790px){#stick,#buttons{display:grid}#hints{display:none}#stats{bottom:auto;top:calc(3vh + 102px);min-width:135px;font-size:.67rem}#quest{top:3vh;padding:.65em .9em;max-width:68vw}h1{font-size:1.15rem}small{font-size:.58rem}nav{top:3vh;gap:5px}nav button{width:39px;height:39px}#buttons button{padding:.72rem .77rem;font-size:.82rem}#prompt{bottom:auto;top:41vh}#toast{top:32vh}#counter{font-size:.74rem}}
+@media(max-height:530px){#stats{top:110px}#stick,#buttons{bottom:3vh}#prompt{bottom:6vh}#toast{top:15vh}}
+</style></head><body><canvas id="world"></canvas>
+<main>
+<div data-panel="loading"><section><small>Arunika · 3D</small><h2 id="loadingText">Menyiapkan pulau</h2><progress id="loading" max="100" value="8"></progress></section></div>
+<div data-panel="play" hidden>
+<div id="quest"><small id="phase"></small><h1 id="title"></h1><div id="counter"><span id="dots"></span><span id="objective"></span></div></div>
+<nav><button data-command="bag" aria-label="Tas"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="4"/><path d="M9 5V3h6v2M8 20v-7h8v7M10 9h4"/></svg></button><button data-command="pause" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg></button></nav>
+<div id="stats"><span id="vitals"></span><progress id="hp"></progress><progress id="energy"></progress></div>
+<div id="target"></div><div id="prompt"></div><div id="toast" role="status"></div><div id="hints"></div>
+<div id="stick"><i></i></div><div id="buttons"><button data-action="attack" data-i18n="attack"></button><button data-action="jump" data-i18n="jump"></button><button data-action="sprint" data-i18n="sprint"></button><button class="main" data-action="use" data-i18n="use"></button></div></div>
+<div data-panel="pause" hidden><section><h2 data-i18n="pause"></h2><div id="settings"></div><div class="row"><button data-command="play" class="main" data-i18n="resume"></button><button data-command="save" data-i18n="save"></button><button data-command="load" data-i18n="load"></button><button data-command="restart" data-i18n="restart"></button></div><p id="message" aria-live="polite"></p></section></div>
+<div data-panel="bag" hidden><section><h2 data-i18n="bag"></h2><div id="gear"></div><div class="row"><button class="main" data-command="play" data-i18n="resume"></button></div></section></div>
+<div data-panel="dialogue" hidden><section><small data-i18n="lighthouse"></small><h2 data-i18n="choice"></h2><p data-i18n="story"></p><div class="row"><button class="main" data-command="harbor" data-i18n="harbor"></button><button data-command="forest" data-i18n="forest"></button></div></section></div>
+<div data-panel="result" hidden><section><small>Arunika</small><h2 id="ending"></h2><p id="reward"></p><div class="row"><button class="main" data-command="restart" data-i18n="restart"></button><button data-command="load" data-i18n="load"></button></div><p id="noSave"></p></section></div>
+</main>
+<script type="module" src="./src/main.mjs"></script></body></html>

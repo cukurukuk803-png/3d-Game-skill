@@ -1,3 +1,7 @@
+# Koleksi GLB Sketchfab lokal
+
+Di root skill, jalankan `node scripts/asset-scout.mjs local "sketchfab" --limit 22` atau `python3 scripts/kit.py assets sketchfab --kind rig`. Berkas lengkap ada di teluk-bara/assets/models. Periksa nama kreator, lisensi dan perubahan di [KREDIT.md](../teluk-bara/assets/models/KREDIT.md). Pertahankan kredit CC BY 4.0 sewaktu menyalin ke game lain.
+
 # Asset Scout dan sandbox
 
 ## Mulai lokal

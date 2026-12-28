@@ -1,0 +1,321 @@
+[
+  {
+    "topic": "Proyek",
+    "terms": [
+      "proyek",
+      "baru",
+      "rencana",
+      "planner",
+      "konteks",
+      "project",
+      "arsitektur",
+      "memori"
+    ],
+    "owner": "Planner",
+    "deliverable": "Pisahkan risiko dan modul dalam rencana proyek yang bisa dilanjutkan.",
+    "files": [
+      "scripts/arunika.py",
+      "workflows/create-game.md",
+      "ARCHITECTURE.md"
+    ]
+  },
+  {
+    "topic": "Dunia",
+    "terms": [
+      "kota",
+      "dunia",
+      "chunk",
+      "open-world",
+      "open",
+      "streaming",
+      "lod",
+      "world",
+      "occlusion"
+    ],
+    "owner": "Programmer",
+    "deliverable": "Batasi chunk aktif, lepas sumber daya dan pulihkan perubahan area.",
+    "files": [
+      "systems/world-streaming/index.mjs",
+      "engine/scenes/index.mjs",
+      "engine/rendering/index.mjs"
+    ]
+  },
+  {
+    "topic": "Lingkungan",
+    "terms": [
+      "hujan",
+      "cuaca",
+      "pohon",
+      "terrain",
+      "bukit",
+      "gunung",
+      "kabut",
+      "siang",
+      "malam",
+      "air",
+      "laut",
+      "lighting",
+      "vegetasi"
+    ],
+    "owner": "Technical artist",
+    "deliverable": "Hubungkan medan, material, cuaca dan posisi cahaya.",
+    "files": [
+      "pipelines/terrain/index.mjs",
+      "engine/rendering/index.mjs",
+      "references/visual.md"
+    ]
+  },
+  {
+    "topic": "Karakter",
+    "terms": [
+      "gerak",
+      "karakter",
+      "gravitasi",
+      "platformer",
+      "lari",
+      "lompat",
+      "physics",
+      "character"
+    ],
+    "owner": "Programmer",
+    "deliverable": "Samakan batas gerak, permukaan dan satuan waktu.",
+    "files": [
+      "engine/physics/index.mjs",
+      "systems/character/index.mjs",
+      "game/systems/motion.mjs"
+    ]
+  },
+  {
+    "topic": "Animasi",
+    "terms": [
+      "rig",
+      "ik",
+      "karakter",
+      "animasi",
+      "gerak",
+      "retargeting",
+      "wajah",
+      "bibir",
+      "root",
+      "motion",
+      "tulang"
+    ],
+    "owner": "Technical artist",
+    "deliverable": "Periksa pemetaan sendi, perpindahan klip dan waktu event.",
+    "files": [
+      "pipelines/characters/index.mjs",
+      "engine/animation/index.mjs",
+      "references/rig.md"
+    ]
+  },
+  {
+    "topic": "Pertarungan",
+    "terms": [
+      "combat",
+      "serang",
+      "musuh",
+      "rpg",
+      "hp",
+      "damage",
+      "hitbox",
+      "senjata",
+      "lawan"
+    ],
+    "owner": "Programmer",
+    "deliverable": "Sinkronkan hitbox aktif, biaya serangan dan kondisi kalah.",
+    "files": [
+      "systems/combat/index.mjs",
+      "systems/character/index.mjs",
+      "systems/inventory/index.mjs"
+    ]
+  },
+  {
+    "topic": "NPC",
+    "terms": [
+      "ai",
+      "patroli",
+      "npc",
+      "pathfinding",
+      "perilaku",
+      "faksi",
+      "navmesh",
+      "crowd",
+      "musuh",
+      "rutin"
+    ],
+    "owner": "Programmer",
+    "deliverable": "Hubungkan persepsi, rute, jadwal dan memori NPC.",
+    "files": [
+      "systems/npc-ai/index.mjs",
+      "systems/npc-ai/navigation.mjs",
+      "systems/save/index.mjs"
+    ]
+  },
+  {
+    "topic": "Cerita",
+    "terms": [
+      "dialogue",
+      "dialog",
+      "cerita",
+      "pilihan",
+      "misi",
+      "quest",
+      "cerita",
+      "reputasi",
+      "humor"
+    ],
+    "owner": "Desainer",
+    "deliverable": "Buat syarat cabang serta hadiah yang hanya dapat diambil sekali.",
+    "files": [
+      "systems/quests/index.mjs",
+      "systems/dialogue/index.mjs",
+      "references/selera.md"
+    ]
+  },
+  {
+    "topic": "Barang",
+    "terms": [
+      "inventaris",
+      "inventory",
+      "barang",
+      "armor",
+      "slot",
+      "tas",
+      "item",
+      "equipment",
+      "skill",
+      "level",
+      "xp"
+    ],
+    "owner": "Desainer",
+    "deliverable": "Tentukan dampak perlengkapan dan batas kapasitas.",
+    "files": [
+      "systems/inventory/index.mjs",
+      "systems/character/index.mjs"
+    ]
+  },
+  {
+    "topic": "Simpanan",
+    "terms": [
+      "save",
+      "simpan",
+      "penyimpanan",
+      "checkpoint",
+      "migrasi",
+      "load",
+      "progres",
+      "persistence"
+    ],
+    "owner": "Programmer",
+    "deliverable": "Lengkapi validasi dan migrasi state sebelum memuat data.",
+    "files": [
+      "systems/save/index.mjs",
+      "workflows/migrate.md"
+    ]
+  },
+  {
+    "topic": "Aset",
+    "terms": [
+      "asset",
+      "aset",
+      "atlas",
+      "model",
+      "import",
+      "tekstur",
+      "lisensi",
+      "glb",
+      "blender",
+      "pbr"
+    ],
+    "owner": "Technical artist",
+    "deliverable": "Proses turunan aset lokal dan lampirkan asal serta lisensi.",
+    "files": [
+      "pipelines/assets/README.md",
+      "scripts/assets.py",
+      "references/aset.md"
+    ]
+  },
+  {
+    "topic": "Antarmuka",
+    "terms": [
+      "hud",
+      "ui",
+      "gamepad",
+      "bahasa",
+      "aksesibilitas",
+      "keyboard",
+      "sentuh",
+      "joystick",
+      "menu",
+      "input",
+      "tombol"
+    ],
+    "owner": "Programmer",
+    "deliverable": "Petakan aksi, panel dan pengaturan pemain.",
+    "files": [
+      "engine/ui/index.mjs",
+      "engine/input/index.mjs",
+      "platforms/web/runtime.mjs"
+    ]
+  },
+  {
+    "topic": "Suara",
+    "terms": [
+      "audio",
+      "sinematik",
+      "suara",
+      "tts",
+      "voice",
+      "musik",
+      "kamera",
+      "cutscene",
+      "subtitle"
+    ],
+    "owner": "Technical artist",
+    "deliverable": "Hubungkan mixer, subtitle dan kamera ke waktu adegan.",
+    "files": [
+      "engine/audio/index.mjs",
+      "game/systems/director.mjs",
+      "references/suara.md"
+    ]
+  },
+  {
+    "topic": "Platform",
+    "terms": [
+      "mobile",
+      "android",
+      "hp",
+      "apk",
+      "web",
+      "desktop",
+      "build",
+      "kemas",
+      "ekspor",
+      "optimasi"
+    ],
+    "owner": "Integrator",
+    "deliverable": "Pilih profil grafis, batas memori dan target kemasan.",
+    "files": [
+      "platforms/web/runtime.mjs",
+      "platforms/android/README.md",
+      "pipelines/packaging/package_game.py"
+    ]
+  },
+  {
+    "topic": "Perbaikan",
+    "terms": [
+      "bug",
+      "error",
+      "macet",
+      "gagal",
+      "crash",
+      "rusak"
+    ],
+    "owner": "Integrator",
+    "deliverable": "Temukan pemilik state yang salah dan pertahankan format simpan.",
+    "files": [
+      "workflows/fix-bug.md",
+      "ARCHITECTURE.md"
+    ]
+  }
+]
