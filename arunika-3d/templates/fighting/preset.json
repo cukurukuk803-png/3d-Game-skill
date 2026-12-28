@@ -1,0 +1,73 @@
+{
+  "seed": 280,
+  "speed": 6,
+  "jump": 1.7,
+  "hp": 48,
+  "radius": 1,
+  "limit": 26,
+  "spawn": [
+    0,
+    6
+  ],
+  "beacons": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "home": [
+    0,
+    0
+  ],
+  "enemies": [
+    [
+      0,
+      1
+    ]
+  ],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 13,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "fighting",
+    "ordered": true
+  },
+  "actions": [
+    "walk",
+    "attack",
+    "use"
+  ],
+  "surface": "arena",
+  "title": "Duel Senja",
+  "goal": "Serang dari dekat. Tangkis dengan Aksi. Menangkan dua ronde.",
+  "artist": "Bedakan tujuan, ancaman dan area aman dengan siluet.",
+  "designer": "Serang dari dekat. Tangkis dengan Aksi. Menangkan dua ronde.",
+  "enemySpeed": 2.8,
+  "enemyPower": 12,
+  "enemyDelay": 0.9,
+  "hitRange": 1.9,
+  "move": {
+    "cost": 12,
+    "delay": 0.1,
+    "recover": 0.26,
+    "range": 2.5,
+    "arc": 2.7,
+    "power": 12
+  },
+  "chain": {
+    "window": 0.8,
+    "limit": 3,
+    "bonus": 3
+  },
+  "parry": {
+    "cost": 6,
+    "duration": 0.35,
+    "recovery": 0.12
+  }
+}

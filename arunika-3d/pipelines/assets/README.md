@@ -1,5 +1,7 @@
 # Jalur aset lokal
 
+Untuk primitif sementara, gunakan [mode prototype](../../references/aset.md). Aturan berikut berlaku untuk produksi.
+
 Cari kandidat dengan `node scripts/asset-scout.mjs local "sketchfab" --limit 22`. Buka metadata di catalog/assets.json dan teluk-bara/assets/models/KREDIT.md. Pertahankan sumber dan master asli. Gunakan ID huruf kecil berawalan huruf dengan format objek_varian_target, misalnya kelapa_pantai_mobile.
 
 ### Contoh perintah dari root skill

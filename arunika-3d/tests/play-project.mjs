@@ -102,6 +102,58 @@ switch (c.preset) {
     }
     break
   }
+  case 'horror': {
+    tick(1, {attack: true})
+    assert.ok(g.state.extra.hidden)
+    visit(g.home)
+    assert.equal(g.state.result, null)
+    visit(g.targets[0])
+    assert.ok(g.load())
+    visit(g.home)
+    const guard = loser.state.npcs[0]
+    Object.assign(guard, {x: loser.home.x, z: loser.home.z})
+    Object.assign(loser.state.player, {x: loser.home.x, z: loser.home.z})
+    loser.step(1/60)
+    break
+  }
+  case 'survival': {
+    visit(g.home)
+    assert.equal(g.state.extra.wood, 0)
+    for (const t of g.targets) visit(t)
+    assert.ok(g.load())
+    visit(g.home)
+    visit(g.home)
+    assert.equal(g.state.extra.wood, 0)
+    assert.ok(g.state.extra.shelter)
+    tick(60*c.daySeconds*c.nights)
+    for (let i=0;i<1800;i++) loser.step(1/60)
+    break
+  }
+  case 'fighting': {
+    tick(900, {attack: true})
+    assert.equal(q.done.length, 2)
+    for (let i=0;i<900;i++) loser.step(1/60)
+    break
+  }
+  case 'tower-defense': {
+    assert.ok(c.pads.every(([x]) => Math.abs(x) > 1))
+    tick(3, {use: true})
+    assert.equal(g.state.extra.levels[0], 2)
+    assert.equal(g.state.extra.coins, 0)
+    tick(2200)
+    for (let i=0;i<2200;i++) loser.step(1/60)
+    break
+  }
+  case 'visual-novel': {
+    tick(1,{use:true})
+    assert.ok(g.save() && g.load())
+    assert.deepEqual(g.state.extra.history, [0])
+    tick(1,{use:true})
+    loser.step(1/60,{attack:true})
+    loser.step(1/60,{use:true})
+    assert.throws(() => game({...c, dialogue: c.dialogue.slice(0,1)}, store))
+    break
+  }
   case 'blank': {
     tick(90, { z: -1 })
     for (let i = 0; i < 80; i++) loser.step(1 / 60, { z: 1 })
@@ -113,3 +165,5 @@ switch (c.preset) {
 assert.equal(g.state.result, 'win')
 assert.equal(loser.state.result, 'lost')
 assert.equal(g.save(), false)
+
+assert.equal(game(c,store).state.result, null)

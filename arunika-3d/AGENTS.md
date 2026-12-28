@@ -6,4 +6,6 @@
 4. Di proyek hasil generator, ubah nilai permainan di data/config.mjs dan implementasi di src/. Jangan menyunting HTML hasil build secara langsung. Dari direktori skill gunakan scripts/arunika.py dengan jalur proyek yang sesuai.
 5. Catat keputusan dan sisa pekerjaan di akhir sesi. Jelaskan kendala nyata dan hindari klaim platform atau dukungan perangkat yang belum dibuktikan.
 
-6. Untuk aset baru, wajib cari dulu sesuai urutan di SKILL.md dan references/aset.md. Gunakan scripts/sourcing.py dari folder skill. Catat hasil dan lisensi atau alasan kegagalan di data/asset-search.json sebelum membuat fallback. Gambar mood board hanya untuk referensi.
+6. Untuk aset produksi baru, wajib cari dulu sesuai urutan di SKILL.md dan references/aset.md. Gunakan scripts/sourcing.py dari folder skill. Catat hasil dan lisensi atau alasan kegagalan di data/asset-search.json sebelum membuat fallback. Gambar mood board hanya untuk referensi.
+
+**Prototipe offline.** Gunakan `new ... --mode prototype` untuk primitif sementara tanpa pencarian. Daftarkan tiap primitif di data/assets.json dengan ID unik dan nilai seperti `{"placeholder": true, "kind": "model"}` tanpa path. Build mengikuti mode proyek dan menulis dist/web-prototype. Aset berkas tetap memerlukan hash, izin dan kredit. Simpan jurnal bawaan agar mudah beralih. Ganti semua placeholder, lengkapi jurnal lalu jalankan `build ../proyek --mode production` untuk distribusi. Aturan pencarian berlaku untuk produksi.

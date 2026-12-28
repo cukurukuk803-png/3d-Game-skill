@@ -26,17 +26,18 @@ export function controls(canvas, stick, settings) {
     opt = { signal: listeners.signal }
   let drag,
     turn = 0,
+    tilt = 0,
     joy = null,
     x = 0,
     z = 0
   const bindings = { ...defaults }
   const allowed = (code) =>
     typeof code === 'string' &&
-    /^(Key[A-Z]|Digit[0-9]|Space|ShiftLeft|ShiftRight|Escape|Enter)$/.test(code)
+    /^(Key[A-Z]|Digit[0-9]|Space|(?:Shift|Control|Alt)(?:Left|Right)|Arrow(?:Left|Right|Up|Down)|Mouse[0-4]|Tab|Escape|Enter)$/.test(code)
   const saved = settings.bindings
   if (
     saved &&
-    Object.keys(defaults).every((k) => allowed(saved[k])) &&
+    Object.keys(defaults).every((k) => allowed(saved[k]) && (saved[k] !== "Escape" || k === "pause")) &&
     new Set(Object.keys(defaults).map((k) => saved[k])).size ===
       Object.keys(defaults).length
   ) {
@@ -64,59 +65,53 @@ export function controls(canvas, stick, settings) {
     padHeld.clear()
     center()
     drag = null
-    turn = 0
+    turn = tilt = 0
   }
   window.addEventListener('blur', reset, opt)
-  window.addEventListener(
-    'keydown',
-    (e) => {
-      if (
-        e.altKey ||
-        e.ctrlKey ||
-        e.metaKey ||
-        /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
-      )
-        return
-      const k = Object.keys(bindings).find(
-        (k) => bindings[k] === e.code || arrows[k] === e.code,
-      )
-      if (k) {
-        e.preventDefault()
-        if (!e.repeat) {
-          keys.add(k)
-          edge.add(k)
-        }
-      }
-    },
-    opt,
-  )
-  window.addEventListener(
-    'keyup',
-    (e) => {
-      for (const k in bindings)
-        if (bindings[k] === e.code || arrows[k] === e.code) keys.delete(k)
-    },
-    opt,
-  )
-  canvas.addEventListener(
-    'pointerdown',
-    (e) => {
-      canvas.setPointerCapture(e.pointerId)
-      drag = { id: e.pointerId, x: e.clientX }
-    },
-    opt,
-  )
+  const actionFor = code => Object.keys(bindings).find(k => bindings[k] === code) ??
+    Object.keys(arrows).find(k => arrows[k] === code)
+  window.addEventListener('keydown', e => {
+    if (e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return
+    if (e.ctrlKey && !e.code.startsWith('Control') ||
+        e.altKey && !e.code.startsWith('Alt')) return
+    const action = actionFor(e.code)
+    if (!action || (e.code === 'Tab' && e.target.closest?.('section'))) return
+    e.preventDefault()
+    if (!e.repeat) {
+      keys.add(e.code)
+      edge.add(action)
+    }
+  }, opt)
+  window.addEventListener('keyup', e => keys.delete(e.code), opt)
+  canvas.addEventListener('contextmenu', e => {
+    if (actionFor('Mouse2')) e.preventDefault()
+  }, opt)
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId)
+    const action = e.pointerType === 'mouse' && actionFor('Mouse' + e.button)
+    if (action) {
+      touch.set(e.pointerId, action)
+      edge.add(action)
+    } else {
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY }
+    }
+  }, opt)
   canvas.addEventListener(
     'pointermove',
     (e) => {
       if (drag?.id === e.pointerId) {
         turn += (e.clientX - drag.x) * 0.006 * settings.sensitivity
+        tilt += (drag.y - e.clientY) * 0.014 * settings.sensitivity
+        drag.y = e.clientY
         drag.x = e.clientX
       }
     },
     opt,
   )
-  canvas.addEventListener('lostpointercapture', () => (drag = null), opt)
+  canvas.addEventListener('lostpointercapture', e => {
+    touch.delete(e.pointerId)
+    if (drag?.id === e.pointerId) drag = null
+  }, opt)
   for (const el of document.querySelectorAll('[data-action]')) {
     el.addEventListener(
       'pointerdown',
@@ -172,16 +167,17 @@ export function controls(canvas, stick, settings) {
       } else padHeld.delete(k)
     }
     const held = (k) =>
-      Number(keys.has(k) || padHeld.has(k) || [...touch.values()].includes(k))
+      Number([...keys].some(code => actionFor(code) === k) || padHeld.has(k) || [...touch.values()].includes(k))
     const data = {
       ...Object.fromEntries([...edge].map((k) => [k, true])),
       x: held('right') - held('left') + x + axis(0),
       z: held('down') - held('up') + z + axis(1),
       sprint: !!held('sprint'),
+      tilt: (settings.invertY ? -1 : 1) * (tilt - axis(3) * settings.sensitivity * 0.05),
       turn: turn + axis(2) * settings.sensitivity * 0.04,
     }
     edge.clear()
-    turn = 0
+    turn = tilt = 0
     return data
   }
   function restore() {

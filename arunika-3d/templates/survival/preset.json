@@ -1,0 +1,49 @@
+{
+  "seed": 280,
+  "speed": 6,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 1,
+  "limit": 26,
+  "spawn": [
+    0,
+    6
+  ],
+  "beacons": [
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      -3
+    ]
+  ],
+  "home": [
+    0,
+    -7
+  ],
+  "enemies": [],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 13,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "survival",
+    "ordered": true
+  },
+  "actions": [
+    "walk",
+    "use"
+  ],
+  "surface": "arena",
+  "title": "Kemah Embun",
+  "goal": "Ambil kayu di dua titik, lalu buat tenda di kemah. Bertahan dua malam.",
+  "artist": "Bedakan tujuan, ancaman dan area aman dengan siluet.",
+  "designer": "Ambil kayu di dua titik, lalu buat tenda di kemah. Bertahan dua malam.",
+  "daySeconds": 18,
+  "nights": 2,
+  "woodCost": 2,
+  "hungerRate": 5
+}

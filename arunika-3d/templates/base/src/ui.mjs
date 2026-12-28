@@ -109,12 +109,15 @@ export function ui(g, cfg, preferences, controls, command) {
       sensitivity: [0.5, 1, 1.5, 2],
       subtitles: [true, false],
       contrast: [true, false],
+      reducedMotion: [true, false],
+      invertY: [true, false],
     })) {
       const field = k === 'lang' ? 'language' : k
       const label = document.createElement('label'),
         input = document.createElement('select')
       for (const v of values)
         input.add(new Option(typeof v === 'boolean' ? (v ? '✓' : '—') : v, String(v)))
+      input.name = field
       input.value = String(settings[field])
       input.onchange = () => {
         settings[field] = values[input.selectedIndex]
@@ -124,6 +127,18 @@ export function ui(g, cfg, preferences, controls, command) {
         if (k === 'lang') options()
       }
       label.append(t(k), input)
+      box.append(label)
+    }
+    for (const bus of ['music', 'effects', 'voice']) {
+      const label = document.createElement('label')
+      const slider = document.createElement('input')
+      Object.assign(slider, { name: bus, type: 'range', min: 0, max: 1, step: 0.05, value: settings[bus] })
+      slider.oninput = () => {
+        settings[bus] = slider.valueAsNumber
+        preferences.apply()
+        command('settings')
+      }
+      label.append(t(bus), slider)
       box.append(label)
     }
     const group = document.createElement('details')
@@ -151,23 +166,25 @@ export function ui(g, cfg, preferences, controls, command) {
           }
           b.textContent = t('key')
           window.addEventListener('blur', cancel, opts)
-          window.addEventListener('pointerdown', cancel, opts)
-          window.addEventListener(
-            'keydown',
-            (e) => {
-              e.preventDefault()
-              e.stopImmediatePropagation()
-              if (e.code !== 'Escape') {
-                if (controls.bind(action, e.code)) {
-                  preferences.apply()
-                  labels()
-                  set('message', '')
-                } else set('message', t('conflict'))
-              }
-              cancel()
-            },
-            opts,
-          )
+          function capture(e, code) {
+            e.preventDefault()
+            e.stopImmediatePropagation()
+            if (code !== 'Escape' || action === 'pause') {
+              if (controls.bind(action, code)) {
+                preferences.apply()
+                labels()
+                set('message', '')
+              } else set('message', t('conflict'))
+            }
+            cancel()
+          }
+          window.addEventListener('pointerdown', e => {
+            if (e.pointerType !== 'mouse' || e.target.closest('[data-command]')) return cancel()
+            if (e.button === 2)
+              window.addEventListener('contextmenu', event => event.preventDefault(), { once: true })
+            capture(e, 'Mouse' + e.button)
+          }, opts)
+          window.addEventListener('keydown', e => capture(e, e.code), opts)
         },
         label,
       )
@@ -213,6 +230,30 @@ export function ui(g, cfg, preferences, controls, command) {
     }
   }
   const dots = g.targets.map(() => el('dots').appendChild(document.createElement('i')))
+  let lastPage
+  function novel() {
+    const { page, history } = g.state.extra
+    const panel = el('novel')
+    const signature = JSON.stringify([page, history, settings.language, key('use'), key('attack')])
+    if (lastPage === signature) return
+    lastPage = signature
+    panel.hidden = false
+    const pageText = document.createElement('p')
+    pageText.textContent = cfg.dialogue[page].text
+    panel.replaceChildren(pageText)
+    cfg.dialogue[page].choices.forEach(([label], i) =>
+      button(key(i ? 'attack' : 'use') + ' · ' + label, () => g.choose(i), panel))
+    const log = document.createElement('details')
+    const summary = document.createElement('summary')
+    summary.textContent = t('history')
+    log.append(summary)
+    for (const i of history) {
+      const line = document.createElement('p')
+      line.textContent = cfg.dialogue[i].text
+      log.append(line)
+    }
+    panel.append(log)
+  }
   labels()
   set('title', cfg.title)
   document.title = cfg.title
@@ -228,6 +269,12 @@ export function ui(g, cfg, preferences, controls, command) {
     },
     draw(dt, screenPoint, yaw) {
       if ((timer -= dt) < 0) set('toast', '')
+      if (cfg.preset === 'visual-novel') {
+        el('dots').hidden = el('stats').hidden = true
+        set('objective', t('seek'))
+        el('target').hidden = el('buttons').hidden = el('stick').hidden = el('hints').hidden = true
+        return novel()
+      }
       const q = g.state.quest,
         n = q.done.length,
         goal = g.next()

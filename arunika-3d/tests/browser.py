@@ -1,16 +1,18 @@
 """Drive production HTML via a local Playwright route, with real keyboard/touch input."""
 
 from pathlib import Path
-import os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-PRESETS = ["blank", "platformer", "open-world", "puzzle", "racing", "shooter", "rpg"]
+PRESETS = ["blank", "platformer", "open-world", "puzzle", "racing", "shooter", "rpg", "fighting", "horror", "visual-novel", "survival", "tower-defense"]
 
 
 def build(d, kind):
     p = Path(d) / kind
-    for args in [("new", p, kind, "--preset", kind), ("build", p)]:
+    style = {"rpg": "anime-cel", "fighting": "semi-realistic", "survival": "low-poly"}.get(kind)
+    flags = ["--style", style] if style else ["--camera", "first"] if kind == "horror" else []
+    for args in [("new", p, kind, "--preset", kind, *flags), ("build", p)]:
         subprocess.run(
             [sys.executable, "-B", ROOT / "scripts/arunika.py", *args],
             check=True,
@@ -52,6 +54,18 @@ def exercise(page):
     pause()
     page.locator("#settings summary").click()
     assert page.locator("[data-bind]").count() == 11
+    assert "Kenney" in page.locator("#credits").text_content()
+    for field in ["reducedMotion", "invertY"]:
+        page.locator(f"select[name={field}]").select_option("true")
+    for bus in ["music", "effects", "voice"]:
+        page.locator(f"input[name={bus}]").press("Home")
+    page.locator("[data-bind=right]").click()
+    key.press("ArrowRight")
+    page.locator("[data-bind=use]").click()
+    page.mouse.click(12, 12, button="right")
+    assert page.inner_text("[data-bind=use]") == "Mouse2"
+    page.locator("[data-bind=use]").click()
+    key.press("e")
     page.locator("[data-bind=use]").click()
     key.press("Escape")
     mode("pause")
@@ -61,6 +75,8 @@ def exercise(page):
     page.locator("[data-bind=up]").click()
     key.press("z")
     assert page.inner_text("[data-bind=up]") == "Z"
+    page.locator("[data-bind=jump]").click()
+    page.mouse.click(12, 12, button="right")
     page.locator("[data-bind=attack]").click()
     cmd("play")
     mode("play")
@@ -80,6 +96,12 @@ def exercise(page):
     pause()
     page.locator("#settings summary").click()
     assert page.inner_text("[data-bind=up]") == "Z"
+    assert page.inner_text("[data-bind=right]") == "ArrowRight"
+    assert page.inner_text("[data-bind=jump]") == "Mouse2"
+    for field in ["reducedMotion", "invertY"]:
+        assert page.locator(f"select[name={field}]").input_value() == "true"
+    for bus in ["music", "effects", "voice"]:
+        assert page.locator(f"input[name={bus}]").input_value() == "0"
     cmd("play")
     key.down("z")
     result("Sampai")
@@ -118,6 +140,38 @@ def exercise(page):
     mode("play")
 
 
+def editor(browser, folder):
+    page = browser.new_page(viewport={"width": 390, "height": 800}, has_touch=True)
+    url = "http://localhost/editor.html"
+    page.route(url, lambda r: r.fulfill(path=ROOT / "editor.html", content_type="text/html"))
+    page.goto(url)
+    page.locator('#grid button[title="4,-1"]').tap()
+    for kind in ("blank", "visual-novel"):
+        if kind == "visual-novel":
+            page.select_option("#mode", kind)
+            page.click("#add")
+            for i, body in enumerate(page.locator("textarea").all()):
+                body.fill("Adegan " + str(i))
+            for i, field in enumerate(page.locator("input").all()):
+                field.fill("Pilih " + str(i))
+            page.locator("fieldset select").first.select_option("1")
+        path = Path(folder) / (kind + ".json")
+        with page.expect_download() as download:
+            page.click("#export")
+        download.value.save_as(path)
+        project = Path(folder) / ("editor-" + kind)
+        cli = [sys.executable, "-B", ROOT / "scripts/arunika.py"]
+        subprocess.run([*cli, "new", project, kind, "--level", path], check=True)
+        subprocess.run([*cli, "build", project], check=True)
+        data = json.loads((project / "data/config.mjs").read_text().split("=", 1)[1])
+        if kind == "blank":
+            assert data["beacons"] == [[0, 0], [4, -1]]
+        else:
+            assert data["dialogue"][0]["choices"][0] == ["Pilih 0", 1]
+    page.close()
+    print("Editor OK", flush=True)
+
+
 def main():
     with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
         browser = pw.chromium.launch(
@@ -129,6 +183,7 @@ def main():
                 "--disable-dev-shm-usage",
             ],
         )
+        editor(browser, d)
         for kind in PRESETS:
             file = build(d, kind)
             errors = []
@@ -163,6 +218,22 @@ def main():
                                 hint["x"] + hint["width"] <= control["x"]
                                 or control["x"] + control["width"] <= hint["x"]
                             ), (kind, hint, control)
+                if kind == "horror":
+                    page.locator('[data-action="attack"]').tap()
+                    page.wait_for_function("document.querySelector('#objective').textContent.includes('Bersembunyi')")
+                    page.keyboard.press("f")
+                    page.wait_for_function("document.querySelector('#objective').textContent.includes('Senter')")
+                if kind == "tower-defense":
+                    page.keyboard.press("e")
+                    page.wait_for_function("document.querySelector('#objective').textContent.includes('Koin 5')")
+                    page.locator('[data-action="use"]').tap()
+                    page.wait_for_function("document.querySelector('#objective').textContent.includes('Koin 0')")
+                if kind == "visual-novel":
+                    page.locator("#novel button").first.tap()
+                    page.wait_for_selector("#novel details p", state="attached")
+                    page.keyboard.press("e")
+                    page.wait_for_selector('main[data-mode="result"]', state="attached")
+                    assert "kembali" in page.inner_text("#ending")
                 if kind == "blank":
                     exercise(page)
                 if kind == "rpg" and os.environ.get("ARUNIKA_SCREENSHOT"):

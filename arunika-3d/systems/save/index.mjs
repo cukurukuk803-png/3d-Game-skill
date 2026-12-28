@@ -101,6 +101,7 @@ export function validate(s, cfg, extra = () => true) {
       return false
     if (progressItem && q.done.length !== (b.stock[progressItem] || 0)) return false
     if (s.result !== null || !object(s.extra) || !extra(s, cfg)) return false
+    if (['parry', 'dodge'].some(k => p[k] !== undefined && !valid(p[k], 0, p.cool))) return false
     if (!object(rep) || !Object.values(rep).every((n) => integer(n, -1e5, 1e5)))
       return false
     return (

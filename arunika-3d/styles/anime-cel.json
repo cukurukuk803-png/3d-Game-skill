@@ -1,0 +1,17 @@
+{
+  "material": "toon",
+  "sun": 1.05,
+  "palette": {
+    "sky": "#78caff",
+    "tint": "#ffe390",
+    "accent": "#fff381"
+  },
+  "fog": 0.012,
+  "font": "Trebuchet MS, sans-serif",
+  "toneMapping": "none",
+  "bands": [
+    65,
+    170,
+    255
+  ]
+}

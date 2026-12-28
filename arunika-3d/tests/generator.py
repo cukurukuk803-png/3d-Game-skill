@@ -6,6 +6,11 @@ import json, subprocess, sys, unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
+    "horror": "game horor first person",
+    "survival": "survival crafting",
+    "fighting": "fighting 1v1",
+    "visual-novel": "visual novel anime",
+    "tower-defense": "tower defense",
     "racing": "game balapan mobil 3 putaran",
     "shooter": "first person shooter 12 peluru",
     "puzzle": "teka-teki 4 kesalahan",
@@ -31,6 +36,125 @@ def read(f):
 
 
 class Generator(unittest.TestCase):
+    def test_planner(self):
+        for idea, expected in [
+            ("game tanpa tembak menembak, santai", "blank"),
+            ("game tembak tanpa darah", "shooter"),
+            ("jangan bikin yang ada tembaknya", "blank"),
+            ("tanpa ada tembak-tembakan tapi balap", "racing"),
+            ("puzzle bukan shooter", "puzzle"),
+            ("game without racing", "blank"),
+            ("NO RPG", "blank"),
+            ("jangan balapan, lompat", "platformer"),
+            ("balap tanpa lompat", "racing"),
+            ("tanpa teka-teki, rpg", "rpg"),
+            ("game realistis 3d", "blank"),
+            ("racing anime", "racing"),
+            ("game horor first person", "horror"),
+            ("visual novel anime", "visual-novel"),
+            ("game balap lompat", "racing"),
+            ("rpg tembak tembakan", "rpg"),
+        ]:
+            with self.subTest(idea=idea):
+                plan = json.loads(run("plan", idea))
+                self.assertEqual(plan["preset"], expected)
+                self.assertTrue(plan["reason"])
+                self.assertEqual(plan["design"]["title"], read(ROOT / "templates" / expected / "preset.json")["title"])
+        self.assertEqual(plan["secondary"], ["shooter"])
+        self.assertEqual(json.loads(run("plan", "balap lompat"))["secondary"], ["platformer"])
+        self.assertTrue(json.loads(run("plan", "rpg racing"))["questions"])
+        self.assertEqual(json.loads(run("plan", "rpg racing", "--preset", "rpg"))["questions"], [])
+        answered = json.loads(run("plan", "rpg racing", "--answer", "racing"))
+        self.assertEqual((answered["preset"], answered["questions"]), ("racing", []))
+        self.assertEqual(json.loads(run("plan", "game realistis 3d"))["style"], "semi-realistic")
+        self.assertEqual(json.loads(run("plan", "racing anime"))["style"], "anime-cel")
+
+    def test_clarification(self):
+        for idea in ["", "buatin game", "realistis pixel", "balap offline multiplayer online"]:
+            questions = json.loads(run("plan", idea))["questions"]
+            self.assertTrue(1 <= len(questions) <= 3)
+            self.assertTrue(all("terserah" in q for q in questions))
+        for idea in ["game balap low poly, kamera belakang, buat HP, 3 lap", "game horor anime first person di hp"]:
+            self.assertEqual(json.loads(run("plan", idea))["questions"], [])
+        with TemporaryDirectory() as d:
+            p = Path(d) / "answer"
+            run("new", p, "buatin game", ok=False)
+            run("new", p, "balap realistis pixel", ok=False)
+            self.assertFalse(p.exists())
+            run("new", p, "buatin game", "--answer", "balap low poly kamera belakang di HP 3 lap")
+            run("note", p, "tes")
+            self.assertIn("di HP 3 lap", (p / "PROJECT_MEMORY.md").read_text())
+            run("new", p.parent / "defaults", "terserah")
+            self.assertIn("default", (p.parent / "defaults/PROJECT_MEMORY.md").read_text())
+
+    def test_editor_validation(self):
+        with TemporaryDirectory() as d:
+            path = Path(d) / "level.json"
+            for level in [
+                {"preset": "blank", "beacons": [[9, 0]], "spawn": [0, 0]},
+                {"preset": "visual-novel", "dialogue": [
+                    {"text": "Loop", "choices": [["A", 0], ["B", "win"]]}]},
+            ]:
+                path.write_text(json.dumps(level))
+                run("new", Path(d) / "bad", level["preset"], "--level", path, ok=False)
+
+    def test_styles(self):
+        with TemporaryDirectory() as d:
+            materials = set()
+            for style in ("low-poly", "anime-cel", "semi-realistic"):
+                p = Path(d) / style
+                run("new", p, "rpg sekolah sihir", "--preset", "rpg", "--style", style,
+                    "--camera", "third", "--mood", "ceria")
+                run("build", p)
+                cfg = json.loads((p / "data/config.mjs").read_text().split("=", 1)[1])
+                self.assertEqual(cfg["camera"], "third")
+                self.assertEqual(cfg["hour"], 10)
+                materials.add(cfg["visual"]["material"])
+            self.assertEqual(materials, {"flat", "toon", "standard"})
+
+    def test_prototype(self):
+        with TemporaryDirectory() as d:
+            p = Path(d) / "proto"
+            run("new", p, "blank", "--mode", "prototype")
+            (p / "data/asset-search.json").unlink()
+            f = p / "data/assets.json"
+            f.write_text(json.dumps({**read(f), "house": {"placeholder": True}}))
+            run("build", p)
+            self.assertTrue((p / "dist/web-prototype/index.html").is_file())
+            run("build", p, "--mode", "production", ok=False)
+
+    def test_credits(self):
+        with TemporaryDirectory() as d:
+            p = Path(d) / "credit"
+            run("new", p, "blank")
+            models = ROOT / "teluk-bara/assets/models"
+            tree = next(r for r in read(models / "catalog.json") if r["file"] == "kelapa.glb")
+            credit = ["--creator", tree["creator"], "--license", tree["license"],
+                      "--source", tree["url"], "--changes", "Berkas asli & skala runtime"]
+            def tool(script, *args):
+                subprocess.run([sys.executable, "-B", ROOT / "scripts" / script, *args],
+                               capture_output=True, check=True)
+            tool("sourcing.py", p, "start", "kelapa", "model", "Coconut Tree")
+            tool("sourcing.py", p, "select", "kelapa", "sketchfab", *credit)
+            tool("assets.py", "import", p, models / tree["file"], "--id", "kelapa",
+                 "--scene", "blank", *credit)
+            f = p / "data/assets.json"
+            records = read(f)
+            run("build", p)
+            panel = (p / "dist/web/index.html").read_text().split('id="credits">')[1].split("</details>")[0]
+            for field in ["title", "creator", "license", "url"]:
+                self.assertIn(tree[field], panel)
+            self.assertIn("Berkas asli &amp; skala runtime", panel)
+            self.assertIn("creativecommons.org/licenses/by/4.0/", panel)
+            index = p / "index.html"
+            original = index.read_text()
+            index.write_text(original.replace('<div id="settings"></div>', ""))
+            run("build", p, ok=False)
+            index.write_text(original)
+            records["kelapa"]["changes"] = " "
+            f.write_text(json.dumps(records))
+            run("build", p, ok=False)
+
     def test_projects(self):
         with TemporaryDirectory() as d:
             ids = set()
@@ -40,7 +164,8 @@ class Generator(unittest.TestCase):
                     self.assertEqual(plan["preset"], kind)
                     self.assertEqual(bool(plan["warning"]), kind == "blank")
                     p = Path(d) / kind
-                    run("new", p, idea + ' berjudul "Delta"')
+                    flags = ["--defaults"] if kind == "blank" else []
+                    run("new", p, idea + ' berjudul "Delta"', *flags)
                     info = read(p / "project.json")
                     self.assertEqual(info["title"], "Delta")
                     app = read(p / "build.json")["appId"]

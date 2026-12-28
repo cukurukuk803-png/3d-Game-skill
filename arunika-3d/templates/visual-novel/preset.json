@@ -1,0 +1,82 @@
+{
+  "seed": 280,
+  "speed": 6,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 1,
+  "limit": 26,
+  "spawn": [
+    0,
+    6
+  ],
+  "beacons": [
+    [
+      0,
+      0
+    ]
+  ],
+  "home": [
+    0,
+    0
+  ],
+  "enemies": [],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 18,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "visual-novel",
+    "ordered": true
+  },
+  "actions": [
+    "use",
+    "attack"
+  ],
+  "surface": "arena",
+  "title": "Surat dari Mercusuar",
+  "goal": "Pilih satu jawaban untuk menentukan nasib kapal.",
+  "artist": "Bedakan tujuan, ancaman dan area aman dengan siluet.",
+  "designer": "Pilih satu jawaban untuk menentukan nasib kapal.",
+  "dialogue": [
+    {
+      "text": "Radio berdesis. Kapal tersesat di balik karang. Apa yang kau lakukan?",
+      "choices": [
+        [
+          "Nyalakan suar",
+          1
+        ],
+        [
+          "Balas lewat radio",
+          2
+        ]
+      ]
+    },
+    {
+      "text": "Cahaya memantul di kabut. Terdengar tiga tiupan pendek.",
+      "choices": [
+        [
+          "Tandai karang",
+          "win"
+        ],
+        [
+          "Padamkan suar",
+          "lost"
+        ]
+      ]
+    },
+    {
+      "text": "Kapten meminta arah. Peta menunjukkan karang di timur.",
+      "choices": [
+        [
+          "Belok timur",
+          "lost"
+        ],
+        [
+          "Pandu ke barat",
+          "win"
+        ]
+      ]
+    }
+  ]
+}

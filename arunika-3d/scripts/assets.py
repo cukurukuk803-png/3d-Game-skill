@@ -43,6 +43,7 @@ def main():
     c.add_argument("file", type=Path)
     c.add_argument("--id", required=True, type=slug)
     c.add_argument("--creator", required=True)
+    c.add_argument("--title")
     c.add_argument("--source", required=True)
     c.add_argument("--license", required=True, choices=["CC0-1.0", "CC BY 4.0"])
     c.add_argument("--changes", required=True)
@@ -71,7 +72,7 @@ def main():
         info.is_file() and json.loads(info.read_text(encoding="utf8")).get("assetPolicy")
     )
     if a.cmd == "import":
-        if a.id in records:
+        if a.id in records and not (records[a.id].get("placeholder") and "path" not in records[a.id]):
             raise ValueError("ID sudah ada. Beri ID varian baru.")
         if a.file.is_symlink() or not a.file.is_file():
             raise ValueError("Perlu GLB lokal biasa")
@@ -86,7 +87,13 @@ def main():
             f.write(a.file.read_bytes())
         try:
             inspect_glb(dest)
+            title = (a.title or "").strip()
+            if not title and a.license == "CC BY 4.0":
+                catalog = ROOT / "teluk-bara/assets/models/catalog.json"
+                rows = json.loads(catalog.read_text(encoding="utf8"))
+                title = next((r["title"] for r in rows if r["url"] == a.source), "")
             records[a.id] = dict(
+                title=title or a.id,
                 path=dest.relative_to(d).as_posix(),
                 creator=a.creator,
                 source=a.source,
@@ -113,6 +120,8 @@ def main():
             raise
         report(records[a.id])
         return
+    if any(item.get("placeholder") for item in records.values()):
+        raise ValueError("Ganti placeholder sebelum audit produksi.")
     if required:
         from sourcing import audit
 

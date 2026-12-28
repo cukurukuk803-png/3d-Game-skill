@@ -1,0 +1,50 @@
+{
+  "seed": 280,
+  "speed": 6,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 1,
+  "limit": 26,
+  "spawn": [
+    0,
+    6
+  ],
+  "beacons": [
+    [
+      0,
+      0
+    ]
+  ],
+  "home": [
+    0,
+    -10
+  ],
+  "enemies": [
+    [
+      5,
+      2
+    ]
+  ],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 0,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "horror",
+    "ordered": true
+  },
+  "actions": [
+    "walk",
+    "use",
+    "attack"
+  ],
+  "surface": "arena",
+  "title": "Pintu Terakhir",
+  "goal": "Ambil kunci, lalu buka pintu. Matikan senter dan diam untuk bersembunyi.",
+  "artist": "Bedakan tujuan, ancaman dan area aman dengan siluet.",
+  "designer": "Ambil kunci, lalu buka pintu. Matikan senter dan diam untuk bersembunyi.",
+  "seconds": 90,
+  "battery": 40,
+  "huntSpeed": 2.3
+}

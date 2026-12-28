@@ -1,6 +1,6 @@
 # Arunika 3D 3.1.0
 
-Skill berbahasa Indonesia untuk membuat game 3D di sandbox. Tujuh preset Three.js punya aturan main, cara menang dan kondisi kalah masing-masing. Paket mencakup kode, aset, rig, generator, tes dan game HTML offline. [Catatan rilis](arunika-3d/CHANGELOG.md) · [Panduan tambah mekanik](arunika-3d/workflows/new-mechanic.md) · [Evaluasi pemilihan preset](arunika-3d/eval/README.md)
+Skill berbahasa Indonesia untuk membuat game 3D di sandbox. 12 preset Three.js punya aturan main, cara menang dan kondisi kalah masing-masing. Paket mencakup kode, aset, rig, generator, tes dan game HTML offline. [Catatan rilis](arunika-3d/CHANGELOG.md) · [Panduan tambah mekanik](arunika-3d/workflows/new-mechanic.md) · [Evaluasi pemilihan preset](arunika-3d/eval/README.md)
 
 **[Unduh Skill.zip (96,7 MiB)](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
 
@@ -28,7 +28,7 @@ Skill berbahasa Indonesia untuk membuat game 3D di sandbox. Tujuh preset Three.j
 
 ## Buat proyek baru
 
-Gunakan Python 3.9 atau lebih baru. Pilih `rpg`, `platformer`, `open-world`, `racing`, `shooter`, `puzzle` atau `blank`. Jika genre belum dikenal, generator memberi peringatan dan memakai `blank`. Pilih direktori baru untuk setiap proyek.
+Gunakan Python 3.9 atau lebih baru. Pilih `rpg`, `platformer`, `open-world`, `racing`, `shooter`, `puzzle`, `horror`, `fighting`, `survival`, `visual-novel`, `tower-defense` atau `blank`. Periksa pertanyaan dan skor dari plan sebelum new. Lihat [panduan gaya dan klarifikasi](arunika-3d/README.md#dari-ide-ke-permainan) dan [editor level](arunika-3d/editor.html). Pilih direktori baru untuk setiap proyek.
 
 ```sh
 cd arunika-3d
@@ -65,4 +65,4 @@ python3 -B tests/archive.py
 
 [Tes browser dan CI](arunika-3d/README.md#tes-browser-dan-ci) · [Lisensi MIT untuk kode orisinal](LICENSE) · [Lisensi komponen pihak ketiga](arunika-3d/KREDIT.md)
 
-SHA-256 untuk `Skill.zip` 3.1.0 adalah `776d30140b2dd924bde45dc02df77e339151d7ec116aca5ee2387847696bd9d4`.
+SHA-256 untuk `Skill.zip` 3.1.0 adalah `4311e458182987d2999652adbdec9395398e6ad277e23094b5cb6283b4a13902`.

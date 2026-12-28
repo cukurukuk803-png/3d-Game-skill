@@ -1,10 +1,10 @@
 export function settings(key,storage){
- const init={language:'id',subtitles:true,contrast:false,font:1,sensitivity:1,volume:.4,profile:'auto',bindings:{}}
+ const init={language:'id',subtitles:true,contrast:false,reducedMotion:false,invertY:false,music:1,effects:1,voice:1,font:1,sensitivity:1,volume:.4,profile:'auto',bindings:{}}
  let data
  try{data=JSON.parse(storage.getItem(key))}catch{}
  if(data){
-  for(const k of ['subtitles','contrast'])if(typeof data[k]==='boolean')init[k]=data[k]
-  for(const [k,a,b] of [['font',.8,1.6],['volume',0,1],['sensitivity',.2,3]])if(Number.isFinite(data[k]))init[k]=Math.min(b,Math.max(a,data[k]))
+  for(const k of ['subtitles','contrast','reducedMotion','invertY'])if(typeof data[k]==='boolean')init[k]=data[k]
+  for(const [k,a,b] of [['font',.8,1.6],['volume',0,1],['music',0,1],['effects',0,1],['voice',0,1],['sensitivity',.2,3]])if(Number.isFinite(data[k]))init[k]=Math.min(b,Math.max(a,data[k]))
   if(['id','en'].includes(data.language))init.language=data.language
   if(['auto','low','medium','high'].includes(data.profile))init.profile=data.profile
   if(data.bindings&&typeof data.bindings==='object')init.bindings=data.bindings

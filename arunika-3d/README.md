@@ -1,6 +1,6 @@
 # Arunika 3D · Skill sandbox
 
-## Versi 3.1.0 · Tujuh preset yang bisa dimainkan
+## Versi 3.1.0 · 12 preset yang bisa dimainkan
 
 Ekstrak paket dan masuk ke folder arunika-3d. **PENJAGA-PIJAR.html** adalah game RPG contoh mandiri. Dekati kristal, tekan E untuk menyalakan, F untuk menyerang dan I untuk membuka tas. Pilih hadiah di depan mercusuar. Esc membuka jeda dan pengaturan. K menyimpan progres. Pada layar sentuh gunakan joystick dan tombol aksi.
 
@@ -29,8 +29,27 @@ Buka ../pulau/dist/web/index.html. Generator membuat titik awal berdasarkan pres
 | shooter | Hadap ke drone, tekan F untuk menembak, kelola sisa peluru | [Orbit Merah](ORBIT-MERAH.html) |
 | puzzle | Aktifkan ubin bernomor dengan E sesuai urutan HUD | [Kode Prisma](KODE-PRISMA.html) |
 | blank | Masuk zona finis tanpa keluar arena atau kehabisan waktu | [Titik Awal](TITIK-AWAL.html) |
+| horror | Ambil kunci, matikan senter dengan F dan diam untuk bersembunyi, lalu buka pintu dengan E | Pintu Terakhir |
+| survival | Kumpulkan dua kayu, buat tenda dan bertahan dua malam | Kemah Embun |
+| fighting | Menang dua ronde dengan F untuk menyerang dan E untuk menangkis | Duel Senja |
+| visual-novel | Pilih jawaban dengan E, F atau sentuh. Lihat riwayat untuk membaca ulang | Surat dari Mercusuar |
+| tower-defense | Bangun atau tingkatkan menara dengan E di pad, tahan tiga gelombang | Benteng Arus |
 
-Genre yang belum dikenali menghasilkan warning dan blank. Contoh "game balapan mobil 3 putaran 90 detik" memilih racing. Pengguna dapat menentukan --name, --preset dan --app-id. Nomor versi ada di VERSION. Lihat [perubahan](CHANGELOG.md), [migrasi](workflows/migrate.md), [contoh melesat](workflows/new-mechanic.md) dan [hasil evaluasi pemilihan preset](eval/README.md).
+### Dari ide ke permainan
+
+Ikuti [alur klarifikasi](references/klarifikasi.md). Jika konsep belum jelas, plan mengusulkan blank dan menampilkan questions. New menunggu keputusan sebelum menulis proyek. Untuk skor seri pilih --preset atau kirim --answer. Genre tambahan masuk ke TASKS.md dan perlu diimplementasikan. --defaults menerima asumsi yang tercetak di terminal. Tanpa judul eksplisit, nama mengikuti preset.
+
+```sh
+python3 scripts/arunika.py plan "buatin game"
+python3 scripts/arunika.py new ../sihir "rpg sekolah sihir" --preset rpg --style anime-cel --camera third --mood ceria
+python3 scripts/arunika.py build ../sihir
+```
+
+- Gaya tersedia di styles/ sebagai anime-cel, low-poly dan semi-realistic. Kamera mendukung first, third dan top. Tanpa pilihan, generator mempertahankan tampilan awal preset. Suasana ceria, cerah, senja, seram dan gelap mengatur jam awal. Suasana lain dicatat sebagai arahan desain.
+- [Editor level](editor.html) berjalan lokal. Pilih titik mulai dan hingga 20 tujuan berurutan atau susun dialog maju dengan dua pilihan per halaman. Unduh JSON, lalu pakai `new ../arena blank --level level.json` atau `new ../cerita visual-novel --level level.json`. Untuk rute panjang tambahkan durasi ke brief, misalnya "blank 90 detik".
+- Gunakan [mode prototipe](references/aset.md) untuk primitif sementara. Untuk distribusi, ikuti [pemeriksaan produksi](workflows/distribution.md).
+
+Contoh "game balapan mobil 3 putaran 90 detik" memilih racing. Pengguna dapat menentukan --name, --preset dan --app-id. Nomor versi ada di VERSION. Lihat [perubahan](CHANGELOG.md), [migrasi](workflows/migrate.md), [contoh melesat](workflows/new-mechanic.md) dan [hasil evaluasi pemilihan preset](eval/README.md).
 
 ### Melanjutkan sesi
 

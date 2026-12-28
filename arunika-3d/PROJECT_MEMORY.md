@@ -27,3 +27,10 @@ Gunakan tests/generator.py untuk menguji hasil generator, tests/browser.py untuk
 ## Rilis 3.1.0
 
 111 entri aset. Jurnal pencarian aktif untuk proyek baru. Pertahankan lisensi efek dan periksa salinan gerak saat mengubah fisika. Evaluasi model besar masih terbatas. Lanjutkan dari eval/extended.json untuk pengukuran lengkap.
+
+## Tindak lanjut audit 3.1.0
+
+- Plan dan new berbagi detektor lokal. Simpan keputusan melalui --answer atau note. Mekanik sekunder menjadi tugas integrasi, dan skor seri memerlukan pilihan utama.
+- Lima preset baru memakai sesi bersama. Tiga gaya dan tiga kamera bisa dipilih terpisah dari genre. Editor mengekspor rute blank atau dialog visual-novel untuk --level.
+- Build produksi tetap menjadi default. Primitif sementara dalam prototype wajib terdaftar sebagai placeholder. Panel kredit dimasukkan saat build. Contoh HTML lama tetap merupakan cuplikan rilis terdahulu.
+- Lanjutkan dengan uji perangkat fisik, sesi penuh lewat browser bagi preset baru dan penyempurnaan konten tiap genre. Daftar perluasan ada di TASKS.md.

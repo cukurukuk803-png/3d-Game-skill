@@ -22,12 +22,16 @@ async function boot() {
     foot = 0,
     graphics
   const buffers = new Map()
+  function levels() {
+    sound?.level('master', pref.data.volume)
+    for (const bus of ['music', 'effects', 'voice']) sound?.level(bus, pref.data[bus])
+  }
   function enable() {
     if (sound || !window.AudioContext) return
     const ctx = new AudioContext()
     ctx.resume().catch(() => {})
     sound = mixer(ctx, 6)
-    sound.level('master', pref.data.volume)
+    levels()
     for (const [id, path] of Object.entries(config.effects)) {
       if (!id.startsWith('sfx_')) continue
       const url = window.ASSETS?.[id] ?? path
@@ -97,7 +101,7 @@ async function boot() {
       return
     }
     if (k === 'settings') {
-      sound?.level('master', pref.data.volume)
+      levels()
       return
     }
     if (k === 'save') {
@@ -157,6 +161,7 @@ async function boot() {
   }
   let last = 0,
     yaw = 0,
+    pitch = 0,
     pending = {}
   const tick = fixedStep((dt) => {
     if (view.mode !== 'play') return
@@ -179,6 +184,7 @@ async function boot() {
     if (view.mode === 'play') {
       if (a.save) command('save')
       if (config.surface !== 'track') yaw += a.turn
+      pitch = Math.max(-2, Math.min(2, pitch + a.tilt))
       if ((elapsed += dt) >= 15) auto()
       const c = Math.cos(yaw),
         s = Math.sin(yaw)
@@ -186,10 +192,13 @@ async function boot() {
         config.surface === 'track'
           ? a
           : { ...a, x: a.x * c + a.z * s, z: a.z * c - a.x * s }
-      pending = { ...pending, ...rotated }
+      if (config.camera === 'first' && config.surface !== 'track') rotated.aim = yaw + Math.PI
+      // Keep edges across render frames that do not run a simulation step.
+      for (const key of ['jump', 'use', 'attack']) if (pending[key]) rotated[key] = true
+      pending = { ...rotated }
       tick(dt)
       if (config.surface === 'track') yaw = Math.PI - g.state.player.yaw
-      const pos = manager.active.graphics.frame(dt, yaw)
+      const pos = manager.active.graphics.frame(dt, yaw, pitch)
       view.draw(dt, pos, yaw)
     } else pending = {}
     requestAnimationFrame(loop)

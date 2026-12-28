@@ -114,6 +114,7 @@ export function session(cfg, storage, emit = () => {}, rules) {
         sprint: cfg.actions.includes('sprint') && input.sprint,
       })
     }
+    if (Number.isFinite(input.aim)) p.yaw = input.aim
     p.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw))
     rules.step(ctx, dt, input)
     if (!state.result && before !== q.done.length) emit(save() ? 'checkpoint' : 'fail')

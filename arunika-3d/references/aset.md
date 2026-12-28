@@ -1,6 +1,8 @@
 # Cari aset sebelum membuat pengganti
 
-Pencarian wajib untuk setiap kebutuhan baru. Pilih satu ID per fungsi, misalnya `harbor_door`. Catat tujuan, sudut pandang, ukuran dunia, batas transfer, apakah pengguna perlu file sumber dan izin distribusi ulang mentah. Cari kandidat pada sumber pertama, lalu lanjutkan urut jika akses atau kecocokan gagal. Tidak perlu menolak sumber lain setelah menemukan pilihan yang memenuhi syarat.
+**Prototipe offline.** Gunakan `new ... --mode prototype` untuk primitif sementara tanpa pencarian. Daftarkan tiap primitif di data/assets.json dengan ID unik dan nilai seperti `{"placeholder": true, "kind": "model"}` tanpa path. Build mengikuti mode proyek dan menulis dist/web-prototype. Aset berkas tetap memerlukan hash, izin dan kredit. Simpan jurnal bawaan agar mudah beralih. Ganti semua placeholder, lengkapi jurnal lalu jalankan `build ../proyek --mode production` untuk distribusi. Aturan pencarian berlaku untuk produksi.
+
+Dalam produksi, pencarian wajib untuk setiap kebutuhan baru. Pilih satu ID per fungsi, misalnya `harbor_door`. Catat tujuan, sudut pandang, ukuran dunia, batas transfer, apakah pengguna perlu file sumber dan izin distribusi ulang mentah. Cari kandidat pada sumber pertama, lalu lanjutkan urut jika akses atau kecocokan gagal. Tidak perlu menolak sumber lain setelah menemukan pilihan yang memenuhi syarat.
 
 | Kategori CLI | Urutan nilai provider untuk jurnal |
 |---|---|
@@ -28,6 +30,8 @@ Jika kandidat cocok, verifikasi kredit sesuai katalog, lalu jalankan select deng
 python3 scripts/sourcing.py ../proyek select kelapa sketchfab --creator sujirour --license "CC BY 4.0" --source https://sketchfab.com/3d-models/d141941578044b0f861ca83b36d4c411 --changes "Skala pada node scene"
 python3 scripts/sourcing.py ../proyek audit
 ~~~
+
+Saat mengimpor model melalui assets.py import, sertakan --title untuk judul karya. Untuk model Teluk Bara berlisensi CC BY, pengimpor dapat mencari judul dari URL katalog lokal. Buka menu kredit untuk memeriksa hasil ekspor.
 
 Jika sumber tidak cocok, catat alasan yang benar-benar diamati. Contoh berikut hanya berlaku jika ukurannya memang melebihi batas. ID tebing mewakili permintaan baru yang sudah dimulai.
 

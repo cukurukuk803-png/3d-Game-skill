@@ -1,0 +1,12 @@
+{
+  "material": "flat",
+  "sun": 0.83,
+  "palette": {
+    "sky": "#8feacf",
+    "tint": "#6ad4aa",
+    "accent": "#8dfada"
+  },
+  "fog": 0.022,
+  "font": "system-ui, sans-serif",
+  "toneMapping": "none"
+}

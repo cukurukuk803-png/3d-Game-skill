@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from base64 import b64encode
+import html as markup
 import hashlib, json, re, shutil, tempfile, sys
 
 
@@ -35,7 +36,10 @@ def build(project, target, mode, root):
     if target == "android" and conf.get("appId") in (None, "", "id.arunika.pijar"):
         raise ValueError("appId bawaan ditolak. Pilih ID aplikasi unik di build.json.")
     journal = None
-    if info.get("assetPolicy") or (project / "data/asset-search.json").exists():
+    placeholders = [name for name, item in assets.items() if item.get("placeholder")]
+    if mode != "prototype" and placeholders:
+        raise ValueError("Ganti placeholder sebelum distribusi: " + ", ".join(placeholders))
+    if mode != "prototype" and (info.get("assetPolicy") or (project / "data/asset-search.json").exists()):
         from sourcing import audit
 
         journal = audit(project, assets)
@@ -75,16 +79,18 @@ def build(project, target, mode, root):
     from check_asset import inspect_glb
 
     for name, item in assets.items():
-        p = checked(project / item["path"])
         if not re.fullmatch("[a-z][a-z0-9_]{0,63}", name) or name in [
             "constructor",
             "prototype",
         ]:
             raise ValueError("ID aset")
+        if name in placeholders and "path" not in item:
+            continue
+        p = checked(project / item["path"])
         if digest(p) != item["sha256"]:
             raise ValueError("Hash aset berubah " + name)
         if item["license"] not in ("CC0-1.0", "CC BY 4.0") or not all(
-            item.get(k) for k in ("creator", "source", "changes")
+            isinstance(item.get(k), str) and item[k].strip() for k in ("creator", "source", "changes")
         ):
             raise ValueError("Periksa izin distribusi " + name)
         if item.get("kind") in ("sfx", "vfx"):
@@ -97,7 +103,7 @@ def build(project, target, mode, root):
         files[name] = "data:" + mime + ";base64," + encode(p.read_bytes())
         licenses.append(
             " · ".join(
-                [name, item["creator"], item["source"], item["license"], item["changes"]]
+                [item.get("title") or name, item["creator"], item["source"], item["license"], item["changes"]]
             )
         )
     for path in (
@@ -124,6 +130,13 @@ def build(project, target, mode, root):
         licenses.append(read(checked(project / "LICENSE")))
     credits = "\n\n".join(licenses)
     html = read(checked(project / "index.html"))
+    anchor = '<div id="settings"></div>'
+    if html.count(anchor) != 1 and any(item.get("license") == "CC BY 4.0" for item in assets.values()):
+        raise ValueError("Panel kredit aset CC BY tidak tersedia")
+    panel = ('<details id="credits"><summary>Kredit / Credits</summary>'
+             '<pre style="white-space:pre-wrap;overflow-wrap:anywhere;user-select:text">'
+             + markup.escape(credits) + '</pre></details>')
+    html = html.replace(anchor, anchor + panel, 1)
     tag = '<script type="module" src="./src/main.mjs"></script>'
     if html.count(tag) != 1:
         raise ValueError("Entry HTML tidak cocok")
@@ -131,7 +144,7 @@ def build(project, target, mode, root):
         "<script>window.ASSETS="
         + dump(files)
         + ";window.BUILD="
-        + dump(conf[mode])
+        + dump(conf["development" if mode == "prototype" else mode])
         + "</script>"
     )
     body += (
@@ -141,9 +154,7 @@ def build(project, target, mode, root):
         + entry
         + '"</script>'
     )
-    html = html.replace(
-        tag, body + "<!--\n" + credits.replace("--", "—").replace("<", "&lt;") + "\n-->"
-    )
+    html = html.replace(tag, body)
     if not re.fullmatch(
         r"[a-zA-Z][a-zA-Z0-9_]*(?:\.[a-zA-Z][a-zA-Z0-9_]*)+", conf["appId"]
     ):
@@ -152,7 +163,7 @@ def build(project, target, mode, root):
     if dist.is_symlink():
         raise ValueError("dist berupa tautan")
     dist.mkdir(exist_ok=True)
-    destination = dist / (target if mode == "production" else target + "-dev")
+    destination = dist / (target + {"production": "", "development": "-dev", "prototype": "-prototype"}[mode])
     i = 1
     while destination.exists() or destination.is_symlink():
         i += 1

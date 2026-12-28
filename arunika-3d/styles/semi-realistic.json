@@ -1,0 +1,13 @@
+{
+  "material": "standard",
+  "sun": 1.4,
+  "palette": {
+    "sky": "#e5cba9",
+    "tint": "#c7ac95",
+    "accent": "#ffd9ad"
+  },
+  "fog": 0.03,
+  "font": "Georgia, serif",
+  "toneMapping": "aces",
+  "roughness": 0.68
+}

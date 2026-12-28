@@ -2,6 +2,8 @@
 
 Tujuan agen teks adalah memberi file yang benar-benar bisa disalin dan diuji. Sebutkan keterbatasan akses dalam satu kalimat. Hindari mengandalkan impor yang tidak tersedia. Jangan mengaku mengambil repo atau menghasilkan ZIP apabila tidak memiliki sistem file.
 
+Ikuti [alur klarifikasi](klarifikasi.md) sebelum menulis game. Tulis 3–5 baris keputusan di PROJECT_MEMORY.md secara manual.
+
 ## Jika pengguna sudah mengekstrak paket
 
 Tulis file pengganti lengkap dengan path relatif. Jelaskan bagian lain yang tetap dibutuhkan. Misalnya buat game/latihan.html dan game/latihan.mjs berikut. Keduanya memakai modul offline paket. Pengguna dapat menjalankan server dari README lalu membuka /game/latihan.html. Gunakan contoh ini untuk mengecek gravitasi sebelum menambahkan model.

@@ -15,10 +15,10 @@ Buka PROJECT_MEMORY.md untuk tujuan proyek ini. Jalankan `python3 -m http.server
 
 <!-- objective -->
 
-HUD menampilkan aksi untuk preset aktif. Buka Jeda untuk mengatur tombol keyboard. Tekan Esc untuk membatalkan pemetaan. Pilih tombol kosong dahulu jika ingin bertukar tombol antaraksi. Pengaturan dan progres tersimpan terpisah per proyek di origin browser. Tanpa akses ke penyimpanan lokal, progres hanya bertahan selama halaman terbuka.
+HUD menampilkan aksi untuk preset aktif. Buka Jeda untuk mengatur tombol keyboard dan mouse, ukuran teks, pengurangan gerak, arah vertikal kamera serta volume per kanal. Untuk mengikat klik kanan, pilih aksi lalu klik kanan di ruang kosong. Tekan Esc untuk membatalkan pemetaan. Pilih tombol kosong dahulu jika ingin bertukar tombol antaraksi. Pengaturan dan progres tersimpan terpisah per proyek di origin browser. Tanpa akses ke penyimpanan lokal, progres hanya bertahan selama halaman terbuka.
 
 Simpanan otomatis dibuat saat tujuan berubah, setiap 15 detik permainan dan saat meninggalkan tab. Muat mengembalikan simpanan aktif atau satu cadangan yang masih valid. Ulang dari awal meminta konfirmasi sebelum menghapus keduanya.
 
 Ubah data/config.mjs untuk aturan, data/story.mjs untuk teks khusus preset, data/language.mjs untuk UI bersama dan data/items.mjs untuk isi inventaris. Gunakan scripts/arunika.py docs setelah mengubah ekspor modul. Perintah build mengemas HTML bersama kredit dan hash. Aset yang dipakai tercantum di data/assets.json. Kode orisinal memakai LICENSE dan komponen lain memakai lisensi masing-masing di licenses/.
 
-Untuk setiap aset baru ikuti SKILL.md di toolkit. Gunakan scripts/sourcing.py dari sana untuk mencatat pencarian di data/asset-search.json sebelum impor. Build memeriksa kecocokan jurnal dengan data/assets.json. Knight bawaan dikenali melalui hash dan kredit asli.
+Pada proyek prototype, primitif sementara boleh langsung digunakan dengan penanda placeholder di data/assets.json. Untuk setiap aset produksi baru ikuti SKILL.md di toolkit. Gunakan scripts/sourcing.py dari sana untuk mencatat pencarian di data/asset-search.json sebelum impor. Build memeriksa kecocokan jurnal dengan data/assets.json. Knight bawaan dikenali melalui hash dan kredit asli.

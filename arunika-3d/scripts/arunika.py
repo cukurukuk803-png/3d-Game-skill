@@ -3,8 +3,13 @@
 from pathlib import Path
 import argparse, datetime, uuid, hashlib, json, re, shutil, sys, tempfile, os
 
+if __package__:
+    from .clarify import GENRES, STYLES, CAMERAS, analyze, positive
+else:
+    from clarify import GENRES, STYLES, CAMERAS, analyze, positive
+
 ROOT = Path(__file__).resolve().parents[1]
-PRESETS = ("rpg", "platformer", "open-world", "blank", "racing", "shooter", "puzzle")
+PRESETS = tuple(GENRES)
 
 
 def read(p):
@@ -48,30 +53,7 @@ def words(idea):
 
 
 def infer(idea):
-    t = " ".join(words(idea))
-    for preset, pattern in [
-        ("racing", r"balap(?:an)?|racing|race|drifting|drift|sirkuit|adu cepat"),
-        (
-            "shooter",
-            r"(?:ber|me|pe)?(?:nembak|tembak)(?:an)?|shooter|shooting|fps|tps|shoot em up",
-        ),
-        ("puzzle", r"teka teki|tekateki|puzzles?|logika|sokoban|riddle|susun kotak"),
-        (
-            "platformer",
-            r"(?:me)?lompat(?:an)?|platform(?:er|ing)?|parkour|runner|jump(?:ing)?",
-        ),
-        (
-            "open-world",
-            r"open ?world|dunia terbuka|(?:men)?jelajah(?:i|an)?|eksplorasi|exploration|streaming|kota bebas",
-        ),
-        (
-            "rpg",
-            r"rpg|role playing|bermain peran|bermain peranan|quest|dungeon|naik level|bertarung|fantasi|petualangan pedang",
-        ),
-    ]:
-        if re.search(r"\b(?:" + pattern + r")\b", t):
-            return preset
-    return "blank"
+    return analyze(idea)["preset"]
 
 
 def modules(idea, limit=4):
@@ -124,9 +106,10 @@ def brief(idea, kind, name=None):
         idea,
     )
     title = name or (next(v for v in match.groups() if v) if match else None)
-    if not title and idea and idea.casefold() != kind:
-        title = idea[:60].strip().capitalize()
-    cfg["title"] = text(title or cfg["title"])[:60]
+    title = text(title or "") or cfg["title"]
+    if len(title) > 60:
+        title = title[:61].rsplit(" ", 1)[0] if " " in title[:61] else cfg["title"]
+    cfg["title"] = title
     for key, unit in [
         ("laps", "lap(?:s)?|putaran"),
         ("seconds", "detik|seconds?|sekon"),
@@ -150,7 +133,7 @@ def brief(idea, kind, name=None):
     return cfg
 
 
-def plan(idea, kind, target):
+def plan(idea, kind, target, secondary=()):
     cfg = brief(idea, kind)
     rows = [
         (
@@ -160,7 +143,9 @@ def plan(idea, kind, target):
         ("Programmer", "Hubungkan gerak, kamera dan aksi utama di src/gameplay.mjs."),
         ("Technical artist", cfg["artist"] + " Catat asal aset."),
     ]
-    for r in modules(idea, 8):
+    for extra in secondary:
+        rows.append(("Programmer", f"Integrasikan mekanik tambahan {extra} ke {kind} dan uji bersama tujuan utama."))
+    for r in modules(positive(idea), 8):
         rows.append((r["owner"], r["deliverable"]))
     rows.extend(
         [
@@ -286,9 +271,9 @@ def install_effects(d, kind, rig, cfg, assets):
     names = ["sfx_click", "sfx_light", "vfx_slash"]
     if rig:
         names.extend(["sfx_foot", "sfx_foot_alt"])
-    if kind in ("rpg", "platformer"):
+    if kind in ("rpg", "platformer", "fighting"):
         names.append("sfx_ouch")
-    if kind in ("rpg", "shooter"):
+    if kind in ("rpg", "shooter", "fighting"):
         names.append("sfx_swing")
     if kind == "rpg":
         names.append("sfx_defeat")
@@ -342,11 +327,63 @@ def install_effects(d, kind, rig, cfg, assets):
     save(d / "data/asset-search.json", dump(check(journal, assets, True)))
 
 
-def create(p, idea, kind, target, name, app_id):
+def level_data(path, kind):
+    """Import only editable fields. Never accept runtime paths or code."""
+    if not path:
+        return {}
+    if path.stat().st_size > 128000:
+        raise ValueError("Data level terlalu besar")
+    data = load(path)
+    if not isinstance(data, dict) or data.get("preset") != kind:
+        raise ValueError("Preset level tidak cocok")
+    if kind == "blank":
+        points = data.get("beacons")
+        if not isinstance(points, list) or not 1 <= len(points) <= 20:
+            raise ValueError("Pilih 1–20 tujuan")
+        spawn = data.get("spawn")
+        for point in [spawn, *points]:
+            if not isinstance(point, list) or len(point) != 2 or not all(
+                type(v) is int and -8 <= v <= 8 for v in point
+            ):
+                raise ValueError("Koordinat di luar arena")
+        return dict(spawn=spawn, beacons=points)
+    if kind != "visual-novel":
+        raise ValueError("Editor mendukung blank dan visual-novel")
+    pages = data.get("dialogue")
+    if not isinstance(pages, list) or not 1 <= len(pages) <= 64:
+        raise ValueError("Pilih 1–64 halaman")
+    reachable, endings = {0}, set()
+    for i, row in enumerate(pages):
+        if not isinstance(row, dict) or set(row) != {"text", "choices"}:
+            raise ValueError("Halaman tidak sah")
+        choices = row["choices"]
+        if not isinstance(row["text"], str) or not row["text"].strip() or not (
+            isinstance(choices, list) and len(choices) == 2
+        ):
+            raise ValueError("Lengkapi dialog dan dua pilihan")
+        for choice in choices:
+            if not isinstance(choice, list) or len(choice) != 2:
+                raise ValueError("Pilihan tidak sah")
+            label, to = choice
+            if not isinstance(label, str) or not label.strip():
+                raise ValueError("Label kosong")
+            if to in ("win", "lost"):
+                if i in reachable:
+                    endings.add(to)
+            elif type(to) is int and i < to < len(pages):
+                if i in reachable:
+                    reachable.add(to)
+            else:
+                raise ValueError("Cabang harus maju atau berakhir")
+    if len(reachable) != len(pages) or len(endings) != 2:
+        raise ValueError("Semua halaman dan kedua akhir harus terjangkau")
+    return dict(dialogue=pages)
+
+
+def create(p, idea, kind, target, app_id, analysis, decisions, mode, cfg):
     if p.exists():
         raise ValueError("Folder sudah ada. Lanjutkan lewat route, add, note atau done.")
     p.parent.mkdir(parents=True, exist_ok=True)
-    cfg = brief(idea, kind, name)
     title = cfg["title"]
     project_id = uuid.uuid4().hex
     app_id = app_id or "id.arunika.g" + project_id
@@ -468,10 +505,12 @@ def create(p, idea, kind, target, name, app_id):
             idea=idea,
             preset=kind,
             target=target,
-            notes=[
+            mode=mode,
+            brief=analysis,
+            notes=decisions + [
                 "Template awal siap. Sesuaikan isi dengan brief dan pertahankan kontrak modul."
             ],
-            tasks=plan(idea, kind, target),
+            tasks=plan(idea, kind, target, analysis["secondary"]),
         )
         record(d, state)
         docs(d)
@@ -486,9 +525,16 @@ def main():
         c = sub.add_parser(key)
         if key == "new":
             c.add_argument("project", type=Path)
-            c.add_argument("--name")
             c.add_argument("--app-id")
         c.add_argument("idea")
+        c.add_argument("--name")
+        c.add_argument("--level", type=Path)
+        c.add_argument("--answer", action="append", default=[])
+        c.add_argument("--defaults", action="store_true")
+        c.add_argument("--style", choices=STYLES)
+        c.add_argument("--camera", choices=CAMERAS)
+        c.add_argument("--mood")
+        c.add_argument("--mode", choices=["prototype", "production"], default="production")
         c.add_argument("--preset", choices=PRESETS)
         c.add_argument("--target", choices=["web", "android", "desktop"], default="web")
     c = sub.add_parser("route")
@@ -505,31 +551,49 @@ def main():
         if key == "build":
             c.add_argument("--target", choices=["web", "android", "desktop"])
             c.add_argument(
-                "--mode", choices=["development", "production"], default="production"
+                "--mode", choices=["development", "production", "prototype"]
             )
     a = cli.parse_args()
     if a.cmd in ("plan", "new"):
-        idea = text(a.idea)
-        kind = a.preset or infer(idea)
+        answer = text(" ".join(a.answer))
+        idea = text(a.idea + " " + answer)
+        result = analyze(idea, a.preset, a.style, a.camera, a.defaults or answer.casefold() == "gas", answer)
+        kind = result["preset"]
+        result["mood"] = text(a.mood or "") or None
         warning = None
-        if not a.preset and kind == "blank" and idea.casefold() not in ("blank", "kosong"):
-            warning = "Genre tidak dikenali. Menggunakan blank. Pilih --preset untuk menentukan mekanik."
+        if not result["scores"] and not a.preset:
+            warning = "Genre belum dikenali. Rekomendasi awal blank. Tentukan mekanik lewat --preset."
             print(warning, file=sys.stderr)
+        level = level_data(a.level, kind)
+        cfg = {**brief(idea, kind, a.name), **level}
+        for field in ("camera", "mood", "style"):
+            if result.get(field):
+                cfg[field] = result[field]
+        if cfg.get("mood") in ("ceria", "cerah", "seram", "gelap", "senja"):
+            cfg["hour"] = {"ceria": 10, "cerah": 12, "senja": 17}.get(cfg["mood"], 0)
+        if cfg.get("style"):
+            cfg["visual"] = load(ROOT / "styles" / (cfg["style"] + ".json"))
+        decisions = [
+            "Genre utama " + kind + ". Tambahan " + (", ".join(result["secondary"]) or "tidak ada") + ".",
+            "Gaya " + (result["style"] or "bawaan") + ", kamera " + (result["camera"] or "bawaan") +
+            ", suasana " + (result["mood"] or "sesuai preset") + ".",
+            "Target " + a.target + ", mode " + a.mode + ". " + cfg["goal"],
+        ]
+        if answer:
+            decisions.append("Jawaban pengguna — " + answer)
+        if result["defaults"]:
+            decisions.append("Pilihan yang belum ditentukan mengikuti default di atas.")
+            print("Asumsi — " + " ".join(decisions), file=sys.stderr)
         if a.cmd == "plan":
-            print(
-                dump(
-                    dict(
-                        idea=idea,
-                        warning=warning,
-                        design=brief(idea, kind),
-                        preset=kind,
-                        target=a.target,
-                        tasks=plan(idea, kind, a.target),
-                    )
-                )
-            )
+            print(dump(dict(idea=idea, warning=warning, design=cfg, target=a.target,
+                            decisions=decisions, **result,
+                            tasks=plan(idea, kind, a.target, result["secondary"]))))
             return
-        return create(a.project.resolve(), idea, kind, a.target, a.name, a.app_id)
+        if result["questions"]:
+            sys.exit("\n".join(result["questions"]) +
+                     "\nPerjelas brief, pakai --answer, atau --defaults untuk menerima asumsi.")
+        return create(a.project.resolve(), idea, kind, a.target, a.app_id,
+                      result, decisions, a.mode, cfg)
     if a.cmd == "route":
         context = modules(a.query, max(1, min(8, a.limit)))
         result = {
@@ -583,7 +647,7 @@ def main():
         sys.path.insert(0, str(ROOT / "pipelines/packaging"))
         from package_game import build
 
-        return build(p, a.target or state["target"], a.mode, ROOT)
+        return build(p, a.target or state["target"], a.mode or state.get("mode", "production"), ROOT)
     elif a.cmd == "note":
         state["notes"].append(datetime.date.today().isoformat() + " · " + text(a.message))
     elif a.cmd == "add":

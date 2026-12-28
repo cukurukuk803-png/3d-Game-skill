@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arunika · Editor level</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0c1b25;color:#f6f2e8;font:1rem/1.5 system-ui;margin:0}
+main{max-width:980px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1{font:2.4rem Georgia;margin:.5rem 0 1.6rem}
+header,.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+header{justify-content:space-between}
+small,legend{color:#9ae4d7;font-weight:650;letter-spacing:.1em}
+button,input,select,textarea{color:inherit;font:inherit;background:#1a3343;border:1px solid #456076;border-radius:.55rem;padding:.6rem;max-width:100%}
+button,select{cursor:pointer}
+button:hover,button:focus-visible{border-color:#ffd772}
+#export,button[aria-pressed=true]{background:#ffdb87;color:#142632;font-weight:650}
+fieldset{border:1px solid #395261;border-radius:1rem;margin:1.2rem 0;padding:1rem;min-width:0}
+textarea{width:100%;resize:vertical}
+.row input{flex:1;min-width:120px}
+.row{margin:.5rem 0}
+#grid{display:grid;grid-template-columns:repeat(17,1fr);width:min(100%,520px);border:1px solid #53727f;margin:auto}
+#grid button{border-radius:0;padding:0;aspect-ratio:1;font-size:clamp(.6rem,2vw,.95rem);border:.5px solid #2c4654}
+#grid button:hover{background:#506379}
+#grid .goal{background:#ffdb87;color:#102335}
+#grid .spawn{background:#87deca;color:#102335}
+output{display:block;overflow-wrap:anywhere;color:#bcd0d9}
+code{display:block;overflow-wrap:anywhere;background:#132b39;padding:1rem;border-radius:.6rem}
+</style>
+<main>
+<header><small>ARUNIKA &nbsp; / &nbsp; STUDIO</small><button id="export">Unduh JSON ↓</button></header>
+<h1>Editor level</h1>
+<label>Jenis proyek <select id="mode"><option value="blank">Rute arena</option><option value="visual-novel">Cerita bercabang</option></select></label>
+<section id="arena">
+<p>Pilih alat lalu sentuh petak. M adalah titik mulai. Ikuti nomor tujuan secara berurutan. Atas peta mengarah ke −Z.</p>
+<div class="row"><button id="start" aria-pressed="false">Pindah M</button><button id="place" aria-pressed="true">Tambah tujuan</button><button id="undo">Hapus terakhir</button></div>
+<div id="grid"></div><output id="route"></output>
+</section>
+<section id="story" hidden>
+<p>Isi dua pilihan per halaman. Hubungkan ke halaman berikutnya atau ke akhir. Pastikan semua halaman dan kedua akhir bisa dicapai.</p>
+<div id="pages"></div>
+<div class="row"><button id="add">Tambah halaman</button><button id="remove">Hapus terakhir</button></div>
+</section>
+<p>Simpan level.json di direktori skill atau sesuaikan jalurnya di perintah berikut.</p>
+<code id="command"></code>
+<output role="status" id="message"></output>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const level = {preset:'blank',spawn:[0,6],beacons:[[0,0]]}
+const page = () => ({text:'',choices:[['','win'],['','lost']]})
+const novel = {preset:'visual-novel',dialogue:[page()]}
+let moving = false
+function renderGrid() {
+  const grid = el('grid')
+  grid.replaceChildren()
+  for (let z=-8;z<=8;z++) for (let x=-8;x<=8;x++) {
+    const key = [x,z].join(',')
+    const index = level.beacons.findIndex(point => point.join(',') === key)
+    const spawn = level.spawn.join(',') === key
+    const b = document.createElement('button')
+    b.className = spawn ? 'spawn' : index >= 0 ? 'goal' : ''
+    b.textContent = spawn ? 'M' : index >= 0 ? index+1 : ''
+    b.title = key
+    b.setAttribute('aria-label', key + ' ' + b.textContent)
+    b.onclick = () => {
+      if (spawn || index >= 0) return
+      if (moving) level.spawn = [x,z]
+      else if (level.beacons.length < 20) level.beacons.push([x,z])
+      renderGrid()
+    }
+    grid.append(b)
+  }
+  el('route').textContent = [level.spawn,...level.beacons].map(p=>'('+p.join(', ')+')').join(' → ')
+}
+function tool(start) {
+  moving = start
+  el('start').setAttribute('aria-pressed', start)
+  el('place').setAttribute('aria-pressed', !start)
+}
+el('start').onclick = () => tool(true)
+el('place').onclick = () => tool(false)
+el('undo').onclick = () => { level.beacons.pop(); renderGrid() }
+function renderPages() {
+  el('pages').replaceChildren()
+  novel.dialogue.forEach((row,i) => {
+    const box = document.createElement('fieldset')
+    const title = document.createElement('legend')
+    title.textContent = 'Halaman ' + (i+1)
+    const body = document.createElement('textarea')
+    body.placeholder = 'Teks cerita'
+    body.value = row.text
+    body.maxLength = 800
+    body.oninput = () => row.text = body.value
+    box.append(title,body)
+    row.choices.forEach((choice,k) => {
+      const label = document.createElement('label')
+      label.className = 'row'
+      const name = document.createElement('input')
+      name.placeholder = 'Pilihan ' + (k+1)
+      name.value = choice[0]
+      name.maxLength = 100
+      name.oninput = () => choice[0] = name.value
+      const to = document.createElement('select')
+      to.add(new Option('Menang','win'))
+      to.add(new Option('Kalah','lost'))
+      for (let j=i+1;j<novel.dialogue.length;j++) to.add(new Option('Halaman '+(j+1),j))
+      if (choice[1] >= novel.dialogue.length) choice[1] = 'lost'
+      to.value = choice[1]
+      to.onchange = () => choice[1] = Number(to.value) || to.value
+      label.append(name,' → ',to)
+      box.append(label)
+    })
+    el('pages').append(box)
+  })
+}
+el('add').onclick = () => { if (novel.dialogue.length < 64) novel.dialogue.push(page()); renderPages() }
+el('remove').onclick = () => { if (novel.dialogue.length > 1) novel.dialogue.pop(); renderPages() }
+el('mode').onchange = () => {
+  const mode = el('mode').value
+  el('arena').hidden = mode !== 'blank'
+  el('story').hidden = mode === 'blank'
+  el('command').textContent = 'python3 scripts/arunika.py new ../proyek '+mode+' --level level.json'
+  el('message').textContent = ''
+}
+el('export').onclick = () => {
+  const data = el('mode').value === 'blank' ? level : novel
+  const message = el('message')
+  if (data === level && !level.beacons.length) return message.textContent = 'Tambahkan tujuan.'
+  if (data === novel) {
+    const reached = new Set([0])
+    for (const [i,row] of novel.dialogue.entries()) {
+      if (!reached.has(i)) return message.textContent = 'Hubungkan halaman ' + (i+1)
+      if (!row.text.trim() || row.choices.some(([s])=>!s.trim()))
+        return message.textContent = 'Lengkapi teks halaman ' + (i+1)
+      for (const [,to] of row.choices) reached.add(to)
+    }
+    if (!reached.has('win') || !reached.has('lost')) return message.textContent = 'Sediakan kedua akhir.'
+  }
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  a.download = 'level.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  message.textContent = 'Ekspor siap. Buat proyek dengan perintah di atas.'
+}
+renderGrid()
+renderPages()
+el('mode').onchange()
+</script>
+</html>

@@ -1,3 +1,4 @@
+import { artDirection } from './style.mjs'
 import * as T from '../vendor/three.mjs'
 import { loader, actor } from '../engine/animation/actor.mjs'
 import { animator } from '../engine/animation/index.mjs'
@@ -197,6 +198,7 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
   })
   sun.shadow.camera.updateProjectionMatrix()
   sun.shadow.normalBias = 0.04
+  const style = artDirection(r, scene, cfg.visual)
   const hills = cfg.surface === 'hills'
   if (['arena', 'track'].includes(cfg.surface)) arena(scene, cfg, g)
   const terrain = tiles(g.height, cfg, low)
@@ -205,7 +207,10 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
     radius: Math.min(profile.radius, cfg.radius),
     budget: profile.mb * 1048576 * 0.36,
     load: terrain.load,
-    attach: (m) => scene.add(m.node),
+    attach: (m) => {
+      style.apply(m.node)
+      scene.add(m.node)
+    },
     detach: (m) => scene.remove(m.node),
     dispose: (m) => m.free(),
   })
@@ -452,24 +457,61 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
   )
   shadow.rotation.x = -Math.PI / 2
   scene.add(shadow)
+  const towers = (cfg.pads ?? []).map(([x,z]) => {
+    shape(scene, new T.CylinderGeometry(1.2,1.2,0.15,8), 0xffbc55, x,0.08,z)
+    return shape(scene, new T.CylinderGeometry(0.4,0.7,1,8), 0x49d5e4, x,1,z)
+  })
+  if (cfg.preset === 'tower-defense') {
+    shape(scene, new T.BoxGeometry(2,0.08,22), 0x817368, 0,0.04,-1)
+    shape(scene, new T.BoxGeometry(3,2,2), 0x55ddcc, 0,1,g.home.z)
+  }
+  let torch, shelter
+  if (cfg.preset === 'horror') {
+    torch = new T.SpotLight(0xffeec0, 95, 22, 0.61, 0.5)
+    scene.add(torch, torch.target)
+    for (const sign of [-1,1])
+      shape(scene, new T.BoxGeometry(0.5,3.6,0.5), 0x976547, g.home.x + sign*1.7,1.8,g.home.z)
+    shape(scene, new T.BoxGeometry(4,0.5,0.5), 0x976547, g.home.x,3.7,g.home.z)
+  }
+  if (cfg.preset === 'survival')
+    shelter = shape(scene, new T.ConeGeometry(2.4,3.5,4), 0xe58043, g.home.x+2,1.75,g.home.z)
+  hero.root.visible = cfg.camera !== 'first'
+  style.apply(scene)
+  style.outline?.(hero.root)
+  foes.forEach(foe => style.outline?.(foe))
   progress(90)
   const focus = new V(),
     goal = new V()
   let smoothY = p.y
-  function frame(dt, yaw) {
+  function frame(dt, yaw, pitch = 0) {
     burstAge += dt
-    flash.visible = burstAge < 0.25
+    flash.visible = !settings.reducedMotion && burstAge < 0.25
     if (flash.visible) {
       flash.scale.setScalar(1.1 + burstAge * 6)
       flash.material.opacity = 1 - burstAge * 4
     }
     profile.sample(dt)
     if (hills) land.center(p.x, p.z)
-    const t = g.state.time,
+    const t = settings.reducedMotion ? 0 : g.state.time,
       wet = climate.update(p, g.state.hour, cfg.weather, dt)
+    style.update(sun)
+    if (torch) {
+      torch.visible = g.state.extra.lamp
+      torch.position.set(p.x, p.y + 1.65, p.z)
+      torch.target.position.set(p.x - Math.sin(yaw)*7, p.y+0.3+pitch, p.z - Math.cos(yaw)*7)
+      scene.fog.density = 0.09
+    }
+    if (shelter) shelter.visible = g.state.extra.shelter
+    towers.forEach((tower, i) => {
+      const level = g.state.extra.levels[i]
+      tower.visible = level > 0
+      tower.scale.y = 1 + level
+      tower.position.y = tower.scale.y / 2
+    })
+    spark.visible = !settings.reducedMotion
     spark.position.set(p.x, 0.14 * Math.sin(t), p.z)
     spark.rotation.y = t * 0.036
-    rain.visible = wet > 0.03
+    rain.visible = !settings.reducedMotion && wet > 0.03
     rain.material.opacity = wet
     rain.position.set(p.x, 0, p.z)
     if (rain.visible) {
@@ -518,7 +560,7 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
       o.visible = e.hp > 0
       o.position.set(e.x, g.height(e.x, e.z) + 0.12 * Math.sin(t * 3 + i), e.z)
       o.rotation.y = e.yaw
-      o.scale.setScalar(e.hit > 0 ? 1.17 : 1)
+      o.scale.setScalar(!settings.reducedMotion && e.hit > 0 ? 1.17 : 1)
     }
     const alive = g.active()
     markers.forEach(
@@ -532,7 +574,7 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
       m.ring.rotation.y = t * 0.85
     }
     smoothY = T.MathUtils.damp(smoothY, p.y, 7, dt)
-    const overhead = ['sky', 'arena', 'track'].includes(cfg.surface)
+    const overhead = cfg.camera !== 'third' && ['sky', 'arena', 'track'].includes(cfg.surface)
     const arm = camera.aspect < 1 ? 13 : 10.5
     camera.position.set(
       p.x + Math.sin(yaw) * arm,
@@ -544,6 +586,13 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
       smoothY + (overhead ? 0.6 : 2.55),
       p.z - Math.cos(yaw) * 2.7,
     )
+    if (cfg.camera === 'first') {
+      camera.position.set(p.x, smoothY + 1.65, p.z)
+      focus.y = smoothY + 1.4 + pitch
+    } else if (cfg.camera === 'top') {
+      camera.position.set(p.x + Math.sin(yaw), smoothY + 18, p.z + Math.cos(yaw))
+      focus.set(p.x, smoothY, p.z)
+    } else focus.y += pitch
     camera.lookAt(focus)
     r.render(scene, camera)
     const target = g.next()
@@ -559,6 +608,7 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
       hero.dispose()
       land.dispose()
       terrain.dispose()
+      style.dispose()
       scene.traverse((o) => {
         o.geometry?.dispose()
         o.material?.dispose?.()

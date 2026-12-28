@@ -3,7 +3,7 @@
 ## Alur pembuatan
 
 ```text
-brief → plan / route → catalog/routes.json → agents/ + workflows/
+brief → clarify.py → plan / route → catalog/routes.json → agents/ + workflows/
             ↓ new
 templates/base/ + templates/<preset>/{preset.json,src/,data/} + data/
             ↓

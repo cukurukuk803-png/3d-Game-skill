@@ -112,3 +112,25 @@ test('Khronos model metadata resolves to the right upstream folders', async () =
     assert.match(doc, /## Legal/)
   }
 })
+
+import { projectile, tickProjectile, areaDamage, combo, defend } from '../systems/combat/index.mjs'
+test('ranged combat resolves first contact, area, combo limit and defensive windows', () => {
+  const p = { ...character(), x: 0, z: 0, yaw: 0 }
+  const a = npc(0, 0, 2), b = npc(1, 0, 5)
+  const arrow = projectile(p, { speed: 60, range: 10, power: 8 })
+  assert.equal(tickProjectile(arrow, 0.2, [b,a]), a)
+  assert.equal(a.hp, 40)
+  assert.equal(tickProjectile(arrow, 1, [b]), null)
+  assert.deepEqual(areaDamage(p, [p,a,b], { radius: 6, power: 10 }), [b])
+  const chain = {}
+  assert.deepEqual([0,.2,.4,.6,2].map(t => combo(chain,t,{window:.5,limit:3,bonus:4})), [0,4,8,0,0])
+  const guard = { cost: 5, duration: .2, recovery: .3 }
+  assert.ok(defend(p, 'dodge', guard))
+  assert.ok(!hurt(p, 25))
+  tickCombat(p,.25)
+  assert.ok(hurt(p, 25))
+  tickCombat(p,.5)
+  assert.ok(defend(p, 'parry', guard))
+  assert.ok(!hurt(p, 10, null, b))
+  assert.ok(b.cool > 0)
+})
