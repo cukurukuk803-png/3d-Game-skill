@@ -1,0 +1,42 @@
+{
+  "seed": 280,
+  "speed": 6,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 1,
+  "limit": 70,
+  "spawn": [
+    0,
+    6
+  ],
+  "beacons": [
+    [
+      0,
+      0
+    ]
+  ],
+  "home": [
+    0,
+    0
+  ],
+  "enemies": [],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 13,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "blank",
+    "ordered": true
+  },
+  "actions": [
+    "walk"
+  ],
+  "surface": "arena",
+  "title": "Titik Awal",
+  "goal": "Capai penanda sebelum waktu habis. Tetap di arena.",
+  "artist": "Sediakan siluet awal dan akhir.",
+  "designer": "Jadikan zona finis dasar mekanik baru.",
+  "seconds": 30,
+  "bounds": 9
+}

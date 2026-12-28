@@ -1,8 +1,60 @@
 {
- "title":"Kepulauan Embun","goal":"Jelajahi lima pos, selamatkan penjaga dan kembali ke mercusuar.",
- "seed":229,"speed":7,"jump":1.8,"hp":140,"radius":2,"limit":180,
- "spawn":[0,7],"beacons":[[-14,0],[7,-19],[26,-34],[12,-60],[-19,-56]],"home":[-11,-28],
- "enemies":[[5,-11],[22,-29],[10,-51],[-13,-44]],"platforms":[],"weather":"rain","hour":8,
- "designer":"Tentukan urutan distrik, rute alternatif dan progres yang bertahan saat area dilepas.",
- "artist":"Tetapkan siluet tengara tiap area, varian vegetasi dan material jarak jauh."
+  "seed": 229,
+  "speed": 8,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 2,
+  "limit": 180,
+  "spawn": [
+    0,
+    7
+  ],
+  "beacons": [
+    [
+      -14,
+      0
+    ],
+    [
+      7,
+      -19
+    ],
+    [
+      26,
+      -34
+    ],
+    [
+      12,
+      -60
+    ],
+    [
+      -19,
+      -56
+    ]
+  ],
+  "home": [
+    0,
+    7
+  ],
+  "enemies": [],
+  "platforms": [],
+  "weather": "rain",
+  "hour": 8,
+  "rig": true,
+  "faction": "mist",
+  "quest": {
+    "id": "open-world",
+    "ordered": true
+  },
+  "actions": [
+    "walk",
+    "jump",
+    "sprint",
+    "use"
+  ],
+  "surface": "hills",
+  "title": "Kepulauan Embun",
+  "goal": "Jemput warga di tiap distrik dan antar ke pos berikutnya sebelum badai.",
+  "artist": "Tandai distrik dengan warna atap.",
+  "designer": "Rancang rute antarwilayah sebelum badai.",
+  "seconds": 145
 }

@@ -29,7 +29,7 @@ html=(root/'game/index.html').read_text(encoding='utf-8')
 scripts='<script type="importmap">'+json.dumps({'imports':imports})+'</script>'
 scripts+='<script>globalThis.FILES={};for(const [key,[type,b64]] of Object.entries('+json.dumps(files)+')){const s=atob(b64),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);FILES[key]=URL.createObjectURL(new Blob([b],{type}))}</script>'
 scripts+='<script type="module">import "'+entry+'";</script>'
-credits='\n'.join(p.read_text(encoding='utf-8') for p in [root/'licenses/Fox.md',root/'sources/mrdoob/three.js/LICENSE',root/'licenses/npm/simplex-noise-4.0.3-LICENSE.txt'])
+credits='\n'.join(p.read_text(encoding='utf-8') for p in [root/'LICENSE',root/'licenses/Fox.md',root/'sources/mrdoob/three.js/LICENSE',root/'licenses/npm/simplex-noise-4.0.3-LICENSE.txt'])
 credits+='\nhttps://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Fox\nFox reproduced unchanged. HDR and PBR CC0 by Poly Haven. Ambience generated with Sound.'
 scripts+='<!--\n'+credits.replace('--','—')+'\n-->'
 for extra in args.asset:

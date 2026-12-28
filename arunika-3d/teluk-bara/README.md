@@ -62,3 +62,9 @@ Model berasal dari Sketchfab dengan [CC BY 4.0](https://creativecommons.org/lice
 - Asphalt 02 oleh Rob Tuytel, [Poly Haven](https://polyhaven.com/a/asphalt_02), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Tekstur dioptimalkan untuk pemakaian lokal.
 - [Anton](assets/Anton-OFL.txt) dan [Barlow](assets/Barlow-OFL.txt) dari Google Fonts, SIL Open Font License.
 - Modul gerak dari Arunika 3D. Kode game, galeri dan contoh orisinal di paket ini dapat digunakan dan diubah untuk proyek game. Komponen pihak ketiga tetap mengikuti lisensi masing-masing.
+
+## Melanjutkan permainan
+
+Pada browser dan origin yang sama, pilih **Lanjut misi** atau **Lanjut jelajah**. Masing-masing mode punya satu slot. Simpan otomatis terjadi setiap 10 detik simulasi, saat uang atau tahap berubah, ketika jeda dan saat halaman disembunyikan. Mengulang mode dengan slot yang valid meminta konfirmasi terlebih dahulu. Hasil akhir tidak menimpa titik terakhir yang masih bisa dimainkan.
+
+Simpanan memuat uang, tahap, waktu, mobil, posisi karakter, patroli, peta dan peti. Pilihan suara tersimpan terpisah dan dipulihkan setelah interaksi pemain. Browser dapat menolak localStorage saat membuka file lokal. Bila grafis WebGL terputus, tunggu pesan pemulihan lalu gunakan tombol muat ulang.

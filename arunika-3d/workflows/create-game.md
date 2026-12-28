@@ -12,3 +12,9 @@ python3 scripts/arunika.py route "dialog npc" --project ../proyek
 3. Gunakan tujuan pemain dan status kemenangan sebagai batas pekerjaan. Generator memilih preset dengan aturan kata kunci. Terjemahkan detail unik brief ke data/config.mjs, src/gameplay.mjs, model dan antarmuka. Perencana tidak mengirim prompt ke layanan luar.
 4. Jalankan `python3 -m http.server 8040 --bind 127.0.0.1 --directory ../proyek` untuk melihat sumber di browser. Buka http://127.0.0.1:8040/ hanya jika dibutuhkan. Tutup server dengan Ctrl+C.
 5. Simpan keputusan, ekspor melalui [distribusi](distribution.md), dan lanjutkan sesi berikutnya dari project.json. Jika terminal tidak tersedia, gunakan [mode teks](../references/teks.md) dan isi dokumen sesuai contoh di root.
+
+## Pemilihan preset
+
+Gunakan plan untuk membaca design, warning dan tasks. Contoh brief "game balapan mobil berjudul Lintas Teluk 3 putaran 90 detik" memilih racing dan mengubah laps serta seconds. Istilah pencarian tidak mengubah mesin render. Untuk genre campuran, tentukan mekanik utama lewat --preset lalu tambahkan aturan lainnya melalui [contoh mekanik](new-mechanic.md). Gunakan --name untuk judul eksplisit. Jika tidak ditemukan judul, generator memakai bagian awal brief atau nama contoh saat brief persis sama dengan nama preset.
+
+Perintah route menerima kata seperti pencahayaan, menyimpan, jumping, vehicles atau kamera. Router memakai pencocokan istilah, awalan dan akhiran. Tinjau warning saat hasil kosong. Jalur templates/ pada hasil route merujuk ke toolkit. Setelah new, implementasi permainan yang dapat disunting berada di src/ milik proyek.

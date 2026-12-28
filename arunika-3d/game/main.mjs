@@ -1,12 +1,12 @@
 import * as T from '../vendor/three.mjs'
-import {motor,fixedStep} from './systems/motion.mjs'
+import {motor,fixedStep} from '../engine/physics/motion.mjs'
 import {lighting,pbr} from './systems/light.mjs'
-import {actor,loader,locomotion} from './systems/actor.mjs'
-import {chase,sequence} from './systems/director.mjs'
+import {actor,loader,locomotion} from '../engine/animation/actor.mjs'
+import {chase,sequence} from '../engine/audio/director.mjs'
 import {valley} from './systems/valley.mjs'
-import {voice,ambience} from './systems/audio.mjs'
+import {voice,ambience} from '../engine/audio/voice.mjs'
 import {glowTexture} from './systems/effects.mjs'
-import {barks} from './systems/play.mjs'
+import {barks} from '../systems/dialogue/index.mjs'
 const $=id=>document.getElementById(id),url=key=>globalThis.FILES?.[key]||'../assets/'+key
 async function boot(){
  let low=innerWidth<800||location.search.includes('low')||navigator.hardwareConcurrency<=4

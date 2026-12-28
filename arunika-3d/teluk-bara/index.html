@@ -30,13 +30,16 @@ label,.eyebrow{display:block;color:var(--gold);font:600 11px Barlow;letter-spaci
 #touch button[data-key=left]::before,#touch button[data-key=right]::before{content:'';border:solid currentColor;border-width:3px 3px 0 0;width:11px;height:11px;transform:rotate(45deg);margin-right:4px}
 #touch button[data-key=left]::before{transform:rotate(-135deg);margin-right:-5px}
 @media(max-width:360px){#touch button{width:42px;height:42px}#touch button[data-key=up]{width:51px;height:58px}#touch section{gap:3px}#buttons button{padding:13px 5px;font-size:14px}#buttons{gap:6px}}
+#buttons{flex-wrap:wrap;max-width:405px}#buttons button{flex:1 1 40%}
+#recovery{position:fixed;inset:0;display:grid;place-items:center;z-index:50;background:#100e23db}
+dialog{color:white}dialog::backdrop{background:#101020cc}
 </style></head>
 <body>
 <canvas id="view"></canvas><div id="frame"></div>
 <div id="cover">
 <div id="brand"><svg viewBox="0 0 48 34"><path d="M0 27 14 5h8L8 27zm12 0L26 5h8L20 27zm12 0L38 5h8L32 27z"/></svg>KURIR SENJA</div>
 <div id="intro"><h1>TELUK<span>BARA</span></h1><p id="desc">Ambil tas di tepi pantai, antar ke pelabuhan, dan lolos dari kejaran patroli.</p>
-<div id="buttons"><button class="primary" id="start" disabled><svg viewBox="0 0 14 16"><path d="M1 0 14 8 1 16Z"/></svg><span id="startText">Memuat…</span></button><button class="secondary" id="free" disabled>Jelajah bebas</button></div></div>
+<div id="buttons"><button class="primary" id="start" disabled><svg viewBox="0 0 14 16"><path d="M1 0 14 8 1 16Z"/></svg><span id="startText">Memuat…</span></button><button class="secondary" id="free" disabled>Jelajah bebas</button><button class="secondary" hidden id="continueStory"></button><button class="secondary" hidden id="continueFree"></button></div></div>
 <div id="foot"><span><kbd>WASD</kbd> Gerak</span><span><kbd>F</kbd> Masuk / turun</span><span><kbd>M</kbd> Peta</span></div>
 </div>
 <div id="hud" hidden>
@@ -61,4 +64,6 @@ label,.eyebrow{display:block;color:var(--gold);font:600 11px Barlow;letter-spaci
 <ul id="creditList"></ul><p>Asphalt 02 oleh Rob Tuytel dari Poly Haven, CC0. Three.js, MIT. Anton dan Barlow, SIL OFL.</p>
 </details><div class="row"><button id="resume" class="primary"></button><button id="quit" class="secondary">Menu</button></div><button id="again">Kembali ke jalan · R</button></section></div>
 <div id="mapScreen" hidden><section><div class="maphead"><h2>Peta Teluk Bara</h2><button class="icon" id="close" aria-label="Tutup peta">✕</button></div><canvas id="big" width="880" height="880"></canvas><div id="legend"><b class="gold">◆ Tujuan</b><b class="teal">● Mobil</b><b>✦ Peti</b><b class="pink">● Patroli</b></div></section></div>
+<div hidden id="recovery"><section class="sheet" role="alert"><p id="graphicsMessage"></p><button class="primary" id="reload">Muat ulang</button></section></div>
+<dialog class="sheet" id="reset"><p>Mulai dari awal dan timpa simpanan mode ini?</p><form method="dialog" class="row"><button class="primary">Batal</button><button type="button" class="secondary" id="confirmReset">Ya, ulang</button></form></dialog>
 <script type="module" src="./src/main.mjs"></script></body></html>

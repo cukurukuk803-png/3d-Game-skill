@@ -1,6 +1,6 @@
 ---
 name: arunika-3d
-description: Build, review, debug and package original 3D games in a sandbox. Use for Three.js, WebGL, game physics, gravity, PBR lighting, color, animation, rigging, camera, cutscenes, gameplay, dialogue, voice generation, asset search, offline demos or game design critique. Includes Indonesian playbooks, local source trees, executable modules and licensed assets.
+description: Bikin game 3D, bikin game 3D di sandbox, buat game Three.js, perbaiki game, buat simulasi gravitasi, animasi, kendaraan, kamera atau ekspor Android. Build, review, debug and package original 3D games in a sandbox. Use for Three.js, WebGL, game physics, gravity, PBR lighting, color, animation, rigging, camera, cutscenes, gameplay, dialogue, voice generation, asset search, offline demos or game design critique. Includes Indonesian playbooks, local source trees, executable modules and licensed assets.
 ---
 
 # Arunika 3D
@@ -11,9 +11,9 @@ Bantu pengguna sampai ada hasil yang dapat dimainkan atau diuji. Pakai bahasa pe
 
 Utamakan ruang kerja pengguna. Periksa penanda engine, project.json, PROJECT_MEMORY.md, TASKS.md, NOTES.md dan ARCHITECTURE.md di direktori game. File dengan nama sama di root skill membahas toolkit. Hindari menimpa proyek aktif atau memuat seluruh direktori sources/. Untuk tugas yang tidak memerlukan terminal gunakan [mode teks](references/teks.md).
 
-1. Untuk proyek baru, buka [alur pembuatan](workflows/create-game.md). Rencanakan dengan `python3 scripts/arunika.py plan "brief pengguna"`. Buat folder baru melalui `python3 scripts/arunika.py new ../proyek "brief pengguna" --preset rpg`. Preset lain adalah platformer dan open-world. Sesuaikan perilaku, data dan tampilan dengan brief sebelum menyatakan selesai.
+1. Untuk proyek baru, buka [alur pembuatan](workflows/create-game.md). Rencanakan dengan `python3 scripts/arunika.py plan "brief pengguna"`. Baca field preset serta warning dari JSON. Buat folder baru melalui `python3 scripts/arunika.py new ../proyek "brief pengguna"`. Pilihan --preset mencakup rpg, open-world, racing, platformer, shooter, puzzle dan blank. Gunakan blank sebagai titik awal untuk genre yang belum dikenal. Sesuaikan perilaku, data dan tampilan dengan brief sebelum menyatakan selesai.
 2. Untuk proyek yang sudah ada, panggil `python3 scripts/arunika.py route "fitur yang diminta" --project ../proyek --limit 3` jika ada project.json Arunika. Tanpa metadata gunakan route tanpa --project. Buka hanya dokumentasi dan modul terpilih. Versi di proyek pengguna menjadi sumber utama.
-3. Pilih [tambah fitur](workflows/add-feature.md), [perbaiki bug](workflows/fix-bug.md), [optimasi](workflows/optimize-game.md), [migrasi](workflows/migrate.md) atau [ekspor](workflows/distribution.md). Ikuti [pembagian peran](workflows/team.md). Satu agen bisa menjalankan beberapa peran. Untuk engine lain baca [pilihan engine](workflows/engines.md).
+3. Pilih [contoh mekanik melesat](workflows/new-mechanic.md), [tambah fitur](workflows/add-feature.md), [perbaiki bug](workflows/fix-bug.md), [optimasi](workflows/optimize-game.md), [migrasi](workflows/migrate.md) atau [ekspor](workflows/distribution.md). Ikuti [pembagian peran](workflows/team.md). Satu agen bisa menjalankan beberapa peran. Untuk engine lain baca [pilihan engine](workflows/engines.md).
 4. Lacak tugas dengan subperintah add, done dan note. Perbarui dokumentasi relasi modul lewat docs. Gunakan [jalur aset](pipelines/assets/README.md) dan [rig](pipelines/characters/README.md) untuk konten baru. Lihat [cakupan serta batas 20 sistem](TASKS.md).
 5. Ekspor lewat `python3 scripts/arunika.py build ../proyek --target web`. Buka [contoh mandiri Penjaga Pijar](PENJAGA-PIJAR.html) untuk melihat preset RPG. Mode Android memerlukan SDK untuk membuat APK.
 
@@ -46,12 +46,12 @@ Gunakan teluk-bara/Koleksi-3D.html untuk meninjau 22 aset Sketchfab lokal dan em
 | Tugas | Panduan | Implementasi lokal |
 |---|---|---|
 | Lingkungan, asset-scout, cari aset, lisensi | [Aset dan sandbox](references/aset.md) | scripts/asset-scout.mjs, scripts/kit.py |
-| Gravitasi, motor, gameplay, AI, save | [Simulasi](references/simulasi.md) | motion.mjs, bodies.mjs, play.mjs |
+| Gravitasi, motor, gameplay, AI, save | [Simulasi](references/simulasi.md) | engine/physics/motion.mjs, systems/npc-ai/, systems/save/ |
 | Pencahayaan, HDR, warna, terrain, material | [Visual](references/visual.md) | light.mjs, effects.mjs, valley.mjs, bloom.mjs |
-| Rig, skin, IK, retarget, Blender, animasi | [Karakter](references/rig.md) | actor.mjs, scripts/rig_blender.py |
-| Kamera, penyutradaraan dan skip | [Cutscene](references/sinema.md) | director.mjs |
-| Dialog, humor manusia, ritme dan rasa | [Penulisan dan kritik](references/selera.md) | play.mjs, assets/dialogue.json |
-| TTS, mixing, suara 3D dan lip sync | [Suara](references/suara.md) | audio.mjs, scripts/voice.py |
+| Rig, skin, IK, retarget, Blender, animasi | [Karakter](references/rig.md) | engine/animation/actor.mjs, scripts/rig_blender.py |
+| Kamera, penyutradaraan dan skip | [Cutscene](references/sinema.md) | engine/audio/director.mjs |
+| Dialog, humor manusia, ritme dan rasa | [Penulisan dan kritik](references/selera.md) | systems/dialogue/index.mjs, assets/dialogue.json |
+| TTS, mixing, suara 3D dan lip sync | [Suara](references/suara.md) | engine/audio/voice.mjs, scripts/voice.py |
 | QA, performa, ekspor dan porting | [Pengiriman](references/kirim.md) | tests/systems.mjs, scripts/pack.py |
 | Hanya bisa menjawab teks | [Mode teks](references/teks.md) | Potongan kode mandiri dan urutan file |
 

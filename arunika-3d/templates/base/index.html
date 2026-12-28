@@ -23,9 +23,10 @@ kbd{border:1px solid #fff8;border-radius:5px;font:700 .74rem system-ui;display:i
 body.contrast{--glass:#04121c;--paper:white;--line:#c8f5fa}
 @media(pointer:coarse),(max-width:790px){#stick,#buttons{display:grid}#hints{display:none}#stats{bottom:auto;top:calc(3vh + 102px);min-width:135px;font-size:.67rem}#quest{top:3vh;padding:.65em .9em;max-width:68vw}h1{font-size:1.15rem}small{font-size:.58rem}nav{top:3vh;gap:5px}nav button{width:39px;height:39px}#buttons button{padding:.72rem .77rem;font-size:.82rem}#prompt{bottom:auto;top:41vh}#toast{top:32vh}#counter{font-size:.74rem}}
 @media(max-height:530px){#stats{top:110px}#stick,#buttons{bottom:3vh}#prompt{bottom:6vh}#toast{top:15vh}}
+details{margin:.9rem 0}summary{cursor:pointer;color:var(--gold);padding:.45rem 0}#prompt{max-width:min(80vw,560px);white-space:normal;text-align:center}#objective{white-space:normal}#counter{flex-wrap:wrap}
 </style></head><body><canvas id="world"></canvas>
 <main>
-<div data-panel="loading"><section><small>Arunika · 3D</small><h2 id="loadingText">Menyiapkan pulau</h2><progress id="loading" max="100" value="8"></progress></section></div>
+<div data-panel="loading"><section><small>Arunika · 3D</small><h2 id="loadingText">Memuat permainan</h2><progress id="loading" max="100" value="8"></progress></section></div>
 <div data-panel="play" hidden>
 <div id="quest"><small id="phase"></small><h1 id="title"></h1><div id="counter"><span id="dots"></span><span id="objective"></span></div></div>
 <nav><button data-command="bag" aria-label="Tas"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="4"/><path d="M9 5V3h6v2M8 20v-7h8v7M10 9h4"/></svg></button><button data-command="pause" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg></button></nav>
@@ -34,7 +35,9 @@ body.contrast{--glass:#04121c;--paper:white;--line:#c8f5fa}
 <div id="stick"><i></i></div><div id="buttons"><button data-action="attack" data-i18n="attack"></button><button data-action="jump" data-i18n="jump"></button><button data-action="sprint" data-i18n="sprint"></button><button class="main" data-action="use" data-i18n="use"></button></div></div>
 <div data-panel="pause" hidden><section><h2 data-i18n="pause"></h2><div id="settings"></div><div class="row"><button data-command="play" class="main" data-i18n="resume"></button><button data-command="save" data-i18n="save"></button><button data-command="load" data-i18n="load"></button><button data-command="restart" data-i18n="restart"></button></div><p id="message" aria-live="polite"></p></section></div>
 <div data-panel="bag" hidden><section><h2 data-i18n="bag"></h2><div id="gear"></div><div class="row"><button class="main" data-command="play" data-i18n="resume"></button></div></section></div>
-<div data-panel="dialogue" hidden><section><small data-i18n="lighthouse"></small><h2 data-i18n="choice"></h2><p data-i18n="story"></p><div class="row"><button class="main" data-command="harbor" data-i18n="harbor"></button><button data-command="forest" data-i18n="forest"></button></div></section></div>
+<div data-panel="dialogue" hidden><section><small data-i18n="location"></small><h2 data-i18n="choice"></h2><p data-i18n="story"></p><div class="row" id="choices"></div></section></div>
+<div data-panel="confirm" hidden><section role="alertdialog" aria-labelledby="confirmLabel"><h2 id="confirmLabel" data-i18n="confirm"></h2><div class="row"><button class="main" data-command="cancel" data-i18n="cancel"></button><button data-command="erase" data-i18n="erase"></button></div></section></div>
+<div data-panel="context" hidden><section role="alert"><h2 id="graphicsMessage"></h2><button data-command="reload" data-i18n="reload"></button></section></div>
 <div data-panel="result" hidden><section><small>Arunika</small><h2 id="ending"></h2><p id="reward"></p><div class="row"><button class="main" data-command="restart" data-i18n="restart"></button><button data-command="load" data-i18n="load"></button></div><p id="noSave"></p></section></div>
 </main>
 <script type="module" src="./src/main.mjs"></script></body></html>

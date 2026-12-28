@@ -13,8 +13,10 @@ Buka PROJECT_MEMORY.md untuk tujuan proyek ini. Jalankan `python3 -m http.server
 | Gamepad standar | Stik kiri bergerak, kanan memutar, tombol 0 lompat, 1 serang, 2 aksi, 3 tas, 5 lari dan 9 jeda |
 | Layar sentuh | Joystick kiri, tombol aksi kanan, ikon tas dan jeda di atas |
 
-Dekati setiap kristal emas lalu lakukan aksi. Setelah semuanya aktif, pergi ke penanda di depan mercusuar untuk memilih hadiah. Gunakan ramuan dan poin kemampuan dari tas. Simpan secara manual sebelum keluar. Gunakan jeda lalu Muat untuk melanjutkan. Ulang dari awal menghapus slot proyek ini. Penyimpanan tergantung izin browser dan origin. Di platformer, gunakan lari sambil melompat dari satu pijakan ke pijakan berikutnya. Di open-world, ikuti arah target dan putar kamera agar penanda berada di depan.
+<!-- objective -->
 
-Edit data/config.mjs untuk kondisi dunia. Atur identitas, profil dan konfigurasi ekspor di build.json. Bukalah ARCHITECTURE.md untuk menelusuri API. Jalankan perintah build dari direktori skill menggunakan jalur menuju proyek ini. Register model tambahan menggunakan scripts/assets.py dari skill.
+HUD menampilkan aksi untuk preset aktif. Buka Jeda untuk mengatur tombol keyboard. Tekan Esc untuk membatalkan pemetaan. Pilih tombol kosong dahulu jika ingin bertukar tombol antaraksi. Pengaturan dan progres tersimpan terpisah per proyek di origin browser. Tanpa akses ke penyimpanan lokal, progres hanya bertahan selama halaman terbuka.
 
-Knight oleh Kay Lousberg, KayKit Adventurers, CC0. Three.js dan three-pathfinding memakai lisensi di licenses/npm. Kontribusi orisinal Arunika untuk permainan ini dapat digunakan dan diubah untuk proyek game. Tetap sertakan kredit komponen pihak ketiga.
+Simpanan otomatis dibuat saat tujuan berubah, setiap 15 detik permainan dan saat meninggalkan tab. Muat mengembalikan simpanan aktif atau satu cadangan yang masih valid. Ulang dari awal meminta konfirmasi sebelum menghapus keduanya.
+
+Ubah data/config.mjs untuk aturan, data/story.mjs untuk teks khusus preset, data/language.mjs untuk UI bersama dan data/items.mjs untuk isi inventaris. Gunakan scripts/arunika.py docs setelah mengubah ekspor modul. Perintah build mengemas HTML bersama kredit dan hash. Aset yang dipakai tercantum di data/assets.json. Kode orisinal memakai LICENSE dan komponen lain memakai lisensi masing-masing di licenses/.

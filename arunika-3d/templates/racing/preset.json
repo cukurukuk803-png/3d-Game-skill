@@ -1,0 +1,54 @@
+{
+  "seed": 280,
+  "speed": 15,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 1,
+  "limit": 40,
+  "spawn": [
+    -12,
+    11
+  ],
+  "beacons": [
+    [
+      -12,
+      -12
+    ],
+    [
+      12,
+      -12
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      -12,
+      12
+    ]
+  ],
+  "home": [
+    0,
+    0
+  ],
+  "enemies": [],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 16,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "racing",
+    "ordered": true
+  },
+  "actions": [
+    "walk"
+  ],
+  "surface": "track",
+  "title": "Sirkuit Senja",
+  "goal": "Lewati gerbang berurutan sebanyak {laps} putaran.",
+  "artist": "Tonjolkan gerbang aktif dan tikungan.",
+  "designer": "Seimbangkan jarak pengereman dan waktu putaran.",
+  "laps": 2,
+  "seconds": 95
+}

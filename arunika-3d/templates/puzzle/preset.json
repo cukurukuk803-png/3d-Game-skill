@@ -1,0 +1,55 @@
+{
+  "seed": 280,
+  "speed": 6,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 1,
+  "limit": 70,
+  "spawn": [
+    0,
+    6
+  ],
+  "beacons": [
+    [
+      -4,
+      0
+    ],
+    [
+      0,
+      -4
+    ],
+    [
+      4,
+      0
+    ]
+  ],
+  "home": [
+    0,
+    0
+  ],
+  "enemies": [],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 13,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "code",
+    "ordered": false
+  },
+  "actions": [
+    "walk",
+    "use"
+  ],
+  "surface": "arena",
+  "title": "Kode Prisma",
+  "goal": "Aktifkan ubin sesuai urutan angka di atas.",
+  "artist": "Gunakan angka dan warna agar pola terbaca.",
+  "designer": "Beri umpan balik ketika sakelar salah.",
+  "sequence": [
+    2,
+    3,
+    1
+  ],
+  "mistakes": 3
+}

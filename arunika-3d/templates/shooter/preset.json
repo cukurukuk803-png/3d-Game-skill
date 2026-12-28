@@ -1,0 +1,64 @@
+{
+  "seed": 280,
+  "speed": 6,
+  "jump": 1.7,
+  "hp": 100,
+  "radius": 1,
+  "limit": 70,
+  "spawn": [
+    0,
+    6
+  ],
+  "beacons": [
+    [
+      0,
+      -6
+    ],
+    [
+      -5,
+      -10
+    ],
+    [
+      6,
+      -12
+    ]
+  ],
+  "home": [
+    0,
+    0
+  ],
+  "enemies": [
+    [
+      0,
+      -6
+    ],
+    [
+      -5,
+      -10
+    ],
+    [
+      6,
+      -12
+    ]
+  ],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 18,
+  "rig": false,
+  "faction": "mist",
+  "quest": {
+    "id": "shooter",
+    "ordered": false
+  },
+  "actions": [
+    "walk",
+    "attack"
+  ],
+  "surface": "arena",
+  "title": "Orbit Merah",
+  "goal": "Hadap ke drone lalu tembak sebelum mereka mendekat.",
+  "artist": "Tunjukkan lintasan tembakan dan kilatan kena.",
+  "designer": "Batasi peluru dan beri waktu untuk membidik.",
+  "ammo": 15,
+  "seconds": 50
+}

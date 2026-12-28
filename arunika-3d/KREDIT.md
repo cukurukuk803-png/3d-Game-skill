@@ -6,7 +6,7 @@ Paket ini memuat karya dengan lisensi berbeda. Pertahankan atribusi dan lisensi 
 
 PENJAGA-PIJAR.html memakai model Knight oleh Kay Lousberg dari [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0), CC0. Pemutar menyesuaikan skala, orientasi, pilihan peralatan dan animasi. Lihat licenses/KayKit-Adventures.txt. Three.js dan addon GLTFLoader, SkeletonUtils, CCDIKSolver serta post-processing memakai [MIT](licenses/npm/three-0.180.0-LICENSE.txt). Navigator tambahan memakai [three-pathfinding](licenses/npm/three-pathfinding-1.3.0-LICENSE.txt). Efek suara berasal dari noise sintetis saat game berjalan.
 
-Kode orisinal untuk generator, runtime dan preset ini dapat digunakan dan disesuaikan untuk proyek game. Komponen pihak ketiga tetap memakai lisensi masing-masing. Dependensi eksternal wrapper Android diunduh terpisah.
+Kode orisinal Arunika menggunakan [lisensi MIT](LICENSE). Komponen pihak ketiga tetap memakai lisensi masing-masing. Dependensi eksternal wrapper Android diunduh terpisah.
 
 ## Teluk Bara
 

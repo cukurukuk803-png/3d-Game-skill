@@ -1,6 +1,6 @@
 # Arunika 3D · Skill sandbox
 
-## Edisi 2 · Pengembangan proyek bertahap
+## Versi 3.0.0 · Tujuh preset yang bisa dimainkan
 
 Ekstrak paket dan masuk ke folder arunika-3d. **PENJAGA-PIJAR.html** adalah game RPG contoh mandiri. Dekati kristal, tekan E untuk menyalakan, F untuk menyerang dan I untuk membuka tas. Pilih hadiah di depan mercusuar. Esc membuka jeda dan pengaturan. K menyimpan progres. Pada layar sentuh gunakan joystick dan tombol aksi.
 
@@ -23,8 +23,14 @@ Buka ../pulau/dist/web/index.html. Generator membuat titik awal berdasarkan pres
 | Preset | Mekanik awal | Titik awal desain |
 |---|---|---|
 | rpg | Pertarungan, XP, tas, keterampilan dan dua pilihan hadiah | [Penjaga Pijar](PENJAGA-PIJAR.html) |
-| platformer | Empat platform naik, lompat dan lari | [Tangga Awan](TANGGA-AWAN.html) |
-| open-world | Lima pos lintas area, hujan dan patroli | [Kepulauan Embun](KEPULAUAN-EMBUN.html) |
+| platformer | Pijakan bertingkat, nyawa, jatuh dan checkpoint | [Tangga Awan](TANGGA-AWAN.html) |
+| open-world | Jemput dan antar warga melintasi lima distrik sebelum badai | [Kepulauan Embun](KEPULAUAN-EMBUN.html) |
+| racing | Akselerasi, rem, kemudi, gerbang dan putaran berbatas waktu | [Sirkuit Senja](SIRKUIT-SENJA.html) |
+| shooter | Hadap ke drone, tekan F untuk menembak, kelola sisa peluru | [Orbit Merah](ORBIT-MERAH.html) |
+| puzzle | Aktifkan ubin bernomor dengan E sesuai urutan HUD | [Kode Prisma](KODE-PRISMA.html) |
+| blank | Masuk zona finis tanpa keluar arena atau kehabisan waktu | [Titik Awal](TITIK-AWAL.html) |
+
+Genre yang belum dikenali menghasilkan warning dan blank. Contoh "game balapan mobil 3 putaran 90 detik" memilih racing. Pengguna dapat menentukan --name, --preset dan --app-id. Nomor versi ada di VERSION. Lihat [perubahan](CHANGELOG.md), [migrasi](workflows/migrate.md), [contoh melesat](workflows/new-mechanic.md) dan [hasil evaluasi enam prompt](eval/README.md).
 
 ### Melanjutkan sesi
 
@@ -97,7 +103,24 @@ python3 scripts/kit.py check
 python3 scripts/kit.py repos lighting --limit 5
 node scripts/asset-scout.mjs selftest
 node scripts/asset-scout.mjs local "karakter" --kind rig --limit 2
-node --test tests/systems.mjs
+node --test tests/systems.mjs tests/runtime.mjs teluk-bara/tests/*.mjs
+python3 -B tests/generator.py
 ```
 
 SHA256SUMS memeriksa keadaan saat paket dibuat. Setelah mengedit file, perbedaan checksum di salinan kerja memang diharapkan. Simpan arsip asli. Jika platform memiliki batas ukuran unggahan atau jumlah berkas, ekstrak lewat workspace. Alternatifnya berikan SKILL.md, references/ dan file yang dibutuhkan saja. Skill ini tidak mengubah izin sandbox.
+
+
+### Tes browser dan CI
+
+Tes browser memerlukan Python dengan Playwright 1.62.0 dan Chromium. Instal dependensi uji dalam lingkungan terpisah. CHROMIUM dapat diarahkan ke executable Chromium lokal. Perintah generator dan build web tetap memakai pustaka standar.
+
+~~~sh
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium
+python3 -B tests/browser.py
+python3 -B tests/teluk.py
+~~~
+
+Semua preset dijalankan di browser sampai HUD muncul. Skenario blank menguji menang, kalah, perubahan tombol, simpan, muat, konfirmasi ulang, sentuhan dan kehilangan WebGL. Tes simulasi Node memakai input serta penempatan terkontrol untuk memeriksa hasil akhir tiap preset. Tes Teluk Bara mencakup gerak mobil, jeda, pemuatan ulang, suara dan pemulihan WebGL. Browser perangkat lunak tidak mengukur performa GPU atau menggantikan uji perangkat fisik.
+
+[Definisi GitHub Actions](ci/arunika.yml) dipasang di .github/workflows/arunika.yml pada root repo untuk menjalankan rangkaian ini. Tes arsip memerlukan checkout Git lengkap dengan Skill.zip. Pengujian model bahasa bersifat opsional dan terpisah dari CI.

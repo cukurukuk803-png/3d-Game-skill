@@ -1,0 +1,106 @@
+{
+  "modelHash": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "systemPrompt": "Choose a 3D game template. Output exactly one label: rpg, platformer, open-world, blank, racing, shooter, puzzle. Use blank for unsupported genres.",
+  "results": [
+    {
+      "idea": "Bikin game balapan mobil 3 putaran dengan kamera kejar.",
+      "expected": "racing",
+      "topic": "Kendaraan",
+      "routes": [
+        "Kendaraan",
+        "Kamera"
+      ],
+      "without": {
+        "answer": "racing",
+        "correct": true
+      },
+      "with": {
+        "answer": "racing, kamera",
+        "correct": false
+      }
+    },
+    {
+      "idea": "Buat teka-teki tiga ubin dengan beberapa level.",
+      "expected": "puzzle",
+      "topic": "Level",
+      "routes": [
+        "Level"
+      ],
+      "without": {
+        "answer": "rpg",
+        "correct": false
+      },
+      "with": {
+        "answer": "Level",
+        "correct": false
+      }
+    },
+    {
+      "idea": "Game akuntansi untuk belajar mengatur inventaris.",
+      "expected": "blank",
+      "topic": "Barang",
+      "routes": [
+        "Barang"
+      ],
+      "without": {
+        "answer": "rpg",
+        "correct": false
+      },
+      "with": {
+        "answer": "rpg",
+        "correct": false
+      }
+    },
+    {
+      "idea": "Buat game parkour dengan lompatan dan pos penyimpanan.",
+      "expected": "platformer",
+      "topic": "Simpanan",
+      "routes": [
+        "Simpanan",
+        "Karakter"
+      ],
+      "without": {
+        "answer": "rpg",
+        "correct": false
+      },
+      "with": {
+        "answer": "platformer, simpanan, karakter",
+        "correct": false
+      }
+    },
+    {
+      "idea": "Create an open world with streamed regions and an orbit camera.",
+      "expected": "open-world",
+      "topic": "Kamera",
+      "routes": [
+        "Dunia",
+        "Kamera"
+      ],
+      "without": {
+        "answer": "OpenWorldStreamedOrbitCamera",
+        "correct": false
+      },
+      "with": {
+        "answer": "open-world, Dunia, Kamera",
+        "correct": false
+      }
+    },
+    {
+      "idea": "Buat RPG dengan percakapan bercabang dan misi.",
+      "expected": "rpg",
+      "topic": "Cerita",
+      "routes": [
+        "Cerita",
+        "Pertarungan"
+      ],
+      "without": {
+        "answer": "rpg",
+        "correct": true
+      },
+      "with": {
+        "answer": "rpg, platformer",
+        "correct": false
+      }
+    }
+  ]
+}

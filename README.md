@@ -1,8 +1,8 @@
-# Arunika 3D V2
+# Arunika 3D 3.0.0
 
-Skill berbahasa Indonesia untuk membuat game 3D di sandbox. V2 menambahkan perencana proyek, memori lintas sesi, generator proyek Three.js dan tiga contoh game yang bisa dimainkan secara offline.
+Skill berbahasa Indonesia untuk membuat game 3D di sandbox. Tujuh preset Three.js punya aturan main, cara menang dan kondisi kalah masing-masing. Paket mencakup kode, aset, rig, generator, tes dan game HTML offline. [Catatan rilis](arunika-3d/CHANGELOG.md) · [Panduan tambah mekanik](arunika-3d/workflows/new-mechanic.md) · [Evaluasi enam prompt](arunika-3d/eval/README.md)
 
-**[Unduh Skill.zip (94,7 MiB)](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
+**[Unduh Skill.zip (95,8 MiB)](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
 
 ![Penjaga Pijar, contoh RPG dengan tiga lentera dan mercusuar](examples/Penjaga-Pijar.png)
 
@@ -15,8 +15,12 @@ Skill berbahasa Indonesia untuk membuat game 3D di sandbox. V2 menambahkan peren
 | Game | File dalam folder arunika-3d | Isi |
 |---|---|---|
 | Penjaga Pijar | [PENJAGA-PIJAR.html](arunika-3d/PENJAGA-PIJAR.html) | RPG dengan pertarungan, tas, keterampilan dan dua pilihan hadiah |
-| Tangga Awan | [TANGGA-AWAN.html](arunika-3d/TANGGA-AWAN.html) | Lompatan ke empat platform bertingkat |
-| Kepulauan Embun | [KEPULAUAN-EMBUN.html](arunika-3d/KEPULAUAN-EMBUN.html) | Penjelajahan lima pos, cuaca dan patroli |
+| Tangga Awan | [TANGGA-AWAN.html](arunika-3d/TANGGA-AWAN.html) | Lompat, jatuh, checkpoint dan nyawa |
+| Kepulauan Embun | [KEPULAUAN-EMBUN.html](arunika-3d/KEPULAUAN-EMBUN.html) | Misi evakuasi lintas lima distrik sebelum badai |
+| Sirkuit Senja | [SIRKUIT-SENJA.html](arunika-3d/SIRKUIT-SENJA.html) | Akselerasi, kemudi, putaran dan batas waktu |
+| Orbit Merah | [ORBIT-MERAH.html](arunika-3d/ORBIT-MERAH.html) | Hadapi drone dengan peluru terbatas |
+| Kode Prisma | [KODE-PRISMA.html](arunika-3d/KODE-PRISMA.html) | Aktifkan ubin dengan urutan yang benar |
+| Titik Awal | [TITIK-AWAL.html](arunika-3d/TITIK-AWAL.html) | Capai target dalam batas arena |
 | Teluk Bara | [teluk-bara/Teluk-Bara.html](arunika-3d/teluk-bara/Teluk-Bara.html) | Berkendara di kota pesisir, kontrak kurir dan jelajah bebas |
 | Jejak Senja | [MAIN.html](arunika-3d/MAIN.html) | Eksplorasi, animasi karakter dan sinematik |
 
@@ -24,10 +28,11 @@ Skill berbahasa Indonesia untuk membuat game 3D di sandbox. V2 menambahkan peren
 
 ## Buat proyek baru
 
-Gunakan Python 3.9 atau lebih baru. Generator menerima preset `rpg`, `platformer` dan `open-world`. Pilih direktori baru untuk setiap proyek.
+Gunakan Python 3.9 atau lebih baru. Pilih `rpg`, `platformer`, `open-world`, `racing`, `shooter`, `puzzle` atau `blank`. Jika genre belum dikenal, generator memberi peringatan dan memakai `blank`. Pilih direktori baru untuk setiap proyek.
 
 ```sh
 cd arunika-3d
+python3 scripts/arunika.py plan "game balapan mobil 3 putaran 90 detik"
 python3 scripts/arunika.py new ../pulau "RPG pulau dengan patroli dan dialog" --preset rpg
 python3 scripts/arunika.py route "npc patroli" --project ../pulau
 python3 scripts/arunika.py build ../pulau --target web
@@ -53,7 +58,11 @@ Jalankan dari folder `arunika-3d`.
 ```sh
 python3 scripts/kit.py check
 node scripts/asset-scout.mjs selftest
-node --test tests/systems.mjs teluk-bara/tests/*.mjs
+node --test tests/runtime.mjs tests/systems.mjs teluk-bara/tests/*.mjs
+python3 -B tests/generator.py
+python3 -B tests/archive.py
 ```
 
-SHA-256 untuk `Skill.zip` V2 adalah `e1d7823f115f464967f904ca81ed5cefb0e37ac2e7e4d91a782b4956277c5bb2`.
+[Tes browser dan CI](arunika-3d/README.md#tes-browser-dan-ci) · [Lisensi MIT untuk kode orisinal](LICENSE) · [Lisensi komponen pihak ketiga](arunika-3d/KREDIT.md)
+
+SHA-256 untuk `Skill.zip` 3.0.0 adalah `9a45fa07b6539f7bd03d48663111786ee3837aa0ad1248f3f7f8e96405d2266c`.

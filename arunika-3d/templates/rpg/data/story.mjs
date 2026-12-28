@@ -1,0 +1,38 @@
+export const story = {
+  id: {
+    choice: 'Siapa penjaganya?',
+    story:
+      'Lentera kembali menyala. Pelabuhan menawarkan zirah. Penjaga hutan membawa jimat.',
+    harbor: 'Pelabuhan',
+    forest: 'Hutan',
+    location: 'Mercusuar',
+    objective: 'lentera',
+    light: 'Nyalakan lentera',
+    go: 'Temui penjaga',
+    win: 'Cahaya kembali',
+    lost: 'Pijar meredup',
+    seek: 'Nyalakan tiga lentera dan pilih penjaga mercusuar.',
+    phase: 'Pulau Semburat',
+    harborReward: 'Zirah pelabuhan · reputasi +3',
+    forestReward: 'Jimat hutan · reputasi +2',
+    retry: 'Coba ramuan di tas sebelum bertarung.',
+  },
+  en: {
+    choice: 'Who will stand watch?',
+    story:
+      'The lanterns burn again. The harbor offers armor. The forest keepers offer a charm.',
+    harbor: 'Harbor',
+    forest: 'Forest',
+    location: 'Lighthouse',
+    objective: 'lanterns',
+    light: 'Light lantern',
+    go: 'Meet the keeper',
+    win: 'Light restored',
+    lost: 'The light faded',
+    seek: 'Light three lanterns and choose a keeper.',
+    phase: 'Dawn Isle',
+    harborReward: 'Harbor armor · reputation +3',
+    forestReward: 'Forest charm · reputation +2',
+    retry: 'Try a potion before fighting.',
+  },
+}

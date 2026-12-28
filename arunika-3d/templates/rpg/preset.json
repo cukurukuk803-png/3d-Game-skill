@@ -1,8 +1,76 @@
 {
- "title":"Penjaga Pijar","goal":"Pulihkan tiga lentera lalu tentukan siapa yang menjaga mercusuar.",
- "seed":714,"speed":5,"jump":1.5,"hp":110,"radius":2,"limit":80,
- "spawn":[0,7],"beacons":[[-5,2],[6,-3],[-2,-11]],"home":[0,-17],
- "enemies":[[4,0],[-3,-8]],"platforms":[],"weather":"clear","hour":16,
- "designer":"Rancang satu pilihan hadiah yang berpengaruh pada reputasi dan percakapan.",
- "artist":"Siapkan karakter, prop bercahaya dan ikon untuk tiap slot perlengkapan."
+  "seed": 714,
+  "speed": 5,
+  "jump": 1.7,
+  "hp": 110,
+  "radius": 1,
+  "limit": 70,
+  "spawn": [
+    0,
+    7
+  ],
+  "beacons": [
+    [
+      -5,
+      2
+    ],
+    [
+      6,
+      -3
+    ],
+    [
+      -2,
+      -11
+    ]
+  ],
+  "home": [
+    0,
+    -17
+  ],
+  "enemies": [
+    [
+      4,
+      0
+    ],
+    [
+      -3,
+      -8
+    ]
+  ],
+  "platforms": [],
+  "weather": "clear",
+  "hour": 16,
+  "rig": true,
+  "faction": "mist",
+  "quest": {
+    "id": "light",
+    "progressItem": "ember",
+    "rewards": {
+      "harbor": {
+        "xp": 100,
+        "item": "ward",
+        "rep": 3,
+        "label": "harborReward"
+      },
+      "forest": {
+        "xp": 90,
+        "item": "charm",
+        "rep": 2,
+        "label": "forestReward"
+      }
+    }
+  },
+  "actions": [
+    "walk",
+    "jump",
+    "sprint",
+    "attack",
+    "use",
+    "bag"
+  ],
+  "surface": "hills",
+  "title": "Penjaga Pijar",
+  "goal": "Nyalakan tiga lentera dan pilih penjaga mercusuar.",
+  "artist": "Bedakan senjata dan zirah pada rig.",
+  "designer": "Hadiah mengubah perlengkapan dan reputasi."
 }
