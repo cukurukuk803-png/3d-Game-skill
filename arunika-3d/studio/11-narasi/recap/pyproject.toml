@@ -1,0 +1,43 @@
+[project]
+name = "video-recap-skills"
+version = "1.1.0"
+description = "Four-layer AI video editing and recap skills with atomic CLIs, local vision/audio primitives, and timeline.json v3."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "opencv-python-headless>=4.9",
+    "onnxruntime>=1.17",
+    "demucs>=4.0",
+    "torchaudio>=2.1",
+    "soundfile>=0.12",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff==0.15.11",
+]
+
+[tool.ruff.lint]
+# State the ruleset explicitly instead of inheriting ruff's default `select`.
+# ruff's defaults widen between releases: as of 0.16 the
+# implicit default started pulling in isort/flake8-bugbear/pylint/RUF rules, which turns
+# a green tree red on an unrelated PR. These four are the historical default and the
+# contract this repo is written against; widening it should be a deliberate commit.
+select = ["E4", "E7", "E9", "F"]
+# PLW1514 (unspecified-encoding): Windows reads text files in the locale codec, not UTF-8.
+# It is a preview rule in the pinned ruff 0.15.11; explicit-preview-rules keeps every other
+# preview rule off. ruff only flags receivers it can type as Path, so
+# tests/orchestrator/test_test_suite_architecture.py checks the call shape as well.
+extend-select = ["PLW1514"]
+preview = true
+explicit-preview-rules = true
+
+[tool.ruff.lint.per-file-ignores]
+# Skill scripts are plain modules, so tests prepend their skill's scripts dir to
+# sys.path before importing — that legitimately puts imports after a statement (E402).
+"tests/**" = ["E402"]

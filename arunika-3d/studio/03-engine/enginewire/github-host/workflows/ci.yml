@@ -1,0 +1,223 @@
+name: CI
+permissions:
+  contents: read
+
+# Hosted CI never requires Unreal. Every deterministic gate below runs on a
+# stock GitHub runner with no engine, no editor and no plugin build.
+#
+# Unreal-dependent work is opt-in, switched on by repository VARIABLES (never
+# by secrets -- a secret in an `if:` is readable in this file and does not
+# function as a gate):
+#
+#   vars.UNREAL_ENGINE_ROOT     switches on `package-plugin` (RunUAT BuildPlugin)
+#   vars.UNREAL_RUNNER_LABEL    the self-hosted runner label that owns an engine
+#   secrets.UNREAL_ENGINE_ROOT  the engine path itself, supplied via env only
+#
+# Once the job is switched on, its first step fails loudly on a bad engine root
+# instead of degrading into a skip.
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main, dev ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint (TS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint (TypeScript/JavaScript)
+        run: |
+          echo "Running ESLint (fail on warnings)"
+          npx eslint . --max-warnings=0
+
+      - name: Type-check TypeScript
+        run: npm run type-check
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+      # -------------------------------------------------------------------
+      # Deterministic gates. Everything below runs without Unreal and is
+      # ordered after the lint/type/unit sequence above.
+      # -------------------------------------------------------------------
+
+      # npm ci runs prepare, which regenerates the registry before this check.
+      # Also compare the tracked targets with the checkout, including a new shard
+      # that generation created but the contributor forgot to commit.
+      - name: Canonical registry generation drift
+        run: |
+          npm run registry:check
+          changed=$(git status --porcelain --untracked-files=all -- 'docs/*.generated.*' \
+            plugins/EngineWire/Source/EngineWire/Private/MCP/Generated/ \
+            plugins/EngineWire/Source/EngineWire/Private/MCP/Tools/McpGeneratedParentRegistry.cpp)
+          if [ -n "$changed" ]; then
+            echo 'Run npm run generate and commit the generated docs and native registry:'
+            printf '%s\n' "$changed"
+            exit 1
+          fi
+
+      - name: Native header drift (console policy, telemetry schema)
+        run: npm run headers:check
+
+      # The OR-Tools wheels every packaged and released plugin carries: each still downloads, matches the SHA-256
+      # pinned in scripts/fetch-ortools.mjs and holds the library the plugin loads, so a broken pin fails here.
+      - name: OR-Tools pins (every platform)
+        run: |
+          node scripts/fetch-ortools.mjs all
+          node scripts/fetch-ortools.mjs --check all
+
+      # The v2 module rules: no L3 pack depends on another, none links an optional
+      # engine plugin unguarded, and no module reaches Shipping. Telling plugin
+      # modules from engine modules needs an engine, so the packaging job below
+      # runs it again with one.
+      - name: Module tier rules
+        run: npm run tiers:check
+
+      # No silent caps: a loop or list cut at a limit must say so in its reply
+      # (truncated and a total), or carry an mcp-cap reason for why nothing is lost.
+      - name: No silent caps
+        run: npm run caps:check
+
+      # A value has one name in every reply: a retired name brought back fails.
+      - name: One name for a value
+        run: npm run names:check
+
+      # The eval gate lives behind a separate Vitest config, so
+      # `npm run test:unit` never reaches it.
+      - name: Evaluation budget gate
+        run: npm run eval:check
+
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Its own job on purpose. npm audit queries the live advisory database, so
+    # its verdict is a function of the world and not of this repository: an
+    # advisory published against a dependency turns it red with nothing here
+    # having changed. Inside the lint job that verdict also discarded every
+    # deterministic gate above it, and the only way to unblock a release was to
+    # edit this workflow under pressure. Split out, a red audit is legible on
+    # its own and the deterministic gates still report their own result.
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Blocking scope is what ships: runtime dependencies at moderate or above.
+      # --omit=dev keeps a fresh advisory in dev-only tooling (linters, test
+      # runners) from taking the whole job red before a patched release exists;
+      # the informational step below still reports it.
+      #
+      # Fix a runtime advisory rather than raising the threshold. Document any
+      # exception here with the advisory that requires it.
+      - name: Dependency audit (runtime deps, blocking)
+        run: npm audit --omit=dev --audit-level=moderate
+
+      # Dev-tree advisories stay visible without gating. Never let this one fail
+      # the job: it reports on tooling that does not ship.
+      - name: Dependency audit (full tree, informational)
+        continue-on-error: true
+        run: npm audit --audit-level=moderate
+
+  package-plugin:
+    name: Package Plugin (opt-in, requires UE source root)
+    # The label is supplied by the repository owner rather than hardcoded:
+    # RunUAT BuildPlugin needs an engine root, which a hosted runner never has. Pinning ubuntu-latest here meant
+    # that switching the job on could only ever fail its own preflight.
+    runs-on: ${{ vars.UNREAL_RUNNER_LABEL || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    needs: lint
+    # Opt-in gate: only runs when the UNREAL_ENGINE_ROOT repository variable is set.
+    # Hosted CI stays green without it (job is skipped, not failed). The engine
+    # root secret is supplied via job/step env (see below), never in `if`.
+    if: ${{ vars.UNREAL_ENGINE_ROOT != '' }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Preflight the engine root
+        env:
+          UNREAL_ENGINE_ROOT: ${{ secrets.UNREAL_ENGINE_ROOT }}
+        shell: bash
+        run: test -f "$UNREAL_ENGINE_ROOT/Engine/Build/Build.version" || { echo "::error::secrets.UNREAL_ENGINE_ROOT is not an engine root"; exit 1; }
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Module tier rules against the engine
+        env:
+          UNREAL_ENGINE_ROOT: ${{ secrets.UNREAL_ENGINE_ROOT }}
+        run: npm run tiers:check
+
+      # scripts/package-plugin.mjs fetches the OR-Tools CP-SAT libraries for this platform (SHA-256 pinned in
+      # scripts/fetch-ortools.mjs) before BuildPlugin and fails when the built plugin lacks them.
+      - name: Package plugin with RunUAT BuildPlugin
+        env:
+          UNREAL_ENGINE_ROOT: ${{ secrets.UNREAL_ENGINE_ROOT }}
+        run: node scripts/package-plugin.mjs "$UNREAL_ENGINE_ROOT" build/plugin-package
+
+  test-matrix:
+    name: Test Matrix (Node 20.19 / 26)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['20.19.x', '26.x']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ESLint (TypeScript/JavaScript)
+        run: npx eslint . --max-warnings=0
+
+      - name: Type-check TypeScript
+        run: npm run type-check
+
+      - name: Run unit tests
+        run: npx vitest run
+
+      - name: Build TypeScript server
+        run: npm run build

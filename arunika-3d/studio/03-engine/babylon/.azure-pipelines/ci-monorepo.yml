@@ -1,0 +1,1205 @@
+# =============================================================================
+# CI-Monorepo Pipeline - Babylon.js
+# Converted from Azure DevOps Classic Pipeline (Definition ID: 14)
+#
+# IMPORTANT SETUP NOTES:
+# 1. Link variable groups (see VARIABLE-GROUPS.md):
+#    - BabylonJS-CI-Infrastructure
+#    - Browserstack-Opensource (BROWSERSTACK_ACCESS_KEY, BROWSERSTACK_USERNAME)
+#    - BabylonJS-Deployment (DEPLOY_TOKEN, DEPLOYMENT_SERVER)
+#
+# 2. Fork build settings (allow secrets, require comments for non-team members)
+#    must be configured in the Azure DevOps pipeline settings UI.
+#
+# 3. Authorize the GitHub service connection (GITHUB_SERVICE_CONNECTION)
+#    for this pipeline.
+#
+# 4. The 'resources.pipelines' source names must match the pipeline
+#    definition names in Azure DevOps ("CDN deploy pipeline",
+#    "BabylonNative Nightly CI").
+#
+# Checks that need neither secrets nor the deployed snapshot (formatting,
+# linting, TypeDoc, unit tests, Node/Windows compatibility, the full ES6 build,
+# and viewer tests) run in GitHub Actions: .github/workflows/ci.yml. Deploy runs
+# re-validate unit tests and the ES6 build here (DeployUnitTests and
+# DeployES6Checks) because they can deploy a revision Actions never checked.
+# =============================================================================
+
+trigger:
+    batch: true
+    branches:
+        include:
+            - master
+    paths:
+        exclude:
+            - .build/config.json
+            - CHANGELOG.md
+
+pr:
+    branches:
+        include:
+            - master
+
+schedules:
+    # Classic pipeline: midnight PST on Mon, Tue, Wed, Fri (daysToBuild: 23)
+    # Cron is in UTC: midnight PST = 08:00 UTC
+    - cron: "0 8 * * 1,2,3,5"
+      displayName: Scheduled build
+      branches:
+          include:
+              - master
+      always: false # Only run if there are changes
+
+resources:
+    pipelines:
+        # Build completion trigger - CDN deploy pipeline (cd-cdn-deploy.yml).
+        # Stable releases run the CDN deploy from the release tag, so this
+        # pipeline is then queued on refs/tags/<version>. Such runs are treated
+        # as master runs (see BuildName/DeployBranch below) so the general CDN
+        # (cdn/master) is refreshed after every stable release.
+        - pipeline: buildCompletionTrigger
+          source: "CDN deploy pipeline"
+          trigger:
+              branches:
+                  include:
+                      - master
+                      - refs/tags/*
+        # Native tests artifact source - pipeline ID 36
+        - pipeline: nativeTestsArtifact
+          source: "BabylonNative Nightly CI"
+          project: ContinousIntegration
+
+variables:
+    - group: BabylonJS-CI-Infrastructure
+    - group: Browserstack-Opensource
+    - group: BabylonJS-Deployment
+    # Snapshot path and CDN deploy branch. Release-tag runs triggered by the CDN
+    # deploy pipeline check out the latest tag on master and deploy as master.
+    - ${{ if and(in(variables['Build.Reason'], 'ResourceTrigger', 'BuildCompletion'), startsWith(variables['Build.SourceBranch'], 'refs/tags/')) }}:
+          - name: BuildName
+            value: refs/heads/master
+          - name: DeployBranch
+            value: master
+    - ${{ else }}:
+          - name: BuildName
+            value: $(Build.SourceBranch)
+          - name: DeployBranch
+            value: $(Build.SourceBranchName)
+    - name: BROWSERSTACK_BROWSER
+      value: "chrome@143:OSX Sonoma"
+    - name: system.debug
+      value: false
+    # Stable tool-cache locations outside the repo working dir. Cache@2 persists
+    # npm/Playwright across runs; Nx uses its directory only within each job.
+    - name: npm_config_cache
+      value: $(Pipeline.Workspace)/.npm
+    - name: NX_CACHE_DIRECTORY
+      value: $(Pipeline.Workspace)/.nxcache
+    # Bound the job-local Nx cache so build outputs retain enough disk headroom.
+    # It is not persisted across hosted agents; see templates/cache-steps.yml.
+    - name: NX_MAX_CACHE_SIZE
+      value: 4GB
+    - name: PLAYWRIGHT_BROWSERS_PATH
+      value: $(Pipeline.Workspace)/.playwright
+    # Cache location for the pinned Khronos KHR_interactivity conformance assets.
+    - name: KHR_ASSETS_CACHE
+      value: $(Pipeline.Workspace)/.khr-interactivity-assets
+
+pool:
+    vmImage: ubuntu-latest
+
+jobs:
+    # ============================================================================
+    # BUILD JOB
+    # Builds UMD packages, prepares and uploads snapshot, posts PR comments
+    # No dependencies - runs immediately
+    # ============================================================================
+    - job: Build
+      displayName: "Build job"
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+            parameters:
+                fetchDepth: 0
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - bash: |
+                git diff --name-status $(git rev-parse origin/master) $(git rev-parse HEAD) | grep -q "what's new.md" && echo "##vso[task.setvariable variable=WhatsNewChanged]true"
+                git diff --name-status $(git rev-parse origin/master) $(git rev-parse HEAD) | grep -q "package.json" && echo "##vso[task.setvariable variable=PackageJsonChanged]true"
+                git diff --name-status $(git rev-parse origin/master) $(git rev-parse HEAD) | grep -q ".build/config.json" && echo "##vso[task.setvariable variable=ConfigJsonChanged]true"
+                git diff --name-status $(git rev-parse origin/master) $(git rev-parse HEAD) | grep -q "smartFilter" && echo "##vso[task.setvariable variable=SmartFiltersChanged]true"
+
+                git diff --name-status $(git rev-parse origin/master) $(git rev-parse HEAD)
+            displayName: "Check git changes"
+            continueOnError: true
+
+          - bash: |
+                # For scheduled/build-completion runs, run ALL visualization tests.
+                # For PR/push runs, compute affected tags from the diff.
+                if [ "$(Build.Reason)" = "Schedule" ] || [ "$(Build.Reason)" = "BuildCompletion" ]; then
+                    TAGS="ALL"
+                    echo "Scheduled/publish run — running ALL visualization tests"
+                else
+                    TAGS=$(node scripts/compute-affected-vis-tags.mjs)
+                fi
+                echo "Affected vis-test tags: $TAGS"
+                echo "##vso[task.setvariable variable=AFFECTED_TAGS;isOutput=true]$TAGS"
+            name: ComputeVisTags
+            displayName: "Compute affected vis-test tags"
+            continueOnError: true
+
+          - template: templates/check-snapshot-exists.yml
+            parameters:
+                snapshotPath: "$(BuildName)"
+
+          - script: |
+                curl --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_DELETE)?path=$(BuildName)" -X POST -H "Authorization: Bearer $(DEPLOY_TOKEN)"
+            displayName: "Clear snapshot"
+            condition: and(succeeded(), eq(variables['SNAPSHOTEXISTS'], 'true'), not(eq(variables['DeployBranch'], 'master')))
+
+          - task: GitHubComment@0
+            displayName: "Tag your PR!"
+            continueOnError: true
+            condition: and(succeeded(), eq(variables['SNAPSHOTEXISTS'], 'false'))
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    Please make sure to label your PR with "bug", "new feature" or "breaking change" label(s).
+                    To prevent this PR from going to the changelog marked it with the "skip changelog" label.
+
+          - task: GitHubComment@0
+            displayName: "What's new comment"
+            continueOnError: true
+            condition: and(succeeded(), eq(variables['WHATSNEWCHANGED'], 'true'))
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    There is no need to update the "what's new.md" file. A changelog will be generated using the PR and its tags.
+
+          - task: GitHubComment@0
+            displayName: "Did package.json changed?"
+            continueOnError: true
+            condition: and(succeeded(), eq(variables['PACKAGEJSONCHANGED'], 'true'))
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    Reviewer - this PR has made changes to one or more package.json files.
+
+          - task: GitHubComment@0
+            displayName: "Did build directory changed"
+            continueOnError: true
+            condition: and(succeeded(), eq(variables['CONFIGJSONCHANGED'], 'true'))
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    Reviewer - this PR has made changes to the build configuration file.
+
+                    *This build will release a new package on npm*
+
+                    If that was unintentional please make sure to revert those changes or close this PR.
+
+          - template: templates/cache-steps.yml
+
+          - script: npm ci
+            displayName: "npm ci"
+            retryCountOnTaskFailure: 1
+            env:
+                PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+                PUPPETEER_SKIP_DOWNLOAD: "true"
+
+          - task: Npm@1
+            displayName: "npm build umd"
+            inputs:
+                command: custom
+                customCommand: "run build:umd"
+
+          - task: Npm@1
+            displayName: "npm build smart filters"
+            condition: and(succeeded(), eq(variables['SMARTFILTERSCHANGED'], 'true'))
+            inputs:
+                command: custom
+                customCommand: "run build:source:smart-filters"
+
+          - task: Npm@1
+            displayName: "npm build smart filters editor"
+            condition: and(succeeded(), eq(variables['SMARTFILTERSCHANGED'], 'true'))
+            inputs:
+                command: custom
+                customCommand: "run build:deployment -w @tools/smart-filters-editor"
+
+          - task: Npm@1
+            displayName: "Prepare snapshot"
+            inputs:
+                command: custom
+                customCommand: "run prepare-snapshot"
+
+          - task: Npm@1
+            displayName: "Test es version of UMD packages"
+            inputs:
+                command: custom
+                customCommand: "run test:escheck"
+
+          - task: Npm@1
+            displayName: "Test UMD build"
+            inputs:
+                command: custom
+                customCommand: "run build -w babylonjs-testproject"
+
+          - script: |
+                mkdir .snapshot/smartFiltersEditor
+                cp -r packages/tools/smartFiltersEditor/dist/* .snapshot/smartFiltersEditor
+            displayName: "Add Smart Filters Editor to snapshot"
+            condition: and(succeeded(), eq(variables['SMARTFILTERSCHANGED'], 'true'))
+
+          - script: |
+                printf '%s\n' "$(Build.SourceVersion)" > .snapshot/build-source-version.txt
+
+                cd .snapshot
+                zip -r ../snapshot.zip *
+                cd ..
+
+                curl --fail-with-body --silent --show-error $(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_UPLOAD) -i -X POST \
+                  -H "Content-Type: multipart/form-data" \
+                  -H "Authorization: Bearer $(DEPLOY_TOKEN)" \
+                  -F "path=$(BuildName)" \
+                  -F "storageAccount=$(SNAPSHOTS_STORAGE_ACCOUNT)" \
+                  -F "saveZip=true" \
+                  -F "zip=@snapshot.zip"
+            displayName: "Upload snapshot"
+
+          - task: GitHubComment@0
+            displayName: "Writing GitHub comment"
+            continueOnError: true
+            condition: and(succeeded(), eq(variables['SNAPSHOTEXISTS'], 'false'))
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    Snapshot stored with reference name:
+                    $(BuildName)
+
+                    Test environment:
+                    $(SNAPSHOT_CDN_URL)/$(BuildName)/index.html
+
+                    To test a playground add it to the URL, for example:
+
+                    $(SNAPSHOT_CDN_URL)/$(BuildName)/index.html#WGZLGJ#4600
+
+                    Links to test your changes to core in the published versions of the Babylon tools (does not contain changes you made to the tools themselves):
+
+                    https://playground.babylonjs.com/?snapshot=$(BuildName)
+                    https://sandbox.babylonjs.com/?snapshot=$(BuildName)
+                    https://gui.babylonjs.com/?snapshot=$(BuildName)
+                    https://nme.babylonjs.com/?snapshot=$(BuildName)
+
+                    To test the snapshot in the playground with a playground ID add it after the snapshot query string:
+
+                    https://playground.babylonjs.com/?snapshot=$(BuildName)#BCU1XR#0
+
+                    *If you made changes to the sandbox or playground in this PR, additional comments will be generated soon containing links to the dev versions of those tools.*
+
+          - task: GitHubComment@0
+            displayName: "Writing SFE GitHub comment"
+            continueOnError: true
+            condition: and(succeeded(), eq(variables['SMARTFILTERSCHANGED'], 'true'))
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    Smart Filters Editor is available to test at:
+                    https://sfe.babylonjs.com/?snapshot=$(BuildName)
+
+    # ============================================================================
+    # ES6 (libs + visualization)
+    # Builds only the ES6 lib packages (core/gui/loaders/…) that the ES6
+    # visualization tests consume, then runs those tests. The file-size report
+    # runs in the sibling FileSizes job. The full ES6 build (editor/tool packages
+    # and check:treeshaking-all), publishability checks, and ES6 package tests
+    # run in GitHub Actions (.github/workflows/ci.yml), and again in
+    # DeployES6Checks before a deployment.
+    # No dependencies - runs immediately
+    # ============================================================================
+    - job: ES6
+      displayName: "ES6 (libs + visualization)"
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/cache-steps.yml
+
+          - script: npm ci
+            displayName: "npm ci"
+            env:
+                PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+                PUPPETEER_SKIP_DOWNLOAD: "true"
+
+          # Only the lib packages (core/gui/loaders/…) are needed for the
+          # visualization tests below.
+          - bash: |
+                npm run build:assets:smart-filters && npm run build:es6:libs
+            displayName: "npm build es6 libs"
+
+          - template: templates/check-snapshot-exists.yml
+            parameters:
+                snapshotPath: "$(BuildName)/testResults/es6visplaywright"
+
+          - bash: .azure-pipelines/browserstack-wait.sh npx playwright test --config ./playwright.browserstack.config.ts
+            displayName: "ES6 visualization tests (BrowserStack)"
+            env:
+                CI: "true"
+                BSTACK_TEST_TYPE: "es6vis"
+                BSTACK_BUILD_NAME: "ES6 Visualization Tests"
+                BROWSERSTACK_LOCAL: "true"
+                BROWSERSTACK_LOCAL_IDENTIFIER: "es6vis-$(Build.BuildId)-$(System.JobAttempt)"
+                BROWSERSTACK_USERNAME: $(BROWSERSTACK_USERNAME)
+                BROWSERSTACK_ACCESS_KEY: $(BROWSERSTACK_ACCESS_KEY)
+
+          - script: |
+                curl --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_DELETE)?path=$(BuildName)/testResults/es6visplaywright" -X POST -H "Authorization: Bearer $(DEPLOY_TOKEN)"
+            displayName: "Delete ES6 visualization test results"
+            continueOnError: true
+            condition: eq(variables['SNAPSHOTEXISTS'], 'true')
+
+          - template: templates/upload-test-results.yml
+            parameters:
+                reportDir: "packages/tools/tests/playwright-report"
+                fallbackReportDir: "playwright-report"
+                deployPath: "$(BuildName)/testResults/es6visplaywright"
+                displayName: "Upload ES6 visualization test results"
+                continueOnError: true
+
+          - bash: |
+                echo "##[section]ES6 visualization test report URL"
+                echo "  $(SNAPSHOT_CDN_URL)/$(BuildName)/testResults/es6visplaywright/index.html"
+            displayName: "Log ES6 visualization test report URL"
+            condition: succeededOrFailed()
+
+          - task: PublishTestResults@2
+            displayName: "Publish ES6 visualization test results"
+            condition: succeededOrFailed()
+            inputs:
+                testResultsFormat: JUnit
+                testResultsFiles: "./junit.xml"
+
+    # ============================================================================
+    # FILE SIZES
+    # Bundles the ES6 size-test cases, compares them with the production CDN
+    # (percentage thresholds) and, on PR builds, the latest master snapshot
+    # (per-case byte caps), failing on excessive growth, and publishes
+    # fileSizes.json to the snapshot, where Deploy reads it. These are the
+    # file-size steps of the former ES6Tools job; the rest of that job runs in
+    # GitHub Actions. Kept apart from the BrowserStack jobs, as ES6Tools was.
+    # Depends on: Build, so the upload lands after Build clears the snapshot
+    # path. It still finishes before the visualization jobs.
+    # ============================================================================
+    - job: FileSizes
+      displayName: "File sizes"
+      dependsOn:
+          - Build
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/cache-steps.yml
+
+          - script: npm ci
+            displayName: "npm ci"
+            retryCountOnTaskFailure: 1
+            env:
+                PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+                PUPPETEER_SKIP_DOWNLOAD: "true"
+
+          - bash: |
+                npm run build:assets:smart-filters && npm run build:es6:libs
+            displayName: "npm build es6 libs"
+
+          - task: Npm@1
+            displayName: "npm build modules size"
+            inputs:
+                command: custom
+                customCommand: "run build -w @tools/tests"
+
+          - task: Npm@1
+            displayName: "npm generate modules size"
+            inputs:
+                command: custom
+                customCommand: "run generate-file-size-report -w @tools/tests"
+            env:
+                SNAPSHOT_CDN_URL: $(SNAPSHOT_CDN_URL)
+
+          - script: |
+                cd packages/tools/tests/dist
+                zip ../../../../snapshot.zip fileSizes.json
+                cd ../../../..
+
+                curl --fail-with-body --silent --show-error $(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_UPLOAD) -i -X POST \
+                  -H "Content-Type: multipart/form-data" \
+                  -H "Authorization: Bearer $(DEPLOY_TOKEN)" \
+                  -F "path=$(BuildName)" \
+                  -F "storageAccount=$(SNAPSHOTS_STORAGE_ACCOUNT)" \
+                  -F "zip=@snapshot.zip"
+            displayName: "Upload file size results"
+
+    # ============================================================================
+    # INTERACTION TESTS
+    # Depends on: Build
+    # ============================================================================
+    - job: InteractionTests
+      displayName: "Interaction tests"
+      dependsOn:
+          - Build
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/check-snapshot-exists.yml
+            parameters:
+                snapshotPath: "$(BuildName)/testResults/interactionplaywright"
+
+          - template: templates/cache-steps.yml
+            parameters:
+                playwright: true
+
+          - script: |
+                npm ci
+                npx playwright install --with-deps
+            displayName: "npm ci && playwright install"
+            retryCountOnTaskFailure: 1
+
+          - script: npm run test:interactions
+            displayName: "run interaction tests"
+            retryCountOnTaskFailure: 1
+            env:
+                CDN_BASE_URL: "$(SNAPSHOT_CDN_URL)/$(BuildName)"
+                BROWSERSTACK_USERNAME: $(BROWSERSTACK_USERNAME)
+                BROWSERSTACK_ACCESS_KEY: $(BROWSERSTACK_ACCESS_KEY)
+                CI: "true"
+
+          - script: |
+                curl --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_DELETE)?path=$(BuildName)/testResults/interactionplaywright" -X POST -H "Authorization: Bearer $(DEPLOY_TOKEN)"
+            displayName: "Delete test results"
+            continueOnError: true
+            condition: eq(variables['SNAPSHOTEXISTS'], 'true')
+
+          - template: templates/upload-test-results.yml
+            parameters:
+                reportDir: "packages/tools/tests/playwright-report"
+                fallbackReportDir: "playwright-report"
+                deployPath: "$(BuildName)/testResults/interactionplaywright"
+                continueOnError: true
+
+          - task: GitHubComment@0
+            displayName: "Writing GitHub comment"
+            continueOnError: true
+            condition: eq(variables['SNAPSHOTEXISTS'], 'false')
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    Interaction tests
+
+                    $(SNAPSHOT_CDN_URL)/$(BuildName)/testResults/interactionplaywright/index.html
+
+          - task: PublishTestResults@2
+            displayName: "Publish interaction test results"
+            condition: succeededOrFailed()
+            inputs:
+                testResultsFormat: JUnit
+                testResultsFiles: "./packages/tools/tests/junit.xml"
+
+    # ============================================================================
+    # KHR_INTERACTIVITY CONFORMANCE
+    # Depends on: Build
+    # Runs the pinned Khronos conformance corpus against the deployed snapshot (the same artifact the
+    # other browser suites test), so nothing is built inside the test agent. Gated at the job level on
+    # the Build job's affected-tags output so unaffected PRs never provision an agent.
+    # ============================================================================
+    - job: KHRInteractivityConformance
+      displayName: "KHR_interactivity conformance"
+      dependsOn:
+          - Build
+      # Only run when a FlowGraph or glTF change (or a run-all "ALL" change) is detected by the Build
+      # job's ComputeVisTags step. Evaluated before the agent is provisioned, so an unrelated PR neither
+      # queues the job nor clones the repo. An unset value (e.g. ComputeVisTags failure) evaluates false
+      # and skips — safe because the suite is non-blocking and informational.
+      condition: >-
+          and(
+            succeeded(),
+            or(
+              eq(dependencies.Build.outputs['ComputeVisTags.AFFECTED_TAGS'], 'ALL'),
+              contains(dependencies.Build.outputs['ComputeVisTags.AFFECTED_TAGS'], 'FlowGraph'),
+              contains(dependencies.Build.outputs['ComputeVisTags.AFFECTED_TAGS'], 'glTF')
+            )
+          )
+      # A single run consumes the deployed snapshot and avoids redundant per-shard installation.
+      # Allow the expanded 369-test corpus, including aggregate durations and showcase rendering,
+      # to finish on software-rendered hosted agents, with headroom for setup and retries.
+      # Kept non-blocking (continueOnError) for now so an intermittent asset does not block merges;
+      # promote to a required gate once it has a track record of completing green.
+      continueOnError: true
+      timeoutInMinutes: 60
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/cache-steps.yml
+            parameters:
+                playwright: true
+
+          # The conformance assets are a large, rarely changing binary corpus, so cache them on
+          # the pinned revision. The key comes from the same file the fetch script reads, so a
+          # bumped revision automatically misses the cache instead of serving stale assets.
+          - task: Cache@2
+            displayName: "Cache KHR_interactivity assets"
+            inputs:
+                key: 'khrassets | "$(Agent.OS)" | scripts/khr-interactivity-assets.json'
+                path: $(KHR_ASSETS_CACHE)
+
+          - script: |
+                npm ci
+                npx playwright install --with-deps chromium
+            displayName: "npm ci && playwright install"
+            retryCountOnTaskFailure: 1
+
+          - script: node ./scripts/runKHRInteractivityAssetTests.mjs
+            displayName: "run KHR_interactivity conformance tests"
+            env:
+                CI: "true"
+                # Force Chrome. The shared Playwright config defaults to Firefox on CI, but the
+                # integration project only passes the `--use-angle=default` WebGL flag on the Chrome
+                # branch, so Firefox runs the conformance suite with no working WebGL context.
+                BROWSER: "Chrome"
+                # Select a consistent software backend instead of platform-dependent ANGLE defaults.
+                CUSTOM_FLAGS: "--use-angle=swiftshader --enable-unsafe-swiftshader"
+                # Consume the Build job's deployed snapshot (empty.html + the properly built UMD bundles)
+                # instead of building Babylon in-agent. This is what the other browser suites do and is
+                # what keeps the agent from running out of memory.
+                CDN_BASE_URL: "$(SNAPSHOT_CDN_URL)/$(BuildName)"
+                KHR_ASSETS_CACHE_DIR: $(KHR_ASSETS_CACHE)
+
+          - task: PublishTestResults@2
+            displayName: "Publish KHR_interactivity conformance results"
+            condition: succeededOrFailed()
+            inputs:
+                testResultsFormat: JUnit
+                testResultsFiles: "./khr-interactivity-junit.xml"
+                testRunTitle: "KHR_interactivity conformance"
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Publish conformance report"
+            condition: failed()
+            continueOnError: true
+            inputs:
+                targetPath: "khr-interactivity-report"
+                artifact: "khr-interactivity-report"
+
+    # ============================================================================
+    # VISUALIZATION TESTS - WEBGL 2
+    # Depends on: Build
+    # Runs on BrowserStack
+    # ============================================================================
+    - job: VisualizationWebGL2
+      displayName: "Visualization tests - WebGL 2"
+      dependsOn:
+          - Build
+      condition: succeeded()
+      variables:
+          AFFECTED_TAGS: $[ dependencies.Build.outputs['ComputeVisTags.AFFECTED_TAGS'] ]
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/check-snapshot-exists.yml
+            parameters:
+                snapshotPath: "$(BuildName)/testResults/webgl2playwright"
+
+          - template: templates/cache-steps.yml
+
+          - script: |
+                npm ci
+            displayName: "npm ci"
+            retryCountOnTaskFailure: 1
+            env:
+                PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+                PUPPETEER_SKIP_DOWNLOAD: "true"
+
+          - bash: echo "No visualization tests affected by this change — skipping."
+            displayName: "Skip — no affected tests"
+            condition: eq(variables['AFFECTED_TAGS'], 'NONE')
+
+          - bash: .azure-pipelines/browserstack-wait.sh npx playwright test --config ./playwright.browserstack.config.ts
+            displayName: "WebGL2 BStack"
+            condition: ne(variables['AFFECTED_TAGS'], 'NONE')
+            env:
+                CDN_BASE_URL: "$(SNAPSHOT_CDN_URL)/$(BuildName)"
+                CI: "true"
+                BSTACK_TEST_TYPE: "webgl2"
+                BSTACK_BUILD_NAME: "Visualization Tests - WebGL2"
+                TIMEOUT: "27500"
+                BROWSERSTACK_USERNAME: $(BROWSERSTACK_USERNAME)
+                BROWSERSTACK_ACCESS_KEY: $(BROWSERSTACK_ACCESS_KEY)
+                AFFECTED_TAGS: $(AFFECTED_TAGS)
+
+          - script: |
+                curl --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_DELETE)?path=$(BuildName)/testResults/webgl2playwright" -X POST -H "Authorization: Bearer $(DEPLOY_TOKEN)"
+            displayName: "Delete test results"
+            continueOnError: true
+            condition: eq(variables['SNAPSHOTEXISTS'], 'true')
+
+          - template: templates/upload-test-results.yml
+            parameters:
+                reportDir: "packages/tools/tests/playwright-report"
+                fallbackReportDir: "playwright-report"
+                deployPath: "$(BuildName)/testResults/webgl2playwright"
+                continueOnError: true
+
+          - task: GitHubComment@0
+            displayName: "GitHub WebGL2 comment"
+            condition: eq(variables['SNAPSHOTEXISTS'], 'false')
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    WebGL2 visualization test reporter:
+
+                    $(SNAPSHOT_CDN_URL)/$(BuildName)/testResults/webgl2playwright/index.html
+
+          - task: PublishTestResults@2
+            displayName: "Publish webgl2 test results"
+            condition: succeededOrFailed()
+            inputs:
+                testResultsFormat: JUnit
+                testResultsFiles: "./packages/tools/tests/junit.xml"
+
+    # ============================================================================
+    # VISUALIZATION TESTS - WEBGPU
+    # Depends on: Build
+    # Runs on BrowserStack
+    # ============================================================================
+    - job: VisualizationWebGPU
+      displayName: "Visualization tests - WebGPU"
+      dependsOn:
+          - Build
+      variables:
+          AFFECTED_TAGS: $[ dependencies.Build.outputs['ComputeVisTags.AFFECTED_TAGS'] ]
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/check-snapshot-exists.yml
+            parameters:
+                snapshotPath: "$(BuildName)/testResults/webgpuplaywright"
+
+          - template: templates/cache-steps.yml
+
+          - script: |
+                npm ci
+            displayName: "npm ci"
+            retryCountOnTaskFailure: 1
+            env:
+                PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+                PUPPETEER_SKIP_DOWNLOAD: "true"
+
+          - bash: echo "No visualization tests affected by this change — skipping."
+            displayName: "Skip — no affected tests"
+            condition: eq(variables['AFFECTED_TAGS'], 'NONE')
+
+          - bash: .azure-pipelines/browserstack-wait.sh npx playwright test --config ./playwright.browserstack.config.ts
+            displayName: "WebGPU BStack"
+            condition: ne(variables['AFFECTED_TAGS'], 'NONE')
+            retryCountOnTaskFailure: 1
+            env:
+                CDN_BASE_URL: "$(SNAPSHOT_CDN_URL)/$(BuildName)"
+                CI: "true"
+                EXCLUDE_REGEX_ARRAY: "Sample depth texture,Render to 3D RT,apply-all-post-processes"
+                BSTACK_TEST_TYPE: "webgpu"
+                BSTACK_BUILD_NAME: "Visualization Tests - WebGPU"
+                TIMEOUT: "27500"
+                BROWSERSTACK_USERNAME: $(BROWSERSTACK_USERNAME)
+                BROWSERSTACK_ACCESS_KEY: $(BROWSERSTACK_ACCESS_KEY)
+                AFFECTED_TAGS: $(AFFECTED_TAGS)
+
+          - script: |
+                curl --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_DELETE)?path=$(BuildName)/testResults/webgpuplaywright" -X POST -H "Authorization: Bearer $(DEPLOY_TOKEN)"
+            displayName: "Delete test results"
+            continueOnError: true
+            condition: eq(variables['SNAPSHOTEXISTS'], 'true')
+
+          - template: templates/upload-test-results.yml
+            parameters:
+                reportDir: "packages/tools/tests/playwright-report"
+                fallbackReportDir: "playwright-report"
+                deployPath: "$(BuildName)/testResults/webgpuplaywright"
+                continueOnError: true
+
+          - task: GitHubComment@0
+            displayName: "Writing GitHub comment"
+            continueOnError: true
+            condition: eq(variables['SNAPSHOTEXISTS'], 'false')
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    Visualization tests for WebGPU
+
+                    $(SNAPSHOT_CDN_URL)/$(BuildName)/testResults/webgpuplaywright/index.html
+
+          - task: PublishTestResults@2
+            displayName: "Publish webgpu test results"
+            condition: succeededOrFailed()
+            inputs:
+                testResultsFormat: JUnit
+                testResultsFiles: "./packages/tools/tests/junit.xml"
+
+    # ============================================================================
+    # NATIVE TESTS (EXPERIMENTAL)
+    # Depends on: Build
+    # Runs on Windows agent pool
+    # ============================================================================
+    - job: NativeTests
+      displayName: "Native tests (experimental)"
+      dependsOn:
+          - Build
+      timeoutInMinutes: 90
+      pool:
+          vmImage: windows-latest
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: DownloadPipelineArtifact@2
+            displayName: "Download Pipeline Artifact"
+            inputs:
+                source: specific
+                project: "$(DEVOPS_PROJECT_ID)"
+                pipeline: 36
+                runVersion: latest
+                runBranch: "refs/heads/master"
+                path: "$(Pipeline.Workspace)"
+
+          - script: |
+                for /f %%i in ('"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere" -property instanceId') do (
+                  reg add HKCU\Software\Microsoft\VisualStudio\Debugger\JIT\{F200A7E7-DEA5-11D0-B854-00A0244A1DE2}\%%i /f /v Disabled /t REG_DWORD /d 1
+                )
+
+                reg query HKCU\Software\Microsoft\VisualStudio\Debugger\JIT\{F200A7E7-DEA5-11D0-B854-00A0244A1DE2} /s
+            displayName: "Disable JIT Debugging for Script"
+
+          - pwsh: |
+                $ErrorActionPreference = "Stop"
+                curl.exe --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_SNAPSHOT_CHECK)?buildNumber=$(BuildName)&fileTocheck=cdnSnapshot.zip" -o ./tmp.json -H "Authorization: Bearer $env:DEPLOY_TOKEN"
+                if ($LASTEXITCODE -ne 0) { throw "Snapshot check failed (curl exit $LASTEXITCODE)" }
+                if (Select-String -Path ./tmp.json -Pattern "true" -Quiet) {
+                    Write-Host "snapshot exists"
+                } else {
+                    Write-Host "snapshot does not exist"
+                }
+
+                curl.exe --fail-with-body --silent --show-error "$(SNAPSHOT_CDN_URL)/$(BuildName)/cdnSnapshot.zip" -o snapshot.zip
+                if ($LASTEXITCODE -ne 0) { throw "Snapshot download failed (curl exit $LASTEXITCODE)" }
+
+                $archive = [System.IO.Compression.ZipFile]::OpenRead((Join-Path $PWD "snapshot.zip"))
+                try {
+                    foreach ($destination in @(
+                        "../BabylonNativeNightlyUnitTests/RelWithDebInfo/Assets",
+                        "../BabylonNativeNightlyPlayground/RelWithDebInfo/Scripts"
+                    )) {
+                        $files = @(Get-ChildItem -LiteralPath $destination -Filter "babylon*" -File)
+                        if ($files.Count -eq 0) { throw "No Babylon scripts found in $destination" }
+                        foreach ($file in $files) {
+                            $entries = @($archive.Entries | Where-Object { $_.Name -ceq $file.Name })
+                            if ($entries.Count -ne 1) {
+                                throw "Expected one snapshot entry for $($file.Name), found $($entries.Count)"
+                            }
+                            [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entries[0], $file.FullName, $true)
+                        }
+                    }
+                } finally {
+                    $archive.Dispose()
+                }
+            displayName: "Update scripts from snapshot (ES5)"
+            retryCountOnTaskFailure: 5
+            env:
+                DEPLOY_TOKEN: $(DEPLOY_TOKEN)
+
+          - script: |
+                cd
+                cd ..\BabylonNativeNightlyUnitTests\RelWithDebInfo
+                UnitTests.exe
+            displayName: "Run unit tests"
+            retryCountOnTaskFailure: 3
+
+          - script: |
+                cd
+                cd ..\BabylonNativeNightlyPlayground\RelWithDebInfo
+                rem Skip scenes whose Native references only match the pinned Babylon.js packages.
+                echo globalThis._playgroundOptions = { validationProfile: "babylonjs-nightly" };> Scripts\native_nightly_options.js
+                Playground.exe app:///Scripts/native_nightly_options.js app:///Scripts/validation_native.js
+            displayName: "Run visualization tests"
+
+          - pwsh: |
+                New-Item -ItemType Directory -Force -Path "..\BabylonNativeNightlyPlayground\Results" | Out-Null
+                New-Item -ItemType Directory -Force -Path "..\BabylonNativeNightlyPlayground\Errors" | Out-Null
+            displayName: "Ensure native visualization output dirs"
+            condition: not(canceled())
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Upload Rendered Pictures"
+            condition: not(canceled())
+            inputs:
+                targetPath: "$(Build.SourcesDirectory)\\..\\BabylonNativeNightlyPlayground\\Results"
+                artifact: "native-rendered-pictures-$(System.JobAttempt)"
+                publishLocation: "pipeline"
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Upload Error Pictures"
+            condition: failed()
+            inputs:
+                targetPath: "$(Build.SourcesDirectory)\\..\\BabylonNativeNightlyPlayground\\Errors"
+                artifact: "native-error-pictures-$(System.JobAttempt)"
+                publishLocation: "pipeline"
+
+    # ============================================================================
+    # PERFORMANCE TESTS
+    # Depends on: Build
+    # Runs on BrowserStack — each test runs baseline + candidate interleaved
+    # on the same remote machine to ensure consistent comparison.
+    # Non-blocking: failures do not fail the overall pipeline.
+    # ============================================================================
+    - job: PerformanceTests
+      displayName: "Performance tests"
+      dependsOn:
+          - Build
+      continueOnError: true
+      variables:
+          AFFECTED_TAGS: $[ dependencies.Build.outputs['ComputeVisTags.AFFECTED_TAGS'] ]
+      steps:
+          - checkout: self
+            clean: true
+            fetchTags: false
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/cache-steps.yml
+
+          - script: npm ci
+            displayName: "npm ci"
+            retryCountOnTaskFailure: 1
+            env:
+                PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+                PUPPETEER_SKIP_DOWNLOAD: "true"
+
+          - bash: .azure-pipelines/browserstack-wait.sh npx playwright test --config ./playwright.browserstack.config.ts
+            displayName: "Run performance tests (BStack)"
+            continueOnError: true
+            env:
+                CDN_BASE_URL: "$(SNAPSHOT_CDN_URL)/$(BuildName)"
+                CI: "true"
+                BSTACK_TEST_TYPE: "performance"
+                BSTACK_BUILD_NAME: "Performance Tests - $(BuildName)"
+                VISUALIZATION_PERF: "true"
+                CDN_VERSION: "latest"
+                CIWORKERS: "$(CIWORKERS)"
+                TIMEOUT: "300000"
+                PERF_COMMENT_FILE: "$(Build.ArtifactStagingDirectory)/perf-comment.md"
+                BROWSERSTACK_USERNAME: $(BROWSERSTACK_USERNAME)
+                BROWSERSTACK_ACCESS_KEY: $(BROWSERSTACK_ACCESS_KEY)
+                AFFECTED_TAGS: $(AFFECTED_TAGS)
+                BSTACK_SESSIONS_REQUIRED: "2"
+
+          - bash: |
+                if [ -f "$(Build.ArtifactStagingDirectory)/perf-comment.md" ]; then
+                    COMMENT=$(cat "$(Build.ArtifactStagingDirectory)/perf-comment.md")
+                    COMMENT="${COMMENT//'%'/'%25'}"
+                    COMMENT="${COMMENT//$'\n'/'%0A'}"
+                    COMMENT="${COMMENT//$'\r'/'%0D'}"
+                    echo "##vso[task.setvariable variable=PERF_COMMENT]$COMMENT"
+                    echo "##vso[task.setvariable variable=HAS_PERF_COMMENT]true"
+                else
+                    echo "No performance comment file found"
+                    echo "##vso[task.setvariable variable=HAS_PERF_COMMENT]false"
+                fi
+            displayName: "Read performance comment"
+            condition: succeededOrFailed()
+
+          - task: GitHubComment@0
+            displayName: "Post performance results"
+            condition: and(succeededOrFailed(), eq(variables['HAS_PERF_COMMENT'], 'true'))
+            continueOnError: true
+            inputs:
+                gitHubConnection: "$(GITHUB_SERVICE_CONNECTION)"
+                repositoryName: "$(Build.Repository.Name)"
+                comment: |
+                    $(PERF_COMMENT)
+
+          - task: PublishTestResults@2
+            displayName: "Publish performance test results"
+            condition: succeededOrFailed()
+            inputs:
+                testResultsFormat: "JUnit"
+                testResultsFiles: "junit.xml"
+                testRunTitle: "Performance Tests"
+
+    # ============================================================================
+    # MEMORY LEAK TESTS
+    # Depends on: Build
+    # Split into two parallel jobs (ci + packages suites) — see
+    # templates/memory-leak-job.yml. Each runs memlab locally (BrowserStack is
+    # not viable for heap snapshots) and is non-blocking. Running them in
+    # parallel instead of sequentially shortens the post-Build critical-path
+    # tail.
+    # ============================================================================
+    - template: templates/memory-leak-job.yml
+      parameters:
+          jobName: MemoryLeakTestsCI
+          displayName: "Memory leak tests (ci suite)"
+          npmScript: "test:memory-leaks"
+          suiteLabel: "ci suite"
+          # First-class PR-facing suite: always posts a single results comment.
+          alwaysComment: true
+
+    - template: templates/memory-leak-job.yml
+      parameters:
+          jobName: MemoryLeakTestsPackages
+          displayName: "Memory leak tests (packages suite)"
+          npmScript: "test:memory-leaks:packages"
+          suiteLabel: "packages suite"
+          # Secondary suite: stays silent only on a clean pass, and still
+          # comments on any leak or runner error, so the common (clean) case
+          # keeps the PR to a single memory-leak comment without hiding failures.
+          alwaysComment: false
+
+    # ============================================================================
+    # DEPLOYMENT VALIDATION
+    # Unit tests and the full ES6 checks run in GitHub Actions for pull requests
+    # and master pushes. A deployment can run on a revision those runs never
+    # validated (manual preview runs, or release-tag runs that start before CI
+    # finishes on the tag commit), so these jobs re-validate the exact checked-out
+    # revision and gate Deploy. They use Deploy's condition, so they are skipped
+    # on pull requests.
+    # ============================================================================
+    - job: DeployUnitTests
+      displayName: "Deployment validation - unit tests"
+      condition: >-
+          and(
+            succeeded(),
+            or(
+              eq(variables['DeployBranch'], 'master'),
+              eq(variables['DeployBranch'], 'preview')
+            ),
+            or(
+              eq(variables['Build.Reason'], 'Manual'),
+              eq(variables['Build.Reason'], 'ResourceTrigger'),
+              eq(variables['Build.Reason'], 'Schedule'),
+              eq(variables['Build.Reason'], 'BuildCompletion')
+            )
+          )
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/cache-steps.yml
+
+          - script: npm ci
+            displayName: "npm ci"
+            retryCountOnTaskFailure: 1
+
+          - script: npm run test:unit -- --retry=2
+            displayName: "Unit tests"
+            env:
+                CI: "true"
+                HEADLESS: "true"
+
+          - task: PublishTestResults@2
+            displayName: "Publish unit test results"
+            condition: succeededOrFailed()
+            inputs:
+                testResultsFormat: JUnit
+                testResultsFiles: "./junit.xml"
+
+    - job: DeployES6Checks
+      displayName: "Deployment validation - ES6 build and package checks"
+      condition: >-
+          and(
+            succeeded(),
+            or(
+              eq(variables['DeployBranch'], 'master'),
+              eq(variables['DeployBranch'], 'preview')
+            ),
+            or(
+              eq(variables['Build.Reason'], 'Manual'),
+              eq(variables['Build.Reason'], 'ResourceTrigger'),
+              eq(variables['Build.Reason'], 'Schedule'),
+              eq(variables['Build.Reason'], 'BuildCompletion')
+            )
+          )
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - task: UseNode@1
+            displayName: "Use Node 24.x"
+            continueOnError: true
+            retryCountOnTaskFailure: 1
+            inputs:
+                version: "24.x"
+
+          - template: templates/cache-steps.yml
+
+          - script: npm ci
+            displayName: "npm ci"
+            retryCountOnTaskFailure: 1
+            env:
+                PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+                PUPPETEER_SKIP_DOWNLOAD: "true"
+
+          - script: npm run build:es6
+            displayName: "npm build es6"
+
+          - script: npx nx run-many --target=prepublishOnly --all
+            displayName: "Make sure es6 packages are ready"
+
+          - script: |
+                set -euo pipefail
+                # A release-triggered run checks out the latest version tag, which can
+                # predate the standalone MCP packages. Skip only when none exist.
+                shopt -s nullglob
+                standalonePackages=(packages/public/@babylonjs/*-mcp-server/package.json)
+                if (( ${#standalonePackages[@]} == 0 )) && \
+                    [[ "$BUILD_REASON" == "ResourceTrigger" || "$BUILD_REASON" == "BuildCompletion" ]]; then
+                    echo "This release checkout predates the standalone MCP server packages; nothing to verify."
+                    exit 0
+                fi
+                npm run verify:mcp-packages
+            displayName: "Verify standalone MCP server packages"
+            env:
+                BUILD_REASON: $(Build.Reason)
+
+          - script: npm run test:es6-packages -w @tools/tests
+            displayName: "Test ES6 packages"
+
+    # ============================================================================
+    # DEPLOY
+    # Depends on: Build, VisualizationWebGL2, ES6, FileSizes,
+    #             VisualizationWebGPU, InteractionTests, DeployUnitTests,
+    #             DeployES6Checks
+    # Only runs on master/preview branch for Manual/ResourceTrigger/Schedule/
+    # BuildCompletion builds
+    # ============================================================================
+    - job: Deploy
+      displayName: "Deploy"
+      dependsOn:
+          - Build
+          - VisualizationWebGL2
+          - ES6
+          - FileSizes
+          - VisualizationWebGPU
+          - InteractionTests
+          - DeployUnitTests
+          - DeployES6Checks
+      condition: >-
+          and(
+            succeeded(),
+            or(
+              eq(variables['DeployBranch'], 'master'),
+              eq(variables['DeployBranch'], 'preview')
+            ),
+            or(
+              eq(variables['Build.Reason'], 'Manual'),
+              eq(variables['Build.Reason'], 'ResourceTrigger'),
+              eq(variables['Build.Reason'], 'Schedule'),
+              eq(variables['Build.Reason'], 'BuildCompletion')
+            )
+          )
+      steps:
+          - template: templates/checkout-with-tag-override.yml
+
+          - bash: mkdir download
+            displayName: "Prepare download directory"
+
+          - script: |
+                set -euo pipefail
+
+                curl --fail-with-body --silent --show-error "$(SNAPSHOT_CDN_URL)/$(BuildName)/cdnSnapshot.zip" -o snapshot.zip
+
+                curl --fail-with-body --silent --show-error $(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_UPLOAD) -i -X POST \
+                  -H "Content-Type: multipart/form-data" \
+                  -H "Authorization: Bearer $(DEPLOY_TOKEN)" \
+                  -F "path=cdn/$(DeployBranch)" \
+                  -F "storageAccount=$(SNAPSHOTS_STORAGE_ACCOUNT)" \
+                  -F "zip=@snapshot.zip"
+
+                curl --fail-with-body --silent --show-error "$(SNAPSHOT_CDN_URL)/$(BuildName)/fileSizes.json" -o fileSizes.json
+
+                zip ./fileSize.zip fileSizes.json
+
+                curl --fail-with-body --silent --show-error $(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_UPLOAD) -i -X POST \
+                  -H "Content-Type: multipart/form-data" \
+                  -H "Authorization: Bearer $(DEPLOY_TOKEN)" \
+                  -F "path=cdn/$(DeployBranch)" \
+                  -F "storageAccount=$(SNAPSHOTS_STORAGE_ACCOUNT)" \
+                  -F "zip=@fileSize.zip"
+            displayName: "Update CDN"
+
+          - script: |
+                set -euo pipefail
+
+                # Omitting wait selects the deployment server's non-blocking path.
+                curl --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_PURGE)?endpoint=$(CDN_ENDPOINT_CDN)&profileName=$(CDN_PROFILE_CDN)" -i -X POST -H "Authorization: Bearer $(DEPLOY_TOKEN)"
+
+                curl --fail-with-body --silent --show-error "$(DEPLOYMENT_SERVER)/$(DEPLOY_ENDPOINT_PURGE)?endpoint=$(CDN_ENDPOINT_PREVIEW_CDN)&profileName=$(CDN_PROFILE_CDN)" -i -X POST -H "Authorization: Bearer $(DEPLOY_TOKEN)"
+            displayName: "Purge CDN"

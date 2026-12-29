@@ -1,0 +1,12 @@
+blank plan/new/build SwiftShader win lost resize touch restart no-console-errors
+platformer plan/new/build SwiftShader win lost resize touch restart no-console-errors
+open-world plan/new/build SwiftShader win lost resize touch restart no-console-errors
+puzzle plan/new/build SwiftShader win lost resize touch restart no-console-errors
+racing plan/new/build SwiftShader win lost resize touch restart no-console-errors
+shooter plan/new/build SwiftShader win lost resize touch restart no-console-errors
+rpg plan/new/build SwiftShader win lost resize touch restart no-console-errors
+fighting plan/new/build SwiftShader win lost resize touch restart no-console-errors
+horror plan/new/build SwiftShader win lost resize touch restart no-console-errors
+visual-novel plan/new/build SwiftShader win lost resize touch restart no-console-errors
+survival plan/new/build SwiftShader win lost resize touch restart no-console-errors
+tower-defense plan/new/build SwiftShader win lost resize touch restart no-console-errors

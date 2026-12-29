@@ -1,0 +1,82 @@
+#include "Domains/ControlActor/McpActorSupport.h"
+#include "Foundation/HandlerUtils/McpHandlerUtilsJson.h"
+#include "Foundation/BridgeHelpers/Blueprints/McpBPPaths.h"
+#include "Foundation/HandlerUtils/McpHandlerUtilsTransforms.h"
+
+AActor *UEngineWireSubsystem::FindActorByName(const FString &Target, bool bExactMatchOnly) {
+  if (Target.IsEmpty() || !GEditor)
+    return nullptr;
+
+  return McpHandlerUtils::IsPlaySessionRunning() ? McpHandlerUtils::FindActorByName(Target)
+      : FindActorByNameInWorldForMcp(McpHandlerUtils::GetEditorWorld(), Target, bExactMatchOnly);
+}
+
+// The payload's actorName as an actor; nullptr after the reply (INVALID_ARGUMENT when it is missing,
+// ACTOR_NOT_FOUND when nothing goes by it), so a handler answers `if (!Found) return true;`.
+AActor *UEngineWireSubsystem::FindActorOrReply(const TSharedPtr<FJsonObject> &Payload, const FString &RequestId,
+                                               const TSharedPtr<FMcpBridgeWebSocket> &Socket) {
+  FString TargetName;
+  if (!McpReadRequiredField(this, Socket, RequestId, Payload, TEXT("actorName"), TargetName))
+    return nullptr;
+  return FindActorNamedOrReply(TargetName, RequestId, Socket);
+}
+
+// The actor Name names; nullptr after an ACTOR_NOT_FOUND reply ("Actor not found") when nothing goes by it.
+AActor *UEngineWireSubsystem::FindActorNamedOrReply(const FString &Name, const FString &RequestId,
+                                                    const TSharedPtr<FMcpBridgeWebSocket> &Socket) {
+  AActor *Found = FindActorByName(Name);
+  if (!Found)
+    SendStandardErrorResponse(this, Socket, RequestId, TEXT("ACTOR_NOT_FOUND"), TEXT("Actor not found"), nullptr);
+  return Found;
+}
+
+bool UEngineWireSubsystem::HandleControlActorGet(
+    const FString &RequestId, const TSharedPtr<FJsonObject> &Payload,
+    TSharedPtr<FMcpBridgeWebSocket> Socket) {
+  AActor *Found = FindActorOrReply(Payload, RequestId, Socket);
+  if (!Found)
+    return true;
+
+  const FTransform Current = Found->GetActorTransform();
+  TSharedPtr<FJsonObject> Data = McpHandlerUtils::CreateResultObject();
+  Data->SetStringField(TEXT("name"), Found->GetName());
+  Data->SetStringField(TEXT("label"), Found->GetActorLabel());
+  Data->SetStringField(TEXT("path"), Found->GetPathName());
+  Data->SetStringField(TEXT("class"), Found->GetClass()
+                                          ? Found->GetClass()->GetPathName()
+                                          : TEXT(""));
+
+  Data->SetArrayField(TEXT("tags"), McpHandlerUtils::NamesToJsonStringArray(Found->Tags));
+
+  Data->SetArrayField(TEXT("location"), McpHandlerUtils::VectorToJsonArray(Current.GetLocation()));
+  Data->SetArrayField(TEXT("scale"), McpHandlerUtils::VectorToJsonArray(Current.GetScale3D()));
+
+  SendStandardSuccessResponse(this, Socket, RequestId, TEXT("Actor retrieved"),
+                              Data);
+  return true;
+}
+
+// The actor a name already answers to (its label or its object name, as FindActorByName matches), so spawn can refuse a
+// name that would make lookups ambiguous. Every level is searched, hidden sublevels too (the default iterator skips
+// them, while a name lookup finds them), and for every caller: two actors under one name are wrong whoever made them.
+AActor *McpActorAnsweringTo(UWorld *World, const FString &Name) {
+  if (!World) {
+    return nullptr;
+  }
+  // As FindActorByNameInWorldForMcp looks: in the editor a hidden sublevel's actors still hold their names.
+  const EActorIteratorFlags Flags = World->WorldType == EWorldType::Editor ? EActorIteratorFlags::SkipPendingKill
+                                                                          : EActorIteratorFlags::OnlyActiveLevels | EActorIteratorFlags::SkipPendingKill;
+  for (TActorIterator<AActor> It(World, AActor::StaticClass(), Flags); It && !Name.IsEmpty(); ++It) {
+    if (It->GetActorLabel().Equals(Name, ESearchCase::IgnoreCase) || It->GetName().Equals(Name, ESearchCase::IgnoreCase)) {
+      return *It;
+    }
+  }
+  return nullptr;
+}
+
+FString McpActorNameTakenMessage(const FString &Name, const AActor &Taken) {
+  // A path-restricted caller is told the name is taken, not where the actor it may not see stands.
+  return McpCapabilityPrincipal::ActiveRequestPermitsObject(&Taken)
+             ? FString::Printf(TEXT("An actor named '%s' already exists (%s): delete or rename it, or pick another actorName"), *Name, *Taken.GetPathName())
+             : FString::Printf(TEXT("An actor named '%s' already exists: pick another actorName"), *Name);
+}

@@ -1,0 +1,15 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Foundation/HandlerUtils/McpHandlerUtils.h"
+
+class AActor;
+class FMcpBridgeWebSocket;
+class UEngineWireSubsystem;
+class UWorld;
+
+namespace VolumeHelpers
+{
+AActor* FindVolumeByName(UWorld* World, const FString& VolumeName);
+bool ResolveEditorWorld(UEngineWireSubsystem* Subsystem, const FString& RequestId, TSharedPtr<FMcpBridgeWebSocket> Socket, UWorld*& OutWorld);
+}

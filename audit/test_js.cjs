@@ -18,6 +18,11 @@ for (const file of files) {
    for (const d of tree.parseDiagnostics)
      issues.push([tree.getLineAndCharacterOfPosition(d.start).line+1,"TS"+d.code])
  }
- const refs = ts.preProcessFile(src,true,true).importedFiles.map(r=>[src.slice(0,r.pos).split("\n").length,r.fileName])
+ let at=0,line=1
+ const refs = ts.preProcessFile(src,true,true).importedFiles.sort((a,b)=>a.pos-b.pos).map(r=>{
+    line+=src.slice(at,r.pos).split("\n").length-1
+    at=r.pos
+    return [line,r.fileName]
+ })
  console.log(JSON.stringify([file,issues,refs]))
 }

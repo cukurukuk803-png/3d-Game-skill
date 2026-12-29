@@ -1,0 +1,15 @@
+name: "Suggest a project / 推荐项目"
+description: "Share a game development project with a link or an attachment. 分享游戏开发项目。"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用标题简单写明项目名称或用途，再在下方贴链接或拖入附件。维护者会在这个 Issue 回复。
+        Use the issue title for the project name or what it does. Add a link or attachment below so a maintainer can take a look.
+  - type: textarea
+    id: project
+    attributes:
+      label: "Project link or attachment / 项目链接或附件"
+      description: "可以贴源码或演示，也可以拖入自己的源码压缩包、截图或录屏。 Paste a source or demo URL, or attach your code, screenshot or clip."
+    validations:
+      required: true

@@ -1,0 +1,348 @@
+/* 战斗画面：满幅舞台在下，血条、圆牌与头顶的记号浮在上面。人物、底景、影子都由 js/battle/stage.js 画在画布里。 */
+.battle { background: #1b130d; --d: 72px; --gap: 16px; --arc: 0; --lift: 44px; --pic: 74px; --rep: 52px; --row: 55px; --hint: 6px; }
+.screen.battle { overflow: clip; }
+.battle-shake { position: absolute; inset: 0; z-index: 1; }
+.battle-stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.battle-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.battle-field { position: absolute; inset: 0; z-index: 3; transform-origin: 0 0; }
+.battle-marks { position: absolute; inset: 0; z-index: 2000; pointer-events: none; }
+.floor-line { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; visibility: hidden; }
+
+/* ---------- 场上的人：点击区、血条、头顶的记号 ---------- */
+.unit { position: absolute; width: 0; height: 0; opacity: 0; transition: opacity 0.25s; }
+.battle.landed .unit { opacity: 1; }
+.battle.landed .unit.gone { opacity: 0; }
+.unit.gone, .unit.dead { pointer-events: none; }
+.unit.dead.targetable { pointer-events: auto; }
+.unit-hit { position: absolute; left: 0; bottom: 0; width: var(--w); height: var(--h); min-width: 44px; min-height: 44px; translate: -50% 0; border-radius: 40% 40% 12% 12%; cursor: default; outline: none; }
+.unit.targetable .unit-hit { cursor: pointer; }
+.unit.dead .unit-plate, .unit.gone .unit-plate, .unit.yield .unit-plate, .unit.boss .unit-plate { display: none; }
+.unit-plate { position: absolute; z-index: 400; left: 0; top: 13px; width: 92px; translate: -50% 0; display: grid; gap: 3px; pointer-events: none; transition: opacity 0.18s; }
+.unit[data-side="enemy"] .unit-plate { width: 74px; }
+.unit-plate .bar { overflow: visible; height: 6px; border-radius: 3px; background: rgba(18, 8, 5, 0.78); box-shadow: 0 0 0 1px rgba(18, 8, 5, 0.75), 0 0 0 1.5px rgba(222, 178, 104, 0.42); }
+.unit-plate .bar > i { border-radius: 3px; }
+/* 变身还剩几回合：血条底下几粒金点 */
+.unit[data-side="party"] .unit-plate::after { content: ""; justify-self: center; width: calc(var(--form, 0) * 12px); height: 9px; background: radial-gradient(circle, #ffe08a 0 3px, #1a0d06 3.6px 4.4px, transparent 5px) 0 0 / 12px 9px; }
+.unit-plate .bar.mp { height: 3px; box-shadow: 0 0 0 1px rgba(18, 8, 5, 0.7); }
+/* 血量的数只给当前这位和指着的人 */
+.unit-plate .bar > b { inset: auto; left: 50%; top: 50%; translate: -50% -50%; font-family: var(--serif); font-size: 14px; font-weight: 800; letter-spacing: 0; white-space: nowrap; opacity: 0; text-shadow: 0 0 3px #1a0d06, 0 0 3px #1a0d06, 0 1px 2px #1a0d06; transition: opacity 0.12s; }
+.unit:is(.active, .hover) .unit-plate .bar.hp { height: 10px; }
+.unit:is(.active, .hover) .unit-plate .bar > b { opacity: 1; }
+.unit.low .bar.hp > i.fill { animation: low-hp 0.8s ease-in-out 3; }
+/* 名字平时不写：正在下令的这位、指着的人、挑目标时能点的敌人才亮 */
+.unit-name { justify-self: center; font-family: var(--kai); font-size: 15px; line-height: 1.2; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; color: #fff3d8; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06; opacity: 0; transition: opacity 0.12s; }
+.unit[data-side="party"] .unit-name { position: absolute; left: 50%; bottom: calc(100% + 2px); translate: -50% 0; } /* 自己人的写在血条上头：底下是圆牌 */
+.battle[data-phase="command"] .unit:is(.active, .hover) .unit-name, .battle[data-pick="target"] .unit[data-side="enemy"].targetable .unit-name { opacity: 1; }
+.unit-warn { position: absolute; z-index: 516; left: 0; bottom: calc(var(--h) * 1.02 + 2px); translate: -50% 0; padding: 1px 10px 3px; border-radius: 7px; font-family: var(--serif); font-size: 18px; font-weight: 800; line-height: 1.3; white-space: nowrap; color: #ffe0c4; background: rgba(104, 18, 8, 0.86); box-shadow: 0 0 0 1px #e08a5a; pointer-events: none; transition: opacity 0.15s; }
+.unit-warn:empty { display: none; }
+.battle:not([data-phase="command"]) .unit-warn:not(:empty) { opacity: 0.9; } .unit:has(.unit-sign > *) .unit-warn, .battle:is(.solo, .won, .close-up) .unit-warn { opacity: 0; }
+/* 预演：会掉的那一段发白 */
+.bar > i.cut { width: 0; left: auto; background: #fff; opacity: 0.9; transition: none; }
+.bar > i.scorch { left: auto; width: 0; background: repeating-linear-gradient(115deg, #ff9a2e 0 3px, #7d1b08 3px 6px); }
+.unit.short .bar.mp { height: 6px; background: #ff4a32; animation: short-mp 0.34s 4 alternate; }
+.unit[data-rope] .unit-plate .bar.hp::after { content: ""; position: absolute; left: 40%; top: -4px; bottom: -4px; width: 2px; background: #ffe2a0; box-shadow: 0 0 0 1px #3a1d08; }
+
+.unit-sign { position: absolute; z-index: 520; left: 0; bottom: calc(var(--h) * 1.02); translate: -50% 0; display: flex; align-items: center; gap: 6px; pointer-events: none; white-space: nowrap; }
+.unit-sign .fx, .unit-sign .fx > img { height: 34px; } .unit-sign .fx > img { width: 34px; } .unit-sign .fx > .fx-over { width: 21px; height: 21px; }
+.fore { font-family: var(--serif); font-size: 27px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 #3b0d06, 0 0 4px #3b0d06, 1.5px 0 0 #3b0d06, -1.5px 0 0 #3b0d06, 0 -1.5px 0 #3b0d06; }
+.fore.ke { font-size: 33px; color: #ffe27a; }
+.fore.beike { font-size: 21px; color: #c9c9c9; }
+/* 轮到点人：能点的人头顶落着一枚箭头，跳三下就停住等着。对面朱红，自己人青 */
+.pick-arrow { position: absolute; z-index: 515; left: 0; bottom: calc(var(--h) * 1.02 + 38px); width: 30px; height: 26px; translate: -50% 0; opacity: 0; pointer-events: none; filter: drop-shadow(0 0 1px #2a0d06) drop-shadow(0 0 1px #2a0d06) drop-shadow(0 3px 5px rgba(20, 6, 2, 0.6)); }
+.pick-arrow::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#ffd98a, #f0592e 46%, #a81d0e); clip-path: polygon(0 0, 50% 24%, 100% 0, 50% 100%); }
+.unit[data-side="party"] .pick-arrow::before { background: linear-gradient(#eafff5, #4fc79b 46%, #1c7a5a); }
+.battle[data-phase="command"]:is([data-pick="target"], [data-pick="ally"]) .unit.targetable .pick-arrow { opacity: 1; pointer-events: auto; cursor: pointer; animation: pick-hop 0.62s cubic-bezier(0.3, 0, 0.5, 1) 6 alternate; }
+.unit:has(.unit-sign > *) .pick-arrow { visibility: hidden; } /* 头顶已经亮出预演的数，箭头让开 */
+/* 下过的令：头顶一枚小画，点它撤回 */
+.unit-pin { position: absolute; z-index: 510; left: 0; bottom: calc(var(--h) * 1.03); translate: -50% 0; pointer-events: none; transition: opacity 0.18s; }
+.order-pin { position: relative; width: 34px; height: 34px; padding: 2px; border-radius: 50%; background: #1b0f0a; box-shadow: 0 0 0 1.5px #f0cd84, 0 3px 9px rgba(10, 4, 2, 0.6); cursor: pointer; pointer-events: auto; animation: pin-in 0.22s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.order-pin::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+.order-pin:hover { box-shadow: 0 0 0 2px #ff9a78, 0 3px 9px rgba(10, 4, 2, 0.6); }
+.unit.bid .order-pin { animation: pin-pop 0.5s ease-in-out; }
+.unit:has(.unit-sign > *) .unit-pin { opacity: 0; }
+.order-links { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+.order-links path { fill: none; stroke: #ffd98a; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 9; opacity: 0.95; filter: drop-shadow(0 0 1.5px #3a1d08); }
+.order-links path[data-side="party"] { stroke: #a5f0cf; }
+.battle.close-up .unit-plate { opacity: 0.5; }
+.battle.close-up .unit-pin, .battle:is(.solo, .won) :is(.unit-plate, .unit-pin) { opacity: 0; }
+.battle:not([data-phase="command"]) .order-links { display: none; }
+
+/* 一招、一件、一形的圆画 */
+.op-pic { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #2a1712 center / cover no-repeat; }
+.op-pic.icon { display: grid; place-items: center; overflow: visible; color: #ffe0a0; background: radial-gradient(circle at 50% 36%, #5d3427, #24130e 74%); }
+.op-pic.icon > img { width: 78%; height: 78%; object-fit: contain; }
+.op-pic.icon > .ico { width: 62%; height: 62%; }
+.op-pic.icon > img.corner { position: absolute; right: -9%; bottom: -9%; width: 52%; height: 52%; filter: drop-shadow(0 0 2px #1a0d06) drop-shadow(0 1px 2px #1a0d06); }
+.op-pic.form { background-color: #3a2118; }
+.peek > .op-pic { flex: none; width: 54px; height: 54px; box-shadow: 0 0 0 1.5px rgba(240, 205, 132, 0.8); }
+.crossed { position: relative; display: inline-grid; place-items: center; filter: saturate(0.6); }
+.crossed > .ico { position: absolute; inset: 2%; width: 96%; height: 96%; color: #ff4d33; stroke-width: 2.8; filter: drop-shadow(0 0 1px #1a0d06) drop-shadow(0 1px 1px #1a0d06); }
+.crossed > .op-pic { width: 34px; height: 34px; }
+.aim-mark { display: flex; gap: 3px; } .aim-mark i { width: 9px; height: 15px; border-radius: 5px 5px 3px 3px; background: #ff7a58; box-shadow: 0 0 0 1px #3a120a; } .aim-mark[data-side="ally"] i { background: #7fe0b5; box-shadow: 0 0 0 1px #0e3325; }
+.heft { display: flex; gap: 3px; } .heft i { width: 5px; height: 19px; border-radius: 3px; rotate: 24deg; background: linear-gradient(#fff3cf, #f0b23c); }
+
+/* ---------- 飘出来的数与小图 ---------- */
+.float { position: absolute; z-index: 8; translate: -50% -50%; pointer-events: none; font-weight: 900; white-space: nowrap; font-size: 40px; color: #fff; text-shadow: 0 2px 0 #3b0d06, 0 0 4px #3b0d06, 2px 0 0 #3b0d06, -2px 0 0 #3b0d06, 0 -2px 0 #3b0d06; animation: float-up 1.05s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; font-family: var(--serif); }
+.float.dmg { color: #fff3e6; }
+.float.ke { color: #ffe27a; font-size: 52px; }
+.float.crit { color: #ff5a3c; font-size: 62px; text-shadow: 0 2px 0 #fff3c2, 0 0 4px #fff3c2, 2px 0 0 #fff3c2, -2px 0 0 #fff3c2, 0 -2px 0 #fff3c2, 0 0 18px #ff3b1c; animation-name: float-crit; }
+.float.weak { color: #c9c9c9; font-size: 30px; }
+.float.heal { color: #8dff9c; text-shadow: 0 2px 0 #0d3b15, 0 0 4px #0d3b15, 2px 0 0 #0d3b15, -2px 0 0 #0d3b15; }
+.float.mp { color: #8fd3ff; font-size: 22px; text-shadow: 0 2px 0 #0b2a4a, 0 0 4px #0b2a4a, 2px 0 0 #0b2a4a, -2px 0 0 #0b2a4a; }
+.float.burn { color: #ffae5c; font-size: 26px; }
+.float.ke .ico { width: 0.72em; height: 0.72em; margin-left: -0.1em; color: #ffe27a; stroke-width: 2.6; vertical-align: -0.02em; filter: drop-shadow(0 0 2px #3b0d06); }
+.float.omen { font-size: 22px; line-height: 0; animation-name: pic-up; }
+.float.omen .fx, .float.omen .fx > img { height: 42px; } .float.omen .fx > img { width: 42px; } .float.omen .fx > .fx-over { width: 25px; height: 25px; left: 18px; top: 18px; } .float.omen .fx > i { left: 26px; }
+.float.omen > .op-pic, .float.omen .crossed > .op-pic { width: 44px; height: 44px; box-shadow: 0 0 0 1.5px #f0cd84, 0 3px 9px rgba(10, 4, 2, 0.6); }
+
+.float.word { font-size: 23px; font-weight: 800; color: #fff3d8; text-shadow: 0 0 3px #1a0d06, 0 0 6px #1a0d06, 0 0 9px #1a0d06, 0 1px 2px #1a0d06; animation-name: word-up; }
+.omen-named { display: grid; justify-items: center; gap: 3px; line-height: 1.2; } .omen-named > b { font-family: var(--serif); font-size: 15px; font-weight: 800; color: #fff3d8; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06; }
+
+/* ---------- 上缘：先后、首领血条、阵型与齿轮 ---------- */
+/* 此战目标：头一回合挂着，出了招就淡去 */
+.battle-goal { position: absolute; z-index: 9; left: 50%; top: 48px; translate: -50% 0; padding: 3px 26px 4px; font-size: 18px; font-weight: 700; line-height: 1.35; white-space: nowrap; color: #fbeccb; background: linear-gradient(90deg, transparent, rgba(24, 12, 8, 0.72) 14%, rgba(24, 12, 8, 0.72) 86%, transparent); text-shadow: 0 1px 2px #1a0d06; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.battle-goal.on { opacity: 1; }
+.battle:not(.has-boss) .battle-goal { left: 12px; top: 60px; translate: none; padding: 3px 34px 4px 12px; background: linear-gradient(90deg, rgba(24, 12, 8, 0.72) 60%, transparent); }
+.battle:is(.solo, .won, .close-up, [data-phase="over"]) .battle-goal { opacity: 0; }
+.order { position: absolute; left: 12px; top: 12px; z-index: 10; display: flex; gap: 5px; pointer-events: none; }
+.order-item { transition: opacity 0.25s; }
+.order-item .face { width: 34px; height: 34px; border-width: 1.5px; }
+.order-item[data-side="enemy"] .face { border-color: #f08a70; }
+.order-item.done { opacity: 0.34; }
+.order-item.now .face { border-color: #fff; box-shadow: 0 0 0 2px #ffcf4a, 0 0 12px #ffcf4a; }
+.boss-bar { position: absolute; left: 50%; top: 18px; z-index: 9; width: min(500px, 40vw); translate: -50% 0; display: flex; align-items: center; gap: 9px; transition: opacity 0.3s; pointer-events: none; }
+.boss-bar.down { opacity: 0.45; }
+.boss-name { flex: none; font-family: var(--kai); font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: 0.06em; white-space: nowrap; color: #ffeec4; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06; }
+.boss-bar > .el { font-size: 17px; margin: -9px 0; } .boss-bar :is(.el, .flag) { pointer-events: auto; }
+.boss-hp { position: relative; flex: 1; }
+.boss-hp .bar.hp { height: 12px; border-radius: 2px; background: rgba(18, 7, 5, 0.82); box-shadow: 0 0 0 1px #140a07, 0 0 0 2px rgba(222, 178, 104, 0.75), 0 3px 10px rgba(0, 0, 0, 0.5); }
+.boss-hp .bar > i { border-radius: 1px; }
+.boss-hp .bar.hp > i.fill { background: linear-gradient(#ff9a72, #c9301f 50%, #7d1410); }
+.boss-hp .notch { position: absolute; left: var(--notch); top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: linear-gradient(#fff6cf, #e9b440); box-shadow: 0 0 0 1px #2a1208; }
+.boss-hp .bug { position: absolute; left: var(--notch); top: 12px; width: 34px; height: 34px; margin-left: -17px; opacity: 0; scale: 0.3; transition: opacity 0.2s, scale 0.3s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.boss-hp .bug img { width: 100%; height: 100%; animation: hover-bug 0.9s ease-in-out 6 alternate; }
+.boss-bar.weary .bug:not(.flown) { opacity: 1; scale: 1; }
+.boss-hp .flag { position: absolute; left: -7px; top: -9px; width: 28px; height: 28px; z-index: 2; }
+.boss-hp .flag .ico { display: block; width: 28px; height: 28px; color: #fff; fill: rgba(255, 252, 240, 0.95); stroke: #4a2f1a; stroke-width: 1.8; filter: drop-shadow(0 1px 2px #1a0d06); }
+.boss-bar > em { position: absolute; left: 76%; top: 50%; translate: -50% -50%; font-family: var(--serif); font-style: normal; font-size: 15px; font-weight: 800; color: #fff; text-shadow: 0 0 3px #1a0d06, 0 0 3px #1a0d06, 0 1px 2px #1a0d06; opacity: 0; }
+.battle:has(.unit.boss.hover) .boss-bar > em { opacity: 1; }
+.battle-tools { position: absolute; right: 12px; top: 12px; z-index: 14; display: flex; gap: 8px; }
+.tool { position: relative; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border-radius: 50%; color: #ffe0a0; background: radial-gradient(circle at 50% 36%, #5d3427, #24130e 74%); box-shadow: 0 0 0 1.5px rgba(240, 205, 132, 0.78), 0 3px 10px rgba(10, 4, 2, 0.5); transition: filter 0.14s, opacity 0.2s; }
+.tool::before { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
+.tool > img { width: 32px; height: 32px; } .tool > .ico { width: 24px; height: 24px; }
+.tool:hover, .tool:focus-visible { filter: brightness(1.25); } .tool:focus-visible { outline: 3px solid #fff3b8; outline-offset: 2px; }
+.tool[aria-disabled="true"] { opacity: 0.42; }
+.tool-name { position: absolute; left: 50%; top: calc(100% + 3px); translate: -50% 0; font-family: var(--kai); font-size: 13px; font-weight: 800; line-height: 1.2; letter-spacing: 0.04em; white-space: nowrap; color: #ffeec4; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06; pointer-events: none; }
+.tool-note { position: absolute; right: 0; top: 70px; padding: 4px 12px 5px; border-radius: 9px; font-size: 15px; font-weight: 600; white-space: nowrap; color: #e9d7ae; background: rgba(28, 15, 10, 0.86); animation: fade-in 0.12s; }
+.tool .op-pic.formation { background: none; }
+.battle:not([data-phase="command"]) .tool[data-ui="formation"] { opacity: 0.42; }
+.gear-pop { position: absolute; right: 0; top: 70px; display: flex; flex-direction: column; gap: 9px; animation: fade-in 0.12s; }
+.gear-pop .tool-name { left: auto; right: calc(100% + 8px); top: 50%; translate: 0 -50%; font-size: 15px; }
+.gear-pop[hidden] { display: none; }
+/* 另一阵摊开给人看：图在左，得什么拿什么换在右，点它就换 */
+.form-pop { position: absolute; right: 0; top: 70px; display: flex; align-items: center; gap: 14px; padding: 9px 18px 9px 10px; color: var(--silk); background: linear-gradient(180deg, rgba(52, 29, 22, 0.97), rgba(22, 12, 9, 0.97)); border-radius: 34px; box-shadow: 0 0 0 1.5px rgba(240, 205, 132, 0.8), 0 8px 22px rgba(10, 4, 2, 0.55); animation: fade-in 0.12s; }
+.form-pop[hidden] { display: none; }
+.form-pop > .op-pic { flex: none; width: 48px; height: 48px; }
+.form-words { display: grid; gap: 3px; text-align: left; } .form-words > b { font-family: var(--kai); font-size: 18px; line-height: 1.2; letter-spacing: 0.06em; color: #ffeec4; }
+.form-words > span { display: flex; gap: 12px; } .form-words i { font-style: normal; font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; color: #e9d7ae; }
+.form-pop:is(:hover, :focus-visible) { outline: none; box-shadow: 0 0 0 3px #ffe29a, 0 8px 22px rgba(10, 4, 2, 0.55); }
+/* 按住才算：沿着边走一圈 */
+@property --hold { syntax: "<number>"; inherits: false; initial-value: 0; }
+.hold-ring { position: absolute; inset: -5px; border-radius: 50%; --hold: 0; background: conic-gradient(#ffe29a calc(var(--hold) * 1turn), transparent 0); mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); pointer-events: none; }
+.holding > .hold-ring { --hold: 1; transition: --hold 0.6s linear; }
+.tease > .hold-ring { animation: hold-tease 0.62s ease-out; }
+@keyframes hold-tease { 45% { --hold: 0.42; } }
+
+/* ---------- 圆牌 ---------- */
+.deck { position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.disc-row { position: absolute; left: var(--cx); bottom: var(--lift); translate: -50% 0; display: flex; gap: var(--gap); pointer-events: none; }
+.deck:has(.op) .disc-row { visibility: hidden; }
+.disc { position: relative; flex: none; width: var(--d); height: var(--d); padding: 0; border-radius: 50%; background: none; pointer-events: auto; transform: translate(var(--dx, 0), calc(var(--dy, 0px) + (var(--arc) - 2) * var(--bend, 10px))); transition: transform 0.12s; touch-action: manipulation; }
+.disc-row .disc { animation: disc-in 0.24s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+.disc.dragging { transition: none; z-index: 5; }
+.disc.dragging > b { opacity: 0; }
+.disc-face { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 50% 34%, #7a4433, #35190f 62%, #1c0d08); box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 3.5px #d9ac5e, 0 0 0 4.5px #4a2a10, 0 6px 14px rgba(10, 4, 2, 0.55), inset 0 2px 3px rgba(255, 226, 170, 0.4), inset 0 -6px 12px rgba(10, 4, 2, 0.5); transition: filter 0.14s, box-shadow 0.14s; }
+.disc-face img { width: 74%; height: 74%; object-fit: contain; filter: drop-shadow(0 2px 3px rgba(10, 4, 2, 0.7)); }
+.disc > b { position: absolute; left: 50%; top: calc(100% + 7px); translate: -50% 0; font-family: var(--kai); font-size: 17px; line-height: 1.15; font-weight: 800; letter-spacing: 0.08em; text-indent: 0.08em; white-space: nowrap; color: #ffeec4; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06; pointer-events: none; }
+.disc:focus-visible { outline: none; }
+/* 里头眼下没有一样办得到的：画暗下去，牌还能点开看差多少 */
+.disc.dry .disc-face > img { filter: grayscale(0.85) brightness(0.6); }
+/* 正在点人：只有出手的那枚还亮着、写着名字，别的退后 */
+.deck:is([data-mode="target"], [data-mode="ally"]) .disc:not(.sel) { opacity: 0.5; }
+.deck:is([data-mode="target"], [data-mode="ally"]) .disc:not(.sel) > b { opacity: 0; }
+.disc:is(:hover, :focus-visible, .sel) .disc-face { filter: brightness(1.2); box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 4.5px #ffe29a, 0 0 0 5.5px #4a2a10, 0 0 20px rgba(255, 206, 110, 0.55), inset 0 2px 3px rgba(255, 226, 170, 0.5); }
+.deck[data-armed="0"] .disc:not(.glow):hover .disc-face { filter: none; box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 3.5px #d9ac5e, 0 0 0 4.5px #4a2a10, 0 6px 14px rgba(10, 4, 2, 0.55); }
+.disc:active .disc-face { scale: 0.95; }
+.glow .disc-face, .op.glow { animation: disc-glow 0.9s ease-in-out 5 alternate forwards; } /* 跳三下，然后亮着等人 */
+.rage { position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(#ffb72e calc(var(--k) * 1turn), rgba(20, 8, 4, 0.75) 0); mask: radial-gradient(closest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px)); }
+.disc.repeat { position: absolute; left: var(--rx); bottom: calc(var(--lift) + 18px); width: var(--rep); height: var(--rep); transform: none; box-shadow: 0 0 0 1.5px rgba(240, 205, 132, 0.85), 0 3px 10px rgba(10, 4, 2, 0.5); }
+.disc.repeat[hidden] { display: none; }
+.disc.repeat:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px #ffe29a, 0 3px 10px rgba(10, 4, 2, 0.5); }
+.repeat .again { position: absolute; right: -8px; bottom: -6px; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: #ffe0a0; background: #2a1510; box-shadow: 0 0 0 1.5px #d9ac5e; }
+.repeat .again .ico { width: 15px; height: 15px; }
+.repeat em, .op em { position: absolute; left: -5px; bottom: -4px; min-width: 21px; height: 21px; padding: 0 4px; border-radius: 11px; display: grid; place-items: center; font-family: var(--serif); font-style: normal; font-size: 14px; font-weight: 800; color: #fff3d8; background: #7d2116; box-shadow: 0 0 0 1.5px #e9c27a; }
+.repeat.on { box-shadow: 0 0 0 3px #ffcf4a, 0 0 18px rgba(255, 200, 90, 0.7); }
+.repeat.on .ico { animation: turn 1.6s linear 3; }
+
+/* 一排画：法术、道具、特技同一副样子，每张底下写名字；抬起来的那张再多一行：它管什么，或者差在哪 */
+.pic-row { position: absolute; left: var(--lx); bottom: var(--row); translate: -50% 0; display: flex; align-items: center; gap: 12px; }
+.op-name { position: absolute; left: 50%; top: calc(100% + 6px); translate: -50% 0; font-family: var(--kai); font-size: 16px; font-weight: 800; line-height: 1.2; white-space: nowrap; color: #f4e2ba; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06; pointer-events: none; }
+.op.sel .op-name { color: #fff6dc; } .op[aria-disabled="true"] .op-name { color: #b3a48a; }
+.op.apart { margin-left: 20px; }
+.op em { z-index: 1; } .op em[data-cost="mp"] { background: #1c4a78; box-shadow: 0 0 0 1.5px #8fc4ee; } .op em[data-cost="sp"] { background: #8a4a08; box-shadow: 0 0 0 1.5px #ffc65e; }
+.op { position: relative; flex: none; width: var(--pic); height: var(--pic); padding: 0; border-radius: 50%; pointer-events: auto; background: #1b0f0a; box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 3px #b98d4a, 0 5px 13px rgba(10, 4, 2, 0.55); transition: transform 0.14s, box-shadow 0.14s, filter 0.14s; animation: disc-in 0.2s cubic-bezier(0.2, 1.3, 0.4, 1) backwards; }
+.op:focus-visible { outline: none; }
+.op.ke { box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 4px #ffcf3c, 0 5px 13px rgba(10, 4, 2, 0.55); }
+.op.sel { transform: translateY(-2px) scale(1.05); z-index: 2; box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 4.5px #ffe8a6, 0 0 22px rgba(255, 206, 110, 0.6), 0 9px 18px rgba(10, 4, 2, 0.55); }
+.op[aria-disabled="true"] .op-pic { filter: grayscale(0.9) brightness(0.62); }
+.op[aria-disabled="true"] { box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 3px #6d5f4c; cursor: default; }
+.op.back { width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px; color: #ffe0a0; }
+.op > .el { position: absolute; left: -5px; top: -4px; font-size: 13.5px; }
+.op > .safe { position: absolute; right: -6px; top: -5px; font-size: 13.5px; }
+.op > .rage { inset: -6px; }
+.op .dots { position: absolute; left: 50%; bottom: -3px; translate: -50% 0; display: flex; gap: 4px; }
+.op .dots i { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 40% 32%, #f3ffd8, #58a548); box-shadow: 0 0 0 1.5px #17300f; }
+.pic-line { position: absolute; bottom: var(--hint); translate: -50% 0; padding: 1px 10px 2px; border-radius: 8px; font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; color: #e9d7ae; background: rgba(28, 15, 10, 0.72); }
+.pic-line:empty { display: none; } .pic-line[data-lack="1"] { color: #ffb59c; }
+
+/* ---------- 题字 ---------- */
+.nameplate { position: absolute; left: 50%; top: 15%; translate: -50% 0; z-index: 40; pointer-events: none; font-family: var(--kai); font-size: 60px; font-weight: 800; letter-spacing: 0.24em; text-indent: 0.24em; white-space: nowrap; color: #fff1cf; text-shadow: 0 0 14px rgba(26, 8, 4, 0.95), 0 3px 0 #6b1c12, 0 0 30px rgba(150, 30, 14, 0.8); animation: lettering 1.4s both; }
+.nameplate[data-who='nezha'] { left: 64%; } /* 他从当中落下来，名字让到旁边 */
+.fan-card { position: absolute; left: 50%; top: 66px; translate: -50% 0; z-index: 41; width: 440px; pointer-events: none; animation: fan-card 1.8s both; }
+.fan-card img { display: block; width: 100%; border-radius: 6px; box-shadow: 0 0 0 3px #1b0d07, 0 0 0 5px #d9ac5e, 0 14px 34px rgba(10, 4, 2, 0.6); }
+.fan-card b { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-family: var(--kai); font-size: 40px; line-height: 1.1; letter-spacing: 0.2em; text-indent: 0.2em; color: #fff6dc; text-shadow: 0 0 8px #1a0d06, 0 0 14px #1a0d06, 0 2px 0 #3a1a0c; }
+
+/* 就地说话：战斗界面收起，画面压暗一层 */
+/* 分了胜负，指令台与首领血条都收起，场上只剩人 */
+.battle[data-phase="over"] :is(.order, .boss-bar, .battle-tools, .deck) { opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+
+/* ---------- 得胜与败北 ---------- */
+.battle.won :is(.order, .boss-bar, .battle-tools) { opacity: 0; transition: opacity 0.3s; }
+.victory { position: absolute; inset: 0; z-index: 45; cursor: pointer; transition: opacity 0.24s; }
+.victory.off { opacity: 0; pointer-events: none; }
+.spoils { position: absolute; right: 34px; bottom: 30px; display: flex; flex-direction: row-reverse; align-items: flex-end; gap: 14px; opacity: 0; transform: translateY(26px); transition: opacity 0.24s, transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.spoils.on { opacity: 1; transform: none; }
+.spoils img { width: 88px; height: 88px; filter: drop-shadow(0 5px 10px rgba(10, 4, 2, 0.6)); }
+.spoils-lines { display: grid; justify-items: end; gap: 4px; padding-bottom: 8px; } .spoils b, .lv-all { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.3; white-space: nowrap; color: #ffe9b8; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06, 0 0 8px #1a0d06; }
+.lv-all { position: absolute; left: 50%; top: 13%; translate: -50% 0; font-family: var(--kai); font-size: 26px; font-weight: 800; letter-spacing: 0.06em; padding: 1px 18px 4px; border-radius: 10px; color: #ffe9a8; background: rgba(28, 15, 10, 0.76); animation: lv-pop 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) backwards; }
+.lv-pop.off { opacity: 0; }
+.lv-pop { position: absolute; z-index: 30; translate: -50% -100%; transition: opacity 0.24s; display: grid; justify-items: center; gap: 6px; font-family: var(--kai); font-size: 18px; font-weight: 800; line-height: 1.25; white-space: nowrap; color: #ffe9a8; text-shadow: 0 0 3px #1a0d06, 0 0 5px #1a0d06, 0 1px 2px #1a0d06, 0 0 8px #3b1c06; animation: lv-pop 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) backwards; }
+.lv-pop > b { padding: 0 9px 2px; border-radius: 7px; background: rgba(28, 15, 10, 0.78); } .lv-pop { gap: 4px; } .new-skill { margin-bottom: 4px; }
+.new-skill { width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 0 0 2px #1b0d07, 0 0 0 4px #ffe29a, 0 0 26px rgba(255, 206, 110, 0.8); animation: skill-drop 0.7s 0.22s cubic-bezier(0.3, 1.3, 0.5, 1) backwards; }
+.mask.lost { grid-auto-flow: column; justify-content: center; align-items: center; gap: 56px; background: radial-gradient(circle at 50% 50%, rgba(15, 9, 5, 0.3), rgba(15, 9, 5, 0.66)); }
+.clue { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px; max-width: 420px; padding: 16px 24px; border-radius: 20px; background: linear-gradient(#fffaf0, #f1e2c0); border: 1.5px solid #4a2f1a; box-shadow: 0 10px 28px rgba(10, 4, 2, 0.55); }
+.clue > img, .clue > .crossed .el { width: 72px; height: 72px; object-fit: contain; font-size: 38px; }
+.clue-line { flex: 1 0 100%; font-size: 18px; font-weight: 700; line-height: 1.45; text-align: center; text-wrap: balance; color: #3a2414; }
+.clue > .ico { width: 30px; height: 30px; color: #8a5a2b; stroke-width: 3; }
+.clue-face { width: 76px; height: 76px; border-radius: 50%; background-color: #3a2a1e; box-shadow: 0 0 0 2.5px #c08a3e; }
+.clue-body { width: 84px; height: 112px; background: center / contain no-repeat; }
+.clue-bar { position: relative; width: 118px; height: 15px; border-radius: 3px; background: linear-gradient(90deg, #d8402a 45%, #3a1a12 0); box-shadow: 0 0 0 2px #4a2f1a; }
+.clue-bar i { position: absolute; left: 45%; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; border-radius: 2px; background: #e9a92e; box-shadow: 0 0 0 1px #4a2f1a; }
+.clue-aim { width: 62px; height: 62px; border-radius: 50%; border: 5px solid #d03a22; background: linear-gradient(#d03a22 0 0) center / 5px 100% no-repeat, linear-gradient(#d03a22 0 0) center / 100% 5px no-repeat; mask: radial-gradient(circle, transparent 9px, #000 10px); }
+.fates { display: flex; gap: 30px; }
+.fate { display: grid; justify-items: center; gap: 10px; padding: 0; background: none; }
+.fate img { width: 92px; height: 92px; padding: 14px; object-fit: contain; border-radius: 50%; background: radial-gradient(circle at 50% 34%, #7a4433, #35190f 62%, #1c0d08); box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 4px #d9ac5e, 0 7px 16px rgba(10, 4, 2, 0.55); }
+.fate b { font-family: var(--kai); font-size: 24px; letter-spacing: 0.1em; text-indent: 0.1em; color: #ffeec4; text-shadow: 0 0 5px #1a0d06, 0 1px 2px #1a0d06; }
+.fate:is(:hover, :focus-visible) img { filter: brightness(1.16); box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 5px #ffe29a, 0 0 24px rgba(255, 206, 110, 0.6); }
+.fate:focus-visible { outline: none; }
+
+/* ---------- 入战墨幕 ---------- */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 90; pointer-events: none; }
+
+@keyframes short-mp { to { background: rgba(18, 8, 5, 0.78); } }
+@keyframes pick-hop { from { transform: translateY(-9px); } }
+@keyframes pin-in { from { opacity: 0; scale: 0.3; } }
+@keyframes pin-pop { 40% { scale: 1.32; } }
+@keyframes hover-bug { from { transform: translateY(-2px) rotate(-5deg); } to { transform: translateY(3px) rotate(5deg); } }
+@keyframes disc-in { from { opacity: 0; scale: 0.6; } }
+@keyframes disc-glow { to { box-shadow: 0 0 0 1.5px #1b0d07, 0 0 0 5px #ffe08a, 0 0 30px 6px rgba(255, 196, 80, 0.85); filter: brightness(1.22); } }
+@keyframes turn { to { rotate: 1turn; } }
+@keyframes lettering { 0% { opacity: 0; transform: scale(1.5); filter: blur(5px); } 16%, 80% { opacity: 1; transform: none; filter: none; } 100% { opacity: 0; } }
+@keyframes fan-card { 0% { opacity: 0; transform: translateY(-16px) scale(0.94); } 14%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes lv-pop { from { opacity: 0; transform: translateY(26px) scale(0.5); } }
+@keyframes skill-drop { from { opacity: 0; transform: translateY(-150px) scale(1.5) rotate(-24deg); } }
+@keyframes pic-up { 0% { opacity: 0; transform: translateY(16px) scale(0.5); } 16% { opacity: 1; transform: translateY(-4px) scale(1.16); } 28% { transform: translateY(-8px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-44px); } }
+@keyframes word-up { 0% { opacity: 0; transform: translateY(12px); } 10%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-16px); } }
+@keyframes low-hp { 50% { filter: brightness(1.7); } }
+@keyframes float-up { 0% { opacity: 0; transform: translateY(14px) scale(0.6); } 14% { opacity: 1; transform: translateY(-6px) scale(1.2); } 26% { transform: translateY(-12px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-64px) scale(0.96); } }
+@keyframes float-crit { 0% { opacity: 0; transform: translateY(10px) scale(2.2) rotate(-6deg); } 16% { opacity: 1; transform: translateY(-8px) scale(0.95) rotate(2deg); } 26% { transform: translateY(-12px) scale(1.08); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-70px) scale(1); } }
+
+/* 竖屏：五枚一排居中，招式两排，名字写在上面 */
+@media (max-width: 700px) and (max-aspect-ratio: 6 / 5) {
+  .battle { --d: 60px; --gap: 11px; --bend: 0px; --lift: 36px; --pic: 54px; --rep: 48px; --row: 27px; --hint: 184px; }
+  .disc > b { font-size: 15px; top: calc(100% + 6px); }
+  .disc.repeat { left: auto; right: 10px; bottom: 110px; translate: 0 -10px; }
+  .pic-row { left: 50%; width: 364px; flex-wrap: wrap; justify-content: center; gap: 24px 18px; }
+  .pic-row .back { width: 54px; height: 54px; } .op.apart { margin-left: 0; } .op.sel { transform: translateY(-3px) scale(1.05); }
+  .op-name { font-size: 13.5px; top: calc(100% + 4px); } .op-name.long { font-size: 13px; letter-spacing: -0.02em; }
+  .pic-line { left: 50% !important; }
+  .pic-row:is([data-n="1"], [data-n="2"], [data-n="3"], [data-n="4"], [data-n="5"]) ~ .pic-line { bottom: 98px; } /* 只有一排时那一行跟着落下来 */
+  .unit-name { font-size: 13px; } .unit-warn { font-size: 16px; } .float.word { font-size: 17px; } .omen-named > b { font-size: 13px; }
+  .battle-goal, .battle:not(.has-boss) .battle-goal { top: 84px; left: 50%; translate: -50% 0; font-size: 15px; padding: 2px 24px 3px; background: linear-gradient(90deg, transparent, rgba(24, 12, 8, 0.72) 14%, rgba(24, 12, 8, 0.72) 86%, transparent); }
+  .battle:not(.has-boss) .battle-goal { top: 70px; }
+  .tool-note { top: 66px; } .gear-pop, .form-pop { top: 66px; }
+  .order { left: 6px; top: 6px; gap: 3px; } .order-item .face { width: 26px; height: 26px; }
+  .boss-bar { left: 8px; right: 8px; top: 64px; width: auto; translate: none; }
+  .boss-name { position: absolute; left: 24px; bottom: calc(100% + 4px); font-size: 14px; }
+  .boss-hp .bar.hp { height: 8px; }
+  .boss-hp .bug { top: 8px; }
+  .battle-tools { right: 8px; top: 4px; gap: 4px; }
+  .unit-plate { width: 62px; top: 9px; } .unit[data-side="enemy"] .unit-plate { width: 48px; }
+  .unit-plate .bar { height: 5px; } .unit-plate .bar > b { font-size: 12px; }
+  .pick-arrow { width: 24px; height: 21px; bottom: calc(var(--h) * 1.02 + 28px); }
+  .unit[data-side="party"] .pick-arrow { bottom: calc(var(--h) * 0.98); } /* 挨着自己人的头顶，不落到前头敌人身上 */
+  .unit-pin { bottom: -30px; left: -50px; } /* 人挨得紧，头顶会压住后一排的血条：挂到自己血条左端 */
+  .order-pin { width: 30px; height: 30px; }
+  .fore { font-size: 21px; } .fore.ke { font-size: 25px; } .fore.beike { font-size: 17px; }
+  .unit-sign .fx, .unit-sign .fx > img { height: 26px; } .unit-sign .fx > img { width: 26px; }
+  .float { font-size: 29px; } .float.ke { font-size: 37px; } .float.crit { font-size: 44px; } .float.weak { font-size: 22px; }
+  .float.omen .fx, .float.omen .fx > img { height: 32px; } .float.omen .fx > img { width: 32px; } .float.omen .fx > i { left: 19px; }
+  .nameplate { font-size: 42px; top: 13%; }
+  .fan-card { width: min(340px, 90vw); top: 78px; } .fan-card b { font-size: 31px; bottom: 9px; }
+  .mask.lost { grid-auto-flow: row; justify-content: stretch; justify-items: center; align-content: center; gap: 34px; }
+  .clue { gap: 11px; padding: 14px 16px; } .clue > img, .clue > .crossed .el { width: 58px; height: 58px; } .clue-face { width: 60px; height: 60px; } .clue-aim { width: 54px; height: 54px; } .clue > .ico { width: 22px; height: 22px; }
+  .spoils { right: 18px; bottom: 26px; } .spoils img { width: 72px; height: 72px; }
+  .lv-pop, .spoils b { font-size: 16px; } .lv-all { font-size: 22px; top: 12%; } .new-skill { width: 44px; height: 44px; }
+  .clue { max-width: min(330px, 90vw); } .clue-line { font-size: 16px; }
+}
+/* 桌面矮屏 */
+@media (min-width: 701px) and (min-height: 441px) and (max-height: 780px) {
+  .battle { --d: 64px; --gap: 15px; --bend: 8px; --lift: 40px; --pic: 66px; --rep: 48px; --row: 48px; --hint: 4px; }
+  .pic-row { gap: 14px; } .op-name { font-size: 15px; top: calc(100% + 3px); } .pic-line { font-size: 14px; }
+  .disc > b { font-size: 16px; }
+  .order-item .face { width: 30px; height: 30px; }
+}
+/* 手机横屏 */
+@media (max-height: 440px) {
+  .battle { --d: 52px; --gap: 12px; --bend: 0px; --lift: 25px; --pic: 52px; --rep: 44px; --row: 23px; --hint: 10px; }
+  .disc > b { font-size: 13.5px; top: calc(100% + 4px); }
+  .disc.repeat { bottom: calc(var(--lift) + 4px); }
+  .pic-row { gap: 14px; } .op-name { font-size: 13px; top: calc(100% + 3px); } .op-name.long { font-size: 12px; } .op.apart { margin-left: 6px; }
+  .pic-line { left: 12px !important; translate: none; max-width: 156px; padding: 3px 9px 4px; font-size: 14px; white-space: normal; word-break: keep-all; }
+  .unit-name { font-size: 13px; } .unit-warn { font-size: 15px; } .float.word { font-size: 16px; } .omen-named > b { font-size: 13px; }
+  .battle-goal { top: 30px; font-size: 15px; padding: 1px 22px 2px; } .battle:not(.has-boss) .battle-goal { top: 36px; left: 8px; }
+  .boss-name { font-size: 14px; } .op.sel { transform: translateY(-4px) scale(1.04); }
+  .order { left: 8px; top: 6px; gap: 3px; } .order-item .face { width: 24px; height: 24px; }
+  .boss-bar { top: 10px; width: 320px; } .boss-hp .bar.hp { height: 8px; } .boss-hp .bug { top: 8px; width: 28px; height: 28px; margin-left: -14px; }
+  .battle-tools { right: 8px; top: 5px; gap: 38px; } .tool { width: 40px; height: 40px; }
+  .battle-tools > .tool > .tool-name { left: auto; right: calc(100% + 4px); top: 50%; translate: 0 -50%; }
+  .tool-note { top: 48px; font-size: 14px; }
+  .gear-pop { top: 48px; right: 0; flex-direction: row; gap: 78px; } .form-pop { top: 48px; padding: 6px 14px 6px 8px; } .form-pop > .op-pic { width: 40px; height: 40px; }
+  .pick-arrow { width: 22px; height: 19px; bottom: calc(var(--h) * 1.02 + 26px); }
+  .unit-plate { width: 62px; top: 5px; gap: 2px; } .unit[data-side="enemy"] .unit-plate { width: 50px; }
+  .unit-plate .bar { height: 4px; } .unit-plate .bar > b { font-size: 11.5px; } .unit-plate .bar.mp { height: 2px; }
+  .unit:is(.active, .hover) .unit-plate .bar.hp { height: 8px; }
+  .order-pin { width: 28px; height: 28px; }
+  .fore { font-size: 20px; } .fore.ke { font-size: 24px; } .fore.beike { font-size: 16px; }
+  .unit-sign .fx, .unit-sign .fx > img { height: 24px; } .unit-sign .fx > img { width: 24px; }
+  .float { font-size: 27px; } .float.ke { font-size: 34px; } .float.crit { font-size: 40px; } .float.weak { font-size: 21px; }
+  .nameplate { font-size: 40px; top: 16%; }
+  .fan-card { width: 280px; top: 44px; } .fan-card b { font-size: 26px; bottom: 7px; }
+  .clue > img { width: 54px; height: 54px; } .clue-face { width: 58px; height: 58px; } .clue-body { height: 86px; width: 64px; }
+  .mask.lost { gap: 34px; } .fate img { width: 76px; height: 76px; padding: 12px; } .fate b { font-size: 20px; }
+  .spoils { right: 18px; bottom: 14px; } .spoils img { width: 62px; height: 62px; }
+  .lv-pop, .spoils b { font-size: 15px; } .lv-all { font-size: 20px; top: 9%; } .new-skill { width: 42px; height: 42px; }
+  .clue { max-width: 330px; } .clue-line { font-size: 15px; }
+}
+/* 小手机横握：首领那一条收短，名字不压着左上的先后 */
+@media (max-width: 700px) and (min-aspect-ratio: 6 / 5) { .boss-bar { width: 36vw; } .order-item:nth-child(n + 6) { display: none; } }

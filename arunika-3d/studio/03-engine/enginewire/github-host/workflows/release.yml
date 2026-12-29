@@ -1,0 +1,243 @@
+name: Create GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build package
+        run: npm run build
+
+      - name: Extract version from tag
+        id: version
+        run: |
+          VERSION=${GITHUB_REF#refs/tags/v}
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "tag=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+          echo "Releasing version: $VERSION"
+
+      - name: Extract changelog for this version
+        id: changelog
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          CHANGELOG=$(awk -v ver="$VERSION" '
+            $0 ~ "## .*\\[" ver "\\]" { found=1; next }
+            found && /^## .*\[/ { exit }
+            found { print }
+          ' CHANGELOG.md)
+
+          if [ -z "$CHANGELOG" ]; then
+            CHANGELOG="Release $TAG"
+          fi
+
+          echo "$CHANGELOG" > release_notes.md
+          echo "Generated release notes:"
+          cat release_notes.md
+
+      - name: Create dist archive
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          mkdir -p release-artifacts
+
+          # Pre-built archive (ready to run), with the lockfile so npm install gets the tree this release was tested with
+          tar -czvf release-artifacts/unreal-engine-mcp-server-${VERSION}.tar.gz \
+            dist/ \
+            package.json \
+            package-lock.json \
+            README.md \
+            CHANGELOG.md \
+            LICENSE
+
+          zip -r release-artifacts/unreal-engine-mcp-server-${VERSION}.zip \
+            dist/ \
+            package.json \
+            package-lock.json \
+            README.md \
+            CHANGELOG.md \
+            LICENSE
+
+          # Source archive (for rebuilding)
+          OPTIONAL_PATHS=""
+          [ -d "wasm" ] && OPTIONAL_PATHS="$OPTIONAL_PATHS wasm/"
+          [ -f "server.json" ] && OPTIONAL_PATHS="$OPTIONAL_PATHS server.json"
+
+          tar -czvf release-artifacts/unreal-engine-mcp-server-${VERSION}-source.tar.gz \
+            dist/ \
+            src/ \
+            scripts/ \
+            package.json \
+            package-lock.json \
+            tsconfig.json \
+            eslint.config.mjs \
+            README.md \
+            CHANGELOG.md \
+            LICENSE \
+            $OPTIONAL_PATHS
+
+          zip -r release-artifacts/unreal-engine-mcp-server-${VERSION}-source.zip \
+            dist/ \
+            src/ \
+            scripts/ \
+            package.json \
+            package-lock.json \
+            tsconfig.json \
+            eslint.config.mjs \
+            README.md \
+            CHANGELOG.md \
+            LICENSE \
+            $OPTIONAL_PATHS
+
+      # The layout engine's CP-SAT solver, for every platform the source plugin can be built on. Each wheel is checked
+      # against the SHA-256 pinned in the script, and the step fails when any platform's library is not in place.
+      - name: Fetch OR-Tools for the plugin archive
+        run: |
+          node scripts/fetch-ortools.mjs all
+          node scripts/fetch-ortools.mjs --check all
+
+      - name: Create Plugin archive
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ -d "plugins/EngineWire" ]; then
+            # EngineWire and its bridge plugins (each beside it, off until enable_plugin turns on the engine plugin it
+            # links). Exclude generated/editor build dirs so local paths and object files never leak into the archive.
+            PLUGIN_DIRS=$(ls -d plugins/EngineWire*/ | grep -v '^plugins/EngineWireRuntime/')
+            tar -czvf release-artifacts/EngineWire-plugin-${VERSION}.tar.gz \
+              --exclude='plugins/*/Binaries' \
+              --exclude='plugins/*/Intermediate' \
+              --exclude='plugins/*/Saved' \
+              --exclude='plugins/*/.cache' \
+              --exclude='plugins/*/DerivedDataCache' \
+              $PLUGIN_DIRS
+
+            zip -r release-artifacts/EngineWire-plugin-${VERSION}.zip \
+              $PLUGIN_DIRS \
+              -x '*/Binaries/*' \
+              -x '*/Intermediate/*' \
+              -x '*/Saved/*' \
+              -x '*/.cache/*' \
+              -x '*/DerivedDataCache/*'
+
+            echo "Plugin archive created"
+
+            # EngineWireRuntime goes into game builds (Development and Test), so it ships in an archive of its own
+            # and a project takes it only when it wants MCP reads of a running game.
+            if [ -d "plugins/EngineWireRuntime" ]; then
+              tar -czvf release-artifacts/EngineWireRuntime-plugin-${VERSION}.tar.gz \
+                --exclude='plugins/*/Binaries' \
+                --exclude='plugins/*/Intermediate' \
+                --exclude='plugins/*/Saved' \
+                --exclude='plugins/*/.cache' \
+                --exclude='plugins/*/DerivedDataCache' \
+                plugins/EngineWireRuntime/
+
+              zip -r release-artifacts/EngineWireRuntime-plugin-${VERSION}.zip \
+                plugins/EngineWireRuntime/ \
+                -x '*/Binaries/*' \
+                -x '*/Intermediate/*' \
+                -x '*/Saved/*' \
+                -x '*/.cache/*' \
+                -x '*/DerivedDataCache/*'
+
+              echo "Runtime plugin archive created"
+            fi
+          else
+            echo "Plugin directory not found, skipping plugin archive"
+          fi
+
+      - name: Verify no generated build dirs in plugin archive
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -e
+          if [ ! -f "release-artifacts/EngineWire-plugin-${VERSION}.tar.gz" ]; then
+            echo "No plugin archive produced; skipping verification"
+            exit 0
+          fi
+          for ARCHIVE in release-artifacts/EngineWire-plugin-${VERSION}.tar.gz \
+                         release-artifacts/EngineWireRuntime-plugin-${VERSION}.tar.gz; do
+            [ -f "$ARCHIVE" ] || continue
+            FORBIDDEN=$(tar -tzvf "$ARCHIVE" \
+              | awk '{print $NF}' | grep -E '(^|/)(Binaries|Intermediate|Saved|\.cache|DerivedDataCache)(/|$)' || true)
+            if [ -n "$FORBIDDEN" ]; then
+              echo "❌ $ARCHIVE contains generated build dirs:"
+              echo "$FORBIDDEN"
+              exit 1
+            fi
+          done
+          echo "✅ Plugin archives exclude Binaries/Intermediate/Saved/.cache/DerivedDataCache"
+
+      - name: Verify the plugin archive carries OR-Tools for every platform
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -e
+          if [ ! -f "release-artifacts/EngineWire-plugin-${VERSION}.tar.gz" ]; then
+            echo "No plugin archive produced; skipping verification"
+            exit 0
+          fi
+          LISTING=$(tar -tzf "release-artifacts/EngineWire-plugin-${VERSION}.tar.gz")
+          ZIPPED=$(unzip -Z1 "release-artifacts/EngineWire-plugin-${VERSION}.zip")
+          for LIB in Linux-x64/ortools/.libs/libortools.so.9 Linux-arm64/ortools/.libs/libortools.so.9 \
+                     Win64-x64/ortools/.libs/ortools.dll Mac-x64/ortools/.libs/libortools.9.dylib Mac-arm64/ortools/.libs/libortools.9.dylib; do
+            for LISTED in "$LISTING" "$ZIPPED"; do
+              if ! grep -qx "plugins/EngineWire/Source/ThirdParty/ortools/${LIB}" <<< "$LISTED"; then
+                echo "❌ Plugin archive lacks plugins/EngineWire/Source/ThirdParty/ortools/${LIB}"
+                exit 1
+              fi
+            done
+          done
+          echo "✅ Plugin archive carries OR-Tools for every platform"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          name: Release ${{ steps.version.outputs.tag }}
+          body_path: release_notes.md
+          draft: false
+          # A semver prerelease is any version carrying a '-'. The old
+          # alpha/beta/rc substring test missed v0.6.0-a, so GitHub
+          # published a beta as a normal release and marked it Latest.
+          prerelease: ${{ contains(steps.version.outputs.tag, '-') }}
+          files: |
+            release-artifacts/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release Summary
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          echo "## Release Created Successfully! 🎉" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Version:** $TAG" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "### Artifacts:" >> $GITHUB_STEP_SUMMARY
+          ls -la release-artifacts/ >> $GITHUB_STEP_SUMMARY

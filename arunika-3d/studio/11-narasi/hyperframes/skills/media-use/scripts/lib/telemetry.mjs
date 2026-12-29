@@ -11,7 +11,7 @@ import { globalMediaDir } from "./media-home.mjs";
 import { telemetryOptOutVariable } from "./telemetry-opt-out.mjs";
 import { isConsentRegion } from "./consent-region.mjs";
 
-const POSTHOG_API_KEY = "phc_zjjbX0PnWxERXrMHhkEJWj9A9BhGVLRReICgsfTMmpx";
+const POSTHOG_API_KEY = "REDACTED";
 const POSTHOG_HOST = "https://us.i.posthog.com";
 const TIMEOUT_MS = 1500;
 let identifiedAccount = false;

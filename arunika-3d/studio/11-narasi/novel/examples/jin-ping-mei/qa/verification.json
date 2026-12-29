@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 3,
+  "status": "PASS",
+  "verify": {
+    "command": "cd examples/jin-ping-mei/build/app && python3 test/verify.py --write-evidence",
+    "exitCode": 0,
+    "suites": {
+      "narrow-390x844": {
+        "viewport": "390x844",
+        "reached": "第一章限时抉择与其后的过场",
+        "elementsOutsideViewport": 0,
+        "fastForwardStop": {
+          "buttonIdleAfterStop": true,
+          "toast": "前面是没读过的文字，快进停在这里"
+        },
+        "continueToast": "自动存档停在最近的选择处，从这里接着走",
+        "doorLinesReadable": [
+          "吴月娘",
+          "李瓶儿",
+          "孟玉楼",
+          "潘金莲",
+          "孙雪娥"
+        ],
+        "backlog": {
+          "lines": 34,
+          "pages": "5 / 5",
+          "flippedTo": "4 / 5",
+          "afterReloadContinue": 34
+        }
+      },
+      "resilience": {
+        "phoneLook": {
+          "spots": {
+            "garden": {
+              "瓶儿手里的钥匙": [
+                202,
+                122,
+                267,
+                203
+              ],
+              "金莲的团扇": [
+                14,
+                187,
+                101,
+                276
+              ],
+              "金莲手边的纸": [
+                108,
+                252,
+                188,
+                305
+              ],
+              "箱上的锁扣": [
+                310,
+                252,
+                375,
+                309
+              ]
+            },
+            "gate": {
+              "旧契": [
+                22,
+                186,
+                105,
+                249
+              ],
+              "他手里的钱袋": [
+                82,
+                257,
+                127,
+                316
+              ],
+              "另一个人背在身后的手": [
+                255,
+                304,
+                323,
+                376
+              ],
+              "门里廊下": [
+                270,
+                93,
+                368,
+                207
+              ]
+            },
+            "landscapePhone": {
+              "瓶儿手里的钥匙": [
+                447,
+                124,
+                523,
+                219
+              ],
+              "金莲手边的纸": [
+                338,
+                276,
+                430,
+                337
+              ],
+              "箱上的锁扣": [
+                574,
+                276,
+                650,
+                342
+              ]
+            }
+          },
+          "swipe144pxMoved": 144,
+          "rotateWhileNearOffsetPx": 0.0
+        },
+        "contextLoss": {
+          "dusk": "still",
+          "holdLamp": "still, playable",
+          "doorsAfterRotation": "still"
+        },
+        "halfRateDisplay": {
+          "sceneRenderer": "kept",
+          "quality": 1
+        },
+        "slowBackground": {
+          "failedFirst": 2,
+          "waiting": [
+            110.1,
+            0.34
+          ],
+          "arrived": [
+            130.89,
+            0.86
+          ]
+        }
+      }
+    }
+  },
+  "completeRun": {
+    "id": "jin-ping-mei-rebuild-2026-11",
+    "cleanContext": true,
+    "terminal": "yue_good",
+    "restart": "prologue-first-line",
+    "evidence": "qa/evidence/run.json"
+  },
+  "checks": {
+    "launch": "PASS",
+    "render": "PASS",
+    "input": "PASS",
+    "coreLoop": "PASS",
+    "outcome": "PASS",
+    "restart": "PASS"
+  },
+  "limitations": [
+    {
+      "scope": "路径覆盖",
+      "reason": "浏览器只走吴月娘良缘一条完整路径；其余 15 个结局由 npm run verify:model 穷举全部选择证明可达，没有逐一在浏览器里走。"
+    },
+    {
+      "scope": "剧情过场",
+      "reason": "这条路径经过 9 段过场，只把第一段从头看完并核对字幕换句，其余用两次空格跳过；另外 49 段只核对了登记、文件与字幕句数。演技、口型与人物声音是否前后一致没有自动判断。"
+    },
+    {
+      "scope": "影游交互",
+      "reason": "只走了一次限时沉默、两场察言观色（花园看一处，门前看两处、其中一处用鼠标点金框下半）、一次护灯成功；其余沉默分支、细节组合与护灯失败由 verify:model 穷举证明可达。"
+    },
+    {
+      "scope": "成人画面",
+      "reason": "只核对了年龄拦截与开关逻辑（年龄门前零媒体请求、关掉时挂帘幕、同意之前零请求、同意之后才请求），不判断成人 CG 的画面内容；证据截图一律不含成人画面。"
+    },
+    {
+      "scope": "视口与浏览器",
+      "reason": "完整路径只在 1440×900 的 Chromium 里走；390×844 只走到第一个限时抉择并核对布局，没有窄屏通关，也没有在真机、Safari 或 Firefox 上运行。"
+    },
+    {
+      "scope": "声音",
+      "reason": "只确认过场影像不是静音、音量大于零，配乐文件请求成功；听感没有自动判断。"
+    },
+    {
+      "scope": "体验判断",
+      "reason": "自动化只证明能启动、渲染、输入、走到结局并重开，不判断剧情是否动人、节奏是否合适。"
+    },
+    {
+      "scope": "盲玩覆盖",
+      "reason": "独立新玩家盲玩两局，都从冷启动走到良缘结局：390×844 触屏（设备像素比 2）走李瓶儿线，1440×900 走孙雪娥线，都是脚本驱动无头 Chromium 发出真实触点、点击与按键，不是真手机。盲玩之后画面与文字又改过，改后的版本没有重新盲玩，只由验收者按同样两条线复走核对。"
+    },
+    {
+      "scope": "复查覆盖",
+      "reason": "验收者在换图文件改名之前的那一版上用真实输入走完李瓶儿、孟玉楼（390×844）与孙雪娥、潘金莲（1440×900）四条线的良缘结局，过夜选项一律选不留宿；寻常、错过与无人留灯各结局没有在浏览器里走，复查者事先知道剧情，不算盲玩。改名与场景纹理设上限之后，另由脚本用点击与按键连走孙雪娥、潘金莲、李瓶儿三条线（1440×900）到良缘结局，只核对没有报错、没有加载失败，没有逐句看画面。"
+    },
+    {
+      "scope": "帧率",
+      "reason": "只在一台 Apple M1 Pro 的电脑上以 1440×900、设备像素比 2 的无头 Chromium 量过：静置、连续往下读、雨夜护灯、过场与院门推开都在每秒 60 帧左右。没有量手机、集成显卡与低端设备。"
+    },
+    {
+      "scope": "成人图片在验证时被拦下",
+      "reason": "这次运行外面包了一层网络拦截：脚本点「留下」后确实发出了成人图片请求，请求随即被中断，图片没有载入，也没有人看过它在画面上的样子。"
+    }
+  ]
+}

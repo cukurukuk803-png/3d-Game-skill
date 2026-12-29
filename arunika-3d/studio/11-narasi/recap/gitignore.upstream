@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+*.egg-info/
+.env
+.env.*
+!.env.example
+
+# Local run artifacts & generated media — never commit real footage/audio/subtitles.
+# Keep patterns targeted rather than ignoring every media file extension.
+work_dir*/
+outputs*/
+output*/
+final_*.mp4
+*.srt
+*.ass

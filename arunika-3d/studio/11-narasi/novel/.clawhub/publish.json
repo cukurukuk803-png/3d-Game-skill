@@ -1,0 +1,175 @@
+{
+  "bootstrapSha": "d76cdca5b54edbdb15ef5ce7618a83b281415d21",
+  "repository": "zenstory-ai/novel-to-game",
+  "schemaVersion": 1,
+  "skillRoots": [
+    "skills"
+  ],
+  "skills": [
+    {
+      "catalogMigration": true,
+      "categories": [
+        "creative",
+        "development",
+        "knowledge"
+      ],
+      "displayName": "游戏构建执行",
+      "disposition": "publish",
+      "excludeReason": "",
+      "include": [
+        "**/*"
+      ],
+      "maintainer": "worldwonderer",
+      "packageDigest": "65f648a51ac2ffb244f88bc0731700b66538a19ca2bd43459707803dcee4ac68",
+      "path": "skills/game-build",
+      "publisher": "worldwonderer",
+      "rebuildOn": [],
+      "rights": {
+        "evidence": ".clawhub/README.md#rights",
+        "status": "permission-recorded"
+      },
+      "runtimeDependsOn": [],
+      "slug": "game-build",
+      "supportedRuntimes": [],
+      "topics": [
+        "game-development",
+        "novel-adaptation",
+        "game-design"
+      ],
+      "version": "1.8.0"
+    },
+    {
+      "catalogMigration": true,
+      "categories": [
+        "creative",
+        "development",
+        "knowledge"
+      ],
+      "displayName": "游戏策划与美术方向",
+      "disposition": "publish",
+      "excludeReason": "",
+      "include": [
+        "**/*"
+      ],
+      "maintainer": "worldwonderer",
+      "packageDigest": "1f3152a36d0d0c7eb279797ef5bbd4f53cc9fd0252bfb04b3c3db7ab1b6aa2f9",
+      "path": "skills/game-design",
+      "publisher": "worldwonderer",
+      "rebuildOn": [],
+      "rights": {
+        "evidence": ".clawhub/README.md#rights",
+        "status": "permission-recorded"
+      },
+      "runtimeDependsOn": [],
+      "slug": "game-design",
+      "supportedRuntimes": [],
+      "topics": [
+        "game-development",
+        "novel-adaptation",
+        "game-design"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "catalogMigration": true,
+      "categories": [
+        "creative",
+        "development",
+        "knowledge"
+      ],
+      "displayName": "游戏盲玩与通关验收",
+      "disposition": "publish",
+      "excludeReason": "",
+      "include": [
+        "**/*"
+      ],
+      "maintainer": "worldwonderer",
+      "packageDigest": "3c0877e1aa22e2b014b421fdd65b92a39766fadb30c6034de56e0b7377eef10e",
+      "path": "skills/game-qa",
+      "publisher": "worldwonderer",
+      "rebuildOn": [],
+      "rights": {
+        "evidence": ".clawhub/README.md#rights",
+        "status": "permission-recorded"
+      },
+      "runtimeDependsOn": [],
+      "slug": "game-qa",
+      "supportedRuntimes": [],
+      "topics": [
+        "game-development",
+        "novel-adaptation",
+        "game-design"
+      ],
+      "version": "1.4.1"
+    },
+    {
+      "catalogMigration": true,
+      "categories": [
+        "creative",
+        "development",
+        "knowledge"
+      ],
+      "displayName": "小说游戏化拆解",
+      "disposition": "publish",
+      "excludeReason": "",
+      "include": [
+        "**/*"
+      ],
+      "maintainer": "worldwonderer",
+      "packageDigest": "cc904d41e5e689bbed6988f6ec9eee50f8544de25e24e5b79962bc8d3b61fc5b",
+      "path": "skills/novel-game-analyze",
+      "publisher": "worldwonderer",
+      "rebuildOn": [],
+      "rights": {
+        "evidence": ".clawhub/README.md#rights",
+        "status": "permission-recorded"
+      },
+      "runtimeDependsOn": [],
+      "slug": "novel-game-analyze",
+      "supportedRuntimes": [],
+      "topics": [
+        "game-development",
+        "novel-adaptation",
+        "game-design"
+      ],
+      "version": "1.3.0"
+    },
+    {
+      "catalogMigration": true,
+      "categories": [
+        "creative",
+        "development",
+        "knowledge"
+      ],
+      "displayName": "NovelToGame 总入口",
+      "disposition": "publish",
+      "excludeReason": "",
+      "include": [
+        "**/*"
+      ],
+      "maintainer": "worldwonderer",
+      "packageDigest": "705a7d90ae32e7181c4963ddeba1d8f8c3c54afa26c9459d6c00e149b994cd91",
+      "path": "skills/novel-to-game",
+      "publisher": "worldwonderer",
+      "rebuildOn": [],
+      "rights": {
+        "evidence": ".clawhub/README.md#rights",
+        "status": "permission-recorded"
+      },
+      "runtimeDependsOn": [
+        "skill:worldwonderer/game-build@1.8.0",
+        "skill:worldwonderer/game-design@1.3.0",
+        "skill:worldwonderer/game-qa@1.4.1",
+        "skill:worldwonderer/novel-game-analyze@1.3.0"
+      ],
+      "slug": "novel-to-game",
+      "supportedRuntimes": [],
+      "topics": [
+        "game-development",
+        "novel-adaptation",
+        "game-design"
+      ],
+      "version": "1.5.1"
+    }
+  ]
+}

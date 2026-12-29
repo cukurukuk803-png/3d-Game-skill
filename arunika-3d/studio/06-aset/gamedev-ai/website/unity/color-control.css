@@ -1,0 +1,86 @@
+.unity-color-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 12px;
+  min-width: 0;
+}
+.unity-color-field .color-caption {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  font-size: .83rem;
+  color: var(--gd-text, #ededed);
+}
+.color-entry {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 5px 2px 2px;
+  border: 0;
+  border-radius: var(--gd-radius-compact);
+  background: var(--gd-control);
+}
+.unity-color-field .color-entry input {
+  border: 0;
+  min-height: 30px;
+  margin: 0;
+  background: transparent;
+}
+.unity-color-field input[type=color] {
+  appearance: none;
+  cursor: pointer;
+  width: 36px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 6px;
+}
+.unity-color-field input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.unity-color-field input[type=color]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+.unity-color-field input[type=color]::-moz-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+.unity-color-field .color-hex {
+  width: 7.6ch;
+  padding: 0 1px;
+  border-radius: 3px;
+  font: 500 .78rem/1.3 ui-monospace, Consolas, monospace;
+  color: var(--gd-text);
+}
+.color-alpha {
+  grid-column: 1 / -1;
+  --parameter-track-height: 6px;
+  --parameter-track-paint: linear-gradient(to right, transparent, var(--picker-color)),
+    repeating-conic-gradient(#4b4b4b 0 25%, #272727 0 50%) 0 0 / 6px 6px;
+}
+.color-channels {
+  grid-column: 1 / -1;
+  color: var(--u-muted);
+  font-size: .75rem;
+}
+.color-channels > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 5px 0;
+}
+.color-channels label { display: grid; gap: 3px; }
+.color-channels input[type=number] {
+  min-width: 0;
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 5px;
+  color: inherit;
+  background: var(--gd-control);
+  border: 0;
+  border-radius: 6px;
+}
+@media (pointer: coarse) {
+  .unity-color-field .color-entry input { min-height: 40px; }
+}
+@media (forced-colors: active) {
+  .unity-color-field input[type=color] { appearance: auto; }
+}

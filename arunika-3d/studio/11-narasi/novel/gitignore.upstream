@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+coverage/
+game-adaptations/*/build/app/node_modules/
+examples/*/build/app/node_modules/
+
+# Agent orchestration runtime state (operational artifacts, never shipped)
+.omc/
+.omx/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Local experiments are never committed
+experiments/

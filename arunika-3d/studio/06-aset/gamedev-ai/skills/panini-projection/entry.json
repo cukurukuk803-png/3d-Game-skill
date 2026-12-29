@@ -1,0 +1,86 @@
+{
+  "slug": "panini-projection",
+  "category": "post-process",
+  "title": {
+    "zh": "帕尼尼投影",
+    "en": "Panini Projection"
+  },
+  "summary": {
+    "zh": "拖动轨道上的星仪，观察广角画面边缘的形变。用两侧的红球和立柱对比校正前后的比例。",
+    "en": "Slide an orrery along the track and compare the proportions of the outer red spheres and columns with and without Panini projection."
+  },
+  "aliases": {
+    "zh": [
+      "广角校正",
+      "帕尼尼广角投影",
+      "柱面透视",
+      "观测廊",
+      "星仪"
+    ],
+    "en": [
+      "Pannini",
+      "wide-angle projection",
+      "perspective correction",
+      "orrery"
+    ]
+  },
+  "terms": [
+    "panini-projection"
+  ],
+  "controls": [
+    {
+      "key": "enabled",
+      "type": "toggle",
+      "label": {
+        "zh": "启用投影",
+        "en": "Enable projection"
+      },
+      "default": true
+    },
+    {
+      "key": "distance",
+      "type": "range",
+      "label": {
+        "zh": "投影距离 D",
+        "en": "Projection distance D"
+      },
+      "default": 0.85,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "key": "crop",
+      "type": "range",
+      "label": {
+        "zh": "边缘裁剪",
+        "en": "Crop to fit"
+      },
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "key": "fov",
+      "type": "range",
+      "label": {
+        "zh": "水平视场角 (°)",
+        "en": "Horizontal field of view (°)"
+      },
+      "default": 120,
+      "min": 75,
+      "max": 145,
+      "step": 1
+    },
+    {
+      "key": "motion",
+      "type": "toggle",
+      "label": {
+        "zh": "移动展品",
+        "en": "Move exhibit"
+      },
+      "default": true
+    }
+  ]
+}

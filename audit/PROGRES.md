@@ -14,3 +14,9 @@ Inventaris awal di baseline/LEDGER.csv berisi 33.895 baris termasuk isi arsip da
 ## 03 • Audit statis awal dan spesifikasi tes
 
 Dari studio/01 sampai 12, sources, scripts, engine, systems, templates dan sisanya. 4.354 berkas diparse, 35 metadata tidak lengkap, 57 nama ganda, 1.039 referensi relatif kandidat dan 259 impor relatif kandidat. Data mentah di baseline/*.csv. Sinyal pola bukan vonis. 150 ekspektasi pengembangan dan 30 holdout dibekukan sebelum pengukuran. Berikutnya bandingkan seluruh pohon 47 pin dan batasi impor menurut izin.
+
+## 04 • Rekonsiliasi 47 pin
+
+- FILE-HULU.csv merekam 97.979 entri termasuk 11 gitlink. Sebanyak 8.590 sama dengan checkout awal, 89.389 belum ada dan tidak ada byte yang berbeda di salinan awal. Dari seluruh entri, 80.157 masuk distribusi, 15.008 lokal, 2.814 tidak diambil. Setiap pengecualian memiliki alasan. Nama di kolom awal dibandingkan sebelum pemindahan 4 folder, tujuan memakai jalur baru.
+- Babylon, PlayCanvas dan Phaser dipindah ke bagian engine dan Genex ke produksi. Berkas konfigurasi host diimpor sebagai data. Pola kunci termasuk fixture dan telemetri disamarkan tanpa menyimpan nilai. Dua salinan lama GSAP dipisahkan ke lokal. HEAD.csv memuat perbedaan hulu. Pin tidak dinaikkan.
+- Pengukuran pengembangan awal 132 benar, 10 salah dan 8 kosong. Harness Chromium pertama mencampur parameter bawaan dan parameter uji generator untuk lima game. Setelah memakai persis CASES milik generator, seluruh 12 game lolos dengan SwiftShader. Berikutnya perbaikan Peta, dokumentasi, paket dan pemeriksaan sesudah impor.

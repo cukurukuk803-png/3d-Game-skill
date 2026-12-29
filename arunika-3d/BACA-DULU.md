@@ -30,7 +30,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | roblox | roblox, luau | [scenario-roblox-architecture](studio/06-aset/scenario/skills/game-engines/roblox/scenario-roblox-architecture/SKILL.md) |
 | phaser | phaser, phaserjs | [phaser-core](studio/02-gameplay/gamedev/skills/web-engines/phaser-core/SKILL.md) |
 | babylon | babylon, babylonjs, babylon.js | [babylon.md](studio/03-engine/godogen/skills/engine-guide/babylon.md) |
-| playcanvas | playcanvas | [PlayCanvas Engine • Usage](studio/04-web/playcanvas/README.md) |
+| playcanvas | playcanvas | [PlayCanvas Engine • Usage](studio/03-engine/playcanvas/README.md) |
 | r3f | react three fiber, r3f, drei | [React Three Fiber • Canvas](studio/04-web/r3f/docs/API/canvas.mdx) |
 | bevy | bevy | [bevy-ecs](studio/02-gameplay/gamedev/skills/other-engines/bevy-ecs/SKILL.md) |
 | pygame | pygame | [pygame-core](studio/02-gameplay/gamedev/skills/other-engines/pygame-core/SKILL.md) |
@@ -96,7 +96,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | semua | guizang, soulslike web | [Guizang • aksi Three.js](studio/04-web/guizang/SKILL.md) |
 | semua | 3d game studio, game browser 3d | [3d-game-studio](studio/04-web/3d-studio/skills/3d-game-studio/SKILL.md) |
 | r3f | drei | [Drei • helpers](studio/04-web/drei/README.md) |
-| semua | genex | [genex](studio/04-web/genex/src/plugins/genex/skills/genex/SKILL.md) |
+| semua | genex | [genex](studio/01-produksi/genex/src/plugins/genex/skills/genex/SKILL.md) |
 | semua | mod, modding, modifikasi game | [mod-any-game](studio/02-gameplay/modder/skills/mod-any-game/SKILL.md) |
 
 ## Khusus engine dan editor
@@ -106,7 +106,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | godot | vfx, partikel, particles | [scenario-godot-vfx](studio/06-aset/scenario/skills/game-engines/godot/scenario-godot-vfx/SKILL.md) |
 | unity | vfx, partikel, particles | [scenario-unity-vfx](studio/06-aset/scenario/skills/game-engines/unity/scenario-unity-vfx/SKILL.md) |
 | arunika | partikel, particles | [three.quarks](studio/06-aset/quarks/README.md) |
-| phaser | partikel, particles | [particles](studio/04-web/phaser/skills/particles/SKILL.md) |
+| phaser | partikel, particles | [particles](studio/03-engine/phaser/skills/particles/SKILL.md) |
 | godot | open world, dunia terbuka, terrain, streaming | [scenario-godot-3d-world](studio/06-aset/scenario/skills/game-engines/godot/scenario-godot-3d-world/SKILL.md) |
 | unity | open world, dunia terbuka, terrain, streaming | [scenario-unity-world-building](studio/06-aset/scenario/skills/game-engines/unity/scenario-unity-world-building/SKILL.md) |
 | unreal | open world, dunia terbuka, terrain, streaming | [scenario-unreal-world-building](studio/06-aset/scenario/skills/game-engines/unreal/scenario-unreal-world-building/SKILL.md) |
@@ -145,14 +145,14 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | roblox | save, datastore | [roblox-datastores](studio/02-gameplay/gamedev/skills/other-engines/roblox-datastores/SKILL.md) |
 | roblox | ui | [roblox-ui](studio/02-gameplay/gamedev/skills/other-engines/roblox-ui/SKILL.md) |
 | roblox | fisika, physics | [roblox-physics](studio/02-gameplay/gamedev/skills/other-engines/roblox-physics/SKILL.md) |
-| phaser | phaser 4 | [phaser4-core](studio/04-web/phaser/skills/phaser4-core/SKILL.md) |
-| phaser | tilemap, tilemaps | [tilemaps](studio/04-web/phaser/skills/tilemaps/SKILL.md) |
-| phaser | arcade, arcade physics | [physics-arcade](studio/04-web/phaser/skills/physics-arcade/SKILL.md) |
-| phaser | matter | [physics-matter](studio/04-web/phaser/skills/physics-matter/SKILL.md) |
-| phaser | scene | [scenes](studio/04-web/phaser/skills/scenes/SKILL.md) |
-| phaser | animasi | [animations](studio/04-web/phaser/skills/animations/SKILL.md) |
-| phaser | kamera | [cameras](studio/04-web/phaser/skills/cameras/SKILL.md) |
-| phaser | migrasi | [v3-to-v4-migration](studio/04-web/phaser/skills/v3-to-v4-migration/SKILL.md) |
+| phaser | phaser 4 | [phaser4-core](studio/03-engine/phaser/skills/phaser4-core/SKILL.md) |
+| phaser | tilemap, tilemaps | [tilemaps](studio/03-engine/phaser/skills/tilemaps/SKILL.md) |
+| phaser | arcade, arcade physics | [physics-arcade](studio/03-engine/phaser/skills/physics-arcade/SKILL.md) |
+| phaser | matter | [physics-matter](studio/03-engine/phaser/skills/physics-matter/SKILL.md) |
+| phaser | scene | [scenes](studio/03-engine/phaser/skills/scenes/SKILL.md) |
+| phaser | animasi | [animations](studio/03-engine/phaser/skills/animations/SKILL.md) |
+| phaser | kamera | [cameras](studio/03-engine/phaser/skills/cameras/SKILL.md) |
+| phaser | migrasi | [v3-to-v4-migration](studio/03-engine/phaser/skills/v3-to-v4-migration/SKILL.md) |
 | godot | godot ai, alat editor | [Godot AI • tools](studio/03-engine/godot-ai/docs/TOOLS.md) |
 | godot | godot mcp, mcp | [Godot MCP](studio/03-engine/godot-mcp/README.md) |
 | unity | mcp, unity mcp | [unity-mcp-skill](studio/03-engine/unity-mcp/unity-mcp-skill/SKILL.md) |
@@ -242,10 +242,10 @@ Cek ketersediaan di mesin ini. Lokasi berikut relatif terhadap folder skill dan 
 
 Tabel di atas memilih file untuk tugas umum. Indeks per bagian mencantumkan sumber dan jalur setiap skill, termasuk skill pemeliharaan repo dan contoh non-game. Gunakan indeks sesuai kebutuhan. Daftar commit dan cakupan tersedia di [manifest](catalog/studio-sources.json).
 
-- [01-produksi](studio/01-produksi/INDEX.md) — studios
+- [01-produksi](studio/01-produksi/INDEX.md) — studios, genex
 - [02-gameplay](studio/02-gameplay/INDEX.md) — gamedev, modder, game-agent
-- [03-engine](studio/03-engine/INDEX.md) — godogen, unity-mcp, godot-ai, unreal-skills, godot-mcp, enginewire
-- [04-web](studio/04-web/INDEX.md) — opengame, dsh, guizang, r3f, drei, playcanvas, babylon, 3d-studio, phaser, genex
+- [03-engine](studio/03-engine/INDEX.md) — godogen, unity-mcp, godot-ai, unreal-skills, playcanvas, babylon, godot-mcp, enginewire, phaser
+- [04-web](studio/04-web/INDEX.md) — opengame, dsh, guizang, r3f, drei, 3d-studio
 - [05-blender](studio/05-blender/INDEX.md) — blender-mcp, blender-skills
 - [06-aset](studio/06-aset/INDEX.md) — scenario, quarks, sprite-forge, gamedev-ai
 - [07-audio](studio/07-audio/INDEX.md) — ace-step, kokoro, foley, tone

@@ -1,0 +1,247 @@
+<template id="stats-overlay-template">
+  <div data-composition-id="stats-overlay" data-width="1080" data-height="1920" data-duration="14">
+    <div class="container">
+      <!-- Grid/Lines for Agnes Martin aesthetic -->
+      <div class="grid-lines">
+        <div class="line horizontal h1"></div>
+        <div class="line horizontal h2"></div>
+        <div class="line vertical v1"></div>
+        <div class="line vertical v2"></div>
+      </div>
+
+      <!-- Stat 1: 47% -->
+      <div class="stat-group" id="stat-1">
+        <div class="number">47%</div>
+        <div class="subtitle">needed motion graphics</div>
+      </div>
+
+      <!-- Stat 2: 62% -->
+      <div class="stat-group" id="stat-2">
+        <div class="number">62%</div>
+        <div class="subtitle">static content reduces engagement</div>
+      </div>
+
+      <!-- Stat 3: 75% -->
+      <div class="stat-group" id="stat-3">
+        <div class="number">75%</div>
+        <div class="subtitle">lack technical skills</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="stats-overlay"] {
+        font-family: "EB Garamond", "Garamond", serif;
+        color: #444444; /* Darkened Soft Graphite for better contrast */
+        background: transparent;
+      }
+
+      [data-composition-id="stats-overlay"] .container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      /* Agnes Martin Aesthetic: Delicate lines */
+      [data-composition-id="stats-overlay"] .grid-lines {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      [data-composition-id="stats-overlay"] .line {
+        position: absolute;
+        background-color: #e5d9b0; /* Pale Gold */
+        opacity: 0.6; /* Increased opacity for visibility */
+      }
+
+      [data-composition-id="stats-overlay"] .horizontal {
+        width: 100%;
+        height: 1px;
+      }
+
+      [data-composition-id="stats-overlay"] .vertical {
+        width: 1px;
+        height: 100%;
+      }
+
+      /* Positioning lines to create a subtle grid */
+      [data-composition-id="stats-overlay"] .h1 {
+        top: 20%;
+      }
+      [data-composition-id="stats-overlay"] .h2 {
+        bottom: 20%;
+      }
+      [data-composition-id="stats-overlay"] .v1 {
+        left: 15%;
+      }
+      [data-composition-id="stats-overlay"] .v2 {
+        right: 15%;
+      }
+
+      [data-composition-id="stats-overlay"] .stat-group {
+        position: absolute;
+        opacity: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* Avoid face: x: 300-776, y: 320-796 */
+      /* Stat 1 & 2: Positioned to the left or right of the face area */
+      #stat-1 {
+        top: 480px; /* Aligned to grid row 4 (1920/15 * 3.75) */
+        left: 108px; /* Aligned to grid col 1 (1080/10 * 1) */
+      }
+
+      #stat-2 {
+        top: 896px; /* Aligned to grid row 7 (1920/15 * 7) */
+        right: 108px; /* Aligned to grid col 9 (1080/10 * 1) */
+        align-items: flex-end;
+        text-align: right;
+      }
+
+      /* Stat 3: Full canvas moment, centered but avoiding the face if it were there (though A-roll is hidden) */
+      #stat-3 {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        align-items: center;
+        text-align: center;
+        width: 80%;
+      }
+
+      [data-composition-id="stats-overlay"] .number {
+        font-size: 220px; /* Slightly increased from 200px */
+        font-weight: 200;
+        line-height: 1;
+        margin-bottom: 10px;
+      }
+
+      [data-composition-id="stats-overlay"] .subtitle {
+        font-size: 64px; /* Increased from 32px for better hierarchy */
+        font-style: italic;
+        color: #c29b8a; /* Darkened Blush for better contrast */
+        text-transform: lowercase;
+        letter-spacing: 0.05em;
+      }
+
+      #stat-3 .number {
+        font-size: 320px; /* Slightly increased from 280px */
+        color: #c29b8a; /* Darkened Blush */
+      }
+
+      #stat-3 .subtitle {
+        font-size: 80px; /* Increased from 44px */
+        color: #444444;
+      }
+    </style>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+
+
+        // 1. "47% Motion Graphics" (1.2s to 3.7s)
+        const start1 = 1.2;
+        const end1 = 3.7;
+
+        tl.to(
+          "#stat-1",
+          {
+            opacity: 1,
+            scale: 1.05,
+            duration: 1.5,
+            ease: "power2.out",
+          },
+          start1,
+        );
+
+        tl.to(
+          "#stat-1",
+          {
+            opacity: 0,
+            duration: 0.5,
+            ease: "power2.in",
+          },
+          end1,
+        );
+
+        // 2. "62% Static Content" (3.8s to 7.3s)
+        const start2 = 3.8;
+        const end2 = 7.3;
+
+        tl.to(
+          "#stat-2",
+          {
+            opacity: 1,
+            scale: 1.05,
+            duration: 1.5,
+            ease: "power2.out",
+          },
+          start2,
+        );
+
+        tl.to(
+          "#stat-2",
+          {
+            opacity: 0,
+            duration: 0.5,
+            ease: "power2.in",
+          },
+          end2,
+        );
+
+        // 3. "75% Editing Skills" (7.4s to 12.2s) - Full Canvas Moment
+        const start3 = 7.4;
+        const end3 = 12.2;
+
+        // Animate grid lines expanding for the full canvas moment
+        tl.to(".h1", { top: "10%", duration: 1, ease: "power2.out" }, start3);
+        tl.to(".h2", { bottom: "10%", duration: 1, ease: "power2.out" }, start3);
+        tl.to(".v1", { left: "5%", duration: 1, ease: "power2.out" }, start3);
+        tl.to(".v2", { right: "5%", duration: 1, ease: "power2.out" }, start3);
+
+        tl.to(
+          "#stat-3",
+          {
+            opacity: 1,
+            scale: 1.1,
+            duration: 2,
+            ease: "power2.out",
+          },
+          start3,
+        );
+
+        // Subtle background line animation during the big moment
+        tl.to(
+          ".line",
+          {
+            opacity: 0.8,
+            duration: 2,
+            stagger: 0.2,
+            ease: "sine.inOut",
+          },
+          start3,
+        );
+
+        tl.to(
+          "#stat-3",
+          {
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.in",
+          },
+          end3,
+        );
+
+        // Buffer at the end - Removed redundant empty tween
+
+        window.__timelines["stats-overlay"] = tl;
+      })();
+    </script>
+  </div>
+</template>

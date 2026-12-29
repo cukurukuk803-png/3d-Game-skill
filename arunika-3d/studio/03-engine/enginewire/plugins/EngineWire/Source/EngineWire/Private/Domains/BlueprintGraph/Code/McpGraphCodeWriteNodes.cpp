@@ -1,0 +1,273 @@
+#include "Domains/BlueprintGraph/Code/McpGraphCodeWrite.h"
+#include "Domains/BlueprintGraph/Expression/McpBPGraphMathExpr.h"
+#include "Domains/BlueprintGraph/McpBPGraphPrivate.h"
+#include "Foundation/BridgeHelpers/Blueprints/McpStandardMacros.h"
+
+#include "BlueprintActionFilter.h"
+#include "BlueprintNodeSpawner.h"
+#include "EdGraph/EdGraph.h"
+#include "EdGraphSchema_K2.h"
+#include "Engine/Blueprint.h"
+#include "K2Node_CustomEvent.h"
+#include "K2Node_DynamicCast.h"
+#include "K2Node_MacroInstance.h"
+#include "K2Node_PromotableOperator.h"
+#include "UObject/UnrealType.h"
+
+namespace McpGraphCode
+{
+namespace Write
+{
+namespace WriteNodeParts
+{
+// A loop or gate the action menu does not name: the StandardMacros graph of that title.
+UEdGraphNode* StandardMacro(UEdGraph* Graph, const FString& TitleKey)
+{
+    UBlueprint* Macros = McpStandardMacros();
+    UEdGraph* Macro = nullptr;
+    if (!Macros)
+    {
+        return nullptr;
+    }
+    for (UEdGraph* Each : Macros->MacroGraphs)
+    {
+        if (Each && MenuTitleKey(Each->GetName()) == TitleKey)
+        {
+            Macro = Each;
+            break;
+        }
+    }
+    if (!Macro)
+    {
+        return nullptr;
+    }
+    FGraphNodeCreator<UK2Node_MacroInstance> Creator(*Graph);
+    UK2Node_MacroInstance* Node = Creator.CreateNode(false);
+    Node->SetMacroGraph(Macro);
+    Creator.Finalize();
+    return Node;
+}
+} // namespace WriteNodeParts
+
+TArray<UEdGraphPin*> DataPins(UEdGraphNode* Node, bool bInputs)
+{
+    TArray<UEdGraphPin*> Pins;
+    if (!Node)
+    {
+        return Pins;
+    }
+    for (UEdGraphPin* Pin : McpBlueprintMathExpression::PinsInOrder(*Node))
+    {
+        if (Pin && !Pin->bHidden && (Pin->Direction == EGPD_Input) == bInputs && Pin->PinType.PinCategory != UEdGraphSchema_K2::PC_Exec &&
+            !(Pin->Direction == EGPD_Output && Pin->PinName == TEXT("OutputDelegate")))
+        {
+            Pins.Add(Pin);
+        }
+    }
+    return Pins;
+}
+
+UEdGraphPin* DataPin(UEdGraphNode* Node, bool bInput, const TCHAR* Name)
+{
+    for (UEdGraphPin* Pin : DataPins(Node, bInput))
+    {
+        if (Pin->PinName == Name)
+        {
+            return Pin;
+        }
+    }
+    return nullptr;
+}
+
+UEdGraphPin* ExecPin(UEdGraphNode* Node, bool bInput, const FString& Name)
+{
+    if (!Node)
+    {
+        return nullptr;
+    }
+    for (UEdGraphPin* Pin : Node->Pins)
+    {
+        if (Pin && !Pin->bHidden && (Pin->Direction == EGPD_Input) == bInput && Pin->PinType.PinCategory == UEdGraphSchema_K2::PC_Exec &&
+            (Name.IsEmpty() || Pin->PinName.ToString().Equals(Name, ESearchCase::CaseSensitive)))
+        {
+            return Pin;
+        }
+    }
+    return nullptr;
+}
+
+bool FTranspiler::Fail(const FString& Message)
+{
+    Error = Line > 0 ? FString::Printf(TEXT("Line %d: %s"), Line, *Message) : Message;
+    // What was guessed on the way: a refusal the guess brought about says so. A variable by its bare name is no guess: twelve of them
+    // stood behind the one that mattered.
+    const TArray<FString> Guessed = TakenAs.FilterByPredicate([](const FString& Each) { return Each.Left(Each.Find(TEXT(" is "))).Contains(TEXT("|")); });
+    Error += Guessed.Num() > 0 ? FString::Printf(TEXT(" (Taken: %s.)"), *FString::Join(Guessed, TEXT(", "))) : FString();
+    return false;
+}
+
+// Epic's create_node: a named custom event, else the menu entry with that id (FindMenuEntry: any case when no exact one,
+// a value-giving function first for a value), else a StandardMacros graph of that title; last the one node that has the
+// title when only its category was guessed (FiledElsewhere), which the reply names.
+UEdGraphNode* FTranspiler::Create(const FString& TypeId, bool bValue, const UEdGraphPin* First)
+{
+    const FMcpSlowPhase Timed(TEXT("making ") + TypeId);
+    using namespace WriteNodeParts;
+    if (UEdGraphNode* Reused = Reuse(TypeId))
+    {
+        return Reused;
+    }
+    UEdGraphNode* Node = nullptr;
+    const FString CustomEvent = TEXT("AddEvent|Custom|");
+    if (TypeId.StartsWith(CustomEvent, ESearchCase::CaseSensitive))
+    {
+        FGraphNodeCreator<UK2Node_CustomEvent> Creator(*Graph);
+        UK2Node_CustomEvent* Event = Creator.CreateNode(false);
+        Event->CustomFunctionName = FName(*TypeId.Mid(CustomEvent.Len()));
+        Creator.Finalize();
+        Node = Event;
+    }
+    else
+    {
+        FollowMenu();
+        const auto FromMenu = [&](const FString& Id) -> UEdGraphNode*
+        {
+            const FMenuEntry* Found = ByFirstArgument(Menu, FindMenuEntry(Menu, Id, bValue), First,
+                                                     Blueprint->SkeletonGeneratedClass ? Blueprint->SkeletonGeneratedClass : Blueprint->GeneratedClass);
+            return Found ? Found->Spawner->Invoke(Graph, FBlueprintActionInfo(Found->Owner, Found->Spawner).GetBindings(), FVector2D::ZeroVector) : nullptr;
+        };
+        Node = FromMenu(TypeId);
+        Node = Node ? Node : ComponentEvent(Blueprint, Graph, TypeId);
+        Node = Node ? Node : MathFunction(Graph, TypeId);
+        Node = Node ? Node : StandardMacro(Graph, MenuTitleKey(TypeId));
+        Node = Node || !TypeId.StartsWith(TEXT("|"), ESearchCase::CaseSensitive) ? Node : MathExpression(Graph, TypeId.Mid(1));
+        const FString Elsewhere = Node ? FString() : FiledElsewhere(Menu, TypeId, First);
+        Node = Elsewhere.IsEmpty() ? Node : FromMenu(Elsewhere);
+        if (Node && !Elsewhere.IsEmpty())
+        {
+            TakenAs.AddUnique(TypeId + TEXT(" is ") + Elsewhere);
+        }
+    }
+    const FString Unbuilt = !Node && TypeId.StartsWith(TEXT("|")) ? McpBlueprintMathExpression::DescribeProblems(Blueprint, TypeId.Mid(1)) : FString();
+    if (!Unbuilt.IsEmpty())
+    {
+        Fail(FString::Printf(TEXT("the formula %s cannot be built: %s"), *TypeId, *Unbuilt));
+        return nullptr;
+    }
+    FString Taken, Why;
+    Node = Node ? Node : MakeOffered(Blueprint, Graph, Menu, TypeId, Taken, Why);
+    if (!Node)
+    {
+        Fail(Why);
+        return nullptr;
+    }
+    if (!Taken.IsEmpty())
+    {
+        TakenAs.AddUnique(TypeId + TEXT(" is ") + Taken);
+    }
+    Made.Add(Node, Line);
+    return Node;
+}
+
+// A cast inside an expression is a value: made as a step, it ran in the flow and stopped it when the cast failed, so
+// (if (IsValid (CastToGM_Brawl ...)) ...) never ran its false side and nothing after it ran either. The value a
+// statement binds a name to stays a step, as read_graph_as_code prints a cast node that runs in the flow.
+void PureCastAsValue(UEdGraphNode* Node, bool bValue)
+{
+    UK2Node_DynamicCast* CastNode = bValue ? Cast<UK2Node_DynamicCast>(Node) : nullptr;
+    if (CastNode && !CastNode->IsNodePure())
+    {
+        CastNode->SetPurity(true);
+    }
+}
+
+bool FTranspiler::Connect(UEdGraphPin* Out, UEdGraphPin* In)
+{
+    // A Select waiting with literal options (Select) takes In's type and then sets them; into a pin with no type of its
+    // own, they type it first, but into another Select's option it waits with that Select.
+    UEdGraphNode* Waiting = Out && In && WaitingLiterals.Contains(Out->GetOwningNode()) ? Out->GetOwningNode() : nullptr;
+    const bool bTyped = In && In->PinType.PinCategory != UEdGraphSchema_K2::PC_Wildcard;
+    if (Waiting && !bTyped && !IsSelectOption(In) && !SetWaitingLiterals(Waiting))
+    {
+        return false;
+    }
+    if (Out && In && Graph->GetSchema()->TryCreateConnection(Out, In))
+    {
+        return !Waiting || !bTyped || SetWaitingLiterals(Waiting);
+    }
+    return Fail(FString::Printf(TEXT("%s.%s cannot be wired to %s.%s."), Out ? *Out->GetOwningNode()->GetNodeTitle(ENodeTitleType::ListView).ToString() : TEXT("?"),
+                                Out ? *Out->PinName.ToString() : TEXT("?"), In ? *In->GetOwningNode()->GetNodeTitle(ENodeTitleType::ListView).ToString() : TEXT("?"),
+                                In ? *In->PinName.ToString() : TEXT("?")));
+}
+
+// Every exec output the flow waits on into the node's exec input; false when it has none or nothing waits.
+bool FTranspiler::WireExec(UEdGraphNode* Node, FFlow& Flow)
+{
+    UEdGraphPin* In = ExecPin(Node, true, FString());
+    if (In && !TagForExec.IsEmpty())
+    {
+        Tagged.FindOrAdd(TagForExec) = Node;
+        TagForExec.Reset();
+    }
+    if (!In || Flow.Pending.Num() == 0)
+    {
+        return false;
+    }
+    for (UEdGraphPin* Out : Flow.Pending)
+    {
+        if (!Connect(Out, In))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool FTranspiler::WireArg(const FSExpr& Value, UEdGraphPin* Pin, const FBindings& Bindings, FFlow& Flow)
+{
+    if (Value.Type == FSExpr::EType::Symbol)
+    {
+        // A bare value of the pin's enum (AlwaysSpawn) is that value, as the quoted one is: a small model wrote it bare
+        // and was told it was an undefined variable. A bound name of the same spelling still wins.
+        const UEnum* Enum = Cast<UEnum>(Pin->PinType.PinSubCategoryObject.Get());
+        if (Enum && !Bindings.Contains(Value.Text) && Enum->GetIndexByNameString(Value.Text) != INDEX_NONE)
+        {
+            return SetValue(Pin, Value.Text);
+        }
+        UEdGraphPin* Source = Bound(Value.Text, Bindings);
+        return Source && Connect(Source, Pin);
+    }
+    if (Value.Type == FSExpr::EType::List)
+    {
+        UEdGraphPin* Out = nullptr;
+        return Expr(Value, Bindings, Flow, Out) && (!Out || Connect(Out, Pin));
+    }
+    // A literal into a pin with no type yet goes through a Make Literal node; others take it as the pin's value.
+    // A number the pin's own type cannot hold (a float into an integer pin, any number into a vector) goes through a
+    // Make Literal node too: a math operator takes it by changing that pin's type (vector * float, an integer divided
+    // by a float made a float divide), and a pin that cannot take it refuses the code, where the engine would drop the
+    // value silently and leave the pin at 0.
+    const FName Category = Pin->PinType.PinCategory;
+    const bool bNumber = Value.Type == FSExpr::EType::Int || Value.Type == FSExpr::EType::Float;
+    const bool bIntegerPin = Category == UEdGraphSchema_K2::PC_Int || Category == UEdGraphSchema_K2::PC_Int64 || Category == UEdGraphSchema_K2::PC_Byte;
+    // 0 for a struct input that holds nothing is how the reader prints one left unwired (a gameplay tag): it stays so.
+    const bool bUnset = Value.Text == TEXT("0") && Pin->DefaultValue.IsEmpty() && !Pin->GetOwningNode()->IsA<UK2Node_PromotableOperator>();
+    const bool bMismatch = bNumber && ((bIntegerPin && Value.Type == FSExpr::EType::Float) || (Category == UEdGraphSchema_K2::PC_Struct && !bUnset));
+    if (Category == UEdGraphSchema_K2::PC_Wildcard || bMismatch)
+    {
+        UEdGraphPin* Literal = MakeLiteral(Value);
+        return Literal && Connect(Literal, Pin);
+    }
+    return SetValue(Pin, LiteralText(Value));
+}
+
+bool FTranspiler::WireWithPre(const FSExpr& Value, UEdGraphPin* Pin, UEdGraphPin* Pre, const FBindings& Bindings, FFlow& Flow)
+{
+    if (Pre || Value.Type == FSExpr::EType::List)
+    {
+        return !Pre || Connect(Pre, Pin);
+    }
+    return WireArg(Value, Pin, Bindings, Flow);
+}
+} // namespace Write
+} // namespace McpGraphCode

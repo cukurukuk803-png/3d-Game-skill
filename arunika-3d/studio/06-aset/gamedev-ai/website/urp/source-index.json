@@ -1,0 +1,544 @@
+{
+  "revision": "413a9334602d54268189e95a68341bc7dedbb46a",
+  "items": [
+    {
+      "id": "18868216aa4d9524784df7ef8823a887",
+      "sourcePath": "Assets/Scenes/A_Examples/SimplePostProcess/SimplePostProcess.unity",
+      "kind": "scene",
+      "kernel": "tint",
+      "variant": 0,
+      "title": {
+        "en": "Multiply color filter",
+        "zh": "乘色滤镜"
+      }
+    },
+    {
+      "id": "e2c97506e0884f34082db6810ececbf2",
+      "sourcePath": "Assets/Scenes/ChromaticDistortion/ChromaticDistortion.unity",
+      "kind": "scene",
+      "kernel": "chromatic",
+      "variant": 0,
+      "title": {
+        "en": "Radial chromatic distortion",
+        "zh": "径向色差扭曲"
+      }
+    },
+    {
+      "id": "5efc93e513d51664e8b19bba0e50b1b4",
+      "sourcePath": "Assets/Scenes/Cloth/Stockings/Stockings.unity",
+      "kind": "scene",
+      "kernel": "stocking",
+      "variant": 0,
+      "title": {
+        "en": "Sheer stockings",
+        "zh": "半透明丝袜"
+      }
+    },
+    {
+      "id": "0ad35bd381e84934689c3877f7dbea7e",
+      "sourcePath": "Assets/Scenes/Cloud/MultiPassCloud/MultiPassCloud.unity",
+      "kind": "scene",
+      "kernel": "cloudshell",
+      "variant": 0,
+      "title": {
+        "en": "Layered cloud lighting",
+        "zh": "多层云体光照"
+      }
+    },
+    {
+      "id": "e139261c16ccf1d42b1e3823a88fd895",
+      "sourcePath": "Assets/Scenes/Decal/Decal.unity",
+      "kind": "scene",
+      "kernel": "decal",
+      "variant": 0,
+      "title": {
+        "en": "Depth-projected decal",
+        "zh": "深度投影贴花"
+      }
+    },
+    {
+      "id": "be6e1db7f55e03c49970d1fff643f9c1",
+      "sourcePath": "Assets/Scenes/Diamond/Diamond.unity",
+      "kind": "scene",
+      "kernel": "diamond",
+      "variant": 0,
+      "title": {
+        "en": "Dispersive faceted gem",
+        "zh": "切面色散宝石"
+      }
+    },
+    {
+      "id": "9d6974a7dcdd5e14cac1cf808c3721ab",
+      "sourcePath": "Assets/Scenes/Effect/Fire/Fire.unity",
+      "kind": "scene",
+      "kernel": "fire",
+      "variant": 0,
+      "title": {
+        "en": "Scrolling flame ramp",
+        "zh": "流动火焰色带"
+      }
+    },
+    {
+      "id": "069eff8f78b7bb140b03b674e0862e82",
+      "sourcePath": "Assets/Scenes/Effect/SparkleShiny/SparkleShiny.unity",
+      "kind": "scene",
+      "kernel": "glint",
+      "variant": 0,
+      "title": {
+        "en": "Specular glitter",
+        "zh": "闪片镜面高光"
+      }
+    },
+    {
+      "id": "f26d49fd2f0b1924bac702e1ae5e4e40",
+      "sourcePath": "Assets/Scenes/Effect/SparkNuanNuan/SparkNuanNuan.unity",
+      "kind": "scene",
+      "kernel": "glint",
+      "variant": 1,
+      "title": {
+        "en": "Rainbow fiber sparkle",
+        "zh": "彩虹纤维闪光"
+      }
+    },
+    {
+      "id": "e4f2160a60338774299b65736d5bba57",
+      "sourcePath": "Assets/Scenes/Effect/StarfieldCrack/StarfieldCrack.unity",
+      "kind": "scene",
+      "kernel": "crack",
+      "variant": 0,
+      "title": {
+        "en": "Starfield rift",
+        "zh": "星空裂缝"
+      }
+    },
+    {
+      "id": "0aa150c000b9aae49947b763ca8fad61",
+      "sourcePath": "Assets/Scenes/Fur/Fur.unity",
+      "kind": "scene",
+      "kernel": "fur",
+      "variant": 0,
+      "title": {
+        "en": "Shell fur layers",
+        "zh": "多层壳体毛发"
+      }
+    },
+    {
+      "id": "ad1a8d08174bcef4ebabbf60cfe8f8b3",
+      "sourcePath": "Assets/Scenes/GpuInstance/Grass/Grass.unity",
+      "kind": "scene",
+      "kernel": "grass",
+      "variant": 0,
+      "title": {
+        "en": "Wind-driven grass instances",
+        "zh": "风吹实例草丛"
+      }
+    },
+    {
+      "id": "f6814e41738e8324fa69d4d07f79df95",
+      "sourcePath": "Assets/Scenes/GpuInstance/Tree/Tree.unity",
+      "kind": "scene",
+      "kernel": "tree",
+      "variant": 0,
+      "title": {
+        "en": "Instanced wind-blown trees",
+        "zh": "风吹实例树林"
+      }
+    },
+    {
+      "id": "63196961dad9e694f855ee7003ae6361",
+      "sourcePath": "Assets/Scenes/HBAO/HBAO.unity",
+      "kind": "scene",
+      "kernel": "hbao",
+      "variant": 0,
+      "title": {
+        "en": "Horizon-based ambient occlusion",
+        "zh": "地平线环境遮蔽"
+      }
+    },
+    {
+      "id": "eb3abc17cec24d04f89f46b1732968cf",
+      "sourcePath": "Assets/Scenes/HexGrid/HexGrid.unity",
+      "kind": "scene",
+      "kernel": "hex",
+      "variant": 0,
+      "title": {
+        "en": "Hexagonal tiling",
+        "zh": "六边形网格"
+      }
+    },
+    {
+      "id": "665b84ea3fd46bd4caae9d4f3b7e3024",
+      "sourcePath": "Assets/Scenes/Ice/Ice2/Ice2.unity",
+      "kind": "scene",
+      "kernel": "ice",
+      "variant": 1,
+      "title": {
+        "en": "Reflective interior ice",
+        "zh": "内部反射冰层"
+      }
+    },
+    {
+      "id": "8a7dbe6324aac1b42bad4b7bcf4a3153",
+      "sourcePath": "Assets/Scenes/Lightning/Lightning.unity",
+      "kind": "scene",
+      "kernel": "lightning",
+      "variant": 0,
+      "title": {
+        "en": "Fractal lightning arc",
+        "zh": "分形闪电"
+      }
+    },
+    {
+      "id": "d1c3109bdb54ad54c8a2b2838528e640",
+      "sourcePath": "Assets/Scenes/Outline/SimpleOutline/SimpleOutline.unity",
+      "kind": "scene",
+      "kernel": "outline",
+      "variant": 0,
+      "title": {
+        "en": "Inverted-hull outline",
+        "zh": "反向外壳描边"
+      }
+    },
+    {
+      "id": "74ce1b20355dc554d9d3ae66c9aaff0a",
+      "sourcePath": "Assets/Scenes/Outline/StylizedOutline/StylizedOutline.unity",
+      "kind": "scene",
+      "kernel": "outline",
+      "variant": 1,
+      "title": {
+        "en": "Two-width contour mask",
+        "zh": "双层遮罩描边"
+      }
+    },
+    {
+      "id": "e15b4e537596963418543378caf4b1b3",
+      "sourcePath": "Assets/Scenes/ParallaxMapping/Parallax.unity",
+      "kind": "scene",
+      "kernel": "parallax",
+      "variant": 0,
+      "title": {
+        "en": "Parallax occlusion mapping",
+        "zh": "视差遮蔽映射"
+      }
+    },
+    {
+      "id": "ffa21f91c33dddb42a569aec412ab986",
+      "sourcePath": "Assets/Scenes/PlanerReflection/PlanerReflection.unity",
+      "kind": "scene",
+      "kernel": "planar",
+      "variant": 0,
+      "title": {
+        "en": "Mirrored-camera reflection",
+        "zh": "镜像相机反射"
+      }
+    },
+    {
+      "id": "f9debf2a1f80e9f4fbfe2e28d391e11a",
+      "sourcePath": "Assets/Scenes/Rain/Rain.unity",
+      "kind": "scene",
+      "kernel": "rain",
+      "variant": 0,
+      "title": {
+        "en": "Height-occluded rain",
+        "zh": "高度遮挡降雨"
+      }
+    },
+    {
+      "id": "401f0a5809e790340a852c9f1388956e",
+      "sourcePath": "Assets/Scenes/RainRipple/Rain.unity",
+      "kind": "scene",
+      "kernel": "wet",
+      "variant": 0,
+      "title": {
+        "en": "Wet floor with drop ripples",
+        "zh": "积水地面雨滴波纹"
+      }
+    },
+    {
+      "id": "0b2ca8cf86a0368469dbe18ca15e50b2",
+      "sourcePath": "Assets/Scenes/RenderDoc/RenderDoc.unity",
+      "kind": "scene",
+      "kernel": "flow",
+      "variant": 1,
+      "title": {
+        "en": "Flaming cloth dissolve",
+        "zh": "火焰布料溶解"
+      }
+    },
+    {
+      "id": "127dcad8265fd774088ae27f2158bfd0",
+      "sourcePath": "Assets/Scenes/Rim/DepthRim.unity",
+      "kind": "scene",
+      "kernel": "rim",
+      "variant": 0,
+      "title": {
+        "en": "Depth threshold rim",
+        "zh": "深度差边缘光"
+      }
+    },
+    {
+      "id": "243352737fc02c54490ecc4d62d13e88",
+      "sourcePath": "Assets/Scenes/Specular/AnisoFlowmap.unity",
+      "kind": "scene",
+      "kernel": "aniso",
+      "variant": 0,
+      "title": {
+        "en": "Flow-directed anisotropy",
+        "zh": "流向图各向异性"
+      }
+    },
+    {
+      "id": "a62cebadf619f404ba9cb38b4f852d03",
+      "sourcePath": "Assets/Scenes/SSPR/SSPR.unity",
+      "kind": "scene",
+      "kernel": "sspr",
+      "variant": 1,
+      "title": {
+        "en": "Planar screen-space resolve",
+        "zh": "屏幕平面反射采样"
+      }
+    },
+    {
+      "id": "d266159a58a21cd47bc749136d9ecc91",
+      "sourcePath": "Assets/Scenes/SSR/SSR.unity",
+      "kind": "scene",
+      "kernel": "ssr",
+      "variant": 0,
+      "title": {
+        "en": "Screen-space ray trace",
+        "zh": "屏幕空间反射追踪"
+      }
+    },
+    {
+      "id": "1d553470f634ace418ffd893916b1cda",
+      "sourcePath": "Assets/Scenes/TAA/TAAScene.unity",
+      "kind": "scene",
+      "kernel": "taa",
+      "variant": 0,
+      "title": {
+        "en": "Temporal antialiasing",
+        "zh": "时间抗锯齿"
+      }
+    },
+    {
+      "id": "1c63621284afaba4ebbec15e954feaa9",
+      "sourcePath": "Assets/Scenes/Temp/Ripple/Ripple.unity",
+      "kind": "scene",
+      "kernel": "ripple",
+      "variant": 0,
+      "title": {
+        "en": "Single radial wave",
+        "zh": "单中心径向波"
+      }
+    },
+    {
+      "id": "311d4afec92843c40b741fde59fb965d",
+      "sourcePath": "Assets/Scenes/Test/Test.unity",
+      "kind": "scene",
+      "kernel": "bands",
+      "variant": 2,
+      "title": {
+        "en": "Toon diffuse response",
+        "zh": "卡通漫反射"
+      }
+    },
+    {
+      "id": "609e5b049b26f504782c421a77a64493",
+      "sourcePath": "Assets/Scenes/Trick/Dither/Dither.unity",
+      "kind": "scene",
+      "kernel": "dither",
+      "variant": 0,
+      "title": {
+        "en": "Bayer gradient dithering",
+        "zh": "Bayer 灰阶抖动"
+      }
+    },
+    {
+      "id": "6e77dca55894f6a44bda5c1f0b8e2da6",
+      "sourcePath": "Assets/Scenes/VolumeLight/VolumeLight.unity",
+      "kind": "scene",
+      "kernel": "shafts",
+      "variant": 0,
+      "title": {
+        "en": "Occluded radial light shafts",
+        "zh": "遮挡体积光束"
+      }
+    },
+    {
+      "id": "5d94717d6d044c540b6e4e3d914cbd7b",
+      "sourcePath": "Assets/Scenes/Blur/BilateralFilter/BilateralFilterBlur.Shader",
+      "kind": "shader",
+      "kernel": "blur",
+      "variant": 1,
+      "title": {
+        "en": "Edge-preserving bilateral blur",
+        "zh": "保边双边模糊"
+      }
+    },
+    {
+      "id": "da2a55c96690e364f84fa3974a1a4fe6",
+      "sourcePath": "Assets/Scenes/Blur/GaussianBlur/GaussianBlur.Shader",
+      "kind": "shader",
+      "kernel": "blur",
+      "variant": 0,
+      "title": {
+        "en": "Separable Gaussian blur",
+        "zh": "可分离高斯模糊"
+      }
+    },
+    {
+      "id": "b390ee449bff4c740b656c17341d707c",
+      "sourcePath": "Assets/Scenes/Cloud/MultiPassCloud/Shader/MultiPassCloudStylized.shader",
+      "kind": "shader",
+      "kernel": "cloudshell",
+      "variant": 1,
+      "title": {
+        "en": "Banded layered clouds",
+        "zh": "分层风格云"
+      }
+    },
+    {
+      "id": "bbc12339b0348bc46857ef8b14e4e185",
+      "sourcePath": "Assets/Scenes/Cloud/ToonCloud/ToonCloud.shader",
+      "kind": "shader",
+      "kernel": "cloudshell",
+      "variant": 2,
+      "title": {
+        "en": "Toon cloud lobes",
+        "zh": "卡通云团"
+      }
+    },
+    {
+      "id": "d5bb570adb31f6e4793b4a223c175379",
+      "sourcePath": "Assets/Scenes/Cloud/VolumeCloud/Shaders/VolumeCloud.shader",
+      "kind": "shader",
+      "kernel": "volume",
+      "variant": 0,
+      "title": {
+        "en": "Ray-marched cloud density",
+        "zh": "光线步进体积云"
+      }
+    },
+    {
+      "id": "0a3479cbfb9b42679f099f9e2d773bb1",
+      "sourcePath": "Assets/Scenes/Fur/Shader/SimpleFurInstance.shader",
+      "kind": "shader",
+      "kernel": "fur",
+      "variant": 1,
+      "title": {
+        "en": "Instanced shell fur",
+        "zh": "实例化壳层毛发"
+      }
+    },
+    {
+      "id": "c74139dce29e8764eab5360e9ae0e6c4",
+      "sourcePath": "Assets/Scenes/Rim/DepthRimMihoyo.shader",
+      "kind": "shader",
+      "kernel": "rim",
+      "variant": 1,
+      "title": {
+        "en": "Directional depth rim",
+        "zh": "方向性深度边缘光"
+      }
+    },
+    {
+      "id": "66a0f46dfbd4b07409bf876ee07f08f4",
+      "sourcePath": "Assets/Scenes/Specular/Shaders/AnisotropicSpecular_KK.shader",
+      "kind": "shader",
+      "kernel": "aniso",
+      "variant": 1,
+      "title": {
+        "en": "Kajiya–Kay highlight",
+        "zh": "卡吉雅纤维高光"
+      }
+    },
+    {
+      "id": "a0d45f0e9cb93114f8d293fca5b16c91",
+      "sourcePath": "Assets/Scenes/SSR/Shaders/ScreenSpaceReflectionLit.shader",
+      "kind": "shader",
+      "kernel": "ssr",
+      "variant": 2,
+      "title": {
+        "en": "Screen-space reflection composite",
+        "zh": "屏幕空间反射合成"
+      }
+    },
+    {
+      "id": "8db48615fc40f104290b6816e64e3c51",
+      "sourcePath": "Assets/Scenes/Temp/Ripple/TillingRipple.shader",
+      "kind": "shader",
+      "kernel": "ripple",
+      "variant": 2,
+      "title": {
+        "en": "Tiled expanding ripples",
+        "zh": "平铺扩散涟漪"
+      }
+    },
+    {
+      "id": "67a46b1d3fc6ea141a4e0beaccf02238",
+      "sourcePath": "Assets/Scenes/Test/Test.shadergraph",
+      "kind": "shadergraph",
+      "kernel": "graph",
+      "variant": 1,
+      "title": {
+        "en": "View-driven texture blend",
+        "zh": "视向纹理混合"
+      }
+    },
+    {
+      "id": "370fb8acb23259f4caa5be1688c09c93",
+      "sourcePath": "Assets/Shaders/PBR.shader",
+      "kind": "shader",
+      "kernel": "pbr",
+      "variant": 0,
+      "title": {
+        "en": "Microfacet PBR study",
+        "zh": "微表面 PBR 材质"
+      }
+    },
+    {
+      "id": "0d17a37f464d84e47b063d1dfbefc417",
+      "sourcePath": "Assets/Shaders/Sky/CubemapBlur.shader",
+      "kind": "shader",
+      "kernel": "cubeblur",
+      "variant": 0,
+      "title": {
+        "en": "Environment reflection roughness",
+        "zh": "环境反射模糊"
+      }
+    },
+    {
+      "id": "188090d34d0ac0045b77f89b9a2e5bcf",
+      "sourcePath": "Assets/Shaders/Utils/ConvertColorSpace.shader",
+      "kind": "shader",
+      "kernel": "gamma",
+      "variant": 0,
+      "title": {
+        "en": "Gamma and linear conversion",
+        "zh": "伽马与线性转换"
+      }
+    },
+    {
+      "id": "5e5eca56e1993e741b41ac9c687d01a5",
+      "sourcePath": "Assets/CommonRaw/URP-Samples/ExampleAssets/Shaders/Paint1G_WAnim_Shader.shadergraph",
+      "kind": "shadergraph",
+      "kernel": "paintcan",
+      "variant": 0,
+      "title": {
+        "en": "Animated paint can · bundled URP sample",
+        "zh": "动态漆桶 · 随附 URP 示例"
+      }
+    },
+    {
+      "id": "3f10287296a6c6c4dbb971e4262b613a",
+      "sourcePath": "Assets/CommonRaw/URP-Samples/Scenes/SampleScene.unity",
+      "kind": "scene",
+      "kernel": "workshop",
+      "variant": 0,
+      "title": {
+        "en": "Workshop lighting · bundled URP sample",
+        "zh": "工作坊布光 · 随附 URP 示例"
+      }
+    }
+  ]
+}

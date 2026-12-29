@@ -1,0 +1,637 @@
+{
+  "green": {
+    "category": "post-process",
+    "summary": {
+      "zh": "保留画面绿通道，观察红蓝物体变暗。",
+      "en": "Isolate the green channel of a rendered scene."
+    },
+    "method": {
+      "zh": "读取线性场景颜色，将红蓝通道乘零，按强度与原画面混合。",
+      "en": "Sample linear scene color, zero red and blue, then mix the result with the source."
+    }
+  },
+  "tint": {
+    "category": "post-process",
+    "summary": {
+      "zh": "用乘色滤镜统一画面色调。",
+      "en": "Tint the entire rendered view with a color filter."
+    },
+    "method": {
+      "zh": "在输出色调映射前用滤色向量逐通道乘以场景颜色。",
+      "en": "Multiply scene RGB by a tint vector before display tone mapping."
+    }
+  },
+  "bake": {
+    "category": "tool",
+    "summary": {
+      "zh": "把模型表面颜色展开成可检查的二维贴图。",
+      "en": "Inspect a surface flattened into its UV layout."
+    },
+    "method": {
+      "zh": "用 UV 代替几何位置写入烘焙平面，显示面片边界与连续纹理。",
+      "en": "Use mesh UVs as bake positions and sample the pattern at each UV to reveal the texture layout."
+    }
+  },
+  "blur": {
+    "category": "post-process",
+    "summary": {
+      "zh": "模糊表面细节，并观察物体轮廓是否被模糊穿透。",
+      "en": "Soften scene detail and inspect silhouettes for color bleeding."
+    },
+    "method": {
+      "zh": "从当前颜色缓冲采样高斯加权邻域；双边变体同时按颜色差和深度差衰减权重，再归一化。",
+      "en": "Filter neighboring scene texels with normalized Gaussian weights. In the bilateral variant, multiply by depth and color similarity."
+    }
+  },
+  "chromatic": {
+    "category": "post-process",
+    "summary": {
+      "zh": "让画面边缘产生可调节的红蓝色散。",
+      "en": "Separate color channels near the edges of the image."
+    },
+    "method": {
+      "zh": "以画面中心为原点，按半径平方为红蓝通道添加相反采样偏移，绿色保留中心采样。",
+      "en": "Offset red and blue scene samples in opposite radial directions proportional to squared radius and keep green centered."
+    }
+  },
+  "stocking": {
+    "category": "material",
+    "summary": {
+      "zh": "让薄织物正面透出肤色，掠射角变深。",
+      "en": "Show skin through sheer fabric with darker grazing angles."
+    },
+    "method": {
+      "zh": "结合高度覆盖遮罩、织纹密度和 N·V 渐变，将肤色与深色纱线混合。",
+      "en": "Combine height coverage, weave density and N·V to blend warm skin with the dark fiber layer."
+    }
+  },
+  "cloudshell": {
+    "category": "vfx",
+    "summary": {
+      "zh": "构建有体积轮廓、明暗层次的可旋转云团。",
+      "en": "Build a rounded cloud with a distinct lit edge and shadowed lobes."
+    },
+    "method": {
+      "zh": "叠放不同半径的云瓣，以低频噪声扰动轮廓和光照；风格变体量化明暗。",
+      "en": "Overlap irregular lobes, perturb their profiles with noise, and quantize directional illumination for the stylized variants."
+    }
+  },
+  "volume": {
+    "category": "vfx",
+    "summary": {
+      "zh": "让视线穿过有密度梯度的云体。",
+      "en": "Look through a cloud and see density accumulate along the ray."
+    },
+    "method": {
+      "zh": "将视线裁剪到密度体边界，逐步采样三维分形噪声，用 Beer–Lambert 透射率从前往后积累散射。",
+      "en": "Intersect the view ray with the density bounds, march through 3D fractal noise and accumulate scattering front to back using Beer–Lambert transmission."
+    }
+  },
+  "dispatch": {
+    "category": "performance",
+    "summary": {
+      "zh": "观察二维线程组内的索引和组间颜色。",
+      "en": "Distinguish local threads from their workgroup on a 2D dispatch grid."
+    },
+    "method": {
+      "zh": "将二维格点分成 2×2 局部组，整除得到组编号，取模得到组内坐标，映射为颜色。",
+      "en": "Divide integer cells into 2×2 workgroups and visualize group IDs and modulo-local indices separately."
+    }
+  },
+  "decal": {
+    "category": "material",
+    "summary": {
+      "zh": "让同一枚贴花跨越不同方向的接收表面。",
+      "en": "Project one decal across differently oriented receivers."
+    },
+    "method": {
+      "zh": "从相机深度重建世界位置，变换到投影盒局部空间并裁剪边界，按局部平面坐标混合图案。",
+      "en": "Reconstruct world position from depth, clip it to the projector box and blend the decal using planar local coordinates."
+    }
+  },
+  "depth": {
+    "category": "post-process",
+    "summary": {
+      "zh": "用距离条带读出物体到相机的深度。",
+      "en": "Read camera distance as repeating grayscale depth bands."
+    },
+    "method": {
+      "zh": "将深度纹理经逆投影变换线性化，映射观察空间 Z 的小数部分。",
+      "en": "Unproject the depth sample and map the fractional part of linear view-space distance to grayscale."
+    }
+  },
+  "coords": {
+    "category": "post-process",
+    "summary": {
+      "zh": "以三个颜色通道查看深度重建的位置。",
+      "en": "Encode the three reconstructed coordinates in RGB."
+    },
+    "method": {
+      "zh": "从相机深度重建对应空间的 XYZ，并分别写入 RGB。",
+      "en": "Reconstruct XYZ from camera depth and output the three components directly as RGB."
+    }
+  },
+  "diamond": {
+    "category": "material",
+    "summary": {
+      "zh": "在半透明宝石切面上看到随视角移动的彩色高光。",
+      "en": "Move around a gemstone to see different spectral highlights on its facets."
+    },
+    "method": {
+      "zh": "用同一组凸切面生成明亮式切割宝石和求交平面。追踪内部折射与全反射，按光程衰减，在出射面分离 RGB 并与菲涅尔反射混合。替换为其他模型时按表面法线分色折射环境。",
+      "en": "Build the brilliant-cut mesh and ray intersections from the same convex planes. Trace internal reflections, attenuate by path length, separate RGB at the exit and mix with Fresnel reflection. On other models use surface refraction with per-channel offsets."
+    }
+  },
+  "fire": {
+    "category": "vfx",
+    "summary": {
+      "zh": "让火苗向上卷动，底部明亮、边缘半透明。",
+      "en": "Animate rising flames with a hot core and fading edges."
+    },
+    "method": {
+      "zh": "沿高度滚动多层噪声，扭曲渐缩的火焰轮廓；按温度查暖色色带并控制透明度。",
+      "en": "Scroll layered noise up a tapered mask, distort its contour, and map temperature into a warm color ramp and opacity."
+    }
+  },
+  "glint": {
+    "category": "material",
+    "summary": {
+      "zh": "让细小亮片在旋转镜头时依次闪亮。",
+      "en": "Make individual specks flash as the viewing angle changes."
+    },
+    "method": {
+      "zh": "在 UV 网格内哈希微表面方向，与半程向量比较形成窄高光；彩色变体按单元生成光谱。",
+      "en": "Hash a microfacet direction per UV cell and compare it to the half vector; vary the spectral tint per cell for the rainbow variant."
+    }
+  },
+  "crack": {
+    "category": "vfx",
+    "summary": {
+      "zh": "刀痕从中段崩开，碎片翻飞，星海深处的金色光带绕过一颗暗核。",
+      "en": "A slash bursts open, scattering shards and revealing a golden arc around a dark core deep in the starfield."
+    },
+    "method": {
+      "zh": "让刀锋从左下划向右上，短暂留痕。裂口从中段向两端猛然撑开，上下断边分别错位，形成大小不一的尖角和分叉。蓝紫光沿断面游走，爆开时射出短促光束，棱角碎片向外翻转。裂口稍微回弹后保持张开。沿视线分层采样亮星、星云与远星，在暗核周围弯折背景，让倾斜的金色光带掠过暗核。轻点重播，暂停后拖动环绕仍能看清视差。",
+      "en": "Sweep a blade from lower left to upper right and briefly hold the incision. Split from the middle towards both tips, offsetting the two jagged edges independently. Trace the edges in blue and violet. Send out brief rays and tumbling angular shards as the opening overshoots and settles. Sample stars and clouds at different depths along the view ray. Bend the background around a dark core and wrap it in an inclined golden stream. Tap to replay. Drag to orbit and check parallax even while paused."
+    }
+  },
+  "fur": {
+    "category": "material",
+    "summary": {
+      "zh": "沿轮廓看见有长度和稀疏发梢的绒毛。",
+      "en": "See the length and thinning tips of a fuzzy coat in silhouette."
+    },
+    "method": {
+      "zh": "沿法线叠加外扩壳层，每层用相同毛根噪声和递增阈值裁切，向梢部弯曲并提亮。",
+      "en": "Extrude successive shells along normals, progressively clip a shared strand mask, and bend and brighten the tips."
+    }
+  },
+  "skin": {
+    "category": "performance",
+    "summary": {
+      "zh": "使用纹理中储存的动画数据驱动网格变形。",
+      "en": "Deform a mesh using animation frames stored in a GPU texture."
+    },
+    "method": {
+      "zh": "为多个时间帧烘焙骨骼变换或逐顶点位置，用时间选择相邻帧，在顶点着色器中插值。",
+      "en": "Bake bone transforms or vertex positions by frame and interpolate adjacent texture rows in the vertex shader."
+    }
+  },
+  "grass": {
+    "category": "performance",
+    "summary": {
+      "zh": "控制角色穿过草坡，观察草叶沿着脚步分开、回弹，风浪从远处掠过。",
+      "en": "Walk through the meadow and watch the grass bend and recover along your path as gusts cross the hills."
+    },
+    "method": {
+      "zh": "复用同一组草根位置构建近、中、远三档实例网格；近处草叶分段弯曲，远处草坡用同一风场延续明暗。按世界位置错开阵风和余波，叶尖叠加细微颤动，角色经过后，草叶沿足迹逐渐回弹。",
+      "en": "Build three instanced levels from shared root positions. Bend segmented foreground blades and shade distant slopes with the same travelling field. Offset gusts and trailing waves in world space, add fine tip flutter and let bent blades recover along the trail."
+    }
+  },
+  "tree": {
+    "category": "performance",
+    "summary": {
+      "zh": "成组渲染树木，树冠随风摇摆而树根固定。",
+      "en": "Render a grove with swaying crowns and grounded trunks."
+    },
+    "method": {
+      "zh": "通过实例矩阵布局树木，用高度权重、世界位置噪声和风相位变形树冠。",
+      "en": "Place trees with instance matrices and weight crown deformation by height, world-space noise and wind phase."
+    }
+  },
+  "hbao": {
+    "category": "lighting",
+    "summary": {
+      "zh": "切换到仅遮蔽视图，观察柱脚、墙角与狭缝，再调半径比较阴影的扩散范围。",
+      "en": "Inspect contacts and narrow gaps in the occlusion view. Adjust the radius to change how far the shading extends."
+    },
+    "method": {
+      "zh": "由深度重建视空间位置与表面法线，将世界空间半径投影到屏幕。沿各方向由近到远搜索遮挡轮廓，积分地平线仰角的增量，并按距离衰减。角度偏置抑制平面的自遮蔽，以深度和法线引导双边滤波，再按强度合成或显示灰度可见度。",
+      "en": "Reconstruct view-space positions and surface normals from depth. Project the world-space radius into screen space, then march outward in each direction and integrate increases in the horizon angle with distance falloff. Apply angle bias and a depth- and normal-aware bilateral filter. Composite the result by strength or display its grayscale visibility."
+    },
+    "checks": {
+      "zh": "仅遮蔽视图中，开阔平面应接近白色，柱脚、墙角与窄缝应自然加深。扩大半径时遮蔽范围应变宽，跨越前后景轮廓仍应保持清晰。强度为零时，合成结果应与原画面一致。",
+      "en": "In the occlusion view, open planes should stay nearly white while contacts, corners and tight gaps darken. Increase the radius to widen the falloff without spreading shading over depth silhouettes. Zero strength must reproduce the original composite."
+    }
+  },
+  "hex": {
+    "category": "material",
+    "summary": {
+      "zh": "将规则六边形无缝平铺到表面。",
+      "en": "Tile a surface with regular hexagonal cells."
+    },
+    "method": {
+      "zh": "比较两个交错格网的最近格心，用六边形边界距离与屏幕导数绘制抗锯齿边。",
+      "en": "Choose the nearest center in two staggered lattices and antialias the hexagon distance boundary with screen derivatives."
+    }
+  },
+  "ice": {
+    "category": "material",
+    "summary": {
+      "zh": "旋转冰层时观察表面与内部裂纹之间的视差。",
+      "en": "Orbit an ice surface and distinguish the top layer from deep fissures."
+    },
+    "method": {
+      "zh": "用视向与法线偏移多层裂纹或厚度噪声，混合冷色吸收、镜面和掠射反光。",
+      "en": "Offset internal fracture or thickness layers by view direction and normal, then combine cool absorption, highlights and grazing reflection."
+    }
+  },
+  "lightning": {
+    "category": "vfx",
+    "summary": {
+      "zh": "沿两个端点生成快速闪动的分形电弧。",
+      "en": "Connect two endpoints with an irregular, flickering electric arc."
+    },
+    "method": {
+      "zh": "逐级细分线段并缩小中点扰动。在面向镜头的实例条带上用同一段距离场绘制发光细芯、圆形接头和蓝色辉光，让分叉末端逐渐变细。",
+      "en": "Displace segment midpoints with diminishing amplitude. Use a segment distance field on camera-facing instanced strips for a bright core, round joins and blue corona. Taper each fork toward its tip."
+    }
+  },
+  "gradient": {
+    "category": "lighting",
+    "summary": {
+      "zh": "观察材质展示背景的上下亮度过渡。",
+      "en": "Inspect the vertical gradient used behind a look-development subject."
+    },
+    "method": {
+      "zh": "按面片纵向坐标插值暗部和亮部，使用平滑过渡控制渐变范围。",
+      "en": "Interpolate the dark and light backdrop colors along the vertical coordinate with a smooth transition."
+    }
+  },
+  "oit": {
+    "category": "material",
+    "summary": {
+      "zh": "从相反方向观察重叠的透明片层。",
+      "en": "Inspect overlapping translucent layers from either side."
+    },
+    "method": {
+      "zh": "求每片与视线的交点深度，深度剥离从近至远合成；加权变体累积预乘颜色、权重与剩余透射率。",
+      "en": "Intersect the ray with each sheet and composite peeled depths front to back; the weighted variants accumulate premultiplied color, weight and revealage."
+    }
+  },
+  "outline": {
+    "category": "material",
+    "summary": {
+      "zh": "在物体外轮廓形成连贯、可调宽度的描边。",
+      "en": "Draw a continuous adjustable silhouette outside a model."
+    },
+    "method": {
+      "zh": "复制表面沿法线外扩并剔除正面，原表面遮住内侧。双层变体用不同宽度形成分色轮廓。",
+      "en": "Expand a second hull along its normals with front-face culling, then occlude the interior with the original surface. Use two widths for a layered rim."
+    }
+  },
+  "bands": {
+    "category": "lighting",
+    "summary": {
+      "zh": "让光照在几个清楚的色阶间跳变。",
+      "en": "Turn smooth illumination into a small set of discrete bands."
+    },
+    "method": {
+      "zh": "将 N·L 重映射后量化，按色阶数选择漫反射色，用导数平滑临界值。",
+      "en": "Remap N·L, quantize it into diffuse ramp bands, and soften thresholds by the derivative footprint."
+    }
+  },
+  "parallax": {
+    "category": "material",
+    "summary": {
+      "zh": "斜视时可见纹理高度造成的遮挡和错位。",
+      "en": "Inspect height-induced occlusion and UV offset at oblique angles."
+    },
+    "method": {
+      "zh": "将视线转到切线空间，沿高度场逐层推进，检测首次交点并线性细化 UV。单步变体仅做一次高度偏移。",
+      "en": "March the tangent-space view ray through height layers, detect the first crossing and refine its UV; use one height offset in the inexpensive variant."
+    }
+  },
+  "planar": {
+    "category": "lighting",
+    "summary": {
+      "zh": "查看物体与地面镜像之间一致的透视关系。",
+      "en": "Track the perspective-correct mirror reflection under a subject."
+    },
+    "method": {
+      "zh": "以镜面反射相机位置和视线，用斜裁剪面渲染反射纹理，再投影回局部镜面。",
+      "en": "Reflect the camera about a plane, apply oblique clipping, render a reflection texture and project it onto the mirror patch."
+    }
+  },
+  "polar": {
+    "category": "material",
+    "summary": {
+      "zh": "让直线纹理环绕中心变成放射状图案。",
+      "en": "Wrap linear texture coordinates around a circular center."
+    },
+    "method": {
+      "zh": "用 atan2 计算角度、向量长度计算半径，平铺后采样条带纹理并处理中心奇点。",
+      "en": "Compute angle with atan2 and radius with vector length, repeat the coordinates and sample a stripe pattern with a stable origin."
+    }
+  },
+  "probe": {
+    "category": "lighting",
+    "summary": {
+      "zh": "在空间中查看不同方向的彩色间接光。",
+      "en": "Inspect direction-dependent colored indirect illumination."
+    },
+    "method": {
+      "zh": "对全方向入射光采样，投影到低阶球谐基并按法线重建辐照度；空间变体插值相邻探针。",
+      "en": "Sample directional incident light, project to low-order spherical harmonics and reconstruct irradiance along the normal; interpolate nearby probes for the spatial variant."
+    }
+  },
+  "rain": {
+    "category": "vfx",
+    "summary": {
+      "zh": "观察雨线在遮挡物上方终止，空旷处延伸到地面。",
+      "en": "Inspect falling streaks interrupted by a roof and continuing in exposed areas."
+    },
+    "method": {
+      "zh": "沿风向推算雨线经过屋顶高度时的水平位置，把雨线裁到屋顶或地面，用同一雨滴的相位在对应落点展开衰减的波纹。",
+      "en": "Project the drifting streak to roof height, then clip it at the roof or floor. Use the same drop phase to expand a fading ring at the impact point."
+    }
+  },
+  "height": {
+    "category": "tool",
+    "summary": {
+      "zh": "从俯视方向检查场景几何高度。",
+      "en": "Visualize a top-down height-field capture."
+    },
+    "method": {
+      "zh": "从上方向下求遮挡物的最高表面位置，将高度编码到平面纹理。",
+      "en": "Find the topmost receiver at each top-down sample and encode its height in a planar texture."
+    }
+  },
+  "wet": {
+    "category": "material",
+    "summary": {
+      "zh": "用真实地面纹理和高度图恢复湿润地面与局部积水，叠加序列图雨滴与流动法线。",
+      "en": "Blend wet paving and puddles using height maps, animated raindrops and flow normals."
+    },
+    "method": {
+      "zh": "用错落的石块和下凹的砖缝生成可平铺的高度图，据此生成底色、切线法线和遮蔽。给地面三角网格的每个顶点分配固定的随机 UV 偏移。用原始 UV 的梯度采样三处高度，以重心权重乘以（1 + 高度），保留峰值 72% 以上的贡献并平滑归一化。所有地面贴图共用偏移和权重。用缓变的高低差打散积水轮廓，再按水位混合颜色、光滑度、金属度和法线。用连续坐标叠加雨滴、水流与点按波纹。将扩散圆环和流动法线分别打包到 8×8 序列图的 RG、BA 通道，雨滴涟漪预设用距离、方向和相位生成波环。用 PBR 光照和环境反射表现湿润表面。",
+      "en": "Build tileable height, color, tangent normal and occlusion maps from staggered stones with recessed joints. Give each vertex of a triangular grid on the ground a stable random UV offset. Sample three heights with the original UV gradients. Multiply barycentric weights by (1 + height), smoothstep from 72% of the peak to the peak and normalize. Share offsets and weights across all ground maps. Vary elevation slowly across stones and blend color, smoothness, metallic and normals at the waterline. Keep rain, flow and tap ripples in continuous coordinates. Pack expanding rings and flow normals into RG and BA of an 8×8 flipbook. For the rain rings preset, derive waves from distance, direction and phase. Use PBR lighting and environment reflections."
+    },
+    "checks": {
+      "zh": "拉远俯视时，亮砖和水洼不成排重复。推近时砖缝清楚，移动镜头时石纹保持固定。点按后只有落点附近的倒影随波环起伏。",
+      "en": "Zoom out overhead and check that bright stones and puddles do not repeat in rows. Zoom in for crisp joints and move the camera to check that the paving stays fixed. A tap should disturb reflections only around its impact."
+    }
+  },
+  "flow": {
+    "category": "vfx",
+    "summary": {
+      "zh": "用流动遮罩在织物上形成可见的热流和消散边缘。",
+      "en": "Move a distorted mask across cloth to reveal hot flowing edges."
+    },
+    "method": {
+      "zh": "用滚动流向噪声偏移主 UV，调制亮度与透明度；溶解变体在阈值附近增加窄暖色边缘。",
+      "en": "Offset the source UV with flowing noise and modulate opacity and emission, adding a hot threshold rim in the dissolve variant."
+    }
+  },
+  "rim": {
+    "category": "lighting",
+    "summary": {
+      "zh": "让轮廓在前景与背景深度突变处发亮。",
+      "en": "Light the foreground side of depth discontinuities."
+    },
+    "method": {
+      "zh": "在深蓝色环结上按屏幕法线偏移采样邻点深度。方向变体沿用户选择的屏幕方向取样，只点亮朝向该侧的边缘。用正深度差平滑生成遮罩，可将彩色亮边叠回物体或单看黑白遮罩。",
+      "en": "Use a dark blue torus knot. Offset a depth tap along its projected normal or, in directional mode, along the selected screen angle. Threshold positive depth differences smoothly, gate directional light by the facing normal, then add a colored rim to the shaded surface or show its grayscale mask."
+    }
+  },
+  "face": {
+    "category": "material",
+    "summary": {
+      "zh": "转动光源，观察原始距离图在平面上产生的黑白脸部阴影。",
+      "en": "Rotate the light over the authored distance map and inspect the grayscale face-shadow mask."
+    },
+    "method": {
+      "zh": "将光向投到脸部左右与前向基，按侧向符号镜像距离图，用光照角与距离阈值比较。",
+      "en": "Project light into face-forward/right axes, mirror a distance mask by light side, and threshold it by the projected light angle."
+    }
+  },
+  "sdf": {
+    "category": "tool",
+    "summary": {
+      "zh": "把二值形状变成可缩放、可描边的距离场。",
+      "en": "Turn a binary silhouette into a distance field for scalable fills and strokes."
+    },
+    "method": {
+      "zh": "从二值遮罩提取边界种子，使用跳步传播寻找最近边界，以遮罩内外决定距离符号。",
+      "en": "Seed boundary pixels of a binary mask, propagate nearest seeds with jump flooding and sign the distance from the original mask."
+    }
+  },
+  "aniso": {
+    "category": "material",
+    "summary": {
+      "zh": "让高光沿纤维走向拉长，随镜头移动。",
+      "en": "Stretch highlights along fibers and watch them respond to the camera."
+    },
+    "method": {
+      "zh": "从流向场构造切线，沿法线偏移切线后计算 Kajiya–Kay 高光；双峰变体叠加不同偏移的波瓣。",
+      "en": "Build a tangent from a flow field, shift it toward the normal and evaluate a Kajiya–Kay lobe; layer differently shifted lobes for the flow variant."
+    }
+  },
+  "sspr": {
+    "category": "lighting",
+    "summary": {
+      "zh": "在水平接收面上查看可见物体的屏幕反射。",
+      "en": "Reflect visible scene samples onto a horizontal receiver."
+    },
+    "method": {
+      "zh": "从深度重建屏幕样本并绕水平面反射，再投影到屏幕缓冲，保留可见样本并处理投影空洞。",
+      "en": "Unproject visible depth samples, mirror them about a horizontal plane, reproject to a buffer and resolve valid reflected colors and holes."
+    }
+  },
+  "ssr": {
+    "category": "lighting",
+    "summary": {
+      "zh": "在可见屏幕内容中追踪反射，观察屏幕外的信息缺失。",
+      "en": "Trace reflections against visible geometry and inspect missing offscreen hits."
+    },
+    "method": {
+      "zh": "从视空间位置和深度导数法线构造反射射线，在深度图中步进测试厚度，再按命中置信度混色。",
+      "en": "Build reflection rays from view positions and depth-derived normals, march against scene depth with a thickness test and blend valid hits."
+    }
+  },
+  "taa": {
+    "category": "post-process",
+    "summary": {
+      "zh": "观察细小边缘在连续帧采样下逐渐稳定。",
+      "en": "Watch fine edges stabilize as sequential frames accumulate."
+    },
+    "method": {
+      "zh": "用两盏路灯、倾斜细电线和栏杆搭一座桥，前景小车横移。用 Halton 亚像素偏移，重投影前帧颜色，将它限制在当前 3×3 邻域颜色范围内，再与当前帧混合，交替读写历史缓冲。",
+      "en": "Place fine sloping cables and railings between two lamps on a bridge. Move a small carriage across the foreground. Apply Halton subpixel jitter, reproject the last frame, clamp history to the current 3×3 neighborhood and blend using alternating history buffers."
+    }
+  },
+  "ripple": {
+    "category": "vfx",
+    "summary": {
+      "zh": "从波源生成向外扩散并衰减的环形波纹。",
+      "en": "Generate radial waves that expand and attenuate from their origins."
+    },
+    "method": {
+      "zh": "用距中心的半径减去传播时间控制相位；平铺变体按格点重复波源并错开时间。",
+      "en": "Use radial distance minus propagation time as phase, repeat the wave origin for tiled variants and offset each cell's phase."
+    }
+  },
+  "graph": {
+    "category": "material",
+    "summary": {
+      "zh": "观察纹理采样与视向混合如何随镜头变化。",
+      "en": "Inspect how a view-dependent blend changes a textured surface."
+    },
+    "method": {
+      "zh": "采样两个不同频率的图案，以法线和视向点积以及 UV 偏移控制混合。",
+      "en": "Sample two texture frequencies and drive the blend with view-normal dot product and a UV offset."
+    }
+  },
+  "dither": {
+    "category": "material",
+    "summary": {
+      "zh": "观察灰阶渐变上的 4×4 Bayer 抖动。",
+      "en": "Inspect a 4×4 Bayer dither on a grayscale ramp."
+    },
+    "method": {
+      "zh": "同一平面横向灰阶默认指数为 2.2，纵向分三行。灰阶数可调，默认上排直接舍入到 8 级，中排按屏幕坐标对 4 取模查 4×4 Bayer 阈值，给乘以 7 的灰阶加上 (矩阵值−0.5)/16 再向下取整并除以 7。下排只把抖动单元放大 5 倍。",
+      "en": "Split one horizontal ramp with default exponent 2.2 into three rows. The level count is adjustable. At the default eight levels, round the top row directly. For the middle row use pixel coordinates modulo four to fetch a 1–16 Bayer entry and compute floor(7 × gray + (entry − 0.5)/16)/7. Enlarge the dither cells fivefold on the bottom row."
+    }
+  },
+  "vat": {
+    "category": "performance",
+    "summary": {
+      "zh": "用纹理播放软体变形或刚体碎片的位移旋转。",
+      "en": "Play soft deformation or moving rigid fragments from a texture."
+    },
+    "method": {
+      "zh": "把帧数据烘入浮点纹理，软体按顶点查位置；刚体按碎片查平移和旋转，绕轴心变换顶点。",
+      "en": "Bake animation into float textures; soft bodies read each vertex, rigid pieces read per-piece translation and rotation and transform around a pivot."
+    }
+  },
+  "shafts": {
+    "category": "lighting",
+    "summary": {
+      "zh": "在遮挡物旁产生沿光源方向延伸的散射光束。",
+      "en": "Produce light shafts radiating around occluders."
+    },
+    "method": {
+      "zh": "从屏幕亮度提取光源和遮挡遮罩，沿指向屏幕光源的射线衰减采样，再与原颜色合成。",
+      "en": "Extract an occluded light mask and integrate decaying samples toward its screen position before compositing."
+    }
+  },
+  "heavy": {
+    "category": "performance",
+    "summary": {
+      "zh": "观察由连续颜色变换产生的后处理开销与细微变化。",
+      "en": "Inspect an iterative color-processing stress pass."
+    },
+    "method": {
+      "zh": "在有限循环中重复 RGB 与色相计算，将小比例的结果混入线性场景色。",
+      "en": "Iterate color-space and hue transforms in a bounded loop, then mix a small fraction back into scene color."
+    }
+  },
+  "pbr": {
+    "category": "material",
+    "summary": {
+      "zh": "观察金属度和粗糙度如何改变高光与漫反射。",
+      "en": "Inspect metallic and roughness response under studio lights."
+    },
+    "method": {
+      "zh": "用 GGX 微表面分布、Smith 遮蔽和 Schlick 菲涅尔近似。沿纵向 UV 划分三段，交界处压暗成刻槽。三段共用金属度和光源，自上而下粗糙度基准为 0.09、0.40、0.71。",
+      "en": "Use GGX, Smith masking and Schlick Fresnel. Split the vertical UV into three bands separated by narrow dark grooves. Keep metalness and lighting constant across the bands with baseline roughness 0.09, 0.40 and 0.71 from top to bottom."
+    }
+  },
+  "cubeblur": {
+    "category": "lighting",
+    "summary": {
+      "zh": "通过粗糙度改变环境反射的清晰度。",
+      "en": "Adjust the sharpness of environment reflections."
+    },
+    "method": {
+      "zh": "按反射方向和粗糙度采样预过滤环境图。用同一反射方向投影一扇四格亮窗，随粗糙度增加扩大窗格边缘的过渡带。",
+      "en": "Sample a prefiltered environment according to reflection direction and roughness. Project a four-pane bright window along the same ray and widen its edge transitions with increasing roughness."
+    }
+  },
+  "gamma": {
+    "category": "post-process",
+    "summary": {
+      "zh": "对比线性与伽马编码画面的中间亮度。",
+      "en": "Compare midtone brightness under linear and gamma encoding."
+    },
+    "method": {
+      "zh": "在线性颜色上按 0.45 或 2.2 指数变换，输出前按强度对比原色与转换色。",
+      "en": "Apply a power curve of 0.45 or 2.2 to the scene image, then blend the converted result with the input."
+    }
+  },
+  "calibrator": {
+    "category": "tool",
+    "summary": {
+      "zh": "用一组固定色块观察照明和色调映射。",
+      "en": "Inspect lighting and display response on a fixed color chart."
+    },
+    "method": {
+      "zh": "排列一组已知线性色值的哑光色块与灰阶，在同一曝光和灯光下同时观察。",
+      "en": "Arrange neutral steps and reference matte swatches under the same exposure and illumination."
+    }
+  },
+  "lookdev": {
+    "category": "tool",
+    "summary": {
+      "zh": "比较相同灯光下的形体、粗糙度与反射。",
+      "en": "Compare shape, roughness and reflections in one lighting setup."
+    },
+    "method": {
+      "zh": "放置一组已知粗糙度与金属度的材质样品，用同一相机、网格地面和灯光比较。",
+      "en": "Arrange surfaces with known metallic and roughness values and view them with one camera, checker floor and lighting rig."
+    }
+  },
+  "paintcan": {
+    "category": "material",
+    "summary": {
+      "zh": "漆面上的两层颜料围绕中心缓缓搅动，金属桶身与标签保持固定。",
+      "en": "Two paint colors swirl across an open can while its label and metal rim stay fixed."
+    },
+    "method": {
+      "zh": "用圆柱体、金属环和水平圆盘构建漆桶。将圆盘 UV 移到中心，以时间驱动的角度旋转、平铺后采样条纹噪声，混合两种颜料；给桶身使用独立的标签 UV。用程序化色纹重建随附 Shader Graph 中的平铺、旋转与颜色插值。",
+      "en": "Build a cylindrical metal can, rim and paint disk. Recenter, tile and rotate the disk UV over time, sample a streak field and interpolate between two pigments. Keep a separate static label UV on the cylinder. Rebuild the graph's samples procedurally."
+    }
+  },
+  "workshop": {
+    "category": "lighting",
+    "summary": {
+      "zh": "工作台上，近处施工灯同时照亮有色工具、木板和金属漆桶，粗糙表面与光滑表面的高光宽度不同。",
+      "en": "A work light illuminates a timber bench, painted tools and metal cans with rough and sharp highlights."
+    },
+    "method": {
+      "zh": "用盒体与圆柱搭出工作台、横梁、锤子和漆桶。使用共享展台的环境反射与聚光源，在木材和金属之间设定不同粗糙度；调整灯强观察金属高光和阴影。此程序化布景取材于随附工作坊样例。",
+      "en": "Build a plank bench, frame, hammer and paint cans from boxes and cylinders. Combine the stage environment with a warm local lamp and distinguish rough timber from smooth metal. Adjust lamp output to inspect highlights and shadows in this procedural workshop."
+    }
+  },
+  "worley": {
+    "category": "tool",
+    "summary": {
+      "zh": "滑动切片深度，穿过三维细胞噪声的相邻截面，观察最近种子单元如何合并与分离。",
+      "en": "Move a slice through a 3D Worley field to watch neighboring cells shrink, split and merge."
+    },
+    "method": {
+      "zh": "原附带场景只含摄像机与方向光。在展台上增加噪声切片面板以演示同目录生成器。为三维晶格的每个单元生成确定性种子，遍历邻近 27 个单元计算 F1 和 F2 距离，以 F2−F1 高亮边界，以 F1 着色内部。",
+      "en": "The bundled scene contains a camera and directional light. Add a slice panel that visualizes its bundled noise generator. Hash a feature point per 3D lattice cell, search 27 neighbors for F1 and F2, shade by F1 and highlight F2−F1 boundaries."
+    }
+  }
+}

@@ -6757,28 +6757,28 @@
   {
     "name": "code-review",
     "source": "BabylonJS/Babylon.js",
-    "file": "studio/04-web/babylon/github-host/skills/code-review/SKILL.md",
+    "file": "studio/03-engine/babylon/github-host/skills/code-review/SKILL.md",
     "description": "Thorough code review of branch changes. Supports automatic/interactive fixing, instruction-based, agnostic, or combined review lenses. Use when: review my code, review this branch, do a code review, review branch changes, check my changes. Input: [--base <branch>] [--mode automatic|interactive] [--lens instructions|agn",
     "hash": "e1f383712682d948dc34f57608713eedbb83776e24d213de00c0e9e8d157f507"
   },
   {
     "name": "create-pr",
     "source": "BabylonJS/Babylon.js",
-    "file": "studio/04-web/babylon/github-host/skills/create-pr/SKILL.md",
+    "file": "studio/03-engine/babylon/github-host/skills/create-pr/SKILL.md",
     "description": "Orchestrates the full PR lifecycle: merge upstream, self code review locally, create a standard PR, monitor, and iterate on fixes. Can also monitor and iterate on an existing PR. Input: [--push-remote <fork>] [--upstream-remote <remote>] [--base <branch>] [--merge] [--mode automatic|interactive] [--review-lens instruct",
     "hash": "70d05170fc475e30e43f786ecf41ba6564573cf6065fefc84c9a800b32bd248a"
   },
   {
     "name": "monitor-pr",
     "source": "BabylonJS/Babylon.js",
-    "file": "studio/04-web/babylon/github-host/skills/monitor-pr/SKILL.md",
+    "file": "studio/03-engine/babylon/github-host/skills/monitor-pr/SKILL.md",
     "description": "Monitor one or more GitHub PRs and maintain a live status table showing title, link, check status, resolved/total comments, and reviewer approval. Shows a Windows dialog when a PR is ready to merge. Input: a comma-separated list of PR numbers, \"mine\", or \"all\".",
     "hash": "384f6a4f45155843dab43f03990e96cd504065c1c24ec925134212cbb53c000b"
   },
   {
     "name": "porting-tools-to-fluent",
     "source": "BabylonJS/Babylon.js",
-    "file": "studio/04-web/babylon/github-host/skills/porting-tools-to-fluent/SKILL.md",
+    "file": "studio/03-engine/babylon/github-host/skills/porting-tools-to-fluent/SKILL.md",
     "description": "Guide for porting Babylon.js tools from legacy shared-ui-components to Fluent UI using MakeModularTool. Use when: port to fluent, migrate to fluent, fluent migration, porting tool UI.",
     "hash": "f9bcdc6d17ed12f2151d181f74e4dbc3955564311c58fb693c475445f8e17737"
   },
@@ -7282,231 +7282,231 @@
   {
     "name": "actions-and-utilities",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/actions-and-utilities/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/actions-and-utilities/SKILL.md",
     "description": "Phaser 4 batch Actions on arrays of Game Objects (Phaser.Actions: GridAlign, AlignTo, PlaceOnCircle, PlaceOnLine, RandomRectangle, Spread, SetXY with step, ShiftPosition, WrapInRectangle) and the v4 Actions FitToRegion, AddEffectBloom, AddEffectShine and AddMaskShape. Also Phaser.Utils.Array (GetRandom, Shuffle, Number",
     "hash": "c359504890bd2233277b1ab80263611c197a1953a1dabd23c98bf9fa7b0f69e3"
   },
   {
     "name": "animations",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/animations/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/animations/SKILL.md",
     "description": "Frame animation in Phaser 4: the global Animation Manager (this.anims.create, generateFrameNumbers, generateFrameNames, createFromAseprite, addMix, staggerPlay) and each Sprite's Animation State (sprite.play, playReverse, chain, stop, timeScale), animation events, Aseprite and animation JSON. Use when animating a walk,",
     "hash": "b54dbd317ce999298768226174d6664b76dc8d2afacc330e543fef9ac62ef75c"
   },
   {
     "name": "audio-and-sound",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/audio-and-sound/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/audio-and-sound/SKILL.md",
     "description": "Sound and music in Phaser 4 with the Sound Manager (this.sound): this.sound.play for one-shot effects, this.sound.add for music and loops, audio sprites and markers, volume, rate, pan, spatial audio (Web Audio), global mute, and the autoplay unlock for Web Audio and HTML5 Audio (fixed for touch devices in 4.3). Use whe",
     "hash": "4f07698b400e35747d2e4c61bf87814fe1faffc074eaefd0d38dab4de92bc605"
   },
   {
     "name": "cameras",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/cameras/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/cameras/SKILL.md",
     "description": "Phaser 4 cameras: this.cameras (CameraManager) and this.cameras.main; scroll, zoom, rotation, bounds and worldView; startFollow with lerp, offset and deadzone; effects (fadeIn, fadeOut, flash, shake, pan, zoomTo, rotateTo) and their events; extra cameras for a HUD or minimap with ignore; getWorldPoint; roundPixels; cam",
     "hash": "a5a1504da68955a9621853ac5fcc5cefec1548f335428fe35ed8228e1154a322"
   },
   {
     "name": "curves-and-paths",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/curves-and-paths/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/curves-and-paths/SKILL.md",
     "description": "Phaser 4 curves and paths: Phaser.Curves.Path (this.add.path) with lineTo, splineTo, cubicBezierTo, quadraticBezierTo, ellipseTo, moveTo and closePath; the Line, Spline, CubicBezier, QuadraticBezier and Ellipse curves; getPoint, getPointAt, getSpacedPoints, getTangent and getLength; drawing a path with Graphics; and Pa",
     "hash": "acb4011554313fbc8e9014732da8f71993316d7ca33603de1beda12cf4299169"
   },
   {
     "name": "custom-rendering",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/custom-rendering/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/custom-rendering/SKILL.md",
     "description": "Write your own WebGL rendering in Phaser 4: the Shader Game Object (this.add.shader, ShaderQuadConfig, #pragma phaserTemplate, setupUniforms, shader additions, setRenderToTexture), custom filters (a Phaser.Filters.Controller plus a BaseFilterShader render node, addNodeConstructor, padding), custom render nodes (render.",
     "hash": "433c4b49b772b6d2ab2d34e03a52a3d8799fedb4e3b4415d848b649717a38c98"
   },
   {
     "name": "data-manager",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/data-manager/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/data-manager/SKILL.md",
     "description": "Phaser 4 DataManager key-value storage with change events, at three levels: on a Game Object (setData, getData, incData, toggleData, data.values), on a Scene (this.data) and across the whole game (this.registry). Covers the setdata, changedata, changedata-<key> and removedata events (Phaser.Data.Events), merge, query, ",
     "hash": "facf135f498918a6a8919a661ffd2245f9b7a0dd2038273a8f61ad695e6cdd9c"
   },
   {
     "name": "events-system",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/events-system/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/events-system/SKILL.md",
     "description": "Phaser 4 events: EventEmitter (on, once, off, emit, context), which object emits which events, the event constants (Phaser.Scenes.Events, Phaser.Core.Events, Phaser.Input.Events, Phaser.Loader.Events and the rest) and where each set lives in src, per-key events such as keydown-SPACE and filecomplete-image-key, custom e",
     "hash": "e1192cf0067909b5f2b6de0fe49cfa465c34016d1f3fb00930436499e9e0fb1c"
   },
   {
     "name": "filters-and-postfx",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/filters-and-postfx/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/filters-and-postfx/SKILL.md",
     "description": "Phaser 4 Filters, the WebGL post-processing effects for Game Objects and Cameras: enableFilters, filters.internal and filters.external, FilterList, Controllers, padding (setPaddingOverride), and the list of built-in filters, such as Blur, Glow, Shadow, ColorMatrix, Vignette, Pixelate, Bokeh, Barrel, Displacement, Wipe,",
     "hash": "68047b242c547557da6fdda6b424057141f8b6a82916f61945d7264bacc40f75"
   },
   {
     "name": "game-object-components",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/game-object-components/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/game-object-components/SKILL.md",
     "description": "The components shared by Phaser 4 Game Objects, and which Game Object has which: Alpha, BlendMode, CleanAlpha, Depth, Flip, Origin, ScrollFactor, Size, Texture, Crop, Tint, Transform, Visible, Mask, Lighting and the rest. Owns the tint modes table (MULTIPLY, FILL, ADD, SCREEN, OVERLAY, HARD_LIGHT, MULTIPLY_TWO, MULTIPL",
     "hash": "ecc3cb735f4b376fb73c48441cf7c9902364f492156b88dc10f72b10c4e3ed7f"
   },
   {
     "name": "game-setup-and-config",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/game-setup-and-config/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/game-setup-and-config/SKILL.md",
     "description": "Create and configure a Phaser 4 game: new Phaser.Game, the GameConfig and its typedefs, the renderer type and the AUTO fallback to Canvas, render keys (pixelArt, smoothPixelArt, roundPixels, sdfShapes, alphaStrategy, stencil), fps.limit and setFPSLimit, global and Scene plugins, the boot order, game events, pause and d",
     "hash": "d2034cb9e67ac74a025f7f584bf90b4276184af5b58edc6e88add52fae849166"
   },
   {
     "name": "geometry-and-math",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/geometry-and-math/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/geometry-and-math/SKILL.md",
     "description": "Phaser 4 geometry, math, random number and colour utilities: Phaser.Geom shapes (Rectangle, Circle, Ellipse, Line, Polygon, Triangle) and Geom.Intersects; Phaser.Math (Vector2, Vector3, Matrix4, Angle, Distance, Clamp, Wrap, Snap, RoundTo, Interpolation, Pow2, Hash noise, TAU, PI_OVER_2); seeded random numbers (RandomD",
     "hash": "b8f784788e7aa1482fe0ec5c40198c661501f16ab3bfb86ffe0949b397259a26"
   },
   {
     "name": "graphics-and-shapes",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/graphics-and-shapes/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/graphics-and-shapes/SKILL.md",
     "description": "Draw vector shapes in Phaser 4 with the Graphics object (fillRect, fillCircle, fillRoundedRect, lineStyle, strokePath, arc, slice, generateTexture) and the Shape objects (this.add.rectangle, circle, arc, ellipse, line, polygon, star, triangle, grid, isobox, isotriangle, curve; setFillStyle, setStrokeStyle, setRounded).",
     "hash": "90a0fba86e28170eebfeacc87c95a6418d0b551ab8c151b1f187aa6626b8db8b"
   },
   {
     "name": "groups-and-containers",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/groups-and-containers/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/groups-and-containers/SKILL.md",
     "description": "Phaser 4 Groups, Containers and Layers: this.add.group (object pools with get, classType, maxSize, runChildUpdate, createMultiple, batch setters), this.add.container (children that move, rotate, scale and fade together, setSize for input, list order) and this.add.layer (render order buckets sorted by depth, with alpha,",
     "hash": "eb0dff41d292fe579e276acea412113506ea56caa2864859d2e56389b3970258"
   },
   {
     "name": "input-keyboard-mouse-touch",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/input-keyboard-mouse-touch/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/input-keyboard-mouse-touch/SKILL.md",
     "description": "Phaser 4 input through this.input: Pointers (mouse and touch), setInteractive, hit areas and pixel-perfect hits, pointer events, dragging and drop zones, the wheel, cursors, pointer lock, multi-touch, the keyboard (createCursorKeys, addKeys for WASD, JustDown, key events, captures, combos) and gamepads. Use when making",
     "hash": "3d185c603815d92423afadba0746dd1c21974d5bbfedad525d8905e29895e0f7"
   },
   {
     "name": "lighting",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/lighting/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/lighting/SKILL.md",
     "description": "Phaser 4 dynamic lighting, which is WebGL only: the Scene's LightsManager (this.lights.enable, addLight, addConeLight, setAmbientColor, removeLight, render.maxLights), setLighting(true) on Sprites, Images, Text, TileSprites, tilemap layers, particles, Graphics and Shapes, normal maps (load.image with [diffuse, normal],",
     "hash": "4c127692239ad082e63c6c727311774d372457614928b4d3732b403a85a34982"
   },
   {
     "name": "loading-assets",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/loading-assets/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/loading-assets/SKILL.md",
     "description": "Load files with the Phaser 4 Loader (this.load): images, spritesheets, atlases (JSON, XML, multiatlas, Aseprite, compact atlasPCT), compressed textures, audio, video, JSON, tilemaps, fonts and packs. Covers preload vs this.load.start(), setBaseURL/setPath/setPrefix and the loader config, progress events, retries, abort",
     "hash": "3dc106689b58d34cfa565c97e115c628edfd225062bad69f84da8ef4de11d6e2"
   },
   {
     "name": "masks-and-stencils",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/masks-and-stencils/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/masks-and-stencils/SKILL.md",
     "description": "Masking in Phaser 4: the Mask filter (enableFilters, then filters.internal or filters.external.addMask with a Game Object or texture key, invert, autoUpdate, hardEdges for Graphics and Shape masks), Stencil and StencilReference (addLayer, subtractLayer, clear, clearRegion, stencilInvert), CustomContext (scissor, stenci",
     "hash": "ce217ba9950809b000c55f72592291364e07ba5e62957e67d73f70164e48c5dd"
   },
   {
     "name": "particles",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/particles/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/particles/SKILL.md",
     "description": "Particle effects in Phaser 4: this.add.particles(x, y, texture, config) returns a ParticleEmitter Game Object (no manager). Covers the config value formats (min/max, start/end, steps, onEmit/onUpdate), flow and explode, color and tintMode, emit and death zones, gravity wells and processors, following a target, sorting ",
     "hash": "3dd68119a1977d53f6915e6aa4390bb685050374abebc87765c48a8d0f55575d"
   },
   {
     "name": "phaser4-core",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/phaser4-core/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/phaser4-core/SKILL.md",
     "description": "The rules every piece of Phaser 4 code must follow, and a map of which Phaser skill to load for each task. Use at the start of any Phaser 4 work: making a new game, adding a Scene, porting from Phaser 3, or when unsure which skill applies. Corrects the v3 habits that break v4 code: preFX, postFX, pipelines, setPipeline",
     "hash": "2738597ffe52aafa89c4a6beab05cce33e95cea135b31c639519ba0fc9c73584"
   },
   {
     "name": "physics-arcade",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/physics-arcade/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/physics-arcade/SKILL.md",
     "description": "Arcade Physics in Phaser 4: this.physics.add (sprite, image, existing, staticGroup, group, collider, overlap), body velocity, gravity and drag, blocked and touching, static bodies and refreshBody, collision categories, world bounds and wrap, and tilemap layer collision. Use when making a platformer, jump, one-way or mo",
     "hash": "ae1722590ab4d52361645bbab9e38118ddd044e9eeeb5816bdf59ba71c0beeaa"
   },
   {
     "name": "physics-matter",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/physics-matter/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/physics-matter/SKILL.md",
     "description": "Matter Physics in Phaser 4 (Matter 0.20 and its Runner): this.matter.add (sprite, image, rectangle, circle, fromVertices, constraint, mouseSpring), shapes and PhysicsEditor data, compound bodies and sensors, collision filtering and events, the timestep, tilemap bodies, sleeping, debug drawing and the 4.3 changes. Use f",
     "hash": "08dfa2bd4dc654d4bb64ad9543829d5af3a29cb5ad751195b3229472d5df64cd"
   },
   {
     "name": "render-textures",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/render-textures/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/render-textures/SKILL.md",
     "description": "Draw Game Objects, textures and fills into an off-screen texture in Phaser 4 with RenderTexture (this.add.renderTexture) and DynamicTexture (this.textures.addDynamicTexture): draw, stamp, capture, repeat, erase, fill, clear, render, preserve, callback, renderMode, saveTexture, snapshot. Use when making a paint or drawi",
     "hash": "eb5744f488fcf2695508d6f404cbd314b87f961399927ea31a2e74eb1eeb9e0a"
   },
   {
     "name": "scale-and-responsive",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/scale-and-responsive/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/scale-and-responsive/SKILL.md",
     "description": "Fit a Phaser 4 game to the page with the Scale Manager (this.scale): the scale config, the modes FIT, RESIZE, EXPAND, ENVELOP and NONE, autoCenter, zoom and MAX_ZOOM, min, max and snap, the RESIZE event, fullscreen, orientation, pixel-art scaling, high-DPI screens and CSS-transformed canvases. Use when making a game re",
     "hash": "03222c0d39b165e4c67e7978fee883fafc73faeea9d5fd1620f87752c546a11c"
   },
   {
     "name": "scenes",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/scenes/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/scenes/SKILL.md",
     "description": "Phaser 4 Scenes: the lifecycle (init, preload, create, update), the Scene config, this.scene (start, restart, launch, run, pause, resume, sleep, wake, switch, stop, transition, get), passing data, parallel Scenes, render order, and cleaning up on SHUTDOWN. Use when adding a menu, level, HUD, pause screen or game-over s",
     "hash": "1dff9bf2da7f9e41007ae1bfdc36612ddc3c9a5d36ab09e99f2db01525afd36e"
   },
   {
     "name": "sprites-and-images",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/sprites-and-images/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/sprites-and-images/SKILL.md",
     "description": "Create and use texture-based Game Objects in Phaser 4: Image and Sprite (this.add.image, this.add.sprite, setTexture, setFrame, setCrop, setDisplaySize, custom classes with scene.add.existing), NineSlice panels, TileSprite scrolling backgrounds (tilePosition, tileScale, tileRotation), Blitter, and pointers to Rope, Mes",
     "hash": "ff2f5aa022349b172421d4202d865a7190fd3f845abb3f5585b827fd9cd50b9d"
   },
   {
     "name": "text-and-bitmaptext",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/text-and-bitmaptext/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/text-and-bitmaptext/SKILL.md",
     "description": "Display text in Phaser 4: the Canvas-drawn Text object (this.add.text, TextStyle, fontFamily, fontSize, color, stroke, shadow, wordWrap, align, padding, fixedWidth, lineSpacing, letterSpacing, resolution, rtl), web fonts loaded with this.load.font, BitmapText and DynamicBitmapText (this.add.bitmapText, this.load.bitmap",
     "hash": "23a3f2f413b3502c55351158cfc86830d11eb12f4e54fb1d08815c783b327c1b"
   },
   {
     "name": "tilemaps",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/tilemaps/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/tilemaps/SKILL.md",
     "description": "Tile maps in Phaser 4: load.tilemapTiledJSON and load.tilemapCSV, make.tilemap, addTilesetImage, createLayer and createBlankLayer, TilemapGPULayer, getTileAt, putTileAt, removeTileAt, getTilesWithinShape, tile collision with setCollisionByProperty and setCollision, Arcade colliders, object layers with createFromObjects",
     "hash": "c4e0aa0268b315f3ec0c27db16e5ecfcc25800063823e05a7230a718780e3940"
   },
   {
     "name": "time-and-timers",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/time-and-timers/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/time-and-timers/SKILL.md",
     "description": "Phaser 4 time: the Scene Clock (this.time), delayedCall, addEvent and the TimerEvent config (delay, repeat, loop, startAt, timeScale, paused), Timelines (this.add.timeline with at, in, from, run, tween, set, sound, event), time scale, pausing, delta time in update, and the FPS limit (fps.limit, game.loop.setFPSLimit). ",
     "hash": "940a908e3e747174ef8a7c49da573a524e316a628a5d55626fd7349b4a57a5d7"
   },
   {
     "name": "tweens",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/tweens/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/tweens/SKILL.md",
     "description": "Phaser 4 tweens: this.tweens.add and this.add.tween, property values (relative, random, arrays, from/to, per-property config), easing names and easeParams, yoyo, hold, repeat and loop, stagger, Tween Chains (this.tweens.chain), number tweens (addCounter), callbacks and TWEEN events, persist, timeScale and the TweenMana",
     "hash": "8130381a9d8a2e31720fd3b7a79b5f8954445922d92df9851e3d4e8a5ecb7a5f"
   },
   {
     "name": "v3-to-v4-migration",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/v3-to-v4-migration/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/v3-to-v4-migration/SKILL.md",
     "description": "Port Phaser 3 code to Phaser 4: the v3 to v4 tables for pipelines, preFX/postFX, BitmapMask, tint, lighting, Geom.Point, Math.TAU and PI2, Structs.Set, camera matrices, Dynamic Textures, Shaders, Mesh and Plane, and what changed up to 4.3. Use when upgrading a v3 game, or when v3 code or a v3 tutorial fails in v4. Look",
     "hash": "b2b558026019c0fe37c17c15acfaff64c574d0f7d9adc25231cdada9ff2a520e"
   },
   {
     "name": "v4-new-features",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/v4-new-features/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/v4-new-features/SKILL.md",
     "description": "A map of what Phaser 4.0 to 4.3 added, a few lines each, with the skill which covers it: Filters, render nodes, lighting and cone lights, tint modes and setTint2, CaptureFrame, Gradient, the Noise objects, Sky and its stars, World3D, SpriteGPULayer, TilemapGPULayer, Stamp, Mesh2D, Stencil, CustomContext, setFPSLimit, S",
     "hash": "df601a61c27e55a548008c5f3aed48f9f8aafbdd4266b8f3a1dede95bf3fe81d"
   },
   {
     "name": "world3d",
     "source": "phaserjs/phaser",
-    "file": "studio/04-web/phaser/skills/world3d/SKILL.md",
+    "file": "studio/03-engine/phaser/skills/world3d/SKILL.md",
     "description": "Phaser 4.3 World3D: a small, fast, retro 3D world inside one Game Object, WebGL only (this.add.world3D). Covers building models in code from shapes (addBox, addSphere, addCylinder, addPlane, addWall, addBillboard, addContainer, Mesh3D.add, createLathe, createExtrude), terrain (addTerrain, getHeightAt), textures and nor",
     "hash": "cc5db6450ee4ae3dddeba87f7abab40b2238d8459838703f59f87ca88fb0b622"
   },
@@ -7793,378 +7793,378 @@
   {
     "name": "add-event-type",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/add-event-type/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/add-event-type/SKILL.md",
     "description": "Add a new persisted event (custom event_type in the append-only log) or a transient UI event, with its producer, readers and tests. Use when the core, harness or a run needs to record or announce something new.",
     "hash": "0619b2834369e5d76e9d6360bcae73ed4ea0e9b53c423ba0c52a1515a3ce2765"
   },
   {
     "name": "add-ipc-channel",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/add-ipc-channel/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/add-ipc-channel/SKILL.md",
     "description": "Add or change a renderer-to-main IPC channel (a new window.studio call) end to end - main handler, preload, typed API, fixture classification and tests. Use when the renderer needs a new capability from the main process or core.",
     "hash": "4beae59aa9dce911ad6129633e781619bd2c340f162fe2e123c7b550a6e8ba16"
   },
   {
     "name": "add-plugin-tool",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/add-plugin-tool/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/add-plugin-tool/SKILL.md",
     "description": "Add or change an agent-callable tool contributed by a Studio plugin (manifest declaration, backend handler, consent, docs and tests). Use for bundled plugins in src/plugins/* or when changing how plugin tools are validated or dispatched.",
     "hash": "4f242de6dc9fe09e164954508a2169df901db0d9f21f4413524a52d50187e4da"
   },
   {
     "name": "better-colors",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/better-colors/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/better-colors/SKILL.md",
     "description": "Helps you build a color system and answer anything about color in your project. You can generate palettes, use semantic tokens, convert between formats, check contrast and more.",
     "hash": "cde9dd40cb183b383514e1a2c76bf74c9d914f5f6722ee6079d3f9cd121862c1"
   },
   {
     "name": "better-layout",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/better-layout/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/better-layout/SKILL.md",
     "description": "Helps with grouping, alignment, reading order, progressive disclosure and other details that make a good layout.",
     "hash": "f04c8d870fca110c8003aa8c0c82a7e121642a18443dfb114ee3d774d466c141"
   },
   {
     "name": "better-typography",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/better-typography/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/better-typography/SKILL.md",
     "description": "Focuses on type scale, spacing, sizing, variable fonts, OpenType features, wrapping, truncation and other details that make typography feel great across your product.",
     "hash": "717f615910470bd2b7c662cce2af2ebd11cd887379a6ea93455c45f3c5ba378d"
   },
   {
     "name": "better-ui",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/better-ui/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/better-ui/SKILL.md",
     "description": "Polishes and improves the UI in your project. Covers concentric border radius, optical alignment, surface depth, contextual icons, hit areas and more.",
     "hash": "ccc906aca9998b8b0792b30e4bf41a2743f4f7cff94fa168d9aa34f19f8a7ddb"
   },
   {
     "name": "better-writing",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/better-writing/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/better-writing/SKILL.md",
     "description": "Focuses on improving product copy in your project.",
     "hash": "d53163382a058f06e00ac0b36312189108b006aa0b05869c71a70f5c213c44ae"
   },
   {
     "name": "break",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/break/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/break/SKILL.md",
     "description": "Renders a component you choose in every state and scenario on a temporary page and stress tests it.",
     "hash": "4b8a1d6b60c2d522432765ab90e9b794fa36dc54f08d1a734c5cb2a1baa69ff1"
   },
   {
     "name": "harness-incident-fix",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/harness-incident-fix/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/harness-incident-fix/SKILL.md",
     "description": "Fix a bug in the in-app harness loop (src/harness-seed/**) test-first - write the incident row that reproduces it, see it fail, fix, then run the harness gate. Use for any defect of the Loop found in a run or postmortem - the director's lead turns and wakes, the chat during a build, Stop and resume, a lost provider, a ",
     "hash": "a3c0b495d91ed9c85c776e50042a73c74e3e029c974c166f5140bca83b4b594a"
   },
   {
     "name": "run-area-tests",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/run-area-tests/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/run-area-tests/SKILL.md",
     "description": "Pick and run only the tests a change can affect - the affected-tests selector, one knowledge-map area, or named files - instead of the full suite. Use after each red/green step and before finishing a task step.",
     "hash": "533d8904a0c0e3e962aa29e5d18f22674cafa85b0309a45dc79f33443022c3dd"
   },
   {
     "name": "variant",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/variant/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/variant/SKILL.md",
     "description": "Builds multiple variants of a component you're working on and helps you iterate and pick one.",
     "hash": "0cb89389c0423ff46e8a5a07bda894b43619366210fa3bc98beb39908cbc1635"
   },
   {
     "name": "verify-ui-via-dev-control",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/verify-ui-via-dev-control/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/verify-ui-via-dev-control/SKILL.md",
     "description": "Verify renderer, IPC, preview or startup changes through owned studio:dev profiles, or hand off the real app for manual testing. Choose fixture or live mode from the requested task.",
     "hash": "244e49a3869d516b1921e76987e1d97df89190c778f033cfe44df9b5892525fa"
   },
   {
     "name": "wire-art",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/agents-host/skills/wire-art/SKILL.md",
+    "file": "studio/01-produksi/genex/agents-host/skills/wire-art/SKILL.md",
     "description": "Draw Genex's canvas illustrations (loading, empty and being-made states) in its wireframe language - beam-scanned solids, flat marks extruded with depth, real tool logos - and explore them as rendered variants before code. Use when a surface needs a drawing, an icon with depth or a \"making\" state.",
     "hash": "f89afe76e5f08b3bce44e069ec8a0ac7e7086d2a8702980225725207f2fa61e1"
   },
   {
     "name": "add-event-type",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/add-event-type/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/add-event-type/SKILL.md",
     "description": "Add a new persisted event (custom event_type in the append-only log) or a transient UI event, with its producer, readers and tests. Use when the core, harness or a run needs to record or announce something new.",
     "hash": "0619b2834369e5d76e9d6360bcae73ed4ea0e9b53c423ba0c52a1515a3ce2765"
   },
   {
     "name": "add-ipc-channel",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/add-ipc-channel/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/add-ipc-channel/SKILL.md",
     "description": "Add or change a renderer-to-main IPC channel (a new window.studio call) end to end - main handler, preload, typed API, fixture classification and tests. Use when the renderer needs a new capability from the main process or core.",
     "hash": "4beae59aa9dce911ad6129633e781619bd2c340f162fe2e123c7b550a6e8ba16"
   },
   {
     "name": "add-plugin-tool",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/add-plugin-tool/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/add-plugin-tool/SKILL.md",
     "description": "Add or change an agent-callable tool contributed by a Studio plugin (manifest declaration, backend handler, consent, docs and tests). Use for bundled plugins in src/plugins/* or when changing how plugin tools are validated or dispatched.",
     "hash": "4f242de6dc9fe09e164954508a2169df901db0d9f21f4413524a52d50187e4da"
   },
   {
     "name": "better-colors",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/better-colors/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/better-colors/SKILL.md",
     "description": "Helps you build a color system and answer anything about color in your project. You can generate palettes, use semantic tokens, convert between formats, check contrast and more.",
     "hash": "cde9dd40cb183b383514e1a2c76bf74c9d914f5f6722ee6079d3f9cd121862c1"
   },
   {
     "name": "better-layout",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/better-layout/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/better-layout/SKILL.md",
     "description": "Helps with grouping, alignment, reading order, progressive disclosure and other details that make a good layout.",
     "hash": "f04c8d870fca110c8003aa8c0c82a7e121642a18443dfb114ee3d774d466c141"
   },
   {
     "name": "better-typography",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/better-typography/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/better-typography/SKILL.md",
     "description": "Focuses on type scale, spacing, sizing, variable fonts, OpenType features, wrapping, truncation and other details that make typography feel great across your product.",
     "hash": "717f615910470bd2b7c662cce2af2ebd11cd887379a6ea93455c45f3c5ba378d"
   },
   {
     "name": "better-ui",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/better-ui/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/better-ui/SKILL.md",
     "description": "Polishes and improves the UI in your project. Covers concentric border radius, optical alignment, surface depth, contextual icons, hit areas and more.",
     "hash": "ccc906aca9998b8b0792b30e4bf41a2743f4f7cff94fa168d9aa34f19f8a7ddb"
   },
   {
     "name": "better-writing",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/better-writing/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/better-writing/SKILL.md",
     "description": "Focuses on improving product copy in your project.",
     "hash": "d53163382a058f06e00ac0b36312189108b006aa0b05869c71a70f5c213c44ae"
   },
   {
     "name": "break",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/break/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/break/SKILL.md",
     "description": "Renders a component you choose in every state and scenario on a temporary page and stress tests it.",
     "hash": "4b8a1d6b60c2d522432765ab90e9b794fa36dc54f08d1a734c5cb2a1baa69ff1"
   },
   {
     "name": "harness-incident-fix",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/harness-incident-fix/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/harness-incident-fix/SKILL.md",
     "description": "Fix a bug in the in-app harness loop (src/harness-seed/**) test-first - write the incident row that reproduces it, see it fail, fix, then run the harness gate. Use for any defect of the Loop found in a run or postmortem - the director's lead turns and wakes, the chat during a build, Stop and resume, a lost provider, a ",
     "hash": "a3c0b495d91ed9c85c776e50042a73c74e3e029c974c166f5140bca83b4b594a"
   },
   {
     "name": "run-area-tests",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/run-area-tests/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/run-area-tests/SKILL.md",
     "description": "Pick and run only the tests a change can affect - the affected-tests selector, one knowledge-map area, or named files - instead of the full suite. Use after each red/green step and before finishing a task step.",
     "hash": "533d8904a0c0e3e962aa29e5d18f22674cafa85b0309a45dc79f33443022c3dd"
   },
   {
     "name": "variant",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/variant/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/variant/SKILL.md",
     "description": "Builds multiple variants of a component you're working on and helps you iterate and pick one.",
     "hash": "0cb89389c0423ff46e8a5a07bda894b43619366210fa3bc98beb39908cbc1635"
   },
   {
     "name": "verify-ui-via-dev-control",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/verify-ui-via-dev-control/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/verify-ui-via-dev-control/SKILL.md",
     "description": "Verify renderer, IPC, preview or startup changes through owned studio:dev profiles, or hand off the real app for manual testing. Choose fixture or live mode from the requested task.",
     "hash": "244e49a3869d516b1921e76987e1d97df89190c778f033cfe44df9b5892525fa"
   },
   {
     "name": "wire-art",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/claude-host/skills/wire-art/SKILL.md",
+    "file": "studio/01-produksi/genex/claude-host/skills/wire-art/SKILL.md",
     "description": "Draw Genex's canvas illustrations (loading, empty and being-made states) in its wireframe language - beam-scanned solids, flat marks extruded with depth, real tool logos - and explore them as rendered variants before code. Use when a surface needs a drawing, an icon with depth or a \"making\" state.",
     "hash": "f89afe76e5f08b3bce44e069ec8a0ac7e7086d2a8702980225725207f2fa61e1"
   },
   {
     "name": "cover",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/cover/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/cover/SKILL.md",
     "description": "The Genex cover The Genex cover is the 16:9 picture genex.games shows for this game: its gallery card, its page and every shared link. It is not Studio's own sidebar look (set_game_cover). Every game on Genex has one, and it is a picture of the game itself, with no text added over it. Studio asks for it as a step of it",
     "hash": "9170132a47852151245335bddaa10c487404f699e195f71138bdbb93bf762fa7"
   },
   {
     "name": "creator-mcp",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/creator-mcp/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/creator-mcp/SKILL.md",
     "description": "Genex creator MCP Genex includes the main creator MCP at mcp.genex.games, sharing this plugin account. Its genex-creator__ tools search games and animations, list your games and inspect generation status. Use genex__asset for generation, local delivery and authoritative account/credit status (including Unlimited); use ",
     "hash": "b9c19552967898f19e3823c84d9e4590bdfb8b8cfa656d7f4e1ac7e44b8839b5"
   },
   {
     "name": "genex",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex/SKILL.md",
     "description": "Genex in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's own guide, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. What does not apply in Studio - Setup. The game's folder is already the workspace, Studio s",
     "hash": "fe5916d59258530a2adf87589d16786a536153c9d214d77fa2c7347e3a89dca3"
   },
   {
     "name": "genex-authoritative-multiplayer",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-authoritative-multiplayer/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-authoritative-multiplayer/SKILL.md",
     "description": "Genex server-authoritative multiplayer in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's server-authoritative multiplayer card, with its CLI-only testing section taken out. Where it disagrees with this preface, this preface wins. What Studio runs of it today - Writing works:",
     "hash": "a96ca445f3a099baad8c1b1eb579a2afe1dcfe5faeecbab2f06f207d2e853b05"
   },
   {
     "name": "genex-items",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-items/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-items/SKILL.md",
     "description": "Genex items in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's items card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - **Nex is Genex's currency.** Players buy Nex with real money and spend it in the G",
     "hash": "ce2b537fb403ce327dc8fe726aa0f505cf33187c69440ec84cde4a8a5756d0f4"
   },
   {
     "name": "genex-llm-in-games",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-llm-in-games/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-llm-in-games/SKILL.md",
     "description": "Genex models at play time in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's card on calling a model from a running game, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. Commands, as Studio tools - `npx gene",
     "hash": "f28425da50069512d1d596ca87ba80924c07ec5d6b0635fdf64ab5996cf95cf3"
   },
   {
     "name": "genex-monetization",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-monetization/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-monetization/SKILL.md",
     "description": "Genex payments in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's monetization card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Genex's currency is Nex; the card below calls it coin. Anything with a f",
     "hash": "37a71b540476b77e432677e9a6f339ac595130b0374c2954221577cd7ec78c75"
   },
   {
     "name": "genex-threejs-embed-auth",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-threejs-embed-auth/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-threejs-embed-auth/SKILL.md",
     "description": "Genex player identity in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's embed-auth card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. Where each part can be tested - Studio's preview opens a game that us",
     "hash": "80f143e438f8808f698b3b77287fa5409494866569a4ff74a9c6a56f022dc858"
   },
   {
     "name": "genex-threejs-multiplayer",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-threejs-multiplayer/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-threejs-multiplayer/SKILL.md",
     "description": "Genex multiplayer in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's multiplayer API card, with the passages of design advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. How to shape a multiplayer game (menus, lobbies, teams, testi",
     "hash": "ed73705fd4f4644bde5dbef7d0997fb783ea024754a944796987a4667202f5d4"
   },
   {
     "name": "genex-tool-audio",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-tool-audio/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-tool-audio/SKILL.md",
     "description": "Genex audio in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's audio card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Run every command through `genex__asset`, never `npx genex`. `npx genex sfx \"<soun",
     "hash": "eff6eb9f4b539f38908c6a871ad37aee984af87525d855c0c4323cd71582a540"
   },
   {
     "name": "genex-tool-character",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-tool-character/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-tool-character/SKILL.md",
     "description": "Genex characters and creatures in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's character card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Run every command through `genex__asset`, never `npx genex`",
     "hash": "98c7565cc5d80af507f85664889366167d05215e5aee4872ce30888b6c63056e"
   },
   {
     "name": "genex-tool-image",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-tool-image/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-tool-image/SKILL.md",
     "description": "Genex images in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's image card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Run every command through `genex__asset`, never `npx genex`. `npx genex image \"<s",
     "hash": "ca9c1412eeda76f936089fe49e871eb90b7d470f0b9eec5b586084e6fa67e05d"
   },
   {
     "name": "genex-tool-llm",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-tool-llm/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-tool-llm/SKILL.md",
     "description": "Genex models at play time in AI Game Studio: the first step You are building inside AI Game Studio. Below the upstream marker is Genex's card on the play-time model lane, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - `npx genex llm models`: `genex",
     "hash": "a474b68ad2aa8f91f00fdb50cd4f1b9e11ee7364c336e62849329558e333cd2b"
   },
   {
     "name": "genex-tool-model",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-tool-model/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-tool-model/SKILL.md",
     "description": "Genex models in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's model card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Run every command through `genex__asset`, never `npx genex`. `npx genex model \"<p",
     "hash": "7cdbbe848b2acf92ff70aeeb5b59d1e57e267c46e8f732969a7eced8aa56ce9d"
   },
   {
     "name": "genex-tool-publish",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-tool-publish/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-tool-publish/SKILL.md",
     "description": "Genex publishing in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's publishing card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Publishing is one step: `genex__publish {\"operation\":\"gallery\"}` exports",
     "hash": "1a212aabf1203a4e02c05b982bf8cbc7106d05fd0641f747274787cbac5a858f"
   },
   {
     "name": "genex-tool-texture",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-tool-texture/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-tool-texture/SKILL.md",
     "description": "Genex textures in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's texture card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Run every command through `genex__asset`, never `npx genex`. `npx genex textu",
     "hash": "5af92f3f51db73deacbca7936602012dfd903b2622872afcd011d36775136b2e"
   },
   {
     "name": "genex-updates",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/genex-updates/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/genex-updates/SKILL.md",
     "description": "Genex updates in AI Game Studio You are building inside AI Game Studio. Below the upstream marker is Genex's updates card, with the passages of advice Studio does not ship taken out. Where it disagrees with this preface, this preface wins. - Studio ships and pins the Genex CLI, so ignore its update nudges and skills-re",
     "hash": "aca8001c88124b0b51fe32cecbd1173c843691c18551e2231717ee67c6877441"
   },
   {
     "name": "plugin-author",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/plugin-author/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/plugin-author/SKILL.md",
     "description": "Writing a Genex plugin Read this when the person wants Genex to work with an engine or tool it has no plugin for (`plugins_find` answered `write-plugin`) and they said yes to having one written. A Genex plugin is a folder: `plugin.json` (the manifest: what the plugin adds), `backend.mjs` (a Node module whose functions ",
     "hash": "c895c3adb476ffe657a8c34da60a3687de01fb1ba15edcc91560790936782daf"
   },
   {
     "name": "publishing",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/publishing/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/publishing/SKILL.md",
     "description": "Publishing on Genex When the user wants to publish this game or put it online, call genex__publish with operation 'gallery': Studio exports the game, updates its draft page and makes that same build the public version. Operation 'draft' makes an unlisted test build, for trying multiplayer or sign-in, or when the user a",
     "hash": "f729c7052c11563d49e095174615b3d402b361c2fc184645e804b851e82e8171"
   },
   {
     "name": "publishing-apps",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex/skills/publishing-apps/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex/skills/publishing-apps/SKILL.md",
     "description": "Publishing apps on Genex A game made in Unity, Godot or Unreal reaches Genex players as its Mac, Windows and Linux apps, which people install from Play in the Genex desktop app, and a Unity or Godot game also as a web version (an Unreal game too, where its Unreal can build one): Genex publishes them, so never send the ",
     "hash": "501cd27826edca9cca67e8c01f03cb2aaa3f1b19143bd5b4911533ade8234e27"
   },
   {
     "name": "asset-sources",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex-recommendations/skills/asset-sources/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex-recommendations/skills/asset-sources/SKILL.md",
     "description": "Where assets can come from (optional advice) Genex's view on sourcing a game's assets. The lanes, their providers and their limits are facts in the `genex__asset` tool and the `genex-tool-*` cards; the person's own choices (procedural only, no paid assets, a budget, Local Blender) always come first, and code-built asse",
     "hash": "bfd671eef99cfa7e5447754b4b68619c994973c5323306a2dd955580b1480aed"
   },
   {
     "name": "cover-craft",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex-recommendations/skills/cover-craft/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex-recommendations/skills/cover-craft/SKILL.md",
     "description": "Cover craft (optional advice) Genex's experience with covers that read well on a gallery card. The requirement and the API are in `genex__skill {\"name\":\"cover\"}` (a PNG or JPEG of the real game, at least 1280×720, handed to `genex__cover`); everything here is optional, and the game's own look always wins. When to make ",
     "hash": "c46de32bf95ad96a51c3841e65931004e1fb59d18dcab621f54e3a641ecf03bf"
   },
   {
     "name": "multiplayer-patterns",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex-recommendations/skills/multiplayer-patterns/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex-recommendations/skills/multiplayer-patterns/SKILL.md",
     "description": "Multiplayer patterns (optional advice) Genex's experience with multiplayer web games on `@genex-ai/multiplayer`. None of this is required: the API facts are in `genex__skill {\"name\":\"genex-threejs-multiplayer\"}`, and the game's design is its own. Use what fits, ignore what does not. Choosing connect or matchmake from t",
     "hash": "1cc3336de48fdf440d0dbb2093c1ed63b82efe220945081101cb8c1380563f5d"
   },
   {
     "name": "play-time-models",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex-recommendations/skills/play-time-models/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex-recommendations/skills/play-time-models/SKILL.md",
     "description": "Models at play time (optional advice) Genex's experience with games that call a language model while somebody plays. None of this is required: the platform facts (the player pays and approves, text or JSON only, no author key, the calls and their options, the codes) are in `genex__skill {\"name\":\"genex-tool-llm\"}` and `",
     "hash": "96883d0fed2967cd1fe1504a0f4254f91798e5a9bba9a73101b8ee45f5d77f25"
   },
   {
     "name": "player-experience",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex-recommendations/skills/player-experience/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex-recommendations/skills/player-experience/SKILL.md",
     "description": "Player experience on Genex (optional advice) Genex's experience with how a web game meets its players on the platform. None of this is required: the API facts are in `genex__skill {\"name\":\"genex-threejs-embed-auth\"}` and its `references/shells.md`, and the game's own design wins. Use what fits, ignore what does not. Bo",
     "hash": "667006b299e5da3ca95908af350f6d27fa77b7197d90ecf15762c93ad78d47ff"
   },
   {
     "name": "shop-design",
     "source": "genex-games/genex-desktop",
-    "file": "studio/04-web/genex/src/plugins/genex-recommendations/skills/shop-design/SKILL.md",
+    "file": "studio/01-produksi/genex/src/plugins/genex-recommendations/skills/shop-design/SKILL.md",
     "description": "Shop design (optional advice) Genex's experience with in-game shops players actually buy from. The hard rules (no paid randomness, no gambling, no donation mechanics, a real-money price beside every Nex price) and the APIs are in `genex__skill {\"name\":\"genex-monetization\"}` and `genex__skill {\"name\":\"genex-items\"}`; wh",
     "hash": "837243de29d305e81c113814e19e25b09db33af8cbade2c2dad9caaa3a939922"
   }

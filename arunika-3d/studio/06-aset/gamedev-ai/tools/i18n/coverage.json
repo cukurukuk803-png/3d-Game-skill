@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "sourceManifestSha256": "c31982d08ef74403790e8543adac2c624a5c3c3cac4bea2309f20e74ea9241be",
+  "generatedAt": "2026-12-17T03:08:40.965743+00:00",
+  "provider": "Build-assisted translation with reviewed game-development term overrides; runtime is fully local.",
+  "locales": {
+    "ja": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1538,
+      "dictionaryEntries": 19724
+    },
+    "ko": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1533,
+      "dictionaryEntries": 19724
+    },
+    "fr": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1558,
+      "dictionaryEntries": 19724
+    },
+    "de": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1545,
+      "dictionaryEntries": 19724
+    },
+    "es": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1555,
+      "dictionaryEntries": 19724
+    },
+    "pt-BR": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1553,
+      "dictionaryEntries": 19724
+    },
+    "pl": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1536,
+      "dictionaryEntries": 19724
+    },
+    "ru": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1541,
+      "dictionaryEntries": 19724
+    },
+    "sv": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1553,
+      "dictionaryEntries": 19724
+    },
+    "fi": {
+      "translated": 19459,
+      "required": 19463,
+      "missing": [
+        "Move over or tap the grass to part it",
+        "Tap the grass and watch the blades part around the hit. Then raise “Wind bend” and compare the reach of that local disturbance with the broader wind wave.",
+        "Tap the grass to move the collider",
+        "Tap the grass to part the blades"
+      ],
+      "invalidProtectedContent": [],
+      "invalidFormatting": [],
+      "reviewedOverrides": 1553,
+      "dictionaryEntries": 19724
+    }
+  }
+}

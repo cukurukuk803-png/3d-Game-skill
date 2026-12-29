@@ -1,0 +1,16 @@
+{
+    "files": ["src/index.js"],
+    "compilerOptions": {
+        "allowJs": true,
+        "declaration": true,
+        "emitDeclarationOnly": true,
+        "incremental": true,
+        "outDir": "build/playcanvas/src",
+        "rootDir": "src",
+        "skipLibCheck": true,
+        "strict": false,
+        "target": "es2022",
+        "tsBuildInfoFile": "build/.cache/playcanvas-types.tsbuildinfo",
+        "types": [ "webxr" ]
+    }
+}

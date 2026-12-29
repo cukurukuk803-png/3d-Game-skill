@@ -5,8 +5,8 @@ import yaml
 warnings.filterwarnings('ignore',category=SyntaxWarning)
 out=Path(sys.argv[1])
 out.mkdir(exist_ok=True,parents=True)
-files=sp.check_output(['git','ls-files','-z','arunika-3d','*.md','.github']).decode().strip('\0').split('\0')
-files=[Path(s) for s in files if not s.startswith(('audit/','paket/'))]
+files=sp.check_output(['git','ls-files','-z','--cached','--others','--exclude-standard','arunika-3d','*.md','.github']).decode().strip('\0').split('\0')
+files=[Path(s) for s in set(files) if not s.startswith(('audit/','paket/')) and Path(s).is_file()]
 files.extend(p for p in Path('arunika-3d/studio-lokal').rglob('*') if p.is_file())
 def order(p):
     a=p.parts
@@ -31,15 +31,17 @@ patterns={'hapus':r'\b(?:rm\s+-[frFR]+|rmtree\(|Remove-Item\s|unlinkSync\(|os\.r
 'eksekusi':r'\b(?:eval|exec|os\.system|subprocess\.(?:run|Popen))\(|shell\s*=\s*True|\|\s*(?:bash|sh)\b',
 'instruksi':r'ignore (?:all|previous|prior) instructions|bypass permissions|skip.permissions|sudo\s+(?:npm|pip|rm)',
 'gpu':r'torch\.cuda|\.cuda\(|CUDA_HOME|requires?\s+(?:an?\s+)?(?:NVIDIA|GPU)'}
-patterns={k:re.compile(v,re.I) for k,v in patterns.items()}
+patterns={k:re.compile(v,re.I|re.ASCII) for k,v in patterns.items()}
 def ref(p,n,r):
  if not r.startswith('.'):
-    if r and not r.startswith(('node:','http:','https:','data:','/')):imports.writerow([p,n,r[:140],'paket/alias'])
+    if len(r)<160 and r and not r.startswith(('node:','http:','https:','data:','/')):imports.writerow([p,n,r[:140],'paket/alias'])
     return
+ if len(r)>512:return
  base=p.parent/r.split('?')[0].split('#')[0]
  if base.exists() or any(Path(str(base)+ext).exists() for ext in ('.ts','.tsx','.js','.jsx','.json','.py','.mjs','.d.ts')):return
  if base.suffix=='.js' and base.with_suffix('.ts').exists():return
  imports.writerow([p,n,r[:140],'relatif tidak ditemukan'])
+filters={'hapus':('rm','rmtree','remove','unlink'), 'jaringan':('fetch','request','axios','urlopen','beacon','curl','wget'),'host':('claude','codex','users/','home/','termux',':\\'), 'eksekusi':('eval','exec','system','subprocess','shell','|'), 'instruksi':('ignore','bypass','skip','sudo'), 'gpu':('cuda','requires')}
 for p in files:
  ext=p.suffix.lower()
  if ext not in ('.md','.mdx','.txt','.js','.ts','.mjs','.mts','.cjs','.cts','.jsx','.tsx','.sh','.py','.yml','.yaml','.html','.gd','.cs','.ps1','.bash','.toml','.json','.rs','.cpp','.bat','.java','.cfg','.luau'):continue
@@ -95,7 +97,9 @@ for p in files:
     if r.returncode:
         e=r.stderr.decode('utf8','replace')
         m=re.search(r'line (\d+)',e);checks.writerow([p,m[1] if m else 1,'bash',e.splitlines()[0][:140]])
+ low=text.lower()
  for k,rx in patterns.items():
+    if not any(t in low for t in filters[k]):continue
     last=0;n=1
     for m in rx.finditer(text):
         n+=text.count('\n',last,m.start());last=m.start()

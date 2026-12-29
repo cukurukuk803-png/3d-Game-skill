@@ -1,0 +1,378 @@
+{
+  "$comment": "Curated local-model picks. Data, not code. `models` holds one entry per model; `about` is the one line the user reads (60 characters at most) and `notes` is evidence that is never displayed. `tiers` rank model ids for a RAM class: the first that fits the machine is Best fit. Sizes are download sizes of the pinned tag, read from registry.ollama.ai manifests on 22 Sep 2026 for the models added then. The 32 GB Qwen MLX figures were measured on a real M2 Max, 21 Aug 2026; the large-Mac models added 22 Sep 2026 have not been measured in Studio.",
+  "updated": "2026-12-19",
+  "models": {
+    "bonsai-2:27b-pq2_0": {
+      "engine": "bonsai",
+      "name": "Bonsai 2 27B",
+      "sizeGb": 7.84,
+      "tools": true,
+      "vision": true,
+      "appleSilicon": true,
+      "minRamGb": 16,
+      "about": "Best balance of quality and speed. Runs without Ollama.",
+      "notes": "Managed Prism runtime. 100K working context on Macs with 32 GB or more; 16K on smaller Macs."
+    },
+    "bonsai-2:27b-ptq1_0": {
+      "engine": "bonsai",
+      "name": "Bonsai 2 27B",
+      "variant": "Lite",
+      "sizeGb": 6.58,
+      "tools": true,
+      "vision": true,
+      "appleSilicon": true,
+      "minRamGb": 16,
+      "about": "Smaller download, slightly lower quality.",
+      "notes": "Smaller packing of the same weights; includes vision."
+    },
+    "qwen3.5:4b": {
+      "name": "Qwen 3.5 4B",
+      "sizeGb": 3.4,
+      "tools": true,
+      "vision": true,
+      "about": "Chat only: too small for reliable game building.",
+      "notes": "Steer real work to a subscription engine on 8 GB machines."
+    },
+    "gemma4:12b": {
+      "name": "Gemma 4 12B",
+      "sizeGb": 7.6,
+      "tools": true,
+      "vision": true,
+      "about": "Small and capable, with room for a long context.",
+      "notes": "The best judge model on a small Mac."
+    },
+    "gpt-oss:20b": {
+      "name": "gpt-oss 20B",
+      "sizeGb": 14,
+      "tools": true,
+      "vision": false,
+      "about": "Fast, dependable builder.",
+      "notes": "Best tool-calling in class; reasoning effort is configurable — keep it low for long runs. Text-only, so it cannot judge a screenshot."
+    },
+    "inkling-2-mini:26b-a5b": {
+      "name": "Inkling 2 Mini",
+      "sizeGb": 18.8,
+      "tools": true,
+      "vision": true,
+      "appleSilicon": true,
+      "minRamGb": 48,
+      "about": "Best for building games. Fast for its size.",
+      "notes": "Thinking Machines, 20 Nov 2026, Apache 2.0. 26.4B looped mixture-of-experts, 5.4B effective active parameters, trained in NVFP4. Ollama ships one MLX build (latest, 26b-a5b and 26b-a5b-nvfp4 share a digest; 20,188,097,271 bytes), listed for Apple silicon; Ollama 0.32.14 refuses the pull (412), 0.40.17 runs it. Ollama has no Windows or Linux build of it yet: PCs get inkling-2-mini:gguf-q4_k, which Studio runs on its own llama.cpp. Measured on an M2 Max/32 GB, 21 Nov 2026: tool calls correct, ~24 tokens/s out, but Ollama reached 25-26 GB and Metal failed with Insufficient Memory after ~12K prompt tokens, so Genex's first ~15K-token prompt never got an answer. Hence minRamGb 48 although the fit rule's estimate says 32 GB, and not on the 32 GB tier; 48 and 64 GB Macs are not measured yet. Leads open models under 100B on DeepSWE v1.1 (48.2%) and SWE-bench Pro v2 (77.9%), vendor-reported."
+    },
+    "inkling-2-mini:gguf-q4_k": {
+      "engine": "bonsai",
+      "name": "Inkling 2 Mini",
+      "sizeGb": 16.9,
+      "tools": true,
+      "vision": true,
+      "pc": true,
+      "mlx": "inkling-2-mini:26b-a5b",
+      "about": "Best for building games. Fast for its size.",
+      "notes": "Managed mainline llama.cpp b12631 (Vulkan) on x64 Windows and Linux PCs, with AtomicChat's AD-Q4_K GGUF (16,525,559,776 bytes, requantized from BF16 to k-quants, so no NVFP4 tensor) and its Q8_0 projector (345,911,008 bytes); 96.3% top-1 agreement with BF16 per its card. llama-server's --fit keeps what fits on the graphics card and the rest of the experts in RAM: a 12 GB RTX 3060 with 64 GB RAM ran Unsloth's 17.6 GB Q4 at ~22 tokens/s with a 16K context (jakejharris/jjh-inkling-2-mini-12gb, CUDA). Not measured in Studio: the team's only PC has a 6 GB GTX 1060 and 16 GB RAM, which the fit rule rightly refuses. So it is under More models on a PC, in no tier, until a PC measures it. On Apple Silicon the Ollama MLX build stands in for it."
+    },
+    "qwen3.8:27b-mlx": {
+      "name": "Qwen 3.8 27B",
+      "sizeGb": 18.2,
+      "tools": true,
+      "vision": true,
+      "appleSilicon": true,
+      "about": "Strongest all-rounder that fits. Slower replies.",
+      "notes": "Measured on an M2 Max/32 GB: 18.0 GiB peak with all 66 layers on the GPU, tool calling and vision both verified. Apple's MLX build of qwen3.8:27b, faster there than the GGUF."
+    },
+    "qwen3.8:27b": {
+      "name": "Qwen 3.8 27B",
+      "sizeGb": 17.7,
+      "tools": true,
+      "vision": true,
+      "mlx": "qwen3.8:27b-mlx",
+      "about": "Strong all-rounder. Keep reasoning effort low.",
+      "notes": "Portable GGUF build. Needs Ollama >= 0.32.12; thinking defaults high, so a single answer can run for many minutes."
+    },
+    "gemma4:26b": {
+      "name": "Gemma 4 26B",
+      "sizeGb": 18,
+      "tools": true,
+      "vision": true,
+      "about": "Mixture-of-experts: quick replies for its size."
+    },
+    "gemma4:31b": {
+      "name": "Gemma 4 31B",
+      "sizeGb": 19.9,
+      "tools": true,
+      "vision": true,
+      "about": "Dense model, strong for its size.",
+      "notes": "256K context."
+    },
+    "qwen3.6:35b": {
+      "name": "Qwen 3.6 35B",
+      "sizeGb": 22.6,
+      "tools": true,
+      "vision": true,
+      "about": "Larger mixture-of-experts Qwen."
+    },
+    "nemotron-3.5-lightning:30b": {
+      "name": "Nemotron 3.5 Lightning",
+      "sizeGb": 25.4,
+      "tools": true,
+      "vision": false,
+      "about": "Very fast: only 3B parameters active.",
+      "notes": "30B mixture-of-experts, tools and thinking; text only."
+    },
+    "qwen4:35b-a3b": {
+      "name": "Qwen 4 35B",
+      "sizeGb": 34.4,
+      "tools": true,
+      "vision": true,
+      "mlx": "qwen4:35b-a3b-nvfp4",
+      "about": "Newest Qwen, strong at code: 3B parameters active.",
+      "notes": "Alibaba, 3-4 Dec 2026, Apache 2.0. 35B mixture-of-experts with 3B active, plus a 20B n-gram embedding table and a 2B multi-token-prediction head; hybrid linear and sparse attention, 1M context; vision, tools and thinking (effort off, low, high by default, xhigh; its card warns that low effort can make multi-turn agent work slower overall). Portable Q4_K_M GGUF with its BF16 projector: 36,981,025,185 bytes (registry.ollama.ai, 5 Dec 2026). Needs Ollama >= 0.40.21, which added the architecture. Vendor-reported DeepSWE v1.1 61.8 (Qwen 3.8 27B: 42.2; Inkling 2 Mini: 48.2). Under Ollama the n-gram table loads with the weights, so it needs a 64 GB Mac; llama.cpp can leave that table on disk (about 22 GB on the GPU). Not measured in Studio: no team machine has 64 GB. So the portable build is in no tier: on a PC it sits under More models until a PC measures it, as Inkling's PC build does."
+    },
+    "qwen4:35b-a3b-nvfp4": {
+      "name": "Qwen 4 35B",
+      "sizeGb": 33.4,
+      "tools": true,
+      "vision": true,
+      "appleSilicon": true,
+      "about": "Newest Qwen, strong at code: 3B parameters active.",
+      "notes": "Ollama's MLX build of qwen4:35b-a3b in NVFP4: 35,891,786,424 bytes (registry.ollama.ai, 5 Dec 2026). Not measured in Studio."
+    },
+    "qwen4:gguf-iq4_xs": {
+      "engine": "bonsai",
+      "name": "Qwen 4 35B",
+      "sizeGb": 30.7,
+      "memoryGb": 20.6,
+      "tools": true,
+      "vision": true,
+      "about": "Runs without Ollama; reads part of itself from disk.",
+      "notes": "Studio's own mainline llama.cpp b13511 (Metal on Apple Silicon, Vulkan on x64 PCs) with Unsloth's UD-IQ4_XS: shard 1 holds the weights and MTP head (20,516,282,464 bytes), shard 2 the n-gram (Engram) table (11,520,258,240 bytes), plus the BF16 projector (902,822,144 bytes); download 30.7 GiB. llama-server keeps the table on the CPU side and reads its rows from disk (--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU), so the model budget holds shard 1, the projector and a 64K cache (10 of 40 layers keep KV, 2 heads): about 20.6 GiB, an estimate. Unsloth names this quant for 24 GB GPUs and Macs. Not measured in Studio, so in no tier: a 32 GB Mac's Metal budget (~24.5 GiB measured) leaves little room, the way Inkling 2 Mini ran out of it."
+    },
+    "muse-glimmer-1.5:gguf-q4_k_xl": {
+      "engine": "bonsai",
+      "name": "Muse Glimmer 1.5",
+      "sizeGb": 19.3,
+      "memoryGb": 19.5,
+      "tools": true,
+      "vision": true,
+      "rankedOnMacOnly": true,
+      "about": "Strong at building games. Slow to start.",
+      "notes": "Meta's dense 30B (Apache 2.0, 18 Dec 2026) on Studio's own mainline llama.cpp b13511 (Metal on Apple Silicon, Vulkan on x64 PCs) with Unsloth's UD-Q4_K_XL (15,686,273,120 bytes), the Q8_0 projector (2,055,298,080 bytes) and ggml-org's Q4_0 DFlash-2 drafter (1,573,620,736 bytes). Measured 19 Dec 2026 on an M2 Max with 32 GB, llama.cpp b13511, the same three files at 64K: the server held about 21 GB, the Mac peaked at 25.8 of 32 GB with 4-5 GB swapped and never ran out of Metal memory; a 15K-token first prompt took 110 s (~135 tokens/s), a 58K one 8 min; replies 14 tokens/s, 26 on code with the drafter (79% of drafted tokens kept); tool calls well formed; a Genex build of a Three.js jumper game worked in 30 minutes. memoryGb 19.5 is that 21 GB less the fit rule's overhead."
+    },
+    "muse-glimmer-1.5:gguf-q6_k_xl": {
+      "engine": "bonsai",
+      "name": "Muse Glimmer 1.5 Plus",
+      "sizeGb": 29.9,
+      "memoryGb": 30.1,
+      "tools": true,
+      "vision": true,
+      "rankedOnMacOnly": true,
+      "about": "Sharper Muse Glimmer 1.5 for big machines.",
+      "notes": "The same model, runtime, projector and drafter with Unsloth's UD-Q6_K_XL (26,245,435,936 bytes): download 29.9 GB. memoryGb is the measured UD-Q4_K_XL figure plus the 10.6 GB larger weights, an estimate: no team machine has 48 GB. Fits a 48 GB Mac's budget (34.6 GB) and runs split on a 32 GB card."
+    },
+    "flint-1.1:40b-a2b": {
+      "name": "Flint 1.1",
+      "sizeGb": 22.5,
+      "tools": true,
+      "vision": false,
+      "about": "Coding specialist: only 2.5B parameters active.",
+      "notes": "Recursive, 3 Dec 2026, Apache 2.0. 39.8B mixture-of-experts, about 2.5B active, 256K context; tools and thinking, text only, so it cannot judge a screenshot. Q4_K_M: 24,166,852,839 bytes (registry.ollama.ai, 5 Dec 2026; the same digest as latest). Not measured in Studio, so in no tier."
+    },
+    "nemotron-3.5-bolt:74b-a9b": {
+      "name": "Nemotron 3.5 Bolt",
+      "sizeGb": 23.1,
+      "tools": true,
+      "vision": true,
+      "about": "NVIDIA's large model, squeezed to 2 bits per weight.",
+      "notes": "NVIDIA, Nov 2026. 74B mixture-of-experts, 9B active, 256K context; vision, tools and thinking. Ollama's default tag is an IQ2 quantization with a projector and a draft model: 24,750,264,497 bytes (registry.ollama.ai, 5 Dec 2026). The 74b-a9b tag has the same digest as latest. Two-bit weights cost quality, so it is in no tier until measured."
+    },
+    "qwen3-coder-next": {
+      "name": "Qwen3 Coder Next 80B",
+      "sizeGb": 51.7,
+      "tools": true,
+      "vision": false,
+      "about": "Coding specialist with 3B parameters active.",
+      "notes": "80B/3B-active mixture-of-experts, non-thinking; the latest tag is q4_K_M."
+    },
+    "gpt-oss:120b": {
+      "name": "gpt-oss 120B",
+      "sizeGb": 65.4,
+      "tools": true,
+      "vision": false,
+      "about": "Larger gpt-oss with stronger reasoning.",
+      "notes": "Needs ~70 GB of model budget — in practice 128 GB of RAM."
+    },
+    "devstral-2:123b": {
+      "name": "Devstral 2 123B",
+      "sizeGb": 74.9,
+      "tools": true,
+      "vision": false,
+      "about": "Built for editing many files at once."
+    },
+    "qwen3.5:122b": {
+      "name": "Qwen 3.5 122B",
+      "sizeGb": 81.4,
+      "tools": true,
+      "vision": true,
+      "about": "Largest local model that can see your game.",
+      "notes": "122B mixture-of-experts; ollama.com lists vision, tools and thinking."
+    },
+    "qwen3.8-flash-next:125b-mlx": {
+      "name": "Qwen 3.8 Flash Next",
+      "sizeGb": 104.9,
+      "tools": true,
+      "vision": true,
+      "appleSilicon": true,
+      "about": "6B parameters active: fast for its size.",
+      "notes": "125B mixture-of-experts; vision, tools and thinking. MLX only."
+    }
+  },
+  "tiers": [
+    {
+      "minRamGb": 8,
+      "expectation": "weak",
+      "label": "8 GB — chat only",
+      "picks": ["qwen3.5:4b"]
+    },
+    {
+      "minRamGb": 16,
+      "expectation": "usable",
+      "label": "16 GB — small builds",
+      "picks": ["bonsai-2:27b-pq2_0", "gemma4:12b", "bonsai-2:27b-ptq1_0", "gpt-oss:20b"]
+    },
+    {
+      "minRamGb": 24,
+      "expectation": "usable",
+      "label": "24 GB — solid",
+      "picks": ["bonsai-2:27b-pq2_0", "gpt-oss:20b", "gemma4:12b", "bonsai-2:27b-ptq1_0"]
+    },
+    {
+      "minRamGb": 32,
+      "expectation": "good",
+      "label": "32 GB — the sweet spot",
+      "picks": [
+        "muse-glimmer-1.5:gguf-q4_k_xl",
+        "bonsai-2:27b-pq2_0",
+        "qwen3.8:27b-mlx",
+        "qwen3.8:27b",
+        "gemma4:26b",
+        "gpt-oss:20b",
+        "bonsai-2:27b-ptq1_0"
+      ]
+    },
+    {
+      "minRamGb": 48,
+      "expectation": "good",
+      "label": "48 GB — more room",
+      "picks": [
+        "inkling-2-mini:26b-a5b",
+        "muse-glimmer-1.5:gguf-q4_k_xl",
+        "muse-glimmer-1.5:gguf-q6_k_xl",
+        "bonsai-2:27b-pq2_0",
+        "qwen3.8:27b-mlx",
+        "qwen3.8:27b",
+        "gemma4:26b",
+        "gpt-oss:20b",
+        "bonsai-2:27b-ptq1_0"
+      ]
+    },
+    {
+      "minRamGb": 64,
+      "expectation": "good",
+      "label": "64 GB — comfortable",
+      "picks": [
+        "inkling-2-mini:26b-a5b",
+        "qwen4:35b-a3b-nvfp4",
+        "muse-glimmer-1.5:gguf-q4_k_xl",
+        "muse-glimmer-1.5:gguf-q6_k_xl",
+        "bonsai-2:27b-pq2_0",
+        "qwen3.8:27b-mlx",
+        "qwen3.8:27b",
+        "qwen3.6:35b",
+        "gemma4:31b",
+        "nemotron-3.5-lightning:30b"
+      ]
+    },
+    {
+      "minRamGb": 96,
+      "expectation": "strong",
+      "label": "96 GB — roomy",
+      "picks": [
+        "inkling-2-mini:26b-a5b",
+        "qwen4:35b-a3b-nvfp4",
+        "muse-glimmer-1.5:gguf-q4_k_xl",
+        "muse-glimmer-1.5:gguf-q6_k_xl",
+        "bonsai-2:27b-pq2_0",
+        "gemma4:31b",
+        "qwen3-coder-next",
+        "qwen3.8:27b-mlx",
+        "qwen3.8:27b",
+        "qwen3.6:35b"
+      ]
+    },
+    {
+      "minRamGb": 128,
+      "expectation": "strong",
+      "label": "128 GB — large models",
+      "picks": [
+        "inkling-2-mini:26b-a5b",
+        "qwen4:35b-a3b-nvfp4",
+        "muse-glimmer-1.5:gguf-q4_k_xl",
+        "muse-glimmer-1.5:gguf-q6_k_xl",
+        "qwen3.5:122b",
+        "devstral-2:123b",
+        "gpt-oss:120b",
+        "qwen3-coder-next",
+        "qwen3.8:27b-mlx",
+        "qwen3.8:27b",
+        "bonsai-2:27b-pq2_0"
+      ]
+    },
+    {
+      "minRamGb": 192,
+      "expectation": "strong",
+      "label": "192 GB+",
+      "picks": [
+        "inkling-2-mini:26b-a5b",
+        "qwen4:35b-a3b-nvfp4",
+        "muse-glimmer-1.5:gguf-q4_k_xl",
+        "muse-glimmer-1.5:gguf-q6_k_xl",
+        "qwen3.5:122b",
+        "qwen3.8-flash-next:125b-mlx",
+        "devstral-2:123b",
+        "gpt-oss:120b",
+        "qwen3-coder-next",
+        "qwen3.8:27b-mlx",
+        "bonsai-2:27b-pq2_0"
+      ]
+    }
+  ],
+  "judges": {
+    "$comment": "Blind judging needs vision. On 32 GB only one large model is resident at a time, so prefer using ONE vision+tools model for both roles over swapping two — swapping costs more than the quality difference. Local judging of 3D 'feel' is still unproven; the contractor engine is the fallback.",
+    "local": ["qwen3.8:27b-mlx", "qwen3.8:27b", "gemma4:26b", "gemma4:12b"],
+    "delegated": ["claude-code", "codex"]
+  },
+  "superseded": {
+    "$comment": "Installed models the catalog considers outdated → the model manager flags them.",
+    "llama3.1:8b": "gemma4:12b",
+    "llama3.2:3b": "qwen3.5:4b",
+    "qwen2.5-coder:32b": "qwen3.8:27b",
+    "codellama:34b": "qwen3.8:27b",
+    "mistral:7b": "gemma4:12b",
+    "deepseek-coder-v2:16b": "qwen3.8:27b",
+    "qwen3:8b": "gemma4:12b",
+    "gemma3:12b": "gemma4:12b",
+    "gemma3:27b": "qwen3.8:27b",
+    "qwen2.5:32b": "qwen3.8:27b",
+    "deepseek-r1:32b": "gpt-oss:20b",
+    "qwen3.6:27b": "qwen3.8:27b"
+  },
+  "requiresOllama": {
+    "$comment": "Minimum Ollama version per model: a model the running Ollama is too old to pull is never a Best fit or ranked pick (hardware.ts ollamaCanPull).",
+    "qwen3.8:27b": "0.32.12",
+    "qwen3.8:27b-mlx": "0.32.12",
+    "gemma4:26b": "0.32.0",
+    "gemma4:31b": "0.32.0",
+    "inkling-2-mini:26b-a5b": "0.40.17",
+    "qwen4:35b-a3b": "0.40.21",
+    "qwen4:35b-a3b-nvfp4": "0.40.21"
+  }
+}

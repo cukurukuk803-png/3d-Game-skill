@@ -1,0 +1,88 @@
+/* Base styles shared by the Ink workbench and its pre-hydration navigation. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #111214;
+  color: #f5f2eb;
+  font: 15px/1.55 system-ui, sans-serif;
+}
+header, nav, #presets {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  width: min(1440px, 95%);
+  margin: auto;
+  height: 64px;
+  justify-content: space-between;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: #ff9988;
+}
+button {
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+h1, h2 {
+  margin: 0;
+}
+.caption {
+  pointer-events: none;
+}
+#timeline {
+  height: 27px;
+}
+input {
+  accent-color: #e35b45;
+}
+#presets button::before {
+  display: inline-block;
+  margin-right: 8px;
+  background: linear-gradient(135deg, #171719 50%, #f44426 52%);
+}
+#presets #moon::before {
+  background: linear-gradient(135deg, white, #8594b3);
+}
+#presets #astral::before {
+  background: linear-gradient(135deg, #4efaff, #b860ff);
+}
+label input {
+  width: 100%;
+  min-width: 0;
+}
+output {
+  text-align: right;
+  color: #cac8c6;
+  font-variant-numeric: tabular-nums;
+}
+.clean header, .clean .caption {
+  display: none;
+}
+@media (max-width: 650px) {
+  button {
+    font-size: 12px;
+  }
+  header {
+    height: 56px;
+  }
+  nav {
+    gap: 6px;
+    font-size: 13px;
+  }
+  #presets button {
+    padding: 4px;
+  }
+  #presets button::before {
+    margin-right: 4px;
+    width: 8px;
+    height: 8px;
+  }
+}

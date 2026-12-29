@@ -1,0 +1,84 @@
+{
+  "bootstrapSha": "2bbde9409cc8b55bb70d29f15e529d445afad33a",
+  "repository": "zenstory-ai/video-recap-skills",
+  "schemaVersion": 1,
+  "skillRoots": [
+    "skills"
+  ],
+  "skills": [
+    {
+      "catalogMigration": true,
+      "categories": [
+        "creative",
+        "automation",
+        "knowledge"
+      ],
+      "displayName": "视频解说总入口",
+      "disposition": "publish",
+      "excludeReason": "",
+      "include": [
+        "**/*"
+      ],
+      "maintainer": "worldwonderer",
+      "packageDigest": "41f3a38369d0a357447f111762776a2164519287c7837fdf429259bc8f655d28",
+      "path": "skills/video-recap",
+      "publisher": "worldwonderer",
+      "rebuildOn": [],
+      "rights": {
+        "evidence": ".clawhub/README.md#rights",
+        "status": "permission-recorded"
+      },
+      "runtimeDependsOn": [
+        "bin:python",
+        "bin:ffmpeg",
+        "bin:ffprobe"
+      ],
+      "slug": "video-recap",
+      "supportedRuntimes": [],
+      "topics": [
+        "video-editing",
+        "video-recap",
+        "ffmpeg",
+        "content-creation"
+      ],
+      "version": "4.6.0"
+    },
+    {
+      "catalogMigration": true,
+      "categories": [
+        "creative",
+        "automation",
+        "knowledge"
+      ],
+      "displayName": "成片参考分析",
+      "disposition": "publish",
+      "excludeReason": "",
+      "include": [
+        "**/*"
+      ],
+      "maintainer": "worldwonderer",
+      "packageDigest": "400bbe0807ead7b1888cebb5e0849cdd3808b76b05f3cc59893aa483436a76fa",
+      "path": "skills/video-reference",
+      "publisher": "worldwonderer",
+      "rebuildOn": [],
+      "rights": {
+        "evidence": ".clawhub/README.md#rights",
+        "status": "permission-recorded"
+      },
+      "runtimeDependsOn": [
+        "bin:python",
+        "bin:ffmpeg",
+        "bin:ffprobe"
+      ],
+      "slug": "video-reference",
+      "supportedRuntimes": [],
+      "topics": [
+        "video-editing",
+        "video-recap",
+        "ffmpeg",
+        "content-creation"
+      ],
+      "version": "2.3.0"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+# Claude Code
+CLAUDE.md
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist/
+build/
+*.js.map
+*.d.ts.map
+.tsbuildinfo
+*.tsbuildinfo
+
+# Unreal Plugin build artifacts
+Plugins/**/Binaries/
+Plugins/**/Intermediate/
+plugins/**/Binaries/
+plugins/**/Intermediate/
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+
+# IDE files
+.idea/
+*.swp
+*.swo
+*~
+
+# Test artifacts
+coverage/
+.nyc_output/
+tests/reports/
+tests/eval/evidence/*
+!tests/eval/evidence/task-4-baseline.json
+
+# Black-box QA campaign reports (large source-blind campaign artifacts; the
+# prior MCPBB campaign report is likewise excluded, previously only via the
+# machine-local .git/info/exclude)
+MCP_BLACKBOX_TEST_REPORT.md
+MCP_BLACK_BOX_TEST_REPORT.md
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.pid
+*.seed
+*.backup
+*_backup.*
+*_old.*
+tmp/
+/tmp-vitest-snapshot.json
+.research/
+.lcm/
+.omo/
+.codegraph
+.unreal-agent/
+/Saved/
+plugins/*/Saved/
+
+# Cache
+.cache/
+.eslintcache
+
+# Publishing/registry tokens (secrets)
+.mcpregistry_registry_token
+.mcpregistry_github_token
+mcp-publisher.exe
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.gemini/settings.json
+.vscode/c_cpp_properties.json
+.vscode/settings.json
+.agent/
+plugins/EngineWire/.clangd
+plugins/EngineWire/Source/EngineWire/ue_stubs.h
+.sisyphus
+.claude/
+.opencode/
+.clangd
+.mcp.json
+.cursor/
+compile_commands_50.json
+compile_commands_55.json
+compile_commands_56.json
+compile_commands_57.json
+compile_commands.json
+opencode.json
+
+# OR-Tools native libraries, fetched by scripts/fetch-ortools.mjs
+plugins/EngineWire/Source/ThirdParty/ortools/
+
+# Generated from the capability records by `npm run generate` (npm install runs it); see scripts/lib/generated-files.ts.
+src/tools/catalog/capabilities/generated/canonical-registry.generated.json
+src/tools/catalog/capabilities/generated/canonical-registry.generated.ts

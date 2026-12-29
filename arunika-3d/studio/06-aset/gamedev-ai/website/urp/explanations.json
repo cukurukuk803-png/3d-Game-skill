@@ -1,0 +1,1018 @@
+{
+  "aniso:0": {
+    "what": {
+      "zh": "细长高光沿表面流向弯曲，转动视角时会沿纹理滑动。",
+      "en": "An elongated highlight curves along the surface flow and slides across it as the view changes."
+    },
+    "use": {
+      "zh": "适合表现发丝旋涡、丝绸褶皱或有方向的金属拉丝。",
+      "en": "Represent a hair whorl, a silk fold or directional brushing on metal."
+    },
+    "principle": {
+      "zh": "流向决定每个表面的切线轴，再根据光线、视线与该轴的夹角计算纤维高光。相邻切线朝向不同，高光便会转弯。",
+      "en": "A flow field orients the local tangent. The light and view angles to that axis determine the fiber highlight, which bends wherever neighboring tangents turn."
+    },
+    "tryIt": {
+      "zh": "缓慢环绕，盯住高光最细的那一段，看它如何沿不同表面走向拐弯。固定镜头降低「高光强度」，检查亮带和底色各受多少影响。",
+      "en": "Orbit slowly and follow the narrowest part of the streak as it bends with the surface flow. Hold the view and lower “Highlight intensity” to separate the highlight from the base shading."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "aniso:1": {
+    "what": {
+      "zh": "Kajiya–Kay 模型用一条方向轴描述纤维反光，可产生很窄的高光带。",
+      "en": "The Kajiya–Kay model describes fiber reflection around a directional axis and can produce a narrow band of light."
+    },
+    "use": {
+      "zh": "适合单独检查发丝或织物高光的宽度、朝向和偏移。",
+      "en": "Isolate the width, orientation and shift of a highlight when developing hair or fabric shading."
+    },
+    "principle": {
+      "zh": "示例将偏移后的轴与光照半程向量比较，通过高次幂把响应收窄。沿曲面改变视角时，满足高光条件的位置随之移动。",
+      "en": "The preview compares its shifted shading axis with the light-view half vector. A high exponent narrows the response, so the bright region moves across the curved surface as the camera turns."
+    },
+    "tryIt": {
+      "zh": "保持「高光强度」较高，从正面对着高光的方向转到侧面。观察狭长亮带在哪些角度突然出现，哪些角度几乎看不见。",
+      "en": "Keep “Highlight intensity” high and orbit from the highlight toward a side view. Watch for the narrow range of angles where the streak appears or nearly disappears."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "bands:2": {
+    "what": {
+      "zh": "在卡通受光分区上叠加窄高光和内部线纹，使亮暗面与表面图案都清楚。",
+      "en": "Toon light and shadow shapes are combined with a compact highlight and interior line detail."
+    },
+    "use": {
+      "zh": "适合检验角色或风格化道具的线纹能否在亮暗两面都读清。",
+      "en": "Check that internal linework on a stylized prop remains legible on both lit and shaded faces."
+    },
+    "principle": {
+      "zh": "量化漫反射后用法线与光线夹角划分阴影，再由半程向量给出窄高光，UV 线纹调制底色。",
+      "en": "Quantized diffuse light and a light-angle threshold define the shadow. A half-vector term adds the highlight and a UV line pattern modulates the base color."
+    },
+    "tryIt": {
+      "zh": "对着一处表面线纹调低「光照色阶」。底层明暗色带变粗时，检查其上的细线和小片高光是否仍可单独辨认。",
+      "en": "Lower “Ramp levels” while looking at a surface line. As the bands of base shading become coarser, check whether the drawn detail and small highlight remain distinguishable."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "blur:0": {
+    "what": {
+      "zh": "细小纹理和物体边缘一起变软，半径越大，细节消失得越明显。",
+      "en": "A soft blur spreads fine textures and silhouettes over their neighbors."
+    },
+    "use": {
+      "zh": "常用于泛光的扩散层、磨砂背景或景深的模糊输入。",
+      "en": "Create a bloom spread, frosted backdrop or blurred input for depth of field."
+    },
+    "principle": {
+      "zh": "高斯核给近处像素更高权重。先横向、再纵向过滤，两次一维采样即可得到二维模糊。",
+      "en": "A Gaussian gives nearby pixels more weight. Horizontal and vertical passes combine two short one-dimensional filters into a two-dimensional blur."
+    },
+    "tryIt": {
+      "zh": "在物体外轮廓选一处亮暗交界，把「滤波半径」从 0 拉高。先看细纹如何消失，再看背景颜色是否越过了轮廓。",
+      "en": "Increase “Filter radius” from zero while watching a bright silhouette against a dark background. Compare how fast fine texture disappears and how far background color crosses the edge."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "blur:1": {
+    "what": {
+      "zh": "平坦色块会变平滑，亮暗相差大的边界仍然清楚。",
+      "en": "Broad regions soften while boundaries with a large brightness change remain sharp."
+    },
+    "use": {
+      "zh": "适合柔化带噪的光照或图像，同时保住轮廓。",
+      "en": "Smooth noisy lighting or color without spreading it far across a high-contrast edge."
+    },
+    "principle": {
+      "zh": "此预览在空间高斯权重上乘以亮度相似度，再按总权重归一化。邻居越亮或越暗，对中心的影响越小。",
+      "en": "The preview multiplies spatial Gaussian weights by luminance similarity and normalizes their sum. Neighbors that differ strongly in brightness contribute less."
+    },
+    "tryIt": {
+      "zh": "找一处黑白差异明显的轮廓，增大「滤波半径」，同时看旁边较平缓的色块。比较哪一处被抹平、哪条边仍能看清。",
+      "en": "Increase “Filter radius” on a high-contrast outline and compare it with a nearby low-contrast region. Look for detail smoothing inside the region while its boundary stays distinct."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "chromatic:0": {
+    "what": {
+      "zh": "边缘物体出现红蓝错边，靠近光学中心的细节仍然重合。",
+      "en": "Object edges show red and blue fringes that shrink near the optical center."
+    },
+    "use": {
+      "zh": "可模拟镜头横向色差，或给受击、冲刺画面增加短暂的镜头感。",
+      "en": "Mimic lateral lens aberration or add a brief lens effect on impact or acceleration."
+    },
+    "principle": {
+      "zh": "绿色使用原坐标，红、蓝通道沿径向反向偏移采样。偏移随离中心的距离增加，点击画面可移动中心。",
+      "en": "Green keeps the original UV. Red and blue sample in opposite radial directions with increasing distance from the center, which can be repositioned by clicking."
+    },
+    "tryIt": {
+      "zh": "增大「通道分离」，在有明显轮廓的位置点一下。把点击处当作新的光心，对比附近边缘与远处边缘的红蓝错位。",
+      "en": "Raise “Channel separation” and tap near a distinct outline to make it the optical center. Compare red–blue separation close to the tap and at an edge farther away."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "cloudshell:0": {
+    "what": {
+      "zh": "云瓣有柔软的体积边缘，向外逐渐透出背景。",
+      "en": "Rounded cloud lobes develop soft volume around an increasingly transparent edge."
+    },
+    "use": {
+      "zh": "适合近中景的风格化云团，尤其需要环绕观察轮廓的镜头。",
+      "en": "Build stylized cloud banks whose silhouette must hold up as the camera moves around them."
+    },
+    "principle": {
+      "zh": "沿同一云网格的法线向外铺 30 层透明壳，由层深、视角和流动体噪声衰减外层覆盖，叠合出厚度。",
+      "en": "Thirty transparent shells are offset along one cloud mesh's normals. Layer depth, view angle and animated volume noise thin their outer coverage, building an impression of thickness."
+    },
+    "tryIt": {
+      "zh": "在云瓣轮廓与背景的交界处慢慢提高「云壳厚度」。比较蓬松半透明边缘的厚度，再环绕看外壳是否随云体外形转动。",
+      "en": "Increase “Shell thickness” slowly at the edge of a cloud lobe. Compare the thickness of its translucent fringe, then orbit to follow the fringe around the lobe."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "cloudshell:1": {
+    "what": {
+      "zh": "圆云心覆盖着断续纹理与蓝色边缘，明暗交界呈现刻意简化的分区。",
+      "en": "Rounded cloud cores carry broken, stippled wisps, blue edging and a deliberately simplified lighting boundary."
+    },
+    "use": {
+      "zh": "适合绘本或卡通天空中需要纤细外缘与清楚明暗块的云。",
+      "en": "Create illustrated clouds with thin wisps around legible blocks of light and shade."
+    },
+    "principle": {
+      "zh": "沿法线展开 30 层壳，向外逐渐提高噪声裁剪阈值，使外层只留下稀疏碎片，再叠加蓝色轮廓光与分段光照。",
+      "en": "Thirty normal-offset shells use progressively higher noise cutoffs so that only sparse fragments survive on outer layers. A blue rim and stepped lighting complete the silhouette."
+    },
+    "tryIt": {
+      "zh": "从背光侧看一朵云，再加大「云壳厚度」。看看细碎的蓝边怎样离开较实的云心，哪些碎点之间仍能透出背景。",
+      "en": "Look at the shaded side of a cloud lobe and increase “Shell thickness”. Follow the broken blue fringe away from the solid core and inspect the gaps that still reveal the background."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "cloudshell:2": {
+    "what": {
+      "zh": "圆润云瓣的亮面和背光面被窄过渡带分开，像一团团有体积的色块。",
+      "en": "Rounded lobes are divided by a narrow transition into lit and shaded shapes."
+    },
+    "use": {
+      "zh": "适合强调大轮廓、从远处也能辨清层次的卡通云。",
+      "en": "Use it for bold cartoon cloud silhouettes that remain legible at a distance."
+    },
+    "principle": {
+      "zh": "多个圆瓣构成形体，以法线朝光程度决定明暗，用小幅噪声扰动分界，再经窄阈值着色。",
+      "en": "Several rounded forms build the cloud. Normal-light alignment and a small noise perturbation feed a narrow shading threshold across each lobe."
+    },
+    "tryIt": {
+      "zh": "绕云瓣缓慢转动镜头，跟踪一条明暗分界，看它如何顺着圆润的表面弯曲。比较亮面内部和跨过分界时的颜色变化幅度。",
+      "en": "Orbit a lobe and follow the bend in its light–shade boundary. Compare how little color changes inside the lit patch with how abruptly it changes across that boundary."
+    }
+  },
+  "crack:0": {
+    "what": {
+      "zh": "刀痕突然崩开，两侧碎片翻转着飞出。透过裂口，能看见金色光带绕过星海中的暗核。",
+      "en": "A slash splits open and shards tumble away. A golden stream bends around a dark core among the stars."
+    },
+    "use": {
+      "zh": "适合传送门、空间破裂或展示异空间的表面特效。",
+      "en": "Create portals, dimensional tears or a surface that appears to open into another space."
+    },
+    "principle": {
+      "zh": "刀痕两边的缺口相互错开，噪声刻出细小的断纹。裂口从中段向两端扩张，碎片随之翻转。沿视线在不同深度取样星点和云带，暗核附近再弯折采样方向，让星光看起来绕过暗核。",
+      "en": "Offset notches and fine noise break up each edge. The cut opens from the middle out and releases spinning shards. Stars and clouds are sampled at different depths along the view ray. Warping the samples near the core makes the starlight appear to bend."
+    },
+    "tryIt": {
+      "zh": "轻点画面重播斩击。等裂口张开后暂停，左右拖动视角，观察亮星和云带如何错开。将「星空视差」从零调高，再做一次对比。",
+      "en": "Tap to replay the cut. Pause once the rift opens and drag sideways to compare the bright stars with the clouds. Try again with Parallax depth at zero, then increase it."
+    },
+    "controls": [
+      "parallaxDepth",
+      "strength"
+    ]
+  },
+  "cubeblur:0": {
+    "what": {
+      "zh": "同一环境的倒影会随粗糙度增加而变宽、变软，金属表面的高光失去清晰轮廓。",
+      "en": "As roughness increases, an environment reflection spreads and softens across the metal surface."
+    },
+    "use": {
+      "zh": "适合比较抛光金属和磨砂金属，检查环境反射的清晰度是否符合材质。",
+      "en": "Compare polished and brushed-down metals or inspect how sharply a material reflects its surroundings."
+    },
+    "principle": {
+      "zh": "按表面法线与视线求反射方向，用粗糙度选择预过滤环境图的过滤尺度。粗糙表面会汇集更宽方向范围的入射光。",
+      "en": "The surface normal and view direction choose a reflection direction. Roughness selects the filter scale in the prefiltered environment, gathering light from a wider set of directions on a rough surface."
+    },
+    "tryIt": {
+      "zh": "盯住球上的一块明亮环境反射，把「粗糙度」从低调高。看亮斑边界如何被摊宽，同时确认球的外轮廓仍然清楚。",
+      "en": "Pick a bright environment reflection on a sphere and increase “Roughness”. Watch the edge of the reflection spread while the sphere's silhouette remains sharp."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "decal:0": {
+    "what": {
+      "zh": "标记像从投影盒中盖上去一样，可以跨过地面和倾斜物体的交界。",
+      "en": "A projected mark can cross the join between the ground and a sloping object."
+    },
+    "use": {
+      "zh": "适合弹痕、警示条、瞄准标记等临时表面细节，无需逐个改写接收物的贴图。",
+      "en": "Place bullet marks, warning stripes or target indicators without changing each receiver's texture."
+    },
+    "principle": {
+      "zh": "用场景深度还原可见点，变换到贴花盒局部空间。盒内点用平面坐标取图混色，盒外点保留原色。",
+      "en": "Depth reconstructs each visible point in the decal box's local space. Points inside use projected planar coordinates for the blend. Points outside keep their original color."
+    },
+    "tryIt": {
+      "zh": "在地面点一下，再点倾斜的物体表面。看圆环和条纹如何换到新的落点并贴合朝向。降低「贴花透明度」，对照贴花下面的原材质。",
+      "en": "Tap the floor and then an angled surface. Watch the ring and stripes follow the new hit and its orientation. Lower “Decal opacity” to compare the underlying material."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "diamond:0": {
+    "what": {
+      "zh": "宝石的硬切面会出现角度相关的彩色折射和镜面闪光。",
+      "en": "Flat gemstone facets show colored refraction and sharp highlights that change with viewing angle."
+    },
+    "use": {
+      "zh": "适合表现珠宝或切面水晶的色散，并快速调整彩边强度。",
+      "en": "Suggest dispersion in jewelry or faceted crystals and tune the colored fringes."
+    },
+    "principle": {
+      "zh": "每个切面使用平面法线，给 RGB 通道略有差异的折射方向来采样环境，同时混入菲涅尔反射与高光。",
+      "en": "Each facet uses a flat normal. Slightly different refracted directions sample the environment for R, G and B, alongside a Fresnel-weighted reflection and specular highlight."
+    },
+    "tryIt": {
+      "zh": "先将「色散强度」调低，选一块较亮的切面；保持镜头不动逐渐调高，再环绕一点。比较同一切面里的红、绿、蓝反射何时分开。",
+      "en": "At low “Dispersion”, choose a bright facet. Raise the setting without moving the camera and then orbit slightly. Watch when the red, green and blue components split."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "dither:0": {
+    "what": {
+      "zh": "灰阶渐变上叠有细小、规则的亮度变化，有助于打散有限色阶形成的色带。",
+      "en": "A repeating pattern of small brightness changes breaks up the visible steps of a quantized gradient."
+    },
+    "use": {
+      "zh": "适合观察暗部渐变和低位深输出的色带，以及有序抖动本身的纹理感。",
+      "en": "Inspect banding in dark gradients and low-bit-depth output, and judge whether the dither pattern is visible."
+    },
+    "principle": {
+      "zh": "像素坐标对四取模以索引 4×4 Bayer 矩阵，将对应亮度偏移加到渐变上，使相邻像素在不同位置跨过量化边界。",
+      "en": "Pixel coordinates modulo four index a 4×4 Bayer matrix. Its offsets nudge adjacent pixels across output quantization boundaries at different points in the gradient."
+    },
+    "tryIt": {
+      "zh": "三排都使用相同的八级灰阶。调节「渐变指数」，比较上排的硬色带和中排的点阵过渡。下排将每个单元放大五倍。",
+      "en": "All three rows use eight levels. Change “Gradient exponent” and compare the hard steps at the top with the dithered middle row. The bottom row magnifies each cell fivefold."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "fire:0": {
+    "what": {
+      "zh": "弯曲拖尾上的火芯和外围烟雾各自流动，轮廓不断翻卷。",
+      "en": "A curved flame trail carries a flowing core and a separate wisp of smoke around it."
+    },
+    "use": {
+      "zh": "适合火焰斩击、喷射拖尾等希望形状可控而细节持续变化的效果。",
+      "en": "Shape a flame slash or jet trail with a controlled silhouette and continuously moving detail."
+    },
+    "principle": {
+      "zh": "在拖尾网格上分别绘制火芯和烟雾，滚动噪声扰动纹理坐标。颜色渐变和透明度遮罩分别控制亮芯、外焰与消隐。",
+      "en": "Core and mist are drawn on trail geometry. Scrolling noise warps their texture coordinates, while a color ramp and opacity masks define the hot center, outer flame and fading edge."
+    },
+    "tryIt": {
+      "zh": "减慢「动画速度」观察拖尾中部，比较亮火芯和外围烟雾怎样先后卷动。再逐渐降低「效果强度」，看拖尾的扭曲和可见度怎样减弱。",
+      "en": "Lower “Animation speed” and compare the movement of the bright core with the curls around it. Reduce “Effect amount” and watch both distortion and trail visibility decrease."
+    },
+    "controls": [
+      "speed",
+      "strength"
+    ]
+  },
+  "flow:1": {
+    "what": {
+      "zh": "布状表面出现随时间移动的缺口，消失边缘泛出炽热亮色。",
+      "en": "Moving holes eat into a cloth-like surface, with a hot band glowing around the remaining edges."
+    },
+    "use": {
+      "zh": "适合燃烧旗帜、焦蚀衣料或带火边的显隐过渡。",
+      "en": "Create a burning banner, scorched fabric or a transition with a hot advancing edge."
+    },
+    "principle": {
+      "zh": "利用流动噪声控制阈值裁剪，低于阈值的片元被丢弃，刚高于阈值的窄带单独提亮。",
+      "en": "Moving noise drives a cutoff. Fragments below the threshold are discarded, and a narrow interval just above it receives the bright rim."
+    },
+    "tryIt": {
+      "zh": "降低「动画速度」，跟踪布面上一个亮色缺口。观察缺口怎样移动、合并，再通过小孔看见后方背景。",
+      "en": "Slow “Animation speed” and track a bright-edged gap in the sheet. Follow it as it moves and merges, revealing the background through the hole."
+    },
+    "controls": [
+      "speed"
+    ]
+  },
+  "fur:0": {
+    "what": {
+      "zh": "物体边缘长出覆盖率逐渐变低的绒毛，底部浓密，毛尖稀疏。",
+      "en": "A fuzzy coat grows from the silhouette, dense at its roots and progressively sparser toward the tips."
+    },
+    "use": {
+      "zh": "适合绒毯、毛绒玩具和短毛动物，尤其适合表现顺毛与逆毛的光泽差异。",
+      "en": "Use it for blankets, plush toys and short coats where the sheen changes with the direction of the pile."
+    },
+    "principle": {
+      "zh": "22 层外壳共用每根毛的位置和长度。越靠近毛尖，保留的截面越小，重力和风造成的弯曲越明显。",
+      "en": "All 22 shells share each hair’s root and length. The cross section narrows toward the tip, where gravity and wind bend the hair most."
+    },
+    "tryIt": {
+      "zh": "用鼠标提起绒布一角，松手看褶皱回落。拖动空白处转到侧面，调长毛发，再调高「绒毛倒伏」和「毛束聚拢」，看毛尖如何倾斜、聚成小束。",
+      "en": "Drag a corner of the fabric with the mouse and let go to watch the folds settle. Drag the background for a side view, lengthen the coat and raise “Pile lean” and “Tuft definition” to see the tips tilt and gather into locks."
+    },
+    "controls": [
+      "strength", "furComb", "furClump"
+    ]
+  },
+  "fur:1": {
+    "what": {
+      "zh": "得到与分层毛发相近的绒毛外形，同时把多层几何组织成一批实例。",
+      "en": "The fuzzy silhouette comes from many shell layers submitted together as mesh instances."
+    },
+    "use": {
+      "zh": "适合比较重复绘制与实例化在相同毛层效果下的提交成本。",
+      "en": "Compare draw submission costs when rendering the same layered fur with instancing."
+    },
+    "principle": {
+      "zh": "实例编号决定壳层高度，进而控制外推距离、弯曲程度和毛丝截面半径。各实例共享网格与材质。",
+      "en": "The instance index sets shell height, which drives normal extrusion, bending and the strand radius. Every instance shares one mesh and material."
+    },
+    "tryIt": {
+      "zh": "调高「毛发长度」，观察毛根与毛尖的间距。切到绒布模型，用鼠标提起布角，看看各层绒毛如何跟着同一道褶皱弯曲。",
+      "en": "Increase “Coat length” and inspect the spacing from root to tip. Switch to the cloth and use the mouse to lift a corner. Watch the instanced layers bend together along the fold."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "gamma:0": {
+    "what": {
+      "zh": "改变画面的伽马响应，最明显的差异出现在中间亮度区域。",
+      "en": "Changing the gamma response has its clearest effect on the midtones."
+    },
+    "use": {
+      "zh": "用于辨认颜色重复编码或漏做显示转换导致的偏灰、过暗问题。",
+      "en": "Diagnose washed-out or overly dark output from a missing or doubled display conversion."
+    },
+    "principle": {
+      "zh": "示例在 RGB 上应用约 2.2 或 0.45 的幂函数，再与输入混合。这是伽马近似，标准 sRGB 在暗部使用分段曲线。",
+      "en": "The preview blends the input with RGB raised to about 2.2 or 0.45. This power-law approximation differs from the piecewise sRGB curve near black."
+    },
+    "tryIt": {
+      "zh": "在中灰和近黑处各选一块，把「效果强度」调到中点后向两侧拖。留意中灰如何明显变亮或变暗，端点的变化幅度则不同。",
+      "en": "Choose a mid-gray area and a near-black one. Start with “Effect amount” at its midpoint and drag to either side. Compare their changes in brightness."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "glint:0": {
+    "what": {
+      "zh": "暗色表面上出现随角度变化的彩色细闪，转动镜头时只有部分微小区域会点亮。",
+      "en": "A dark surface carries tiny colored flashes. Only some patches line up to catch the light from any one viewpoint."
+    },
+    "use": {
+      "zh": "适合闪粉涂层、亮片装饰或微细彩妆。",
+      "en": "Create glitter paint, sequined accents or fine shimmer in cosmetics."
+    },
+    "principle": {
+      "zh": "平铺微法线贴图得到细小反光面的朝向。视角决定色相，微法线与半程向量之间的高次幂响应决定哪些点发亮。",
+      "en": "A tiled micro-normal map orients the tiny facets. View angle sets hue and a high-power half-vector response selects the facets that flash."
+    },
+    "tryIt": {
+      "zh": "把「闪片亮度」提高，缓慢转动深色表面。盯住一小块区域，观察原先亮起的细闪何时熄灭、邻近的微面何时接过亮光。",
+      "en": "Raise “Sparkle intensity” and orbit the dark surface slowly. Track a small patch and see one facet stop flashing as its neighbor catches the light."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "glint:1": {
+    "what": {
+      "zh": "表面布满离散彩点，其中一组随视角换色，另一组保持各自的随机色相。",
+      "en": "Discrete colored specks cover the samples. One set changes hue with angle and the other keeps a random hue per speck."
+    },
+    "use": {
+      "zh": "适合珠光织物，也可比较固定彩片与随角度变色的闪片。",
+      "en": "Build iridescent fabric or compare fixed-color particles with angle-dependent sparkle."
+    },
+    "principle": {
+      "zh": "在 UV 网格的邻格生成位置各异的小圆点，用哈希控制微表面高光。色相由视角或固定随机值给出。",
+      "en": "Small disks are generated in neighboring UV cells. Hashed values vary their microfacet highlights, and hue comes from either view direction or a stable random value."
+    },
+    "tryIt": {
+      "zh": "放大同一组闪点并缓慢环绕。对照不同样件，找出随视角换色的一组和保留各自颜色的一组，再降低「闪片亮度」比较亮度。",
+      "en": "Zoom into a cluster and orbit slowly. Compare the specimens to find which specks shift hue with angle and which keep their assigned colors. Lower “Sparkle intensity” to compare intensity."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "graph:1": {
+    "what": {
+      "zh": "两套表面纹理随视角交替占据主导，纹理自身仍固定在模型 UV 上。",
+      "en": "Two patterns trade prominence with viewing angle while each stays anchored to the mesh UVs."
+    },
+    "use": {
+      "zh": "适合表现正视和侧视外观不同的织物、涂层或风格化材质。",
+      "en": "Create layered fabric or coating looks whose patterns differ between head-on and glancing views."
+    },
+    "principle": {
+      "zh": "分别采样两种不同频率的纹理，以视线和法线的夹角响应作为混合权重，衰减指数控制切换范围。",
+      "en": "Two differently scaled patterns are sampled and blended using the angle between the view and normal. A falloff exponent controls where the blend occurs."
+    },
+    "tryIt": {
+      "zh": "观察同一处纹理，从正面转到斜面。看条纹和颗粒图案的占比如何互换，再改「效果强度」比较切换发生在哪一段角度。",
+      "en": "Track one patch from a face-on to an oblique angle. Compare the balance of stripes and grain, then vary “Effect amount” to shift the angular transition."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "grass:0": {
+    "what": {
+      "zh": "成片草叶出现连续风浪，根部稳定而叶尖摆幅较大。",
+      "en": "A continuous gust crosses a field of blades. Roots stay anchored while tips move farther."
+    },
+    "use": {
+      "zh": "适合大面积草地和需要局部拨动的植被。",
+      "en": "Animate broad grassy areas with room for local disturbances."
+    },
+    "principle": {
+      "zh": "实例变换布置草叶，用世界位置错开风相位，再按草叶高度加权顶点弯曲，让相邻叶片有连贯变化。",
+      "en": "Instances place the blades. World position offsets the wind phase and blade height weights the vertex bend so adjacent plants move coherently."
+    },
+    "tryIt": {
+      "zh": "控制角色走过草地，看脚边的草叶向两侧让开。再调高「风力弯曲」，比较脚步和风浪各自影响的范围。",
+      "en": "Walk through the grass and watch the blades part around your feet. Then raise “Wind bend” to compare the reach of your footsteps with the broader wind wave."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "hbao:0": {
+    "what": {
+      "zh": "看白色方块贴着地面的那条边。接触处有一圈渐淡的暗部，墙角和窄缝也较暗，这些细微变化让物体看起来真正落在地上。",
+      "en": "Look at the foot of a white block. A soft darkening fades away from the contact, with similar shading in corners and tight gaps. It makes the blocks look grounded."
+    },
+    "use": {
+      "zh": "适合给环境光下的模型增加接触感。直接光照与材质相同的几块白色物体，也能靠接触处的暗部看清前后关系。",
+      "en": "Use it to give objects contact shading under ambient light. Neighboring white surfaces with the same material and direct lighting can still read as distinct shapes."
+    },
+    "principle": {
+      "zh": "用相机深度还原表面位置，在屏幕的几个方向寻找周围表面挡住视野的最高角度。这条遮挡边界叫作地平线。角度越高，留给环境光的方向越少。此例在世界单位半径内采样，并按深度和法线滤波，避免把暗部抹过轮廓；屏幕外的几何无法参与估算。",
+      "en": "The camera depth gives a position on the surface. Along several screen directions, the pass finds the highest angle blocked by a neighbor: its horizon. A higher horizon leaves fewer directions open to ambient light. Samples are limited to a world-space radius and filtered using depth and normals. Off-screen geometry is unavailable to this estimate."
+    },
+    "tryIt": {
+      "zh": "在「显示模式」中选仅遮蔽，盯住白色方块底边，调大「半径（世界单位）」，看暗部从接触线向外延伸多远。再只加大「遮蔽强度」，比较同一区域的深浅。",
+      "en": "Choose Occlusion only under “Output”. Watch the foot of a white block while increasing “Radius (world units)”. Track the spread of the dark patch, then increase only “Occlusion strength” to compare its darkness."
+    },
+    "controls": [
+      "view",
+      "radius",
+      "strength"
+    ]
+  },
+  "hex:0": {
+    "what": {
+      "zh": "表面被无缝六边形网格覆盖，格心与轮廓可以使用不同颜色。",
+      "en": "A seamless hexagonal lattice covers the surface, with independently colored centers and outlines."
+    },
+    "use": {
+      "zh": "适合六角棋盘、战术地图或护盾网格等程序纹样。",
+      "en": "Generate hex boards, tactical overlays or patterned shields without a tiling texture."
+    },
+    "principle": {
+      "zh": "比较两组交错晶格中最近的格心，求像素到六边形边界的距离，再用屏幕导数平滑线宽。",
+      "en": "The shader chooses the nearest center from two staggered lattices, computes distance to the hex boundary and uses screen derivatives to smooth the outlines."
+    },
+    "tryIt": {
+      "zh": "把「效果强度」从低调高，比较每个六边形的亮边与暗色格心分别占多宽。沿连续几个格子观察，共边应保持接合。",
+      "en": "Increase “Effect amount” and compare the width of each bright rim with its darker cell center. Follow adjacent hexagons to see how the shared edges join."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "ice:1": {
+    "what": {
+      "zh": "表面反光下能同时看到细小浅裂纹和视差更大的深层裂纹。",
+      "en": "Surface reflections sit above fine shallow cracks and deeper fractures with stronger parallax."
+    },
+    "use": {
+      "zh": "适合需要在滑动镜头时同时读出冰面反射、折射与内部结构的冰雕。",
+      "en": "Use it on an ice sculpture when a moving camera should reveal reflection, refraction and internal structure together."
+    },
+    "principle": {
+      "zh": "以切线空间反射方向偏移裂纹贴图的两次采样。浅层纹理更密、偏移较小，深层偏移较大，再用法线参与环境折射与反射。",
+      "en": "A tangent-space reflected direction offsets two crack-texture samples. The finer outer layer shifts little while the deeper one moves farther. Surface normals also steer environmental refraction and reflection."
+    },
+    "tryIt": {
+      "zh": "把「冰层深度」调高，绕冰块侧面移动。将细密浅层裂纹当参照，观察较大内裂纹怎样相对它们滑动，表面的高光也会随角度改变。",
+      "en": "Raise “Interior depth” and orbit the side of the ice. Use the finer surface cracks as reference marks and follow the larger interior cracks sliding beneath them."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "lightning:0": {
+    "what": {
+      "zh": "一道带分支的蓝色电弧在两端点之间闪动，每次跳变都保留整体连接。",
+      "en": "A branching blue bolt flickers between two endpoints while preserving a connected path."
+    },
+    "use": {
+      "zh": "适合连锁闪电、武器放电或持续吸附在目标上的电束。",
+      "en": "Connect moving endpoints for chain lightning, weapon discharges or an electrical tether."
+    },
+    "principle": {
+      "zh": "反复细分线段并随机偏移中点，细分越深、偏移越小。用短圆柱连接相邻点，加上旁支，再定期更新形状。",
+      "en": "Segments are recursively divided and their midpoints displaced by progressively smaller offsets. Short cylinders connect adjacent points, with a side branch and periodic shape changes."
+    },
+    "tryIt": {
+      "zh": "点击画面里两个不同位置，观察电弧落点和主干方向怎样改变。放慢「动画速度」后，看分支在连续两次闪动中如何重新分布。",
+      "en": "Tap two different positions and follow the endpoint and direction of the bolt. Slow “Animation speed” and compare the distribution of branches in successive flashes."
+    },
+    "controls": [
+      "speed"
+    ]
+  },
+  "outline:0": {
+    "what": {
+      "zh": "模型外缘出现连续描边，轮廓随三维模型一起转动。",
+      "en": "A continuous line surrounds the model's silhouette and follows it as it rotates."
+    },
+    "use": {
+      "zh": "适合卡通角色、道具或可交互对象的轮廓提示。",
+      "en": "Outline cartoon characters, props or interactable objects."
+    },
+    "principle": {
+      "zh": "将第二层网格顶点沿法线外扩，仅绘制背面。原模型遮住外壳内部，露在轮廓以外的部分形成线条。",
+      "en": "A second mesh expands along the vertex normals and renders only back faces. The original surface hides the shell's interior, leaving a line outside the silhouette."
+    },
+    "tryIt": {
+      "zh": "把「描边宽度」从细推粗，再环绕主体。盯住主体和背景相接的外缘，比较描边宽度与模型内部的明暗变化。",
+      "en": "Increase “Outline width” and orbit. Watch the outer boundary against the background, separating the line-width change from the shading inside the shape."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "outline:1": {
+    "what": {
+      "zh": "外层黑线与受光表面之间留有细缝，两层外壳的宽度共同决定线条的粗细。",
+      "en": "A narrow gap separates the dark contour from the shaded surface. The two shell widths determine the visible stroke."
+    },
+    "use": {
+      "zh": "适合手绘风轮廓、选中光圈或需要控制轮廓留白的风格化素材。",
+      "en": "Create an illustrated outline or selection contour with a controllable gap around the subject."
+    },
+    "principle": {
+      "zh": "沿投影法线扩张两层外壳。窄壳只写模板，宽壳只在模板之外着色。用视口高度换算像素宽度，减少远近变化对描边的影响。",
+      "en": "Expand both shells along projected normals. The narrow shell writes stencil only and the wider shell draws outside it. Scaling the offset by viewport height keeps the stroke stable with depth."
+    },
+    "tryIt": {
+      "zh": "慢慢增加「描边宽度」，观察黑线与主体外缘之间最先露出间隙的位置。再转到另一面，比较间隙是否沿整个轮廓均匀分布。",
+      "en": "Increase “Outline width” slowly and locate the first gap between the dark line and the surface edge. Orbit to a second view and compare its width around the silhouette."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "paintcan:0": {
+    "what": {
+      "zh": "开口桶内的两种颜料持续旋转混合，桶身标签与金属桶沿保持稳定。",
+      "en": "Two pigments swirl inside an open paint can while the metal rim and printed label stay still."
+    },
+    "use": {
+      "zh": "适合制作循环的搅拌液面，也可用于验证动画 UV 是否只影响指定材质区域。",
+      "en": "Create a looping stirred liquid or check that animated UVs affect only the intended material region."
+    },
+    "principle": {
+      "zh": "以液面中心为轴随时间旋转 UV，用条纹和噪声场混合两种颜色。桶壁与标签采用独立的静态映射。",
+      "en": "The liquid's UVs rotate around the center of the disk. Stripes and noise blend the pigments, while the can and label use separate static mapping."
+    },
+    "tryIt": {
+      "zh": "从桶口上方看两种颜料的交界，提高「颜料旋转幅度」并让动画播放。比较液面从中心到边缘的旋拧，再看桶沿和标签是否一起旋转。",
+      "en": "Look down into the can, raise “Swirl twist” and let it play. Follow the boundary between the two pigments from center to rim, then check the metal rim and printed label for motion."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "parallax:0": {
+    "what": {
+      "zh": "原本平整的砖面看似有深缝，斜看时近砖边缘会遮住后面的纹理。",
+      "en": "A flat brick surface appears to have deep joints. At oblique angles, near bricks obscure texture farther down the relief."
+    },
+    "use": {
+      "zh": "适合近距离地砖、岩壁或装饰浮雕，尤其是侧向观察的表面。",
+      "en": "Add relief to close-up paving, rock walls or carved panels viewed from an oblique angle."
+    },
+    "principle": {
+      "zh": "在切线空间沿视线分层搜索高度场，找到首次交点后修正 UV 并采样材质。图案内部产生遮挡，网格外轮廓仍由原几何决定。",
+      "en": "The view ray steps through a tangent-space height field. A refined first-hit UV samples the material, creating internal occlusion while the mesh still defines the outer silhouette."
+    },
+    "tryIt": {
+      "zh": "正看砖面后转到斜角，从 0 开始提高「视差深度」。看近处砖边如何遮住部分砖缝纹理，并检查整块表面的几何外轮廓。",
+      "en": "View the brick face straight on and then obliquely. Raise “Relief depth” from zero. Watch a near brick edge hide some of the groove texture while the mesh silhouette stays in place."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "pbr:0": {
+    "what": {
+      "zh": "同一颗球的三段表面从上到下逐渐变粗糙，高光也从清晰变得柔和。",
+      "en": "Three bands on the same sphere grow rougher from top to bottom. Their highlights change from crisp to soft."
+    },
+    "use": {
+      "zh": "适合判断金属和绝缘体材质的参数是否合理。",
+      "en": "Check whether metallic and dielectric materials respond plausibly under the same lighting."
+    },
+    "principle": {
+      "zh": "微表面模型用粗糙度描述微小反光面的方向分布，再结合遮蔽与菲涅尔项计算镜面能量。金属度决定基色如何参与反射。",
+      "en": "A microfacet model uses roughness for the facet distribution and masking and Fresnel terms for specular energy. Metalness controls how the base color contributes to reflection."
+    },
+    "tryIt": {
+      "zh": "把「金属度」从 0 推到 1，观察反射颜色。再调节「粗糙度偏移」，比较刻槽两侧的高光宽度。",
+      "en": "Move “Metalness” from 0 to 1 to inspect the reflection color. Change “Roughness bias” to compare highlight widths across the grooves."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "planar:0": {
+    "what": {
+      "zh": "水平镜面中出现符合透视的倒影，随镜头与主体相对位置同步变化。",
+      "en": "A flat mirror shows a perspective-correct reflection that responds to the camera's position."
+    },
+    "use": {
+      "zh": "适合镜子、光滑地板和平静水面，尤其是需要反射主镜头外物体时。",
+      "en": "Use it for mirrors, polished floors or still water when the reflected view must include objects beyond the main camera frame."
+    },
+    "principle": {
+      "zh": "将相机关于镜面反射，以镜面裁剪背侧内容，再把这个相机渲染的纹理投影回镜面。准确的倒影需要额外渲染视图。",
+      "en": "A camera mirrored across the plane renders a clipped reflection view. Its texture is projected onto the mirror surface, requiring an additional scene view."
+    },
+    "tryIt": {
+      "zh": "从能同时看见物体和倒影的角度向侧面环绕。挑一个突出的角点，跟踪它与镜面中对应角点的相对运动，再降低「效果强度」比较镜面亮度。",
+      "en": "Orbit sideways from an angle that shows the objects and their reflections. Track one corner and its mirrored counterpart, then lower “Effect amount” to compare mirror brightness."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "rain:0": {
+    "what": {
+      "zh": "雨线在屋檐边被截断，露天处继续下落，屋顶下方形成无雨区域。",
+      "en": "Falling rain stops beneath the roof while continuing through the exposed area."
+    },
+    "use": {
+      "zh": "适合室内外相连的场景，避免雨线穿过屋顶或雨棚。",
+      "en": "Keep rain out of covered areas in a level that connects indoor and outdoor spaces."
+    },
+    "principle": {
+      "zh": "高度遮挡用雨滴的水平位置查询上方覆盖高度，再剔除落到遮挡面下方的雨线。此预览以可移动矩形屋顶演示判断范围。",
+      "en": "Height-based occlusion compares each streak's elevation against shelter at its horizontal position. A movable rectangular roof demonstrates the covered footprint."
+    },
+    "tryIt": {
+      "zh": "点按雨区把挡雨棚移到新的位置，比较棚下和棚外的雨线。调高「雨线密度」让雨线更密，再看无雨区域是否跟着棚面移动。",
+      "en": "Tap the rain field to move the shelter. Compare rainfall below the roof with the exposed area. Increase “Rain density” and verify that the dry region follows the shelter."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "rim:0": {
+    "what": {
+      "zh": "深度突变处的前景一侧出现一圈亮边，可以把主体从背景中分离出来。",
+      "en": "A bright rim appears on the foreground side of depth breaks, separating the subject from its background."
+    },
+    "use": {
+      "zh": "适合制作依附几何轮廓的角色边缘光，或检查轮廓深度阈值。",
+      "en": "Add character rim lighting tied to geometry or inspect the depth threshold defining its silhouette."
+    },
+    "principle": {
+      "zh": "沿投影法线偏移采样邻近深度，将它与当前眼深比较。差值超过阈值的前景像素叠加亮色。",
+      "en": "The foreground depth is compared with a sample displaced along the projected normal. Foreground pixels with a sufficiently large gap receive a highlight."
+    },
+    "tryIt": {
+      "zh": "把深色主体外缘对着一处较远背景，逐步提高「边缘光强度」。留意深度突然变化的位置从哪一侧出现亮边，再转动镜头比较。",
+      "en": "Frame the dark subject against a distant background and raise “Rim intensity”. Locate the side where the depth break produces a bright rim, then orbit and compare."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "rim:1": {
+    "what": {
+      "zh": "固定屏幕方向上的深度断层形成单侧亮边，可直接查看触发边缘光的位置。",
+      "en": "Depth breaks in a chosen screen direction form a one-sided rim, shown directly as a mask."
+    },
+    "use": {
+      "zh": "适合设计有明确受光方向的卡通轮廓，避免整个外缘亮度相同。",
+      "en": "Shape a directional cartoon rim so one side of the silhouette reads more strongly."
+    },
+    "principle": {
+      "zh": "沿选定的屏幕方向偏移深度采样点，对正深度差做归一化和非线性整形，再用法线朝向限制亮边。",
+      "en": "Sample depth along the selected screen direction. Reshape the normalized positive depth difference and weight the result by the facing normal."
+    },
+    "tryIt": {
+      "zh": "转动「光照方向 (°)」，看暖色亮边怎样从环结的一侧移到另一侧。打开「单看边缘遮罩」对照白色区域。",
+      "en": "Change “Light angle (°)” to move the warm highlight across the knot. Enable “Show edge mask” to see which pixels are lit."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "ripple:0": {
+    "what": {
+      "zh": "波纹从单个落点向外扩张，波峰与波谷随时间减弱。点击水面会在命中处激起新波。",
+      "en": "A ripple expands from one point and fades over time. Clicking the surface creates a new wave at the hit position."
+    },
+    "use": {
+      "zh": "适合表现单次落水、脚步或一次鼠标交互的反馈。",
+      "en": "Show a single splash, footstep or pointer hit on a surface."
+    },
+    "principle": {
+      "zh": "以到落点的径向距离和接触时间求传播相位，再用局部包络衰减波幅。多个交互落点可以各自向外传播。",
+      "en": "Radial distance from each hit and time since contact determine wave phase. A localized envelope damps the amplitude so successive hits can expand independently."
+    },
+    "tryIt": {
+      "zh": "点一下水面偏离中心的位置，跟踪最外层波峰向四周扩散。等它变弱后在另一个位置再点一次，比较两个波源。",
+      "en": "Tap the surface away from center and follow the outer crest expanding from the hit. Tap a second location after it fades and compare the two origins."
+    }
+  },
+  "ripple:2": {
+    "what": {
+      "zh": "平铺单元中反复出现扩张的波环，各处的起始时间错开，像多点持续落雨。",
+      "en": "Expanding rings repeat across tiled cells with staggered start times, resembling continual rainfall."
+    },
+    "use": {
+      "zh": "适合大面积积水上的环境雨纹，少量参数即可覆盖整块表面。",
+      "en": "Cover large puddles with ambient rain rings using a compact procedural pattern."
+    },
+    "principle": {
+      "zh": "取每格局部 UV 计算半径，由格子编号哈希错开时间相位。移动的环形包络决定波峰位置，点击还可叠加局部扰动。",
+      "en": "Cell-local UV gives radius, while a hash of the cell index offsets phase. A traveling radial envelope locates each crest, and pointer hits can add local disturbances."
+    },
+    "tryIt": {
+      "zh": "先观察相邻格中自动扩张的波环，比较它们是否同时起动。再点按一处，跟踪由点击点发出的波与平铺背景波的叠加。",
+      "en": "Watch the expanding rings in neighboring cells and compare their start times. Tap a point and follow the new impulse as it overlaps the tiled rings."
+    }
+  },
+  "shafts:0": {
+    "what": {
+      "zh": "亮源被前景遮住一部分时，画面中出现从光源向外延伸的明暗光束。",
+      "en": "A partly obscured bright source produces streaks radiating from its position on screen."
+    },
+    "use": {
+      "zh": "适合窗口透光、栅栏背光和树林缝隙中的风格化光束。",
+      "en": "Suggest sunlight through a window, fence or gap in foliage."
+    },
+    "principle": {
+      "zh": "沿像素到屏幕光源的方向重复采样亮部，用深度调节权重并逐步衰减。遮挡导致沿途可积累的亮度不同，形成束状分布。",
+      "en": "A radial sampling pass gathers bright pixels toward the light's screen position with depth weighting and decay. Occluders interrupt the bright samples and separate the shafts."
+    },
+    "tryIt": {
+      "zh": "点按移动光束源，让它从遮挡物旁边经过。看光束朝哪里展开、哪里被切出暗缝，再改变「效果强度」对照原场景亮度。",
+      "en": "Tap to move the light beside an occluder. Track the direction of the rays and the gaps cast through them, then vary “Effect amount” to compare the scene contribution."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "sspr:1": {
+    "what": {
+      "en": "A polished stone courtyard reflects the visible columns, illuminated portal and animated humanoid using screen-space planar projection.",
+      "zh": "建筑庭院的抛光石材地面通过屏幕空间平面投影反射可见立柱、灯带门廊和动态角色。"
+    },
+    "use": {
+      "en": "Inspect the contact alignment, missing off-screen information and quality trade-offs of planar screen-space reflections on floors and puddles.",
+      "zh": "观察地面与水洼的平面屏幕空间反射接触对齐、屏幕外信息缺失和采样质量取舍。"
+    },
+    "principle": {
+      "en": "Reconstruct visible world positions from camera depth, mirror across the receiving plane and scatter scene color into a resolution-adaptive buffer. Depth testing selects the lowest source height; bounded, two-sided hole filling resolves nearby compatible samples. Missing pixels retain the PBR environment reflection.",
+      "zh": "从相机深度重建可见世界坐标，绕接收平面镜像并投影颜色到自适应分辨率缓冲。深度测试选择源高度最低的样本；双侧相容邻域只补小孔洞，缺失像素保留PBR环境反射。"
+    },
+    "tryIt": {
+      "en": "Switch to the reflection buffer or coverage mask. Compare the effect with its original camera image, orbit until geometry leaves the screen, and compare hole filling and resolution. Off-screen geometry cannot be recovered by SSPR.",
+      "zh": "切换反射缓冲或有效像素遮罩，开启分屏比较原图和效果，旋转相机让物体出屏，比较补洞和分辨率。SSPR无法恢复屏幕外几何。"
+    }
+  },
+  "ssr:0": {
+    "what": {
+      "zh": "地板上能看到周围物体的倒影。镜头转开时，某些倒影会在画面边缘断掉，这是屏幕空间反射很容易辨认的特征。",
+      "en": "The floor reflects nearby objects, but parts of the reflection disappear as their source leaves the edge of the frame. That loss is a recognizable signature of screen-space reflection."
+    },
+    "use": {
+      "zh": "适合表现光滑地面附近的局部倒影，也便于检查屏幕边缘的丢失与断裂。",
+      "en": "Add local reflections on polished surfaces and inspect where screen-edge data runs out."
+    },
+    "principle": {
+      "zh": "从相机深度重建地面位置，利用接收面的法线计算反射射线。沿屏幕投影线进行透视正确的深度步进，二分细化命中点，校验厚度和空间距离，再按命中置信度与菲涅耳权重合成。缺失区域保留环境反射。",
+      "en": "Camera depth reconstructs the receiver position. The receiver normal defines the reflected ray. Perspective-correct screen-space stepping and binary refinement find depth crossings, validate thickness and spatial distance, then blend visible scene color using hit confidence and Fresnel. Missing samples retain environment reflections."
+    },
+    "tryIt": {
+      "zh": "从能同时看见物体和倒影的角度慢慢转开镜头。跟踪倒影对应的物体离开屏幕边缘时，哪些反射细节会先减弱或消失。",
+      "en": "Start with an object and its reflection both visible, then turn toward the edge of the screen. Track which reflected details fade or disappear when their source leaves the frame."
+    }
+  },
+  "ssr:2": {
+    "what": {
+      "zh": "先在灰色庭院中找出彩色倒影，再观察它如何与地面材质合成。",
+      "en": "Find the colored reflections in the gray courtyard, then see how they blend with the floor material."
+    },
+    "use": {
+      "zh": "适合调节 SSR 如何融入地面材质，避免倒影亮度像一张贴图。",
+      "en": "Tune how SSR integrates with a surface so its reflection strength follows the viewing angle."
+    },
+    "principle": {
+      "zh": "屏幕射线命中后取场景颜色，按法线与视线夹角计算近似菲涅尔权重，再结合边缘淡出与反射强度混合。",
+      "en": "Each screen-space hit supplies a reflected color. A Fresnel-like term from the normal and view direction combines with edge fading and reflection strength before blending."
+    },
+    "tryIt": {
+      "zh": "切换「反射输出」，先看反射层和置信度，再看合成画面。调整「反射强度」，比较彩球和门框的倒影。",
+      "en": "Switch “Reflection output” from isolated reflections to confidence and then composite. Vary “Reflection strength” and compare the ball and door reflections."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "stocking:0": {
+    "what": {
+      "zh": "薄织物覆盖在肤色之上，正面较通透，轮廓处纤维显得更深更密。",
+      "en": "Sheer fabric overlays a skin tone, appearing more transparent head-on and denser near the silhouette."
+    },
+    "use": {
+      "zh": "用于角色丝袜、薄纱等需要随观察角度改变覆盖感的材质。",
+      "en": "Shade stockings or sheer cloth whose apparent coverage must depend on viewing angle."
+    },
+    "principle": {
+      "zh": "法线与视线夹角控制染深程度，高频经纬纹模拟纤维细节，再用覆盖遮罩将织物色与肤色混合。",
+      "en": "Normal-view alignment controls darkening. A fine crossed weave supplies fiber detail, and a coverage mask blends the fabric with skin."
+    },
+    "tryIt": {
+      "zh": "固定视角，逐渐提高「织物覆盖率」。比较正对镜头的部位和轮廓侧面的颜色，随后环绕看看较深的织物区是否随掠射角移动。",
+      "en": "Raise “Fabric coverage” while comparing a face-on patch with the silhouette. Orbit to see where the denser-looking fabric appears at grazing angles."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "taa:0": {
+    "what": {
+      "zh": "时间抗锯齿将多帧的亚像素采样合成更稳定的边缘，缓解细线闪烁。",
+      "en": "Temporal anti-aliasing combines subpixel samples from successive frames to stabilize edges and reduce flickering fine detail."
+    },
+    "use": {
+      "zh": "适合镜头缓慢移动、几何细节密集的画面。历史权重越高，越需要关注运动时的拖影。",
+      "en": "Use it on scenes with fine geometry and a moving camera. Higher history weight calls for closer inspection of trails during motion."
+    },
+    "principle": {
+      "zh": "每帧轻微抖动投影，用深度和前一帧视图投影矩阵找到历史像素，将旧颜色限制在当前邻域范围内再混合。",
+      "en": "A subpixel projection offset changes each frame. Depth and the previous view-projection matrix locate the history sample, whose color is clamped to the current neighborhood before blending."
+    },
+    "tryIt": {
+      "zh": "让动画持续播放，小幅移动镜头，比较细线轮廓在低、高「历史权重」时的抖动。停住镜头片刻，看后续帧怎样逐渐稳定下来。",
+      "en": "Keep playback running and move the camera slightly. Compare thin edges at low and high “History weight”. Let the camera settle and watch the accumulated frames stabilize."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "tint:0": {
+    "what": {
+      "zh": "整幅画面的色彩被同一块滤色片染色，原有明暗关系依然可见。",
+      "en": "A single filter tints the frame while preserving recognizable light and shade."
+    },
+    "use": {
+      "zh": "适合快速试验冷暖气氛或给相机监视画面着色。",
+      "en": "Try a warm or cool mood across a shot, or tint an in-game camera feed."
+    },
+    "principle": {
+      "zh": "场景 RGB 与滤色 RGB 逐通道相乘，再用强度在滤色结果和原像素间插值。白色滤镜保持原色。",
+      "en": "Scene RGB is multiplied channel by channel by the filter color and mixed back by strength. A white filter leaves colors unchanged."
+    },
+    "tryIt": {
+      "zh": "在「滤镜颜色」中选择饱和颜色，再把「效果强度」从 0 推到 1。看白色和灰色如何染色，并检查原场景里的细节明暗是否还分得出。",
+      "en": "Pick a saturated “Filter color” and move “Effect amount” from 0 to 1. Watch whites and grays pick up the tint and check whether the original light–dark detail remains readable."
+    },
+    "controls": [
+      "tint",
+      "strength"
+    ]
+  },
+  "tree:0": {
+    "what": {
+      "zh": "一片树木的枝冠有节奏地摆动，整片树林不会像同一株树的同步复制。",
+      "en": "Tree crowns sway across a grove with local phase differences between neighboring trees."
+    },
+    "use": {
+      "zh": "适合森林远景或需要低提交开销的重复植被。",
+      "en": "Animate repeated vegetation efficiently in a grove or distant forest."
+    },
+    "principle": {
+      "zh": "同一树网格通过实例矩阵分布，风的相位来自世界位置与时间。按高度扩大偏移，使树冠比树根摆动明显。",
+      "en": "Instance transforms distribute a shared tree mesh. World position and time set wind phase, and height weighting gives crowns more displacement than roots."
+    },
+    "tryIt": {
+      "zh": "从能同时看到几株树的位置提高「风力弯曲」。观察相邻树冠何时摆向同一侧，再向下看树根是否移动。",
+      "en": "Frame several trees and raise “Wind bend”. Compare when neighboring crowns lean to the same side, then look down at the roots to check whether they drift."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "volume:0": {
+    "what": {
+      "zh": "视线穿过的云越厚、越密，后方背景越难看清，云缘则保持半透。",
+      "en": "The farther a ray travels through dense cloud, the less background remains visible. Thin edges stay translucent."
+    },
+    "use": {
+      "zh": "适合需要从不同角度观看内部厚度的烟雾与云团。",
+      "en": "Render clouds or smoke when their apparent thickness must change with the viewpoint."
+    },
+    "principle": {
+      "zh": "先截取视线位于云边界内的区间，再沿线采样三维噪声密度。由前向后累计散射和透射率，后方采样的贡献逐步减弱。",
+      "en": "The ray is clipped to the cloud's bounds and samples a 3D noise density field. Front-to-back integration accumulates scattering while transmittance reduces the contribution of farther samples."
+    },
+    "tryIt": {
+      "zh": "沿云缘看向背景，提高「云体密度」并缓慢环绕。比较透过薄边和穿过云心时还能看到多少背景。",
+      "en": "Frame the background through a cloud edge, increase “Cloud density” and orbit. Compare what remains visible along a thin edge with what survives through the dense center."
+    },
+    "controls": [
+      "strength"
+    ]
+  },
+  "wet:0": {
+    "what": {
+      "zh": "在三种积水地面预设间切换，观察雨滴和水流怎样改变石缝里的倒影。点按地面可以激起一圈波纹。",
+      "en": "Switch between three wet paving presets to see how rain and flowing water change reflections between the stones. Tap the ground to send out a ripple."
+    },
+    "use": {
+      "zh": "适合雨后路面、水洼和湿石板，特别是需要近景交互时。",
+      "en": "Shade rainy roads, puddles or wet paving with close-up interaction."
+    },
+    "principle": {
+      "zh": "利用高度图生成湿度遮罩，混合地面与积水的颜色、光滑度、金属度和法线。普通波纹来自 RG/BA 双通道法线序列图；高级波纹使用距离、方向和随机相位纹理，根据时间和频率计算扩散衰减法线。",
+      "en": "A smoothed height-map mask blends ground and water albedo, smoothness, metallic and normals. Standard ripples use RG/BA packed flipbook normals; advanced ripples use distance, direction and random phase data to evaluate expanding, fading normals over time."
+    },
+    "tryIt": {
+      "zh": "点一下湿地里较亮的倒影，盯住点击处的亮纹怎样被向外传播的波环弯曲。换到另一处点击，比较局部扰动与持续落雨的背景。",
+      "en": "Tap a bright reflection on the wet surface and follow the bending highlight as the ring spreads. Tap elsewhere to distinguish the local impulse from the ongoing rain."
+    }
+  },
+  "workshop:0": {
+    "what": {
+      "zh": "施工灯照亮木质工作台和金属工具，两种表面对同一盏灯产生不同高光。",
+      "en": "A work light illuminates a timber bench and metal tools, revealing different highlights under one lamp."
+    },
+    "use": {
+      "zh": "可用作小型布光测试场，判断局部暖光下木料和金属是否仍有材质区别。",
+      "en": "Use this compact lighting test to compare rough timber and smooth metal under a local warm light."
+    },
+    "principle": {
+      "zh": "环境照明提供基础反射，可调局部灯照亮台面附近。各材质的粗糙度控制高光扩散范围。",
+      "en": "Environment lighting supplies the base reflections and an adjustable local lamp lights the work surface. Material roughness sets how broadly highlights spread."
+    },
+    "tryIt": {
+      "zh": "固定视角，盯住金属工具边缘和它旁边的木板，将「施工灯亮度」从低推高。比较暖色灯斑在两种材质上覆盖的宽度。",
+      "en": "Keep the view fixed on a metal tool beside a wooden board and raise “Lamp intensity”. Compare the spread of the warm lamp highlight across the two materials."
+    },
+    "controls": [
+      "strength"
+    ]
+  }
+}

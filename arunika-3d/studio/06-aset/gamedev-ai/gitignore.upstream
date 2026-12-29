@@ -1,0 +1,9 @@
+node_modules/
+dist/
+Temp/
+/LocalArt/instanced-grass/
+/LocalArt/parallax-foil/
+/Verification/
+.env*
+*.log
+__pycache__/

@@ -1,0 +1,20 @@
+{
+    "compilerOptions": {
+        "allowJs": true,
+        "allowSyntheticDefaultImports": true,
+        "checkJs": true,
+        "module": "es6",
+        "moduleResolution": "bundler",
+        "noImplicitReturns": true,
+        "noImplicitThis": true,
+        "noUnusedLocals": true,
+        "outDir": "types",
+        "rootDir": ".",
+        "strict": false,
+        "strictNullChecks": true,
+        "strictPropertyInitialization": true,
+        "target": "es6",
+        "types": [ "@webgpu/types", "node", "webxr" ]
+    },
+    "include": ["src/**/*.js", "scripts/**/*.mjs", "playcanvas.d.ts"],
+}

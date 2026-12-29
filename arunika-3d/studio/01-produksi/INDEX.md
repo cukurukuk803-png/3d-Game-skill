@@ -84,3 +84,64 @@ Tim, vertical slice, perencanaan, QA dan rilis
 - [ux-review](studios/claude-host/skills/ux-review/SKILL.md) — `claude-host/skills/ux-review`
 - [vertical-slice](studios/claude-host/skills/vertical-slice/SKILL.md) — `claude-host/skills/vertical-slice`
 - [write-changelog](studios/claude-host/skills/write-changelog/SKILL.md) — `claude-host/skills/write-changelog`
+
+## genex-games/genex-desktop
+
+Multiplayer, item, integrasi dan distribusi Genex
+
+[Dokumentasi](genex/README.md)
+
+- [add-event-type](genex/agents-host/skills/add-event-type/SKILL.md) — `agents-host/skills/add-event-type`
+- [add-ipc-channel](genex/agents-host/skills/add-ipc-channel/SKILL.md) — `agents-host/skills/add-ipc-channel`
+- [add-plugin-tool](genex/agents-host/skills/add-plugin-tool/SKILL.md) — `agents-host/skills/add-plugin-tool`
+- [better-colors](genex/agents-host/skills/better-colors/SKILL.md) — `agents-host/skills/better-colors`
+- [better-layout](genex/agents-host/skills/better-layout/SKILL.md) — `agents-host/skills/better-layout`
+- [better-typography](genex/agents-host/skills/better-typography/SKILL.md) — `agents-host/skills/better-typography`
+- [better-ui](genex/agents-host/skills/better-ui/SKILL.md) — `agents-host/skills/better-ui`
+- [better-writing](genex/agents-host/skills/better-writing/SKILL.md) — `agents-host/skills/better-writing`
+- [break](genex/agents-host/skills/break/SKILL.md) — `agents-host/skills/break`
+- [harness-incident-fix](genex/agents-host/skills/harness-incident-fix/SKILL.md) — `agents-host/skills/harness-incident-fix`
+- [run-area-tests](genex/agents-host/skills/run-area-tests/SKILL.md) — `agents-host/skills/run-area-tests`
+- [variant](genex/agents-host/skills/variant/SKILL.md) — `agents-host/skills/variant`
+- [verify-ui-via-dev-control](genex/agents-host/skills/verify-ui-via-dev-control/SKILL.md) — `agents-host/skills/verify-ui-via-dev-control`
+- [wire-art](genex/agents-host/skills/wire-art/SKILL.md) — `agents-host/skills/wire-art`
+- [add-event-type](genex/claude-host/skills/add-event-type/SKILL.md) — `claude-host/skills/add-event-type`
+- [add-ipc-channel](genex/claude-host/skills/add-ipc-channel/SKILL.md) — `claude-host/skills/add-ipc-channel`
+- [add-plugin-tool](genex/claude-host/skills/add-plugin-tool/SKILL.md) — `claude-host/skills/add-plugin-tool`
+- [better-colors](genex/claude-host/skills/better-colors/SKILL.md) — `claude-host/skills/better-colors`
+- [better-layout](genex/claude-host/skills/better-layout/SKILL.md) — `claude-host/skills/better-layout`
+- [better-typography](genex/claude-host/skills/better-typography/SKILL.md) — `claude-host/skills/better-typography`
+- [better-ui](genex/claude-host/skills/better-ui/SKILL.md) — `claude-host/skills/better-ui`
+- [better-writing](genex/claude-host/skills/better-writing/SKILL.md) — `claude-host/skills/better-writing`
+- [break](genex/claude-host/skills/break/SKILL.md) — `claude-host/skills/break`
+- [harness-incident-fix](genex/claude-host/skills/harness-incident-fix/SKILL.md) — `claude-host/skills/harness-incident-fix`
+- [run-area-tests](genex/claude-host/skills/run-area-tests/SKILL.md) — `claude-host/skills/run-area-tests`
+- [variant](genex/claude-host/skills/variant/SKILL.md) — `claude-host/skills/variant`
+- [verify-ui-via-dev-control](genex/claude-host/skills/verify-ui-via-dev-control/SKILL.md) — `claude-host/skills/verify-ui-via-dev-control`
+- [wire-art](genex/claude-host/skills/wire-art/SKILL.md) — `claude-host/skills/wire-art`
+- [cover](genex/src/plugins/genex/skills/cover/SKILL.md) — `src/plugins/genex/skills/cover`
+- [creator-mcp](genex/src/plugins/genex/skills/creator-mcp/SKILL.md) — `src/plugins/genex/skills/creator-mcp`
+- [genex](genex/src/plugins/genex/skills/genex/SKILL.md) — `src/plugins/genex/skills/genex`
+- [genex-authoritative-multiplayer](genex/src/plugins/genex/skills/genex-authoritative-multiplayer/SKILL.md) — `src/plugins/genex/skills/genex-authoritative-multiplayer`
+- [genex-items](genex/src/plugins/genex/skills/genex-items/SKILL.md) — `src/plugins/genex/skills/genex-items`
+- [genex-llm-in-games](genex/src/plugins/genex/skills/genex-llm-in-games/SKILL.md) — `src/plugins/genex/skills/genex-llm-in-games`
+- [genex-monetization](genex/src/plugins/genex/skills/genex-monetization/SKILL.md) — `src/plugins/genex/skills/genex-monetization`
+- [genex-threejs-embed-auth](genex/src/plugins/genex/skills/genex-threejs-embed-auth/SKILL.md) — `src/plugins/genex/skills/genex-threejs-embed-auth`
+- [genex-threejs-multiplayer](genex/src/plugins/genex/skills/genex-threejs-multiplayer/SKILL.md) — `src/plugins/genex/skills/genex-threejs-multiplayer`
+- [genex-tool-audio](genex/src/plugins/genex/skills/genex-tool-audio/SKILL.md) — `src/plugins/genex/skills/genex-tool-audio`
+- [genex-tool-character](genex/src/plugins/genex/skills/genex-tool-character/SKILL.md) — `src/plugins/genex/skills/genex-tool-character`
+- [genex-tool-image](genex/src/plugins/genex/skills/genex-tool-image/SKILL.md) — `src/plugins/genex/skills/genex-tool-image`
+- [genex-tool-llm](genex/src/plugins/genex/skills/genex-tool-llm/SKILL.md) — `src/plugins/genex/skills/genex-tool-llm`
+- [genex-tool-model](genex/src/plugins/genex/skills/genex-tool-model/SKILL.md) — `src/plugins/genex/skills/genex-tool-model`
+- [genex-tool-publish](genex/src/plugins/genex/skills/genex-tool-publish/SKILL.md) — `src/plugins/genex/skills/genex-tool-publish`
+- [genex-tool-texture](genex/src/plugins/genex/skills/genex-tool-texture/SKILL.md) — `src/plugins/genex/skills/genex-tool-texture`
+- [genex-updates](genex/src/plugins/genex/skills/genex-updates/SKILL.md) — `src/plugins/genex/skills/genex-updates`
+- [plugin-author](genex/src/plugins/genex/skills/plugin-author/SKILL.md) — `src/plugins/genex/skills/plugin-author`
+- [publishing](genex/src/plugins/genex/skills/publishing/SKILL.md) — `src/plugins/genex/skills/publishing`
+- [publishing-apps](genex/src/plugins/genex/skills/publishing-apps/SKILL.md) — `src/plugins/genex/skills/publishing-apps`
+- [asset-sources](genex/src/plugins/genex-recommendations/skills/asset-sources/SKILL.md) — `src/plugins/genex-recommendations/skills/asset-sources`
+- [cover-craft](genex/src/plugins/genex-recommendations/skills/cover-craft/SKILL.md) — `src/plugins/genex-recommendations/skills/cover-craft`
+- [multiplayer-patterns](genex/src/plugins/genex-recommendations/skills/multiplayer-patterns/SKILL.md) — `src/plugins/genex-recommendations/skills/multiplayer-patterns`
+- [play-time-models](genex/src/plugins/genex-recommendations/skills/play-time-models/SKILL.md) — `src/plugins/genex-recommendations/skills/play-time-models`
+- [player-experience](genex/src/plugins/genex-recommendations/skills/player-experience/SKILL.md) — `src/plugins/genex-recommendations/skills/player-experience`
+- [shop-design](genex/src/plugins/genex-recommendations/skills/shop-design/SKILL.md) — `src/plugins/genex-recommendations/skills/shop-design`

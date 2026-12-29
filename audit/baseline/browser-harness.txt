@@ -1,0 +1,33 @@
+blank plan/new/build SwiftShader win lost resize touch restart no-console-errors
+platformer Error Page.evaluate: Error: 3 != 2
+    at fail (eval at evaluate (:311:30), <anonymous>:4:24)
+    at Object.equal (eval at evaluate (:311:30), <anonymous>:7:26)
+    at eval (eval at evaluate (:311:30), <anonymous>:57:12)
+    at async <anonymous>:337:30 []
+open-world Error Page.evaluate: Error: 145 != 80
+    at fail (eval at evaluate (:311:30), <anonymous>:4:24)
+    at Object.equal (eval at evaluate (:311:30), <anonymous>:7:26)
+    at eval (eval at evaluate (:311:30), <anonymous>:71:12)
+    at async <anonymous>:337:30 []
+puzzle Error Page.evaluate: Error: 3 != 4
+    at fail (eval at evaluate (:311:30), <anonymous>:4:24)
+    at Object.equal (eval at evaluate (:311:30), <anonymous>:7:26)
+    at eval (eval at evaluate (:311:30), <anonymous>:101:12)
+    at async <anonymous>:337:30 []
+racing Error Page.evaluate: Error: 2 != 3
+    at fail (eval at evaluate (:311:30), <anonymous>:4:24)
+    at Object.equal (eval at evaluate (:311:30), <anonymous>:7:26)
+    at eval (eval at evaluate (:311:30), <anonymous>:82:12)
+    at async <anonymous>:337:30 []
+shooter Error Page.evaluate: Error: 15 != 12
+    at fail (eval at evaluate (:311:30), <anonymous>:4:24)
+    at Object.equal (eval at evaluate (:311:30), <anonymous>:7:26)
+    at eval (eval at evaluate (:311:30), <anonymous>:90:12)
+    at async <anonymous>:337:30 []
+rpg plan/new/build SwiftShader win lost resize touch restart no-console-errors
+fighting plan/new/build SwiftShader win lost resize touch restart no-console-errors
+horror plan/new/build SwiftShader win lost resize touch restart no-console-errors
+visual-novel plan/new/build SwiftShader win lost resize touch restart no-console-errors
+survival plan/new/build SwiftShader win lost resize touch restart no-console-errors
+tower-defense plan/new/build SwiftShader win lost resize touch restart no-console-errors
+['platformer', 'open-world', 'puzzle', 'racing', 'shooter']

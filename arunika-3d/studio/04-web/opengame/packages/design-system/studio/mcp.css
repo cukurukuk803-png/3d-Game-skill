@@ -1,0 +1,45 @@
+/* Layout for the Connect Agent dialog. Shared controls supply all interaction states. */
+.om-agent-connection, .om-conn-action-panel, .om-conn-manual-body, .om-conn-manual-error {
+  display: grid;
+  min-width: 0;
+  gap: var(--od-space-12);
+}
+.om-conn-hero, .om-conn-client-row, .om-conn-status-inline, .om-conn-action-links,
+.om-conn-manual-actions, .om-conn-ext-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--od-space-8);
+}
+.om-conn-hero-meta { flex: 1; min-width: 140px; }
+.om-conn-client-row, .om-conn-action-links { justify-content: space-between; }
+.om-conn-status-inline, .om-conn-subtitle, .om-conn-action-desc, .om-conn-footnote {
+  color: var(--od-muted);
+  font-size: var(--od-text-sm);
+  line-height: var(--od-leading-body);
+}
+.om-conn-status-dot {
+  width: var(--od-space-6);
+  height: var(--od-space-6);
+  border-radius: var(--od-radius-full);
+  background: var(--od-success);
+}
+.om-conn-action-title { font-size: var(--od-text-md); font-weight: var(--od-weight-medium); }
+.om-conn-action-desc, .om-conn-manual-body { margin-top: var(--od-space-8); }
+.om-conn-prompt-chevron[data-open] { transform: rotate(180deg); }
+.om-conn-ext-link { font-size: var(--od-text-sm); color: var(--od-strong); }
+.om-conn-ext-link:hover { text-decoration: underline; }
+.om-conn-code-preview {
+  max-height: 30dvh;
+  min-width: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: var(--od-space-12);
+  background: var(--od-inset);
+  color: var(--od-strong);
+  font-size: var(--od-text-sm);
+  border-radius: var(--od-radius-lg);
+}
+.om-conn-manual > summary { cursor: pointer; }
+.om-conn-manual-error { color: var(--od-danger); }
