@@ -2,7 +2,7 @@
 
 Data awal di 9d092a28 dibandingkan dengan setiap pohon Git di pin manifest. [FILE-HULU.csv](FILE-HULU.csv) memuat setiap jalur, blob Git atau gitlink, hasil perbandingan awal, tindakan, alasan, lokasi tujuan dan perbandingan akhir. [CAKUPAN.csv](CAKUPAN.csv) memisahkan tiga status awal dan jumlah suntingan. Pemeriksaan ulang di [inventaris](akhir/inventaris.txt).
 
-97.979 entri hulu termasuk 11 gitlink. Distribusi membawa 80.170 berkas (81,82% setelah pembulatan), 15.008 hanya lokal dan 2.801 dilewati. Dari 8.590 kecocokan awal dan 89.389 yang semula tidak ada, tidak ditemukan isi berbeda di jalur awal. Sekarang 452 berkas yang diambil berbeda dari blob karena redaksi, metadata atau tautan. Indeks dan manifest buatan Arunika terpisah dari hitungan hulu.
+97.979 entri hulu termasuk 11 gitlink. Distribusi membawa 80.171 berkas (81,82% setelah pembulatan), 15.007 hanya lokal dan 2.801 dilewati. Dari 8.590 kecocokan awal dan 89.389 yang semula tidak ada, tidak ditemukan isi berbeda di jalur awal. Sekarang 453 berkas yang diambil berbeda dari blob karena redaksi, metadata, escape NUL atau tautan. Indeks dan manifest buatan Arunika terpisah dari hitungan hulu.
 
 | Sumber di pin | Hulu | Distribusi | Lokal¹ | Dilewati | Cakupan | SKILL publik/hulu | Lisensi utama dan bukti² |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Data awal di 9d092a28 dibandingkan dengan setiap pohon Git di pin manifest. [FIL
 | [undreamai/LLMUnity](https://github.com/undreamai/LLMUnity/tree/2c30b44020c7899153bbca02ec0faae73916c6ec) | 250 | 227 | 18 | 5 | 90.8% | 0/0 | Apache-2.0 · LICENSE.md:1 |
 | [hexgrad/kokoro](https://github.com/hexgrad/kokoro/tree/dfb907a02bba8152ca444717ca5d78747ccb4bec) | 108 | 54 | 54 | 0 | 50.0% | 0/0 | Apache-2.0 · LICENSE:1 |
 | [Tencent-Hunyuan/HunyuanVideo-Foley](https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley/tree/df7b005b5023df2a9b73e1d66dd51d452799884e) | 73 | 0 | 73 | 0 | 0.0% | 0/0 | Tencent, wilayah terbatas · LICENSE:3 |
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/3988c11e48ba743bba870e5d46c39b879d1c1568) | 12297 | 11374 | 598 | 325 | 92.49% | 30/30 | Apache-2.0 · LICENSE:1 |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes/tree/3988c11e48ba743bba870e5d46c39b879d1c1568) | 12297 | 11375 | 597 | 325 | 92.5% | 30/30 | Apache-2.0 · LICENSE:1 |
 | [anthropics/claude-code](https://github.com/anthropics/claude-code/tree/08bd28b3ed83384be527538d2451e99cdc5db250) | 3491 | 0 | 3491 | 0 | 0.0% | 0/0 | Hak cipta Anthropic · LICENSE.md:1 |
 | [anthropics/skills](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070) | 484 | 426 | 58 | 0 | 88.02% | 18/20 | Apache-2.0 per skill · skills/*/LICENSE.txt:1 |
 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers/tree/aeb33c4a7f9761f1428760579209344cbb7cb997) | 533 | 533 | 0 | 0 | 100.0% | 11/11 | MIT/Apache-2.0 dan CC BY 4.0 · LICENSE:1 |

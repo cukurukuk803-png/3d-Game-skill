@@ -84,4 +84,4 @@ python3 -B tests/archive.py
 
 [Tes browser dan CI](arunika-3d/README.md#tes-browser-dan-ci) · [Lisensi MIT untuk kode orisinal](LICENSE) · [Lisensi komponen pihak ketiga](arunika-3d/KREDIT.md)
 
-SHA-256 untuk `Skill.zip` 3.1.0 adalah `fabf456a75c0ee014ea060b6b475b6a5ad79d1d672a0f256ab07fdf329075a1c`.
+SHA-256 untuk `Skill.zip` 3.1.0 adalah `1dfcb2653fc018792b4c8b133cfc60bc18485e64fabb78f26fe717146dee1470`.

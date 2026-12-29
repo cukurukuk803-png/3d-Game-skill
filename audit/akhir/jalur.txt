@@ -1,0 +1,13 @@
+A06 BELUM-DIVERIFIKASI 66
+A06 contoh atau template 12
+A06 modul tidak ada di pin 53
+A06 sintaks potongan 10
+A06 tautan antarmuka GitHub 2
+A20 BELUM-DIVERIFIKASI 448
+A20 keluaran build 126
+A20 nama host dipisahkan 30
+A20 nilai dinamis atau contoh 2
+A20 proyek hasil generator 53
+A20 salinan terbatas 34
+A20 salinan terpilih 36
+A20 sumber shader 1107

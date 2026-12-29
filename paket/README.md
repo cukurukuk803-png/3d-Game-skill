@@ -14,5 +14,5 @@ Ekstrak [Skill.zip](../Skill.zip) lalu bagian yang dibutuhkan ke induk folder ya
 | [08-qa](08-qa.zip) | [Buka](../arunika-3d/studio/08-qa/INDEX.md) | 3995 | `4d6b62e14aecc7dbd447467e916d2fee8804995fe72297bf8178ccd63f0c14a9` |
 | [09-dunia](09-dunia.zip) | [Buka](../arunika-3d/studio/09-dunia/INDEX.md) | 2139 | `12ebdcffbb4487463cf06c50818705959e29091195971303553f1f9e9b18c070` |
 | [10-karakter](10-karakter.zip) | [Buka](../arunika-3d/studio/10-karakter/INDEX.md) | 356 | `5efd58eccfa0e5757e4aa376f4148368048c29dae8694973f3639e4cb6e7e097` |
-| [11-narasi](11-narasi.zip) | [Buka](../arunika-3d/studio/11-narasi/INDEX.md) | 13139 | `741110f8bd50f5fa8c768458ab55a7e61e5b66673e2a422235be26aa326fa111` |
+| [11-narasi](11-narasi.zip) | [Buka](../arunika-3d/studio/11-narasi/INDEX.md) | 13140 | `2287fe7571d33c89ffd0b7b27af33718d9525dbfd385f4cf2352c414ce69fb92` |
 | [12-alat](12-alat.zip) | [Buka](../arunika-3d/studio/12-alat/INDEX.md) | 961 | `d64d5108f7377302234af2903a75ffbbfeec3e78a17a8482c8014c4fc5ed4353` |

@@ -46,3 +46,7 @@ Perluasan kosakata untuk simulasi, simpan dan bermain bersama. Tes pengembangan 
 ## 10 • Verifikasi checkout dan runtime
 
 Sebelas perintah uji akhir berkode 0, termasuk browser dan Teluk Bara. Ekstraksi memverifikasi 87.697 anggota unik dan kesetaraan byte terhadap daftar Git. Sebanyak 111 aset beserta dependensi dicatat di ASET.csv. Inventaris juga mencatat 1.013 berkas pemberitahuan atau lisensi, 1.378 manifes dan konfigurasi serta 2.595 deklarasi versi yang bisa dibaca langsung. Kerentanan di luar lockfile npm inti belum diverifikasi. Putaran statis di final/ memeriksa 50.075 berkas sebelum pemulihan 13 berkas tambahan. Pemeriksaan terpisah di tambahan/ dan pemindaian penuh berikutnya membedakan tambahan dari perubahan hasil tes. Berikutnya konsolidasi bukti per ID dan pemeriksaan setiap baris ledger.
+
+## 11 • Perbaikan cakupan TypeScript
+
+Pemeriksaan silang mendapati satu berkas TypeScript belum masuk parser (akhir/pra-nul.txt:8). Pemisah NUL asli dinyatakan sebagai escape JavaScript di lintStreaks.ts:116. Pembalikan escape mereproduksi blob hulu, lihat akhir/nul.txt. Kedua pengimpor dan modulnya lolos parser statis. Tiga hitungan yang berubah menjadi 80.171 file distribusi, 15.007 lokal dan 453 salinan berbeda dari blob hulu. Terdapat 2.801 entri yang tidak disalin karena alasan per file. Salinan pasif di studio-lokal/ tidak ikut Git atau ZIP. Berikutnya verifikasi ulang korpus yang diperbarui dan kesetaraan semua laporan.

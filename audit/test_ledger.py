@@ -33,6 +33,9 @@ def binary_check(ext,b):
         json.loads(b[20:20+size]);return 'GLB header + JSON'
     if ext=='fbx':assert b.startswith((b'Kaydara',b'; FBX'));return 'signature FBX'
     if ext=='ogg':assert b.startswith(b'OggS');return 'signature OGG'
+    if ext=='woff':assert b.startswith(b'wOFF');return 'signature WOFF'
+    if ext=='woff2':assert b.startswith(b'wOF2');return 'signature WOFF2'
+    if ext=='pdf':assert b'%PDF-' in b[:1024];return 'signature PDF'
     if ext=='ttf':assert b[:4] in (b'\0\1\0\0',b'true',b'OTTO');return 'signature TTF'
     return 'baca byte'
 
@@ -45,8 +48,16 @@ for name,tag in [('tautan','A06'),('impor','A20'),('kode','A21')]:
     f=A/'final'/(name+'.csv')
     if f.is_file():
         for row in csv.DictReader(f.open()):
-            if tag=='A20' and row['jenis']!='relatif tidak ditemukan':continue
+            if tag=='A20' and (row['jenis']!='relatif tidak ditemukan' or row['modul']=='./lintStreaks.js' and (Path(row['path']).parent/'lintStreaks.ts').is_file()):continue
             marks.setdefault(row['path'],set()).add(tag)
+def classify_content(digest,low):
+    if digest not in signals:
+        flags = 0
+        if any(k in low for k in (b'gpu',b'cuda',b'triton',b'flash',b'cudnn')) and gpu.search(low.decode('utf8','replace')):flags=1
+        elif any(k in low for k in (b'api',b'mcp',b'require')) and service.search(low.decode('utf8','replace')):flags=2
+        signals[digest]=flags
+    return signals[digest]
+signals={}
 def inspect(path,b,problem='',extra=''):
     local=path.split('!/')[-1]
     if path.startswith('arunika-3d/studio-lokal/'):local=path.split('!/')[0]
@@ -81,9 +92,9 @@ def inspect(path,b,problem='',extra=''):
                 status='BELUM-DIVERIFIKASI'
                 note+='; lisensi dan rujukan di BINER.csv'
         low=b.lower() if not binary else b''
-        if group in models or (any(k in low for k in (b'gpu',b'cuda',b'triton',b'flash',b'cudnn')) and gpu.search(low.decode('utf8','replace'))):
+        if group in models or classify_content(digest,low)==1:
             status='BUTUH-GPU';note+='; indikasi CUDA/GPU atau paket inferensi/render'
-        elif group in services or (any(k in low for k in (b'api',b'mcp',b'require')) and service.search(low.decode('utf8','replace'))):
+        elif group in services or classify_content(digest,low)==2:
             status='BUTUH-LAYANAN';note+='; API/editor/server'
         if ids and status=='OK':
             status='BELUM-DIVERIFIKASI'

@@ -42,6 +42,7 @@ for row in original:
     if path in links:why.append('tautan')
     if path in meta:why.append('frontmatter')
     if path in redacted:why.append('redaksi literal, lihat REDAKSI.csv')
+    if path.endswith("/telemetry/lintStreaks.ts"):why.append("escape NUL di string TypeScript")
     assert why,path
     row['alasan']=' + '.join(why)
     c['edited']+=1

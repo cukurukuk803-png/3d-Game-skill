@@ -1,0 +1,4 @@
+path,parser,status
+arunika-3d/studio/11-narasi/hyperframes/packages/cli/src/telemetry/lintRun.ts,node/TS,OK
+arunika-3d/studio/11-narasi/hyperframes/packages/cli/src/telemetry/lintStreaks.test.ts,node/TS,OK
+arunika-3d/studio/11-narasi/hyperframes/packages/cli/src/telemetry/lintStreaks.ts,node/TS,OK

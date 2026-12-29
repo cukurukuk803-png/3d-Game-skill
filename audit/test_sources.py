@@ -2,7 +2,7 @@
 Inputs: AUDIT_HUB/{1..47}.json and AUDIT_HUB/src/{1..47} at manifest pins.
 An optional AUDIT_PINS/{number} sparse checkout overrides src/{number}.
 """
-import os,sys,json,hashlib,csv,re,shutil,collections
+import os,sys,json,hashlib,csv,re,shutil,collections,tempfile
 from pathlib import Path
 hub=Path(os.environ.get("AUDIT_HUB","/tmp/hub"))
 pins=Path(os.environ.get("AUDIT_PINS","/tmp/pins"))
@@ -11,6 +11,13 @@ mf=K/"catalog/studio-sources.json"
 sources=json.loads(mf.read_text())
 baseline=Path('/tmp/audit-original/arunika-3d')
 copy='--import' in sys.argv
+# This is the initial import stage. Isolate its outputs from the curated release.
+report=Path(tempfile.mkdtemp(prefix='arunika-pin-'))
+if copy:
+    K=report/'arunika-3d'
+    mf=K/'catalog/studio-sources.json'
+    mf.parent.mkdir(parents=True)
+print('Perbandingan tahap awal',report,flush=True)
 names={'.claude':'claude-host','.agents':'agents-host','.github':'github-host','.codex-plugin':'codex-host','.codex':'codex-config','.cursor':'cursor-host','.vscode':'vscode-host','.gitlab':'gitlab-host','.gitignore':'gitignore.upstream','.gitattributes':'gitattributes.upstream','.gitmodules':'gitmodules.upstream','AGENTS.md':'AGENTS.upstream.md','CLAUDE.md':'CLAUDE.upstream.md','.npmrc':'npmrc.upstream','.mcp.json':'mcp.upstream.json','.claude-plugin':'claude-plugin-host','.devcontainer':'devcontainer-host'}
 private={19,22,24,32}
 media=set('.mp3 .ogg .wav .m4a .mid .midi .flac .aac .avi .mp4 .mkv .webm .mov .opus .mpga .aiff'.split())
@@ -93,5 +100,5 @@ for i,r in enumerate(sources,1):
  print(i,len(files),count['IMPOR'],count['LOKAL'],count['DIBUANG'],flush=True)
 if copy:mf.write_text(json.dumps(sources,indent=2,ensure_ascii=False)+'\n')
 for name,columns,data in [('FILE-HULU','repo path blob awal tindakan alasan tujuan akhir',rows),('CAKUPAN','repo hulu sama berbeda belum diambil khusus_lokal dibuang skill_hulu skill_distribusi persen',totals)]:
- with open('audit/'+name+'.csv','w') as f:
+ with open(report/(name+'.csv'),'w') as f:
     w=csv.writer(f,lineterminator='\n');w.writerow(columns.split());w.writerows(data)

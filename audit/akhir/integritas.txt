@@ -1,0 +1,3 @@
+Ditolak sesuai harapan ['SHA256SUMS']
+Ditolak sesuai harapan ['studio/02-gameplay/SHA256SUMS']
+Ditolak sesuai harapan ['studio/02-gameplay/INDEX.md']

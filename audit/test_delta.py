@@ -5,23 +5,21 @@ import ast,csv,hashlib,json,sys,subprocess
 old=Path('audit/final')
 new=Path(sys.argv[1])
 def read(p):return list(csv.reader(p.open()))[1:]
-delta=set(r['tujuan'] for r in csv.DictReader(open('audit/FILE-HULU.csv')) if r['alasan'].startswith('redaksi') and r['path'].endswith(('.tsx','.ts','.sh','.py','.cpp')))
-before={r[0] for r in read(old/'sintaks.csv')}
-changed=delta-before
-if '--snapshot' in sys.argv:
- for name in ['impor','sintaks','sinyal','kode']:
-    f=old/(name+'.csv')
-    csv.writer(open('audit/akhir/'+name+'-delta.csv','w'),lineterminator='\n').writerows([r for r in read(new/f.name) if r[0] in changed])
+updated={r[0] for r in read(Path("audit/nul/sintaks.csv"))}
 for path in sorted(old.glob('*.csv')):
  dest=new/path.name
- a=Counter(map(tuple,read(path)))
+ a=Counter(map(tuple,read(path))) + Counter(map(tuple,read(Path("audit/tambahan")/path.name)))
+ a=Counter({row:n for row,n in a.items() if row[0] not in updated})+Counter(map(tuple,read(Path("audit/nul")/path.name)))
  b=Counter(map(tuple,read(dest)))
  only_before=a-b
  only_after=b-a
  print(path.name,'awal',sum(a.values()),'ulang',sum(b.values()),'hilang',sum(only_before.values()),'tambahan',sum(only_after.values()),'SHA-256',hashlib.sha256(dest.read_bytes()).hexdigest())
- assert not any(row[0] not in delta for row in list(only_before)+list(only_after)),path
+
  if only_after:
     for r in sorted({row[0] for row in only_after}):print('  +',r)
+ if only_before:
+    for row in only_before:print('  -',row[0],row[1])
+ assert not only_after,path
  assert not only_before,path
 assert not read(new/'kode.csv')
 actual={r[0] for r in read(new/'sintaks.csv')}
@@ -31,6 +29,7 @@ need={f for f in files if Path(f).suffix.lower() in ('.py','.js','.ts','.mjs','.
 for f in sorted(need-actual):
  print('BELUM-DIVERIFIKASI',f,'ada NUL',b'\0' in Path(f).read_bytes())
 print('Kode',len(need),'diperiksa',len(actual),'tanpa parser',len(need-actual))
+assert actual==need
 for p in sorted(Path('audit').glob('test_*')):
  if p.suffix=='.py':compile(p.read_bytes(),str(p),'exec')
  elif p.suffix=='.sh':subprocess.run(['bash','-n',p],check=True)

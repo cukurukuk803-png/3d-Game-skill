@@ -2,7 +2,7 @@
 
 Ekspektasi ditulis sebelum uji. Perintah dari akar checkout memakai `python3 -B audit/test_router.py . /tmp/skor.csv audit/buta.tsv`. Ganti korpus atau akar checkout untuk perbandingan. Benar berarti label target muncul dalam tiga hasil pertama atau hasil kosong tepat untuk tanda minus. Posisi pertama juga menghitung penolakan yang tepat. Satuan adalah prompt, versi awal 9d092a28.
 
-| Korpus | Versi | Benar ≤3 | Salah | Kosong salah | Benar posisi 1 | Kosong tepat |
+| Korpus | Prompt | Benar ≤3 | Salah | Kosong salah | Benar posisi 1 | Kosong tepat |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Pengembangan awal](baseline/router.csv) | 150 | 132 | 10 | 8 | 132 | 4 |
 | [Pengembangan pertama](uji/router.csv) | 150 | 150 | 0 | 0 | 150 | 4 |

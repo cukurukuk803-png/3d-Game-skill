@@ -14,3 +14,5 @@ with Path(sys.argv[2]).open('w') as f:
     counts[state]+=1
     w.writerow([q,want,' / '.join(actual),state,int((actual or ['-'])[0]==want)])
 print(counts)
+if '--strict' in sys.argv:
+    assert not counts['salah'] and not counts['kosong'],counts
