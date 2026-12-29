@@ -1,8 +1,8 @@
 python3 -B tests/browser.py
-/tmp/tmpyd8qxnc1/editor-blank
-/tmp/tmpyd8qxnc1/editor-blank/dist/web
-/tmp/tmpyd8qxnc1/editor-visual-novel
-/tmp/tmpyd8qxnc1/editor-visual-novel/dist/web
+/tmp/tmprzke5j8h/editor-blank
+/tmp/tmprzke5j8h/editor-blank/dist/web
+/tmp/tmprzke5j8h/editor-visual-novel
+/tmp/tmprzke5j8h/editor-visual-novel/dist/web
 Editor OK
 blank OK
 platformer OK

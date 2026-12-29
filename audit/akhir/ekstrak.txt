@@ -12,7 +12,7 @@ paket/07-audio.zip 1743 identik
 paket/08-qa.zip 3995 identik
 paket/09-dunia.zip 2139 identik
 paket/10-karakter.zip 356 identik
-paket/11-narasi.zip 13139 identik
+paket/11-narasi.zip 13140 identik
 paket/12-alat.zip 961 identik
-absen 0 hash 87696 missing []
-87697 anggota unik dari 13 ZIP, persis checkout
+absen 0 hash 87697 missing []
+87698 anggota unik dari 13 ZIP, persis checkout

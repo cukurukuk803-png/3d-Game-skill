@@ -2,7 +2,7 @@ python3 -B scripts/kit.py check
 {
   "ok": true,
   "assets": 111,
-  "hashes": 87696,
+  "hashes": 87697,
   "optionalPartsAbsent": [],
   "sources": 64,
   "failures": []
