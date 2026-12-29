@@ -32,3 +32,7 @@ Hasil pengembangan 150/150 pada tiga hasil pertama, sebelumnya 132/150. Lima tes
 ## 07 • Pengukuran terpisah pertama
 
 Versi 6a9a4973 mendapat 27 benar dan 3 kosong dari 30. Hasil sebelum perbaikan 26 benar, 1 salah dan 3 kosong. Masukkan kasus ini sebagai regresi lanjutan. Bekukan 30 kasus uji baru di buta.tsv untuk evaluasi akhir tanpa penyetelan. Seluruh 1.169 ID (termasuk dua lokal) diuji melalui fungsi pencarian, tidak ada yang yatim.
+
+## 08 • Pembekuan kedua
+
+Perluasan kosakata untuk simulasi, simpan dan bermain bersama. Tes pengembangan tetap 150/150 dan regresi gelombang pertama menjadi 30/30. Angka ini mencakup kasus yang dipakai untuk memperbaiki router. Selanjutnya jalankan buta.tsv tanpa mengubah aturan berdasarkan hasilnya.

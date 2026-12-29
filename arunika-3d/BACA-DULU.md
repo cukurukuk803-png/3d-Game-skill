@@ -45,15 +45,15 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 
 | Berlaku untuk | Tugas atau istilah | File dan bagian |
 |---|---|---|
-| semua | gameplay, core loop, game loop, game masak, gim masak, cooking game, cooking simulator, simulasi masak, simulasi restoran, game memasak | [game-design-loop](studio/02-gameplay/game-agent/skills/game-design-loop/SKILL.md) |
-| semua | restoran, restaurant, tycoon, management sim, simulasi bisnis, simulasi toko, kelola kafe | [management-tycoon.md](studio/01-produksi/studios/claude-host/genres/chipsets/management-tycoon.md) |
+| semua | gameplay, core loop, game loop, game masak, gim masak, cooking game, cooking simulator, simulasi masak, simulasi restoran, game memasak, simulator, permainan simulasi | [game-design-loop](studio/02-gameplay/game-agent/skills/game-design-loop/SKILL.md) |
+| semua | restoran, restaurant, tycoon, management sim, simulasi bisnis, simulasi toko, kelola kafe, kedai kopi, coffee shop, manajemen waktu | [management-tycoon.md](studio/01-produksi/studios/claude-host/genres/chipsets/management-tycoon.md) |
 | semua | quest, misi, quest bercabang, branching quest, sidequest, side quest, tugas sampingan, misi sampingan, quests | [game-narrative-quest-structure](studio/02-gameplay/game-agent/skills/game-narrative-quest-structure/SKILL.md) |
 | semua | status quest, progres misi, hadiah, quest state | [§6 • Quest state model](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | inventaris, inventory, equipment, item, perlengkapan, tas barang, tas pemain, backpack, item bag | [§5 • Inventory and equipment](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | xp, leveling, naik level | [§3 • Levelling curves](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | damage, kerusakan | [§2 • Damage formulas](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | dialog, dialog npc, npc dialog, dialogue, percakapan, yarn, ink, obrolan, obrolan npc, ngobrol, npc ngomong, npc bicara, ngobrol sama npc, npc conversation | [dialogue-systems](studio/02-gameplay/gamedev/skills/disciplines/dialogue-systems/SKILL.md) |
-| semua | save, simpan, menyimpan, load game, save load, autosave, auto save, checkpoint save, simpan otomatis | [save-systems](studio/02-gameplay/gamedev/skills/disciplines/save-systems/SKILL.md) |
+| semua | save, simpan, menyimpan, load game, save load, autosave, auto save, checkpoint save, simpan otomatis, nyimpen, disimpan, tersimpan, kesimpen, simpen, penyimpanan progres | [save-systems](studio/02-gameplay/gamedev/skills/disciplines/save-systems/SKILL.md) |
 | semua | ekonomi, economy, harga, balance | [game-economy-balance-sheet](studio/02-gameplay/game-agent/skills/game-economy-balance-sheet/SKILL.md) |
 | semua | npc, patroli, musuh, perilaku npc, enemy, patrol, enemy ai, enemy patrol, perilaku lawan | [game-ai-npc-behavior](studio/02-gameplay/game-agent/skills/game-ai-npc-behavior/SKILL.md) |
 | semua | behavior tree, utility ai | [ai-behavior-trees-utility-ai](studio/02-gameplay/gamedev/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md) |
@@ -64,7 +64,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | semua | level, level design, checkpoint | [level-design](studio/02-gameplay/gamedev/skills/disciplines/level-design/SKILL.md) |
 | semua | ui, hud, menu, antarmuka | [game-ui-ux](studio/02-gameplay/gamedev/skills/disciplines/game-ui-ux/SKILL.md) |
 | semua | aksesibilitas, subtitle, lokalisasi | [game-accessibility-l10n](studio/02-gameplay/game-agent/skills/game-accessibility-l10n/SKILL.md) |
-| semua | multiplayer, netcode, co op, main bareng, mabar, coop, main online, multiplayer online | [game-multiplayer-netcode-basics](studio/02-gameplay/game-agent/skills/game-multiplayer-netcode-basics/SKILL.md) |
+| semua | multiplayer, netcode, co op, main bareng, mabar, coop, main online, multiplayer online, multi player, main rame rame, bermain bersama | [game-multiplayer-netcode-basics](studio/02-gameplay/game-agent/skills/game-multiplayer-netcode-basics/SKILL.md) |
 | semua | prosedural, procedural, seed | [procedural-gen](studio/02-gameplay/gamedev/skills/disciplines/procedural-gen/SKILL.md) |
 
 ## Genre dan bentuk produksi

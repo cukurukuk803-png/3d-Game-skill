@@ -1,0 +1,31 @@
+prompt,harapan,hasil,status,top1
+desain branching quest untuk seorang kapten,game-narrative-quest-structure,game-narrative-quest-structure,benar,1
+dunia terbuka bertema gurun,game_design,game_design,benar,1
+simulator kedai kopi dengan pelanggan antre,game-design-loop,management-tycoon.md / game-design-loop,benar,0
+Unity VFX percikan dari granat,scenario-unity-vfx,scenario-unity-vfx,benar,1
+Godot explosion sparks,scenario-godot-vfx,scenario-godot-vfx,benar,1
+atur posisi musuh,game-ai-npc-behavior,game-ai-npc-behavior,benar,1
+biar progresnya kesimpen,save-systems,save-systems,benar,1
+follow camera third person,camera-systems,camera-systems,benar,1
+Yarn spinner untuk tokoh penjaga,dialogue-systems,dialogue-systems,benar,1
+multi player tanpa lag,game-multiplayer-netcode-basics,game-multiplayer-netcode-basics,benar,1
+lokalisasi game ke bahasa Thailand,game-accessibility-l10n,game-accessibility-l10n,benar,1
+fisika benda jatuh,physics-tuning,physics-tuning,benar,1
+kontrol karakter dengan gamepad,input-systems,input-systems,benar,1
+economy balance for merchants,game-economy-balance-sheet,game-economy-balance-sheet,benar,1
+animator untuk pedang unity3d,unity-animation,unity-animation,benar,1
+ue5 sparks niagara,unreal-niagara,unreal-niagara,benar,1
+buat hud di Godot,godot-ui-control,godot-ui-control,benar,1
+phaser 3.90 pindah scene,phaser-core,phaser-core,benar,1
+rambut di Blender,blender-hair-grooming,blender-hair-grooming / blender-core,benar,1
+weight painting pada siku,blender-character-rigging,blender-character-rigging,benar,1
+sfx langkah sepatu bot,audio,audio,benar,1
+pixel art untuk pendekar,game-2d-pixel-craft,game-2d-pixel-craft,benar,1
+buat trailer pendek,game-trailer-capture-kit,game-trailer-capture-kit,benar,1
+tes browser sandbox,playwright-cli,playwright-cli / sandbox.md,benar,1
+release candidate checklist,release-checklist,release-checklist,benar,1
+survival di pulau tanpa air,survival-crafting,survival-crafting,benar,1
+Tower Defense 5 waves,tower-defense,tower-defense,benar,1
+mobil balap di sawah,racing.md,racing.md,benar,1
+bagaimana memasak telur dadar,-,,benar,1
+buat laporan keuangan,-,,benar,1

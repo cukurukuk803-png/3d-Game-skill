@@ -1,0 +1,151 @@
+prompt,harapan,hasil,status,top1
+efek ledakan Unity,scenario-unity-vfx,scenario-unity-vfx,benar,1
+bikin game masak restoran,game-design-loop,game-design-loop / management-tycoon.md,benar,1
+cooking game loop,game-design-loop,game-design-loop,benar,1
+rancang gameplay,game-design-loop,game-design-loop,benar,1
+mulai pakai Three.js,threejs-scene-setup,threejs-scene-setup,benar,1
+start a Godot project,scenario-godot-architecture,scenario-godot-architecture,benar,1
+Unity3D,scenario-unity-architecture,scenario-unity-architecture,benar,1
+UE5,scenario-unreal-gameplay,scenario-unreal-gameplay,benar,1
+Roblox,scenario-roblox-architecture,scenario-roblox-architecture,benar,1
+PhaserJS,phaser-core,phaser-core,benar,1
+Babylon.js,babylon.md,babylon.md,benar,1
+bikin dunia pakai PlayCanvas,PlayCanvas Engine • Usage,PlayCanvas Engine • Usage,benar,1
+react three fiber,React Three Fiber • Canvas,React Three Fiber • Canvas,benar,1
+Bevy project,bevy-ecs,bevy-ecs,benar,1
+project pygame,pygame-core,pygame-core,benar,1
+defold engine,defold-core,defold-core,benar,1
+LÖVE,love2d-core,love2d-core,benar,1
+pixi.js,pixijs-rendering,pixijs-rendering,benar,1
+Ebiten,ebitengine-game,ebitengine-game,benar,1
+rancang quest bercabang,game-narrative-quest-structure,game-narrative-quest-structure,benar,1
+Misi sampingan RPG,game-narrative-quest-structure,game-narrative-quest-structure / rpg,benar,1
+sidequest dong,game-narrative-quest-structure,game-narrative-quest-structure,benar,1
+quset bercabang,game-narrative-quest-structure,game-narrative-quest-structure,benar,1
+status quest,§6 • Quest state model,§6 • Quest state model,benar,1
+cegah hadiah dobel,§6 • Quest state model,§6 • Quest state model,benar,1
+tambah inventaris,§5 • Inventory and equipment,§5 • Inventory and equipment,benar,1
+inventory slots,§5 • Inventory and equipment,§5 • Inventory and equipment,benar,1
+tas barang pemain,§5 • Inventory and equipment,§5 • Inventory and equipment,benar,1
+leveling karakter,§3 • Levelling curves,§3 • Levelling curves,benar,1
+damage formula,§2 • Damage formulas,§2 • Damage formulas,benar,1
+obrolan NPC,dialogue-systems,dialogue-systems,benar,1
+dialog bercabang,dialogue-systems,dialogue-systems,benar,1
+dialogue choice,dialogue-systems,dialogue-systems,benar,1
+npc ngomong,dialogue-systems,dialogue-systems,benar,1
+simpan progres,save-systems,save-systems,benar,1
+autosave game,save-systems,save-systems,benar,1
+save load,save-systems,save-systems,benar,1
+ekonomi dalam game,game-economy-balance-sheet,game-economy-balance-sheet,benar,1
+balance harga toko,game-economy-balance-sheet,game-economy-balance-sheet,benar,1
+npc patroli,game-ai-npc-behavior,game-ai-npc-behavior,benar,1
+enemy patrol,game-ai-npc-behavior,game-ai-npc-behavior,benar,1
+utility AI,ai-behavior-trees-utility-ai,ai-behavior-trees-utility-ai,benar,1
+pertarungan jarak dekat,game-combat-feel-qa,game-combat-feel-qa,benar,1
+parry,game-combat-feel-qa,game-combat-feel-qa,benar,1
+melee combat,game-combat-feel-qa,game-combat-feel-qa,benar,1
+kamera orang ketiga,camera-systems,camera-systems,benar,1
+camera follow,camera-systems,camera-systems,benar,1
+kamera ngikutin karakter,camera-systems,camera-systems,benar,1
+kamrea orbit,camera-systems,camera-systems,benar,1
+gravitasi,physics-tuning,physics-tuning,benar,1
+collision tuning,physics-tuning,physics-tuning,benar,1
+benturan dua bola,physics-tuning,physics-tuning,benar,1
+gamepad,input-systems,input-systems,benar,1
+kontrol keyboard,input-systems,input-systems,benar,1
+level design,level-design,level-design,benar,1
+checkpoint,level-design,level-design,benar,1
+buat layar HUD,game-ui-ux,game-ui-ux,benar,1
+antarmuka menu,game-ui-ux,game-ui-ux,benar,1
+aksesibilitas,game-accessibility-l10n,game-accessibility-l10n,benar,1
+subtitle,game-accessibility-l10n,game-accessibility-l10n,benar,1
+co-op,game-multiplayer-netcode-basics,game-multiplayer-netcode-basics,benar,1
+main bareng online,game-multiplayer-netcode-basics,game-multiplayer-netcode-basics,benar,1
+dungeon procedural,procedural-gen,procedural-gen,benar,1
+JRPG fantasi,rpg,rpg,benar,1
+platformer 2D,platformer,platformer,benar,1
+game lompat,platformer,platformer,benar,1
+tembak,fps-shooter,fps-shooter,benar,1
+fps shooter,fps-shooter,fps-shooter,benar,1
+visual novel romance,visual-novel,visual-novel,benar,1
+crafting,survival-crafting,survival-crafting,benar,1
+pertahanan menara,tower-defense,tower-defense,benar,1
+roguelite,roguelike,roguelike,benar,1
+teka-teki,puzzle,puzzle,benar,1
+card game,card-game,card-game,benar,1
+balapan mobil,racing.md,racing.md,benar,1
+drift,racing.md,racing.md,benar,1
+game horor,survival-horror.md,survival-horror.md,benar,1
+duel,fighting.md,fighting.md,benar,1
+strategi,real-time-strategy.md,real-time-strategy.md,benar,1
+berkebun,farming-life-sim.md,farming-life-sim.md,benar,1
+menyelinap,stealth.md,stealth.md,benar,1
+soulslike,soulslike.md,soulslike.md,benar,1
+bangun kota,city-builder.md,city-builder.md,benar,1
+moba,moba.md,moba.md,benar,1
+sandbox,sandbox.md,sandbox.md,benar,1
+open world,game_design,game_design,benar,1
+vertical slice,vertical-slice,vertical-slice,benar,1
+rencana uji,qa-plan,qa-plan,benar,1
+rilis,release-checklist,release-checklist,benar,1
+Opengame,game,game,benar,1
+wechat,game-studio,game-studio,benar,1
+Genex,genex,genex,benar,1
+modifikasi game,mod-any-game,mod-any-game,benar,1
+efek ledakan di Godot,scenario-godot-vfx,scenario-godot-vfx,benar,1
+partikel niagara ue5,unreal-niagara,unreal-niagara,benar,1
+unity explosion,scenario-unity-vfx,scenario-unity-vfx,benar,1
+ledakkan di unity,scenario-unity-vfx,scenario-unity-vfx,benar,1
+unity particle effect,scenario-unity-vfx,scenario-unity-vfx,benar,1
+Godot terrain,scenario-godot-3d-world,scenario-godot-3d-world,benar,1
+world streaming unity,scenario-unity-world-building,scenario-unity-world-building,benar,1
+unreal dunia terbuka,scenario-unreal-world-building,scenario-unreal-world-building,benar,1
+Godot pencahayaan,scenario-godot-rendering-lighting,scenario-godot-rendering-lighting,benar,1
+lighting unity,scenario-unity-rendering-lighting,scenario-unity-rendering-lighting,benar,1
+Unreal lighting,scenario-unreal-lighting-rendering,scenario-unreal-lighting-rendering,benar,1
+Godot animasi,godot-animation,godot-animation,benar,1
+godot signal,godot-signals-groups,godot-signals-groups,benar,1
+export godot,godot-export,godot-export,benar,1
+shader Godot,godot-shaders,godot-shaders,benar,1
+tilemap godot,godot-tilemap,godot-tilemap,benar,1
+godot headless,godot-gdscript-headless-testing,godot-gdscript-headless-testing,benar,1
+unity input,unity-input-system,unity-input-system,benar,1
+unity physics,unity-physics,unity-physics,benar,1
+unity inventory,unity-scriptableobjects,unity-scriptableobjects,benar,1
+unity animation,unity-animation,unity-animation,benar,1
+Unity NavMesh,unity-navmesh,unity-navmesh,benar,1
+Unity export,unity-build-pipeline,unity-build-pipeline,benar,1
+blueprints unreal,unreal-blueprints,unreal-blueprints,benar,1
+Unreal input,unreal-enhanced-input,unreal-enhanced-input,benar,1
+ue5 packaging,unreal-packaging,unreal-packaging,benar,1
+unreal C++,unreal-cpp-gameplay,unreal-cpp-gameplay,benar,1
+roblox multiplayer,roblox-networking,roblox-networking,benar,1
+Phaser 3,phaser-core,phaser-core,benar,1
+Phaser arcade physics,physics-arcade,physics-arcade,benar,1
+Godot AI,Godot AI • tools,Godot AI • tools,benar,1
+unity mcp,unity-mcp-skill,unity-mcp-skill,benar,1
+unreal mcp,unreal-mcp,unreal-mcp,benar,1
+Drei gltf,Drei • useGLTF,Drei • useGLTF,benar,1
+threejs glb,threejs-gltf-loading,threejs-gltf-loading,benar,1
+rigging blender,blender-character-rigging,blender-character-rigging / blender-core,benar,1
+retopologi,blender-retopology-uv,blender-retopology-uv,benar,1
+bake tekstur,blender-texture-baking,blender-texture-baking,benar,1
+material blender,blender-pbr-materials,blender-pbr-materials,benar,1
+export blender,blender-export-pipelines,blender-export-pipelines,benar,1
+unirig,UniRig • skeleton dan skin,UniRig • skeleton dan skin,benar,1
+sprite sheet,generate2dsprite,generate2dsprite,benar,1
+peta 2d,generate2dmap,generate2dmap,benar,1
+efek portal,vfx-portal,vfx-portal,benar,1
+rumput,instanced-grass,instanced-grass,benar,1
+lisensi aset,game-license-auditor,game-license-auditor,benar,1
+novel to game,novel-to-game,novel-to-game,benar,1
+storyboard,short-drama-storyboard,short-drama-storyboard,benar,1
+efek suara,audio,audio,benar,1
+suara npc,Kokoro • Usage,Kokoro • Usage,benar,1
+sound design,audio-design,audio-design,benar,1
+playwright trace,playwright-trace,playwright-trace,benar,1
+optimasi fps,performance-optimization,performance-optimization,benar,1
+buat faktur akuntansi,-,,benar,1
+hitung pajak penghasilan,-,,benar,1
+tolong bantu,-,,benar,1
+xyzzy,-,,benar,1
