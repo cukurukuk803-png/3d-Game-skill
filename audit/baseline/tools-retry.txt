@@ -1,0 +1,2 @@
+7604d7fc43172c23bbaa7ca76cb3f97fb22247e8d151dbd460fa596e20d31734 scripts/asset-scout.mjs
+1a46a74098b5591c0225820c24e5f0d1d9bba8bf9335da3915cdd00374a3fd56 vendor/rapier3d-compat.mjs

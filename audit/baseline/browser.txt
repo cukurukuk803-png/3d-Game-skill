@@ -1,0 +1,18 @@
+python3 -B tests/browser.py
+/tmp/tmpju50_yj4/editor-blank
+/tmp/tmpju50_yj4/editor-blank/dist/web
+/tmp/tmpju50_yj4/editor-visual-novel
+/tmp/tmpju50_yj4/editor-visual-novel/dist/web
+Editor OK
+blank OK
+platformer OK
+open-world OK
+puzzle OK
+racing OK
+shooter OK
+rpg OK
+fighting OK
+horror OK
+visual-novel OK
+survival OK
+tower-defense OK

@@ -1,0 +1,47 @@
+npm test
+
+> arunika-3d@3.1.0 test
+> node --test tests/systems.mjs tests/runtime.mjs teluk-bara/tests/*.mjs
+
+✔ Katalog, lisensi, data tekstur internal, skeleton dan klip (199.399828ms)
+✔ Tamat tanpa teleport atau mengubah simulasi (306.015483ms)
+✔ Menolak turun di kecepatan tinggi, rem lalu jalan kaki dan lompat (20.534779ms)
+✔ Tidak dapat mengambil tas sambil mengemudi dan gagal jika terlambat (0.498828ms)
+✔ Menunggu di dekat patroli berakhir dengan penangkapan (14.667585ms)
+✔ Jelajah bebas, akses mobil lain, peti sekali pakai, dan pemulihan bodi (5.409238ms)
+✔ Benturan keras dan bodi rusak (0.963925ms)
+✔ Dua mode dapat disetel ulang dengan membuat permainan baru (0.498627ms)
+✔ Teluk Bara restores different modes, mission, loot, pursuit, vehicle and camera (37.438475ms)
+✔ quest accepts custom branches only after every goal, once (2.786458ms)
+✔ inventory rejects partial changes, overflow and removal of equipped item (2.982539ms)
+✔ damage has a wind-up, direction, cooldown and invulnerability (1.194085ms)
+✔ NPC vision, hearing, chase, attack, flee and reputation (1.323396ms)
+✔ migration, backup recovery, invalid payload and unavailable storage (1.968881ms)
+✔ controller lands and fixed step limits catch-up work (2.077933ms)
+✔ both game entry points follow the canonical motion implementation (21.556866ms)
+✔ Khronos model metadata resolves to the right upstream folders (14.470538ms)
+✔ ranged combat resolves first contact, area, combo limit and defensive windows (2.829122ms)
+✔ deterministic step, cap pause (2.892516ms)
+✔ jump apex, landing, no double jump (10.877622ms)
+✔ slopes, obstacles, diagonal speed (3.664128ms)
+✔ Cannon rest contact (44.192664ms)
+✔ camera skip: essential changes applied once (2.736817ms)
+✔ path around wall, AI memory (0.799953ms)
+✔ inventory, hp, save fallback (0.373563ms)
+✔ dialogue, joke cooldown, mouth (0.564815ms)
+✔ independent animation and deterministic world (3.442029ms)
+✔ local mode has rigs, clips, PBR and readable files (47.669404ms)
+✔ Rapier 3D WASM init and falling body (197.761179ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1644.51806
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
