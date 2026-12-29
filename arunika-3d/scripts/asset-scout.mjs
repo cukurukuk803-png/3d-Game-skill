@@ -60603,6 +60603,8 @@ async function serve({ directory = "./previews", port = 3e3, host = "127.0.0.1" 
       else {
         path = await realpath(resolve2(root2, "." + (pathname === "/" ? "/index.html" : pathname)));
         const child = relative(root2, path);
+        const privateDirs = /* @__PURE__ */ new Set(["studio", "studio-lokal", "node_modules"]);
+        invariant(!child.split(sep).some((name) => name.startsWith(".") || privateDirs.has(name.toLowerCase())), "Private path");
         invariant(child !== ".." && !child.startsWith(".." + sep) && !child.startsWith(sep), "Invalid path");
       }
       const info = await stat(path);

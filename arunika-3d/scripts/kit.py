@@ -88,7 +88,12 @@ class Server(SimpleHTTPRequestHandler):
     extensions_map={**SimpleHTTPRequestHandler.extensions_map,'.mjs':'text/javascript','.glb':'model/gltf-binary','.gltf':'model/gltf+json','.hdr':'application/octet-stream'}
     def translate_path(self,path):
         p=Path(super().translate_path(path)).resolve()
-        return str(p if p==ROOT or ROOT in p.parents else ROOT/'.blocked')
+        private={'studio','studio-lokal','node_modules'}
+        if p.is_relative_to(ROOT) and not any(
+            name.startswith('.') or name.casefold() in private for name in p.relative_to(ROOT).parts
+        ):
+            return str(p)
+        return str(ROOT/'index.html'/'blocked')
     def list_directory(self,path):self.send_error(403);return None
     def end_headers(self):
         self.send_header('X-Content-Type-Options','nosniff')
