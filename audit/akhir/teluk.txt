@@ -1,0 +1,2 @@
+python3 -B tests/teluk.py
+Teluk Bara OK

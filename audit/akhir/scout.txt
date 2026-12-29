@@ -1,0 +1,6 @@
+node scripts/asset-scout.mjs selftest
+{
+  "ok": true,
+  "checks": 13,
+  "platforms": 12
+}

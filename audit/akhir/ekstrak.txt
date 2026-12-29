@@ -1,0 +1,18 @@
+Skill.zip 7503 identik
+absen 12 hash 7502 missing ['paket/02-gameplay.zip', 'paket/06-aset.zip']
+paket/02-gameplay.zip 1295 identik
+absen 11 hash 8797 missing ['paket/06-aset.zip']
+paket/06-aset.zip 5463 identik
+absen 10 hash 14260 missing []
+paket/01-produksi.zip 5632 identik
+paket/03-engine.zip 24850 identik
+paket/04-web.zip 20284 identik
+paket/05-blender.zip 337 identik
+paket/07-audio.zip 1743 identik
+paket/08-qa.zip 3995 identik
+paket/09-dunia.zip 2139 identik
+paket/10-karakter.zip 356 identik
+paket/11-narasi.zip 13139 identik
+paket/12-alat.zip 961 identik
+absen 0 hash 87696 missing []
+87697 anggota unik dari 13 ZIP, persis checkout

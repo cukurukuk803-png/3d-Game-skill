@@ -1,0 +1,11 @@
+python3 -B tests/studio.py
+test_content (__main__.Studio.test_content) ... ok
+test_map (__main__.Studio.test_map) ... ok
+test_project (__main__.Studio.test_project) ... ok
+test_search (__main__.Studio.test_search) ... ok
+test_topics (__main__.Studio.test_topics) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.859s
+
+OK

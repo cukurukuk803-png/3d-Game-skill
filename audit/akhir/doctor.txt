@@ -1,0 +1,14 @@
+python3 scripts/kit.py doctor
+{
+  "python": "3.12.14",
+  "tools": {
+    "node": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "blender": "/usr/bin/blender",
+    "espeak-ng": null,
+    "espeak": null,
+    "piper": null,
+    "chromium": "/usr/bin/chromium"
+  },
+  "standalone": "/workspace/3d-Game-skill/arunika-3d/MAIN.html"
+}

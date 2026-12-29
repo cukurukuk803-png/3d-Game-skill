@@ -1,0 +1,13 @@
+path,parser,status
+arunika-3d/studio/05-blender/blender-mcp/tests/test_media.py,CPython,OK
+arunika-3d/studio/05-blender/blender-mcp/tests/test_worldlabs.py,CPython,OK
+arunika-3d/studio/11-narasi/hyperframes/examples/aws-lambda/scripts/check-sam-deploy.sh,bash -n,OK
+arunika-3d/studio/01-produksi/genex/tests/conformance/openrouter-login.test.ts,node/TS,OK
+arunika-3d/studio/01-produksi/genex/tests/conformance/redact.test.ts,node/TS,OK
+arunika-3d/studio/01-produksi/genex/tests/helpers/fake-openrouter.ts,node/TS,OK
+arunika-3d/studio/04-web/opengame/studio/src/super-agent/gamePublish/GamePublishThread.test.tsx,node/TS,OK
+arunika-3d/studio/04-web/opengame/tests/cloud/wechat-publish.test.ts,node/TS,OK
+arunika-3d/studio/04-web/opengame/tests/minigame-export-bridge.test.ts,node/TS,OK
+arunika-3d/studio/11-narasi/hyperframes/packages/cli/src/capture/contentExtractor.test.ts,node/TS,OK
+arunika-3d/studio/11-narasi/hyperframes/packages/cli/src/telemetry/agent_runtime.test.ts,node/TS,OK
+arunika-3d/studio/11-narasi/hyperframes/packages/cli/src/telemetry/agent_runtime.ts,node/TS,OK

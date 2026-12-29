@@ -1,0 +1,42 @@
+npm test
+
+> arunika-3d@3.1.0 test
+> node --test tests/systems.mjs tests/runtime.mjs teluk-bara/tests/*.mjs
+
+✔ Katalog, lisensi, data tekstur internal, skeleton dan klip (68.628396ms)
+✔ Tamat tanpa teleport atau mengubah simulasi (273.675264ms)
+✔ Menolak turun di kecepatan tinggi, rem lalu jalan kaki dan lompat (10.601378ms)
+✔ Tidak dapat mengambil tas sambil mengemudi dan gagal jika terlambat (0.570532ms)
+✔ Menunggu di dekat patroli berakhir dengan penangkapan (12.846253ms)
+✔ Jelajah bebas, akses mobil lain, peti sekali pakai, dan pemulihan bodi (2.046132ms)
+✔ Benturan keras dan bodi rusak (0.601849ms)
+✔ Dua mode dapat disetel ulang dengan membuat permainan baru (0.496974ms)
+✔ Teluk Bara restores different modes, mission, loot, pursuit, vehicle and camera (43.915073ms)
+✔ quest accepts custom branches only after every goal, once (24.592652ms)
+✔ inventory rejects partial changes, overflow and removal of equipped item (6.328087ms)
+✔ damage has a wind-up, direction, cooldown and invulnerability (0.833191ms)
+✔ NPC vision, hearing, chase, attack, flee and reputation (7.48826ms)
+✔ migration, backup recovery, invalid payload and unavailable storage (3.573948ms)
+✔ controller lands and fixed step limits catch-up work (0.976332ms)
+✔ both game entry points follow the canonical motion implementation (14.378056ms)
+✔ Khronos model metadata resolves to the right upstream folders (4.452696ms)
+✔ ranged combat resolves first contact, area, combo limit and defensive windows (1.16485ms)
+✔ deterministic step, cap pause (5.552911ms)
+✔ jump apex, landing, no double jump (3.458597ms)
+✔ slopes, obstacles, diagonal speed (1.107656ms)
+✔ Cannon rest contact (22.965608ms)
+✔ camera skip: essential changes applied once (1.87542ms)
+✔ path around wall, AI memory (0.850687ms)
+✔ inventory, hp, save fallback (0.647626ms)
+✔ dialogue, joke cooldown, mouth (0.493198ms)
+✔ independent animation and deterministic world (3.106298ms)
+✔ local mode has rigs, clips, PBR and readable files (45.884699ms)
+✔ Rapier 3D WASM init and falling body (104.286104ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1546.261553

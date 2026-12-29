@@ -1,0 +1,3 @@
+node scripts/build-tools.mjs --check
+738141680b91ff53dcc95086ef18ead1f5c2f39a2381ca7db0d7f7389425d986 scripts/asset-scout.mjs
+1a46a74098b5591c0225820c24e5f0d1d9bba8bf9335da3915cdd00374a3fd56 vendor/rapier3d-compat.mjs

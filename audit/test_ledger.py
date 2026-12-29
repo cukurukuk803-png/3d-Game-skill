@@ -36,44 +36,80 @@ def binary_check(ext,b):
     if ext=='ttf':assert b[:4] in (b'\0\1\0\0',b'true',b'OTTO');return 'signature TTF'
     return 'baca byte'
 
+source_map={folder.split('/')[-1]:repo for folder,repo in sources.items()}
+core_sources={s['repo']:s for s in json.loads((K/'catalog/repos.json').read_text())}
+models={'trellis','trellis2','unirig','hy-motion','foley','hunyuan3d','ace-step','infinigen'}
+services={'scenario','godot-ai','unity-mcp','godot-mcp','blender-mcp','enginewire','claude-code'}
+marks={}
+for name,tag in [('tautan','A06'),('impor','A20'),('kode','A21')]:
+    f=A/'final'/(name+'.csv')
+    if f.is_file():
+        for row in csv.DictReader(f.open()):
+            if tag=='A20' and row['jenis']!='relatif tidak ditemukan':continue
+            marks.setdefault(row['path'],set()).add(tag)
 def inspect(path,b,problem='',extra=''):
     local=path.split('!/')[-1]
+    if path.startswith('arunika-3d/studio-lokal/'):local=path.split('!/')[0]
     rel=local.removeprefix('arunika-3d/')
-    group='/'.join(rel.split('/')[:3])
-    src=sources.get(group,'/'.join(rel.split('/')[:3]) if rel.startswith('sources/') else 'Arunika')
-    if local.startswith('Universal') or path.startswith('Universal'):src='Quaternius'
+    parts=rel.split('/')
+    origin='/'.join(parts[:3])
+    group=parts[2] if len(parts)>2 and parts[0]=='studio' else parts[1] if len(parts)>1 and parts[0]=='studio-lokal' else 'inti'
+    src=source_map.get(group,'/'.join(parts[1:3]) if rel.startswith('sources/') else 'Arunika')
+    if path.startswith('Universal'):src='Quaternius'
     if path.startswith('kenney_'):src='Kenney'
-    ext=Path(local).suffix.lower().lstrip('.') or 'data'
+    ext=Path(path.split('!/')[-1]).suffix.lower().lstrip('.') or 'data'
+    digest=hashlib.sha256(b).hexdigest()
+    note='sha256='+digest
     status='OK'
-    note='sha256='+hashlib.sha256(b).hexdigest()
-    binary=b'\0' in b or ext in ('zip','woff','glb','hdr','bin','fbx')
-    if src!='Arunika' or rel.startswith(('vendor/','studio-lokal/')):
-        status='BELUM-DIVERIFIKASI'
-        note+='; integritas byte; perilaku pihak ketiga tidak dieksekusi'
-    if local.startswith('audit/'):note='laporan atau bukti audit'
-    if binary:
-        try:note+='; '+binary_check(ext,b)
-        except Exception as exc:problem='A14';note+='; '+type(exc).__name__
-        if ext!='zip' and not problem:
-            status='BELUM-DIVERIFIKASI'
-            note+='; gunakan BINER.csv untuk lisensi dan rujukan'
+    binary=b'\0' in b or ext in ('zip','woff','woff2','glb','hdr','bin','fbx','pdf')
+    test='baca byte'
+    ids=marks.get(local,set()).copy()
+    if path.startswith('audit/'):
+        note='laporan atau bukti audit'
+        binary=False
     else:
-        decoded=b.decode('utf8','replace')
-        if gpu.search(decoded) or any(k in rel for k in ['/trellis/','/trellis2/','/unirig/','/hy-motion/','/foley/','/hunyuan3d/']):
-            status='BUTUH-GPU';note+='; indikasi statis CUDA/GPU atau paket inferensi'
-        elif service.search(decoded):status='BUTUH-LAYANAN';note+='; indikasi API/editor/server'
-    if problem:status='BERMASALAH'
+        if src!='Arunika' or rel.startswith(('vendor/','studio-lokal/')):
+            status='BELUM-DIVERIFIKASI'
+            note+='; perilaku pihak ketiga tidak dieksekusi'
+        if binary:
+            try:test=binary_check(ext,b)
+            except Exception as exc:
+                test='diagnostik '+type(exc).__name__
+                problem='A22'
+            note+='; '+test
+            if ext!='zip' and not problem:
+                status='BELUM-DIVERIFIKASI'
+                note+='; lisensi dan rujukan di BINER.csv'
+        low=b.lower() if not binary else b''
+        if group in models or (any(k in low for k in (b'gpu',b'cuda',b'triton',b'flash',b'cudnn')) and gpu.search(low.decode('utf8','replace'))):
+            status='BUTUH-GPU';note+='; indikasi CUDA/GPU atau paket inferensi/render'
+        elif group in services or (any(k in low for k in (b'api',b'mcp',b'require')) and service.search(low.decode('utf8','replace'))):
+            status='BUTUH-LAYANAN';note+='; API/editor/server'
+        if ids and status=='OK':
+            status='BELUM-DIVERIFIKASI'
+            note+='; periksa konteks jalur di final/'
+    if problem:
+        if status!='BUTUH-GPU':status='BERMASALAH'
+        ids.add(problem)
     if extra:note+='; '+extra
-    if binary and ext!='zip':
-        license_ref='KREDIT.md'
-        if group in sources:license_ref=group+' (SUMBER.md)'
-        if src in ('Kenney','Quaternius'):license_ref='CC0; License.txt dalam paket'
-        binrow.writerow([path,src,hashlib.sha256(b).hexdigest(),license_ref,refmap.get(Path(local).name,'referensi spesifik belum ditemukan'),note.split('; ')[-2]])
+    if binary:
+        license_ref='arunika-3d/KREDIT.md'
+        name=Path(local).name
+        ref=refmap.get((name,group),'BELUM-DIVERIFIKASI, tidak ada rujukan nama statis')
+        if group in source_map:license_ref=group+' (SUMBER.md dan LISENSI.csv)'
+        elif src in core_sources:license_ref=core_sources[src]['spdx']+' (catalog/repos.json)'
+        if rel.startswith('studio-lokal/'):license_ref='lokal, hak individual belum terbukti, lihat FILE-HULU.csv'
+        if src in ('Kenney','Quaternius'):
+            license_ref='CC0, License.txt dalam paket'
+            ref='arsip opsional, impor manual (KREDIT.md)'
+        if ext=='zip' and extra:test+='; '+extra
+        if path=='Skill.zip' or path.startswith('paket/') and '!/' not in path:ref='tests/archive.py dan audit/test_install.py'
+        binrow.writerow([path,src,digest,license_ref,ref,test])
     results[status]+=1
-    writer.writerow([path,src,ext,status,problem,note])
+    writer.writerow([path,src,ext,status,' '.join(sorted(ids)),note])
 
 def visit(path,b):
-    if not ('.zip' in path.split('!/')[-1].lower() or b.startswith(b'PK\x03\x04')):
+    if not (path.lower().endswith(('.zip','.zip (1)')) or b.startswith(b'PK\x03\x04')):
         return inspect(path,b)
     try:
         with zipfile.ZipFile(io.BytesIO(b)) as z:
@@ -81,8 +117,9 @@ def visit(path,b):
                 if not info.is_dir():visit(path+'!/'+info.filename,z.read(info))
         inspect(path,b,extra='semua CRC dan entri dibaca')
     except (zipfile.BadZipFile,OSError,RuntimeError,ValueError,NotImplementedError) as exc:
-        tag='A13' if path.startswith('Universal Animation Library 2') else 'A14'
+        tag='A13' if path.startswith('Universal Animation Library 2') else 'A14' if path.startswith('Universal') else 'A22'
         inspect(path,b,tag,str(exc))
+        if tag=='A22':return
         for name,data,eof,off in broken_entries(b):
             inspect(path+'!/'+name,data,tag,'header offset %d; akhir deflate=%s'%(off,eof))
         if path.startswith('Universal Animation Library 2') and path.endswith('.zip'):
@@ -96,11 +133,11 @@ def paths():
     return sorted({Path(p) for p in out if Path(p).is_file()}|{p for p in (K/'studio-lokal').rglob('*') if p.is_file()})
 
 if __name__=='__main__':
-    refmap={}
+    refmap={(r['nama'],r['kelompok']):r['path']+':'+r['baris'] for r in csv.DictReader((A/'REFERENSI-BINER.csv').open())}
     for p in [K/'catalog/assets.json',K/'catalog/effects.json',K/'KREDIT.md',K/'teluk-bara/assets/models/KREDIT.md']:
         for i,line in enumerate(p.read_text().splitlines(),1):
             for name in re.findall(r'[\w.-]+\.(?:glb|gltf|jpg|png|hdr|bin|ogg|ttf|mp3)',line,re.I):
-                refmap[name]=f'{p}:{i}'
+                refmap[name,'inti']=f'{p}:{i}'
     with (A/'LEDGER.csv').open('w') as l,(A/'BINER.csv').open('w') as b:
         writer=csv.writer(l,lineterminator='\n')
         binrow=csv.writer(b,lineterminator='\n')

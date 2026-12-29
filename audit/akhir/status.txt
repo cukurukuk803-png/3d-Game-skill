@@ -1,0 +1,11 @@
+0 npm npm test
+0 hashes sha256sum -c SHA256SUMS
+0 tools node scripts/build-tools.mjs --check
+0 doctor python3 scripts/kit.py doctor
+0 check python3 -B scripts/kit.py check
+0 archive python3 -B tests/archive.py
+0 studio python3 -B tests/studio.py
+0 generator python3 -B tests/generator.py
+0 scout node scripts/asset-scout.mjs selftest
+0 browser python3 -B tests/browser.py
+0 teluk python3 -B tests/teluk.py
