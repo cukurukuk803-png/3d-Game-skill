@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: cover
+description: "Use for Genex workflows involving The Genex cover."
+---
 # The Genex cover
 
 The Genex cover is the 16:9 picture genex.games shows for this game: its gallery card, its page and every shared link. It is not Studio's own sidebar look (set_game_cover). Every game on Genex has one, and it is a picture of the game itself, with no text added over it. Studio asks for it as a step of its own once a build lands in the game folder; the person may also ask for another.

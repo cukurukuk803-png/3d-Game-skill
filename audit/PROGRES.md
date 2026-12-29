@@ -24,3 +24,7 @@ Dari studio/01 sampai 12, sources, scripts, engine, systems, templates dan sisan
 ## 05 • Arsip aset dan server lokal
 
 Dua Universal Animation Library dipulihkan dan byte/CRC diperiksa (uji/animasi.txt). ZIP Kenney juga lolos CRC. Dua server menolak penyajian dua folder Studio dan node_modules. Delapan permintaan HEAD tercatat di uji/serve.txt. Kedua build lokal cocok. Berikutnya router dan metadata.
+
+## 06 • Router dibekukan
+
+Hasil pengembangan 150/150 pada tiga hasil pertama, sebelumnya 132/150. Lima tes studio termasuk semua alias peta cocok. Penambahan ID jalur membedakan varian dengan nama sama. Frontmatter ditambahkan ke 34 salinan, satu fixture eksplisit dipertahankan. Plan juga menyertakan panduan tugas. Berikutnya uji tahan 30 kasus tanpa penyetelan ulang, lalu rekonsiliasi tautan, dokumentasi dan arsip.

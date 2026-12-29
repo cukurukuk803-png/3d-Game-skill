@@ -25,10 +25,10 @@ Desain, game feel dan pemeriksaan per jenis aset
 
 [Dokumentasi](gamefactory/README.md)
 
-- [3d_object](gamefactory/agent_skills/asset_qa/3d_object/SKILL.md) — `agent_skills/asset_qa/3d_object`
-- [3d_scene](gamefactory/agent_skills/asset_qa/3d_scene/SKILL.md) — `agent_skills/asset_qa/3d_scene`
+- [3d-object](gamefactory/agent_skills/asset_qa/3d_object/SKILL.md) — `agent_skills/asset_qa/3d_object`
+- [3d-scene](gamefactory/agent_skills/asset_qa/3d_scene/SKILL.md) — `agent_skills/asset_qa/3d_scene`
 - [audio](gamefactory/agent_skills/asset_qa/audio/SKILL.md) — `agent_skills/asset_qa/audio`
-- [cg_video](gamefactory/agent_skills/asset_qa/cg_video/SKILL.md) — `agent_skills/asset_qa/cg_video`
+- [cg-video](gamefactory/agent_skills/asset_qa/cg_video/SKILL.md) — `agent_skills/asset_qa/cg_video`
 - [game-cg-director](gamefactory/agent_skills/asset_qa/cg_video/game-cg-director/SKILL.md) — `agent_skills/asset_qa/cg_video/game-cg-director`
 - [image](gamefactory/agent_skills/asset_qa/image/SKILL.md) — `agent_skills/asset_qa/image`
 - [motion](gamefactory/agent_skills/asset_qa/motion/SKILL.md) — `agent_skills/asset_qa/motion`
@@ -37,4 +37,4 @@ Desain, game feel dan pemeriksaan per jenis aset
 - [exe2code](gamefactory/agent_skills/extensions/exe2code/SKILL.md) — `agent_skills/extensions/exe2code`
 - [real2sim](gamefactory/agent_skills/extensions/real2sim/SKILL.md) — `agent_skills/extensions/real2sim`
 - [game-feel](gamefactory/agent_skills/game-feel/SKILL.md) — `agent_skills/game-feel`
-- [game_design](gamefactory/agent_skills/game_design/SKILL.md) — `agent_skills/game_design`
+- [game-design](gamefactory/agent_skills/game_design/SKILL.md) — `agent_skills/game_design`

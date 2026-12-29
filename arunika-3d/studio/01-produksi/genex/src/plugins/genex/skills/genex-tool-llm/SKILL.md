@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: genex-tool-llm
+description: "Use for Genex workflows involving Genex models at play time in AI Game Studio: the first step."
+---
 # Genex models at play time in AI Game Studio: the first step
 
 You are building inside AI Game Studio. Below the upstream marker is Genex's card on the play-time

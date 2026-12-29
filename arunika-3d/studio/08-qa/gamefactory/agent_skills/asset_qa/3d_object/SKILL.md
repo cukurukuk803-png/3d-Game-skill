@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: 3d-object
+description: "Use for GameFactory workflows involving Build and review a 3D object."
+---
 # Build and review a 3D object
 
 [Scene Library on Hugging Face](https://huggingface.co/datasets/czkk566/scene-library)

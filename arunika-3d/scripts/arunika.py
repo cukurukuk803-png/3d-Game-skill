@@ -592,7 +592,7 @@ def main():
             print("Asumsi — " + " ".join(decisions), file=sys.stderr)
         if a.cmd == "plan":
             print(dump(dict(idea=idea, warning=warning, design=cfg, target=a.target,
-                            decisions=decisions, **result,
+                            decisions=decisions, skills=studio.route(idea, None, 3)[1], **result,
                             tasks=plan(idea, kind, a.target, result["secondary"]))))
             return
         if result["questions"]:

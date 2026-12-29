@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: genex-tool-texture
+description: "Use for Genex workflows involving Genex textures in AI Game Studio."
+---
 # Genex textures in AI Game Studio
 
 You are building inside AI Game Studio. Below the upstream marker is Genex's texture card,

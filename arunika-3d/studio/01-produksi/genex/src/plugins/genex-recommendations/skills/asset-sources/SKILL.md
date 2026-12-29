@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: asset-sources
+description: "Use for Genex workflows involving Where assets can come from."
+---
 # Where assets can come from (optional advice)
 
 Genex's view on sourcing a game's assets. The lanes, their providers and their limits are facts in

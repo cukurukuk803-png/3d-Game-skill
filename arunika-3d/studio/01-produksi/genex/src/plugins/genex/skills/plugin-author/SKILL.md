@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: plugin-author
+description: "Use for Genex workflows involving Writing a Genex plugin."
+---
 # Writing a Genex plugin
 
 Read this when the person wants Genex to work with an engine or tool it has no plugin for

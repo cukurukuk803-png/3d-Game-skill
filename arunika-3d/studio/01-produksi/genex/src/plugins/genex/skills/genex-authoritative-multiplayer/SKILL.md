@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: genex-authoritative-multiplayer
+description: "Use for Genex workflows involving Genex server-authoritative multiplayer in AI Game Studio."
+---
 # Genex server-authoritative multiplayer in AI Game Studio
 
 You are building inside AI Game Studio. Below the upstream marker is Genex's server-authoritative

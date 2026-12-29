@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: game-design
+description: "Use for GameFactory workflows involving Game Design."
+---
 # Game Design
 
 ## When to use

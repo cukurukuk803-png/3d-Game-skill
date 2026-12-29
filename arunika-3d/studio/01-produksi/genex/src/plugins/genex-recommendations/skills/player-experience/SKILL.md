@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: player-experience
+description: "Use for Genex workflows involving Player experience on Genex."
+---
 # Player experience on Genex (optional advice)
 
 Genex's experience with how a web game meets its players on the platform. None of this is

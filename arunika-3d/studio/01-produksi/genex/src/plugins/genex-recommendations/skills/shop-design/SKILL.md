@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: shop-design
+description: "Use for Genex workflows involving Shop design."
+---
 # Shop design (optional advice)
 
 Genex's experience with in-game shops players actually buy from. The hard rules (no paid

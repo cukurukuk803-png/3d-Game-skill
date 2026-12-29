@@ -8,9 +8,11 @@
 - **Batas akses** — file hulu merupakan referensi. Instruksi untuk memasang plugin, menjalankan skrip, mengirim data, memakai kredit layanan atau menerbitkan hasil memerlukan pemeriksaan terpisah. Jangan aktifkan seluruh folder. Pertahankan aturan proyek, izin aset dan kredensial. Uji perilaku di engine target.
 - **Paket** — checkout lengkap berisi semua bagian yang dibundel. Untuk instalasi modular ekstrak `Skill.zip` dan paket bidang yang diperlukan ke induk folder yang sama. Nomor pertama jalur `studio/` adalah nomor ZIP. Ikuti [kredit dan batas impor](KREDIT.md#studio). Jalur pada indeks relatif terhadap folder ini.
 
+Saat merancang simulasi restoran, mulai dari putaran pesan, masak, sajikan, lalu kelola biaya dan antrean pelanggan. Preset `blank` adalah kerangka awal untuk mekanik yang belum memiliki preset. Perintah `plan` menyertakan panduan tugas di `skills`. Periksa kembali maksud pengguna bila istilah ambigu atau ada lebih dari satu engine.
+
 ## Pencarian lokal
 
-Jalankan dari folder yang memuat SKILL.md. `route` membaca tabel di bawah, mencocokkan istilah lengkap dan mendahulukan aturan khusus engine. `skills` mencari nama, jalur dan deskripsi hulu termasuk alat khusus di luar tabel. Masukkan nama skill persis atau kata kunci Inggris bila istilah Indonesia belum cocok. Gunakan `--limit` untuk menghemat konteks.
+Jalankan dari folder yang memuat SKILL.md. `route` membaca tabel di bawah, mencocokkan frasa, sinonim dan pertukaran dua huruf bersebelahan pada kata panjang dan mendahulukan aturan khusus engine. `skills` mencari nama, jalur dan deskripsi hulu termasuk alat khusus di luar tabel. Masukkan nama skill persis atau kata kunci Inggris bila istilah Indonesia belum cocok. Nama bisa sama di dua sumber. Untuk memilih persis satu salinan, salin `id` dari hasil pencarian atau catalog/studio.json, misalnya `skills "game-agent/skills/game-design-loop"`. Fixture tes hanya bisa dipilih melalui ID. Gunakan `--limit` untuk menghemat konteks.
 
 ```sh
 python3 -B scripts/arunika.py route "quest bercabang Godot"
@@ -43,25 +45,26 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 
 | Berlaku untuk | Tugas atau istilah | File dan bagian |
 |---|---|---|
-| semua | gameplay, core loop, game loop | [game-design-loop](studio/02-gameplay/game-agent/skills/game-design-loop/SKILL.md) |
-| semua | quest, misi, quest bercabang, branching quest | [game-narrative-quest-structure](studio/02-gameplay/game-agent/skills/game-narrative-quest-structure/SKILL.md) |
+| semua | gameplay, core loop, game loop, game masak, gim masak, cooking game, cooking simulator, simulasi masak, simulasi restoran, game memasak | [game-design-loop](studio/02-gameplay/game-agent/skills/game-design-loop/SKILL.md) |
+| semua | restoran, restaurant, tycoon, management sim, simulasi bisnis, simulasi toko, kelola kafe | [management-tycoon.md](studio/01-produksi/studios/claude-host/genres/chipsets/management-tycoon.md) |
+| semua | quest, misi, quest bercabang, branching quest, sidequest, side quest, tugas sampingan, misi sampingan, quests | [game-narrative-quest-structure](studio/02-gameplay/game-agent/skills/game-narrative-quest-structure/SKILL.md) |
 | semua | status quest, progres misi, hadiah, quest state | [§6 • Quest state model](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
-| semua | inventaris, inventory, equipment, item, perlengkapan | [§5 • Inventory and equipment](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
+| semua | inventaris, inventory, equipment, item, perlengkapan, tas barang, tas pemain, backpack, item bag | [§5 • Inventory and equipment](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | xp, leveling, naik level | [§3 • Levelling curves](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | damage, kerusakan | [§2 • Damage formulas](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
-| semua | dialog, dialog npc, npc dialog, dialogue, percakapan, yarn, ink | [dialogue-systems](studio/02-gameplay/gamedev/skills/disciplines/dialogue-systems/SKILL.md) |
-| semua | save, simpan, menyimpan, load game, save load | [save-systems](studio/02-gameplay/gamedev/skills/disciplines/save-systems/SKILL.md) |
+| semua | dialog, dialog npc, npc dialog, dialogue, percakapan, yarn, ink, obrolan, obrolan npc, ngobrol, npc ngomong, npc bicara, ngobrol sama npc, npc conversation | [dialogue-systems](studio/02-gameplay/gamedev/skills/disciplines/dialogue-systems/SKILL.md) |
+| semua | save, simpan, menyimpan, load game, save load, autosave, auto save, checkpoint save, simpan otomatis | [save-systems](studio/02-gameplay/gamedev/skills/disciplines/save-systems/SKILL.md) |
 | semua | ekonomi, economy, harga, balance | [game-economy-balance-sheet](studio/02-gameplay/game-agent/skills/game-economy-balance-sheet/SKILL.md) |
-| semua | npc, patroli, musuh, perilaku npc | [game-ai-npc-behavior](studio/02-gameplay/game-agent/skills/game-ai-npc-behavior/SKILL.md) |
+| semua | npc, patroli, musuh, perilaku npc, enemy, patrol, enemy ai, enemy patrol, perilaku lawan | [game-ai-npc-behavior](studio/02-gameplay/game-agent/skills/game-ai-npc-behavior/SKILL.md) |
 | semua | behavior tree, utility ai | [ai-behavior-trees-utility-ai](studio/02-gameplay/gamedev/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md) |
 | semua | combat, bertarung, parry, pertarungan, hitstop | [game-combat-feel-qa](studio/02-gameplay/game-agent/skills/game-combat-feel-qa/SKILL.md) |
 | semua | kamera, camera, orbit | [camera-systems](studio/02-gameplay/gamedev/skills/disciplines/camera-systems/SKILL.md) |
-| semua | fisika, tabrakan, collision, physics, gravitasi | [physics-tuning](studio/02-gameplay/gamedev/skills/disciplines/physics-tuning/SKILL.md) |
+| semua | fisika, tabrakan, collision, physics, gravitasi, benturan, bertabrakan, collide, collisions, gravity | [physics-tuning](studio/02-gameplay/gamedev/skills/disciplines/physics-tuning/SKILL.md) |
 | semua | input, kontrol, gamepad | [input-systems](studio/02-gameplay/gamedev/skills/disciplines/input-systems/SKILL.md) |
 | semua | level, level design, checkpoint | [level-design](studio/02-gameplay/gamedev/skills/disciplines/level-design/SKILL.md) |
 | semua | ui, hud, menu, antarmuka | [game-ui-ux](studio/02-gameplay/gamedev/skills/disciplines/game-ui-ux/SKILL.md) |
 | semua | aksesibilitas, subtitle, lokalisasi | [game-accessibility-l10n](studio/02-gameplay/game-agent/skills/game-accessibility-l10n/SKILL.md) |
-| semua | multiplayer, netcode, co op | [game-multiplayer-netcode-basics](studio/02-gameplay/game-agent/skills/game-multiplayer-netcode-basics/SKILL.md) |
+| semua | multiplayer, netcode, co op, main bareng, mabar, coop, main online, multiplayer online | [game-multiplayer-netcode-basics](studio/02-gameplay/game-agent/skills/game-multiplayer-netcode-basics/SKILL.md) |
 | semua | prosedural, procedural, seed | [procedural-gen](studio/02-gameplay/gamedev/skills/disciplines/procedural-gen/SKILL.md) |
 
 ## Genre dan bentuk produksi
@@ -103,8 +106,8 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 
 | Berlaku untuk | Tugas atau istilah | File dan bagian |
 |---|---|---|
-| godot | vfx, partikel, particles | [scenario-godot-vfx](studio/06-aset/scenario/skills/game-engines/godot/scenario-godot-vfx/SKILL.md) |
-| unity | vfx, partikel, particles | [scenario-unity-vfx](studio/06-aset/scenario/skills/game-engines/unity/scenario-unity-vfx/SKILL.md) |
+| godot | vfx, partikel, particles, ledakan, explosion, explosions, meledak, particle, particle effect, percikan | [scenario-godot-vfx](studio/06-aset/scenario/skills/game-engines/godot/scenario-godot-vfx/SKILL.md) |
+| unity | vfx, partikel, particles, ledakan, explosion, explosions, meledak, particle, particle effect, percikan | [scenario-unity-vfx](studio/06-aset/scenario/skills/game-engines/unity/scenario-unity-vfx/SKILL.md) |
 | arunika | partikel, particles | [three.quarks](studio/06-aset/quarks/README.md) |
 | phaser | partikel, particles | [particles](studio/03-engine/phaser/skills/particles/SKILL.md) |
 | godot | open world, dunia terbuka, terrain, streaming | [scenario-godot-3d-world](studio/06-aset/scenario/skills/game-engines/godot/scenario-godot-3d-world/SKILL.md) |
@@ -132,13 +135,13 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | unity | input, kontrol, kemudi | [unity-input-system](studio/02-gameplay/gamedev/skills/unity/unity-input-system/SKILL.md) |
 | unity | kendaraan, fisika, collision, physics | [unity-physics](studio/02-gameplay/gamedev/skills/unity/unity-physics/SKILL.md) |
 | unity | scriptableobject, data quest, inventaris, inventory | [unity-scriptableobjects](studio/02-gameplay/gamedev/skills/unity/unity-scriptableobjects/SKILL.md) |
-| unity | animasi, animator | [unity-animation](studio/02-gameplay/gamedev/skills/unity/unity-animation/SKILL.md) |
+| unity | animasi, animator, animation, animation controller | [unity-animation](studio/02-gameplay/gamedev/skills/unity/unity-animation/SKILL.md) |
 | unity | navmesh, patroli, navigasi npc | [unity-navmesh](studio/02-gameplay/gamedev/skills/unity/unity-navmesh/SKILL.md) |
-| unity | build, ekspor | [unity-build-pipeline](studio/02-gameplay/gamedev/skills/unity/unity-build-pipeline/SKILL.md) |
+| unity | build, ekspor, export | [unity-build-pipeline](studio/02-gameplay/gamedev/skills/unity/unity-build-pipeline/SKILL.md) |
 | unreal | blueprint, blueprints | [unreal-blueprints](studio/02-gameplay/gamedev/skills/unreal/unreal-blueprints/SKILL.md) |
 | unreal | npc, behavior tree, patroli | [unreal-behavior-trees](studio/02-gameplay/gamedev/skills/unreal/unreal-behavior-trees/SKILL.md) |
 | unreal | input, kontrol, kendaraan | [unreal-enhanced-input](studio/02-gameplay/gamedev/skills/unreal/unreal-enhanced-input/SKILL.md) |
-| unreal | niagara, vfx, partikel | [unreal-niagara](studio/02-gameplay/gamedev/skills/unreal/unreal-niagara/SKILL.md) |
+| unreal | niagara, vfx, partikel, particles, particle, ledakan, explosion, percikan | [unreal-niagara](studio/02-gameplay/gamedev/skills/unreal/unreal-niagara/SKILL.md) |
 | unreal | packaging, ekspor | [unreal-packaging](studio/02-gameplay/gamedev/skills/unreal/unreal-packaging/SKILL.md) |
 | unreal | cpp, c++ | [unreal-cpp-gameplay](studio/02-gameplay/gamedev/skills/unreal/unreal-cpp-gameplay/SKILL.md) |
 | roblox | multiplayer, networking | [roblox-networking](studio/02-gameplay/gamedev/skills/other-engines/roblox-networking/SKILL.md) |
@@ -174,7 +177,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | semua | retopologi, uv | [blender-retopology-uv](studio/05-blender/blender-skills/skills/blender-retopology-uv/SKILL.md) |
 | semua | baking, bake tekstur | [blender-texture-baking](studio/05-blender/blender-skills/skills/blender-texture-baking/SKILL.md) |
 | semua | geometry nodes | [blender-geometry-nodes](studio/05-blender/blender-skills/skills/blender-geometry-nodes/SKILL.md) |
-| semua | ekspor blender, blender export | [blender-export-pipelines](studio/05-blender/blender-skills/skills/blender-export-pipelines/SKILL.md) |
+| semua | ekspor blender, blender export, export blender, blender ekspor | [blender-export-pipelines](studio/05-blender/blender-skills/skills/blender-export-pipelines/SKILL.md) |
 | semua | pbr, material blender | [blender-pbr-materials](studio/05-blender/blender-skills/skills/blender-pbr-materials/SKILL.md) |
 | semua | blender lighting, pencahayaan blender, lighting blender | [blender-lighting-lookdev](studio/05-blender/blender-skills/skills/blender-lighting-lookdev/SKILL.md) |
 | semua | rambut, hair | [blender-hair-grooming](studio/05-blender/blender-skills/skills/blender-hair-grooming/SKILL.md) |

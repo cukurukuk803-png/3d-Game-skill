@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: exe2code
+description: "Use for GameFactory workflows involving exe2code."
+---
 # exe2code
 
 `extensions/exe2code/` collects executable-to-code supplements: pinned analysis

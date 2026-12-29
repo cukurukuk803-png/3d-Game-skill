@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: cover-craft
+description: "Use for Genex workflows involving Cover craft."
+---
 # Cover craft (optional advice)
 
 Genex's experience with covers that read well on a gallery card. The requirement and the API are in

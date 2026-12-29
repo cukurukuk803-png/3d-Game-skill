@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: motion
+description: "Use for GameFactory workflows involving Motion Generation."
+---
 # Motion Generation
 
 Describe a motion in JSON and let the code solve it into a BVH and an animated GLB. The code lives in `<repo_path>/operators/gen_motion/funcs/vibe_motion_utils`, where `<repo_path>` is the repository root. The parameter reference is the header of `motion_utils/program.py`.

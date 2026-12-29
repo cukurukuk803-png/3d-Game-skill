@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: cg-video
+description: "Use for GameFactory workflows involving CG-video generation and QA Skill."
+---
 # CG-video generation and QA Skill
 
 Use this Skill for **text-to-video, first-frame-to-video, first/last-frame

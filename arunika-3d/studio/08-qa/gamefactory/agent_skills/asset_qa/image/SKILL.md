@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: image
+description: "Use for GameFactory workflows involving Image preparation and T-pose generation Skill."
+---
 # Image preparation and T-pose generation Skill
 
 Use this Skill when a game plan needs a **single-subject concept image**, a

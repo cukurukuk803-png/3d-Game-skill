@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: play-time-models
+description: "Use for Genex workflows involving Models at play time."
+---
 # Models at play time (optional advice)
 
 Genex's experience with games that call a language model while somebody plays. None of this is

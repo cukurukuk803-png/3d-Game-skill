@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: audio
+description: "Use for GameFactory workflows involving Audio generation and QA Skill."
+---
 # Audio generation and QA Skill
 
 Use this Skill when a game plan requires **dialogue, voice lines, sound effects,

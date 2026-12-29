@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: genex-threejs-embed-auth
+description: "Use for Genex workflows involving Genex player identity in AI Game Studio."
+---
 # Genex player identity in AI Game Studio
 
 You are building inside AI Game Studio. Below the upstream marker is Genex's embed-auth card,

@@ -1,3 +1,8 @@
+---
+# Arunika added discovery metadata. Upstream body follows unchanged.
+name: multiplayer-patterns
+description: "Use for Genex workflows involving Multiplayer patterns."
+---
 # Multiplayer patterns (optional advice)
 
 Genex's experience with multiplayer web games on `@genex-ai/multiplayer`. None of this is required:

@@ -72,7 +72,18 @@ def status(entry):
 
 def route(query, project, limit):
     engines, tasks = rules()
-    q = " " + normalize(query) + " "
+    aliases = [terms for terms, _ in engines.values()] + [terms for _, terms, _ in tasks]
+    vocabulary = {word for terms in aliases for term in terms for word in term.split()}
+
+    def correct(word):
+        if word in vocabulary or not 5 <= len(word) <= 24 or not word.isalpha():
+            return word
+        variants = {word[:i] + word[i:i+2][::-1] + word[i+2:] for i in range(len(word)-1)}
+        variants.update(word[:i] + word[i+1:] for i in range(1, len(word)) if word[i] == word[i-1])
+        hits = variants & vocabulary
+        return hits.pop() if len(hits) == 1 else word
+
+    q = " " + " ".join(map(correct, normalize(query).split())) + " "
 
     # Prefer longer phrases, then the first mention. Never match "ui" in "build".
     def rank(terms):
@@ -87,7 +98,7 @@ def route(query, project, limit):
     phaser3 = " phaser 3 " in q
     if engine == "phaser" and project and (project / "package.json").exists():
         pkg = json.loads((project / "package.json").read_text(encoding="utf8"))
-        version = pkg.get("dependencies", {}).get("phaser", "")
+        version = pkg.get("dependencies", {}).get("phaser", pkg.get("devDependencies", {}).get("phaser", ""))
         phaser3 |= bool(re.match(r"^[~^]?3[.]", version))
     ranked = []
     for scope, terms, entry in tasks:
@@ -119,6 +130,11 @@ def route(query, project, limit):
     return engine, results[:limit]
 
 
+def identifier(path):
+    parts = Path(path).parts
+    return "/".join(parts[2 if parts[0] == "studio" else 1:-1])
+
+
 def search(query, limit, source="", exact=False):
     terms = normalize(query)
     if not terms:
@@ -129,10 +145,14 @@ def search(query, limit, source="", exact=False):
         for path, digest in src.get("localOnly", {}).items():
             if path.endswith("/SKILL.md") and (ROOT / path).is_file():
                 name, desc = describe(ROOT / path)
-                rows.append(dict(name=name, file=path, hash=digest, description=desc, source=src["repo"]))
+                rows.append(dict(id=identifier(path), name=name, file=path, hash=digest, description=desc, source=src["repo"]))
     matches = []
     for item in rows:
         if source and source.casefold() not in (item["source"] + "/" + item["file"].split("/")[2]).casefold():
+            continue
+        if query.strip() == item["id"]:
+            return [status({k: v for k, v in item.items() if k != "hash"})]
+        if "/fixtures/" in item["file"]:
             continue
         name = normalize(item["name"])
         path = normalize(item["file"].rsplit("/", 1)[0])
@@ -196,11 +216,13 @@ def index():
                 break
         for path in paths:
             name, desc = describe(path)
-            rows.append(dict(name=name, source=repo, file=path.relative_to(ROOT).as_posix(),
+            rows.append(dict(id=identifier(path.relative_to(ROOT)), name=name, source=repo, file=path.relative_to(ROOT).as_posix(),
                              description=desc, hash=hashlib.sha256(path.read_bytes()).hexdigest()))
             rel = path.relative_to(folder.parent).as_posix()
             page.append(f"- [{name}]({rel}) — `{path.parent.relative_to(folder)}`")
         page.append("")
+    if len({row["id"] for row in rows}) != len(rows):
+        raise ValueError("ID skill ganda")
     INDEX.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     for part, lines in pages.items():
         (part / "INDEX.md").write_text("\n".join(lines), encoding="utf8")
