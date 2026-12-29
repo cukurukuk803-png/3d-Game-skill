@@ -1,24 +1,30 @@
-"""Compare release to committed kit files. Run from a complete repository checkout."""
+"""Compare the core and every Studio archive to the full checkout."""
 
+from collections import defaultdict
 from pathlib import Path
 from hashlib import sha256
 from zipfile import ZipFile
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-path = ROOT.parent / "Skill.zip"
-files = (
-    subprocess.check_output(["git", "ls-files", "-z", "."], cwd=ROOT)
-    .decode()
-    .strip("\0")
-    .split("\0")
-)
+files = subprocess.check_output(
+    ["git", "ls-files", "-z", "."], cwd=ROOT
+).decode().strip("\0").split("\0")
 manifest = (ROOT / "SHA256SUMS").read_text().splitlines()
 assert set(files) == {"SHA256SUMS"} | {line.split("  ", 1)[1] for line in manifest}
-with ZipFile(path) as z:
-    assert len(z.namelist()) == len(files)
-    for rel in files:
-        assert z.read("arunika-3d/" + rel) == (ROOT / rel).read_bytes(), rel
-h = sha256(path.read_bytes()).hexdigest()
-assert h in (ROOT.parent / "README.md").read_text()
-print(len(files), "files verified", h)
+archives = defaultdict(set)
+for rel in files:
+    assert not rel.startswith("studio-lokal/")
+    part = "paket/" + rel.split("/")[1] if rel.startswith("studio/") else "Skill"
+    archives[ROOT.parent / (part + ".zip")].add(rel)
+
+assert set(archives) == {ROOT.parent / "Skill.zip", *(ROOT.parent / "paket").glob("*.zip")}
+for path, members in archives.items():
+    with ZipFile(path) as z:
+        assert len(z.namelist()) == len(members), path
+        for rel in members:
+            assert z.read("arunika-3d/" + rel) == (ROOT / rel).read_bytes(), rel
+    assert path.stat().st_size < 100 * 1024**2, path
+    digest = sha256(path.read_bytes()).hexdigest()
+    assert digest in (path.parent / "README.md").read_text(), path
+    print(path.name, len(members), "files verified", digest)

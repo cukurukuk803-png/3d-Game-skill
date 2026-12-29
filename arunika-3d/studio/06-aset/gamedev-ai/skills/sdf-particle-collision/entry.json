@@ -1,0 +1,170 @@
+{
+  "slug": "sdf-particle-collision",
+  "category": "vfx",
+  "title": {
+    "zh": "SDF 粒子碰撞",
+    "en": "SDF Particle Collision"
+  },
+  "summary": {
+    "zh": "拖动碰撞体拦截粒子雨，接触点亮起橙光，落地的粒子激起一圈圈波纹。",
+    "en": "Drag a collider into a stream of particles. Each impact flashes amber and each landing sends a ripple across the floor."
+  },
+  "aliases": {
+    "zh": [
+      "距离场碰撞",
+      "粒子碰撞",
+      "体积SDF",
+      "粒子弹跳"
+    ],
+    "en": [
+      "SDF collision",
+      "volume SDF",
+      "particle collision",
+      "particle bounce"
+    ]
+  },
+  "terms": [
+    "signed-distance-field",
+    "particle-system",
+    "surface-normal"
+  ],
+  "controls": [
+    {
+      "key": "shape",
+      "type": "select",
+      "label": {
+        "zh": "碰撞体",
+        "en": "Collider"
+      },
+      "default": "torus",
+      "options": [
+        {
+          "value": "torus",
+          "label": {
+            "zh": "圆环",
+            "en": "Torus"
+          }
+        },
+        {
+          "value": "sphere",
+          "label": {
+            "zh": "球体",
+            "en": "Sphere"
+          }
+        },
+        {
+          "value": "box",
+          "label": {
+            "zh": "圆角方块",
+            "en": "Rounded box"
+          }
+        }
+      ]
+    },
+    {
+      "key": "count",
+      "type": "range",
+      "label": {
+        "zh": "粒子数量",
+        "en": "Particle count"
+      },
+      "default": 900,
+      "min": 100,
+      "max": 1600,
+      "step": 100
+    },
+    {
+      "key": "bounce",
+      "type": "range",
+      "label": {
+        "zh": "弹性",
+        "en": "Restitution"
+      },
+      "default": 0.65,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "gravity",
+      "type": "range",
+      "label": {
+        "zh": "重力",
+        "en": "Gravity"
+      },
+      "default": 3.5,
+      "min": 0.5,
+      "max": 8,
+      "step": 0.25
+    },
+    {
+      "key": "colliderX",
+      "type": "range",
+      "label": {
+        "zh": "碰撞体横移",
+        "en": "Collider X"
+      },
+      "default": 0,
+      "min": -0.75,
+      "max": 0.75,
+      "step": 0.05
+    },
+    {
+      "key": "angle",
+      "type": "range",
+      "label": {
+        "zh": "碰撞体旋转",
+        "en": "Collider yaw"
+      },
+      "default": 20,
+      "min": -90,
+      "max": 90,
+      "step": 5
+    },
+    {
+      "key": "collision",
+      "type": "toggle",
+      "label": {
+        "zh": "启用 SDF 碰撞",
+        "en": "SDF collision"
+      },
+      "default": true
+    },
+    {
+      "key": "showCollider",
+      "type": "toggle",
+      "label": {
+        "zh": "显示碰撞体",
+        "en": "Show collider"
+      },
+      "default": true
+    },
+    {
+      "key": "color",
+      "type": "color",
+      "label": {
+        "zh": "粒子颜色",
+        "en": "Particle color"
+      },
+      "default": "#67e4ff"
+    }
+  ],
+  "sourceRepo": "https://github.com/csdjk/LcL-VisualEffectGraph",
+  "sourceRevision": "5877f1cc643b2c778656754fa509327d0a3d7ddc",
+  "sourcePaths": [
+    "Assets/Scenes/SDF/VolumeSDF.vfx",
+    "Assets/Scenes/SDF/VolumeSDF.cs"
+  ],
+  "method": {
+    "zh": "每步根据有符号距离计算穿入深度和表面法线，将粒子推出碰撞体并反射向内的速度。用碰撞前后的速度差决定闪光强度，在实际接触点展开波纹。 使用每秒 120 步的固定时间步长。拖动时沿水平方向平移，垂直方向调整偏航角。将物体上的撞点存到局部空间，让波纹随物体运动。用粒子速度在屏幕上的投影决定光迹方向。",
+    "en": "Use signed distance and its gradient to push particles out and reflect inward velocity. Drive contact brightness from the velocity change and launch ripples at the measured impact positions. Step at 120 Hz. Map horizontal dragging to position and vertical dragging to yaw. Store contact points in local coordinates so their waves stay on the moving object. Orient each streak along the projected velocity."
+  },
+  "checks": {
+    "zh": "三种碰撞体都能弹开粒子。关闭碰撞后粒子自由穿过，暂停时能检查接触点。",
+    "en": "All three shapes deflect particles. Disable collisions for free passage or pause to inspect contact points."
+  },
+  "sourceNote": {
+    "zh": "网页使用解析 SDF 演示碰撞；原工程的体积 SDF 图和组件见参考文件。",
+    "en": "This browser example uses analytic distance fields. The original volume-SDF graph and component are linked below."
+  }
+}

@@ -26,6 +26,7 @@ jobs:
       - name: Verify checksums, references and kit archive
         run: |
           python3 -B scripts/kit.py check
+          python3 -B tests/studio.py
           python3 -B tests/archive.py
           node scripts/asset-scout.mjs selftest
       - name: Exercise engine, presets, exports and simulation

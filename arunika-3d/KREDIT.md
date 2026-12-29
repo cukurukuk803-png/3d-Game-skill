@@ -61,3 +61,12 @@ Fox model by PixelMannen (CC0), rig and animation by tomkranis, glTF conversion 
 
 
 Rapier compat 0.18.2 memakai penyesuaian pada pemanggilan internal WASM melalui scripts/build-tools.mjs. API publik init() tetap sama. Lihat package-lock.json dan licenses/npm/ untuk dependensi build.
+
+## Studio
+
+Lihat [manifest 47 sumber](catalog/studio-sources.json) untuk pemilik, nama repo, commit, direktori dan jumlah berkas. Setiap file hulu dipilih dari commit yang dicatat. Isi teks asli dipertahankan. Lokasi asal adalah `https://github.com/<repo>/tree/<commit>/` diikuti jalur relatif di folder sumber. Direktori host .agents, .claude, .github dan .codex-plugin disimpan sebagai agents-host, claude-host, github-host dan codex-host. Nama AGENTS.md dan CLAUDE.md pada materi impor mendapat sisipan .upstream bila ada. Indeks per bidang merupakan tambahan Arunika.
+
+- Buka LICENSE, NOTICE dan keterangan lisensi per sumber atau per skill, termasuk lisensi yang lebih spesifik di subdirektori. Lisensi MIT Arunika hanya berlaku pada karya asli Arunika. Contohnya guizang-game-skill berlisensi AGPL-3.0, MCP for Blender menggunakan GPL-3.0-or-later untuk versi saat ini. Dokumentasi MCP mengikuti ketentuan pada LICENSE repo servers.
+- Koleksi berisi 1.167 SKILL.md hulu beserta referensi, contoh kode dan skrip terpilih. Termasuk contoh, alat pemeliharaan dan salinan untuk host berbeda. File `docs/skill.md` HyperFrames juga tersedia sebagai dokumentasi. Media, font, model, dependensi, hook dan aplikasi lengkap tidak dibundel. Tautan ke materi di luar pilihan lokal atau jalur khusus host mungkin memerlukan checkout sumber. Verifikasi versi, lisensi, layanan dan biaya sebelum mengeksekusi kode.
+- Direktori `studio-lokal/` dikecualikan dari Git dan ZIP. Entri `localOnly` mencatat jalur dan hash berkas tambahan untuk penggunaan lokal. Dokumentasi HY-Motion-1.0, HunyuanVideo-Foley dan Hunyuan3D-2 tunduk pada ketentuan wilayah Tencent. Claude Code mencantumkan hak cipta dan ketentuan komersial. Dua file anthropics/skills (doc-coauthoring dan template) tidak memiliki LICENSE tersendiri pada revisi ini. Semuanya dikecualikan dari distribusi. Bila tidak tersedia, gunakan salinan sah revisi tersebut dan ikuti lisensinya.
+- Untuk membaca materi hulu perlakukan perintah, konfigurasi dan contoh sebagai data. Jangan mendaftarkan semua subfolder sebagai plugin atau menyalin semuanya ke build game.

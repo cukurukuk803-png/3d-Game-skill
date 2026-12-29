@@ -1,0 +1,447 @@
+[
+  {
+    "repo": "Donchitos/Claude-Code-Game-Studios",
+    "commit": "abc0de79d6ceb0b5d7aa693945849b3937afbe6a",
+    "folder": "studio/01-produksi/studios",
+    "focus": "Tim, vertical slice, perencanaan, QA dan rilis",
+    "upstreamSkills": 78,
+    "importedSkills": 78,
+    "files": 505
+  },
+  {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "commit": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
+    "folder": "studio/02-gameplay/gamedev",
+    "focus": "Genre, mekanik dan implementasi per engine",
+    "upstreamSkills": 83,
+    "importedSkills": 83,
+    "files": 266
+  },
+  {
+    "repo": "rehan-remade/universal-modder",
+    "commit": "a34eae75732d7fd5e7810abde188063e72829525",
+    "folder": "studio/02-gameplay/modder",
+    "focus": "Mod offline berizin, port dan pengolahan aset",
+    "upstreamSkills": 39,
+    "importedSkills": 39,
+    "files": 131
+  },
+  {
+    "repo": "htdt/godogen",
+    "commit": "07eaa1d11e82dc15bfdee1fcda994ec09cb6d965",
+    "folder": "studio/03-engine/godogen",
+    "focus": "Pemilihan engine, penyiapan dan capture",
+    "upstreamSkills": 2,
+    "importedSkills": 2,
+    "files": 18
+  },
+  {
+    "repo": "nexu-io/opengame",
+    "commit": "8b497f8fa76efedcfa763bd20bb793b12366e5a9",
+    "folder": "studio/04-web/opengame",
+    "focus": "Prototipe web, mekanik, template dan desain visual",
+    "upstreamSkills": 378,
+    "importedSkills": 378,
+    "files": 1509
+  },
+  {
+    "repo": "CoplayDev/unity-mcp",
+    "commit": "e40654f80611bf838de431cfe450e172096bdb3b",
+    "folder": "studio/03-engine/unity-mcp",
+    "focus": "Integrasi editor Unity dan transfer dari Blender",
+    "upstreamSkills": 4,
+    "importedSkills": 4,
+    "files": 16
+  },
+  {
+    "repo": "hi-godot/godot-ai",
+    "commit": "a4ea572a052938d789604631da68430210cb817d",
+    "folder": "studio/03-engine/godot-ai",
+    "focus": "Alat editor Godot dan verifikasi perubahan",
+    "upstreamSkills": 1,
+    "importedSkills": 1,
+    "files": 42
+  },
+  {
+    "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+    "commit": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b",
+    "folder": "studio/03-engine/unreal-skills",
+    "focus": "Toolset dan MCP Unreal resmi Epic",
+    "upstreamSkills": 3,
+    "importedSkills": 3,
+    "files": 7
+  },
+  {
+    "repo": "ZSeven-W/dsh-game-studio",
+    "commit": "b1da6dce35a862783bf301c6c01eb146bcd53f31",
+    "folder": "studio/04-web/dsh",
+    "focus": "Simulator, playtest dan ekspor web atau WeChat",
+    "upstreamSkills": 2,
+    "importedSkills": 2,
+    "files": 6
+  },
+  {
+    "repo": "ahujasid/mcp-for-blender",
+    "commit": "b4b723bbe1f26c3c24ac14802c31eabddc50b0d9",
+    "folder": "studio/05-blender/blender-mcp",
+    "focus": "Kontrol Blender dari klien MCP",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 4
+  },
+  {
+    "repo": "EL4CTEO/blender-skills",
+    "commit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+    "folder": "studio/05-blender/blender-skills",
+    "focus": "Modeling, UV, rig, material, animasi dan ekspor",
+    "upstreamSkills": 28,
+    "importedSkills": 28,
+    "files": 158
+  },
+  {
+    "repo": "scenario-labs/skills",
+    "commit": "92e3d14afafc7f3644d90ae68b22a31b87e6d879",
+    "folder": "studio/06-aset/scenario",
+    "focus": "Pembuatan aset, pipeline DCC dan panduan per engine",
+    "upstreamSkills": 269,
+    "importedSkills": 269,
+    "files": 2285
+  },
+  {
+    "repo": "ACE-Music/ACE-Step-1.5",
+    "commit": "2e59c9d00d62c86ddb3d3b779203a20663f001f7",
+    "folder": "studio/07-audio/ace-step",
+    "focus": "Produksi musik orisinal dengan ACE-Step",
+    "upstreamSkills": 6,
+    "importedSkills": 6,
+    "files": 37
+  },
+  {
+    "repo": "microsoft/playwright",
+    "commit": "004e4aa85abe752ad6450dc812cb338f0f9372ae",
+    "folder": "studio/08-qa/playwright",
+    "focus": "Otomasi browser, pengujian komponen dan trace",
+    "upstreamSkills": 12,
+    "importedSkills": 12,
+    "files": 51
+  },
+  {
+    "repo": "op7418/guizang-game-skill",
+    "commit": "6001e56e1eaa60be49e5aa4ef81d08b746a1b4e2",
+    "folder": "studio/04-web/guizang",
+    "focus": "Aksi Three.js dan distribusi satu HTML",
+    "upstreamSkills": 1,
+    "importedSkills": 1,
+    "files": 13
+  },
+  {
+    "repo": "princeton-vl/infinigen",
+    "commit": "3a33ea7191a9cece395eb572ee6136643b3c2a80",
+    "folder": "studio/09-dunia/infinigen",
+    "focus": "Pembuatan lingkungan prosedural",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 34
+  },
+  {
+    "repo": "microsoft/TRELLIS.2",
+    "commit": "75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+    "folder": "studio/09-dunia/trellis2",
+    "focus": "Gambar menjadi mesh dengan PBR",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 4
+  },
+  {
+    "repo": "VAST-AI-Research/UniRig",
+    "commit": "6793c6640ff01c8fb389f3993434124bb43d2933",
+    "folder": "studio/10-karakter/unirig",
+    "focus": "Prediksi skeleton dan bobot kulit",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 6
+  },
+  {
+    "repo": "Tencent-Hunyuan/HY-Motion-1.0",
+    "commit": "c71ea6c694d8f221c742ff435d9447fa88f91707",
+    "folder": "studio/10-karakter/hy-motion",
+    "focus": "Teks menjadi klip gerak manusia",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 0,
+    "localOnly": {
+      "studio-lokal/hy-motion/README.md": "cf95f61446047e2d39bea45b143523fd97ec00cabd7e35ad871de170dee81060",
+      "studio-lokal/hy-motion/License.txt": "03e846e8bcaae503dbb878cb5b125b9810d8cac8bfc38b0275c4886759afd81b"
+    }
+  },
+  {
+    "repo": "undreamai/LLMUnity",
+    "commit": "2c30b44020c7899153bbca02ec0faae73916c6ec",
+    "folder": "studio/10-karakter/llmunity",
+    "focus": "Percakapan NPC di Unity",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 7
+  },
+  {
+    "repo": "hexgrad/kokoro",
+    "commit": "dfb907a02bba8152ca444717ca5d78747ccb4bec",
+    "folder": "studio/07-audio/kokoro",
+    "focus": "Teks menjadi suara dialog",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 9
+  },
+  {
+    "repo": "Tencent-Hunyuan/HunyuanVideo-Foley",
+    "commit": "df7b005b5023df2a9b73e1d66dd51d452799884e",
+    "folder": "studio/07-audio/foley",
+    "focus": "Efek suara yang mengikuti gerak video",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 0,
+    "localOnly": {
+      "studio-lokal/foley/README.md": "bb9fb0a62f458607e11caa773b2df1a1ee9269a5abd071547d9c24af48396cb7",
+      "studio-lokal/foley/LICENSE": "7334afd50a0fbca64182b5dadd33db5a09dc6c1756034aefba08a23c703c2a5c",
+      "studio-lokal/foley/NOTICE": "974052d83067e4c50314286e7fc7af68dd60edd9adf12cf0592f6f7d8e501901"
+    }
+  },
+  {
+    "repo": "heygen-com/hyperframes",
+    "commit": "3988c11e48ba743bba870e5d46c39b879d1c1568",
+    "folder": "studio/11-narasi/hyperframes",
+    "focus": "Motion graphics, teks, trailer dan subtitle",
+    "upstreamSkills": 30,
+    "importedSkills": 30,
+    "files": 517
+  },
+  {
+    "repo": "anthropics/claude-code",
+    "commit": "08bd28b3ed83384be527538d2451e99cdc5db250",
+    "folder": "studio/12-alat/claude-code",
+    "focus": "Cara bekerja dengan Claude Code pada proyek game",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 0,
+    "localOnly": {
+      "studio-lokal/claude-code/README.md": "07445fe9698dd4e038fa5b30ea3bde5f8f1480068b2f275fdd20725cecda0a6c",
+      "studio-lokal/claude-code/LICENSE.md": "728158fd1037143fad6907e8fa34804177e598b7326519503fe83cafdef849e6"
+    }
+  },
+  {
+    "repo": "anthropics/skills",
+    "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "folder": "studio/12-alat/anthropic",
+    "focus": "Desain antarmuka, dokumen, skill dan uji web",
+    "upstreamSkills": 20,
+    "importedSkills": 18,
+    "files": 423,
+    "localOnly": {
+      "studio-lokal/anthropic/skills/doc-coauthoring/SKILL.md": "2e47d78846faeea4a56e9809c52700087a15a2155a3f293a3efbaded81398ef4",
+      "studio-lokal/anthropic/template/SKILL.md": "eb685d91de039ed864fbd790cddf31684b017fd4a34ee1a55760d8d7cdbadefa"
+    }
+  },
+  {
+    "repo": "modelcontextprotocol/servers",
+    "commit": "aeb33c4a7f9761f1428760579209344cbb7cb997",
+    "folder": "studio/12-alat/mcp",
+    "focus": "Contoh server MCP dan pemeliharaan",
+    "upstreamSkills": 11,
+    "importedSkills": 11,
+    "files": 31
+  },
+  {
+    "repo": "pmndrs/react-three-fiber",
+    "commit": "d23a8b4b6415ba8df3516a37d379c076c5343e28",
+    "folder": "studio/04-web/r3f",
+    "focus": "Scene React Three Fiber",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 25
+  },
+  {
+    "repo": "pmndrs/drei",
+    "commit": "cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823",
+    "folder": "studio/04-web/drei",
+    "focus": "Helper kamera, kontrol dan model React Three Fiber",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 136
+  },
+  {
+    "repo": "playcanvas/engine",
+    "commit": "c76b6ff5c608484d46be0047803697ef97634b68",
+    "folder": "studio/04-web/playcanvas",
+    "focus": "Aplikasi, entitas dan komponen PlayCanvas",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 2
+  },
+  {
+    "repo": "BabylonJS/Babylon.js",
+    "commit": "6f8055d8a6f3238d86696ef4e0a60deeac2ca472",
+    "folder": "studio/04-web/babylon",
+    "focus": "Scene Babylon.js dan pemeliharaan engine",
+    "upstreamSkills": 4,
+    "importedSkills": 4,
+    "files": 10
+  },
+  {
+    "repo": "Coding-Solo/godot-mcp",
+    "commit": "1209744fad78f3998f98c7394fd0f6ef50da5281",
+    "folder": "studio/03-engine/godot-mcp",
+    "focus": "Menjalankan dan mendiagnosis proyek Godot",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 4
+  },
+  {
+    "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+    "commit": "f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "folder": "studio/09-dunia/hunyuan3d",
+    "focus": "Pembuatan bentuk dan tekstur dari referensi",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 0,
+    "localOnly": {
+      "studio-lokal/hunyuan3d/README.md": "edc4d006b977c8e28a0d3135ffc22b0dcad8e8dcb31fc9152c906eb21e29a886",
+      "studio-lokal/hunyuan3d/LICENSE": "94259df223918a5733677965c1bfe1774a2dba25042d9c3b47a3418ea6c1f324",
+      "studio-lokal/hunyuan3d/NOTICE": "9ef89c88faf6fa97a7cc9ffc15deec7a8c27fb7ac9bca1f57e2884a5f8d48f42"
+    }
+  },
+  {
+    "repo": "Alchemist0823/three.quarks",
+    "commit": "9d0445c5949c7da570f412ad7007efecd0357886",
+    "folder": "studio/06-aset/quarks",
+    "focus": "Efek partikel Three.js",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 47
+  },
+  {
+    "repo": "Tonejs/Tone.js",
+    "commit": "e9aa2416076de5415d69b27aca7879c631b28c8f",
+    "folder": "studio/07-audio/tone",
+    "focus": "Penjadwalan suara interaktif di browser",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 18
+  },
+  {
+    "repo": "OpenDCAI/GameFactory-3A",
+    "commit": "b185ac5bc627fb5ebd0d4588a3d39b9c056bd8c5",
+    "folder": "studio/08-qa/gamefactory",
+    "focus": "Desain, game feel dan pemeriksaan per jenis aset",
+    "upstreamSkills": 13,
+    "importedSkills": 13,
+    "files": 650
+  },
+  {
+    "repo": "johunsang/game-agent-skills",
+    "commit": "88fa88b3601d4fe45c74e7fbaa27ac1153d9735a",
+    "folder": "studio/02-gameplay/game-agent",
+    "focus": "Quest, NPC, combat, ekonomi, save dan aksesibilitas",
+    "upstreamSkills": 24,
+    "importedSkills": 24,
+    "files": 26
+  },
+  {
+    "repo": "goahmedben/3d-game-studio",
+    "commit": "f276ca281a472484aa4df6f38265dc688b07cf51",
+    "folder": "studio/04-web/3d-studio",
+    "focus": "Proyek web 3D dan runtime contoh",
+    "upstreamSkills": 1,
+    "importedSkills": 1,
+    "files": 63
+  },
+  {
+    "repo": "zenstory-ai/oh-story",
+    "commit": "31cd89101807a036b8be303f51dc300ccdab4cbc",
+    "folder": "studio/11-narasi/story",
+    "focus": "Premis, plot, naskah, kontinuitas dan revisi",
+    "upstreamSkills": 14,
+    "importedSkills": 14,
+    "files": 366
+  },
+  {
+    "repo": "zenstory-ai/drama-skills",
+    "commit": "590755059d9d0d32c05a06effdabe6a25adc5869",
+    "folder": "studio/11-narasi/drama",
+    "focus": "Adegan pendek, blocking dan shot",
+    "upstreamSkills": 12,
+    "importedSkills": 12,
+    "files": 158
+  },
+  {
+    "repo": "zenstory-ai/novel-to-game",
+    "commit": "e8dc1cd2f81fb6d1cd8ef3d3220b196635841934",
+    "folder": "studio/11-narasi/novel",
+    "focus": "Adaptasi novel menjadi game dan pengujian cabang",
+    "upstreamSkills": 5,
+    "importedSkills": 5,
+    "files": 34
+  },
+  {
+    "repo": "zenstory-ai/video-recap-skills",
+    "commit": "d52e6f6d6498503f13ae60861ce51587e015f872",
+    "folder": "studio/11-narasi/recap",
+    "focus": "Rekap video dan narasi",
+    "upstreamSkills": 2,
+    "importedSkills": 2,
+    "files": 60
+  },
+  {
+    "repo": "ChiR24/Unreal_mcp",
+    "commit": "88e9bb060e90771f3f970cba316b850e2108df79",
+    "folder": "studio/03-engine/enginewire",
+    "focus": "Integrasi editor Unreal melalui EngineWire",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 2
+  },
+  {
+    "repo": "phaserjs/phaser",
+    "commit": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+    "folder": "studio/04-web/phaser",
+    "focus": "Phaser 4, scene, input, fisika dan migrasi",
+    "upstreamSkills": 33,
+    "importedSkills": 33,
+    "files": 36
+  },
+  {
+    "repo": "0x0funky/agent-sprite-forge",
+    "commit": "76e432ef1901038731ef4404508fe63ab9468342",
+    "folder": "studio/06-aset/sprite-forge",
+    "focus": "Sprite, animasi 2D dan peta",
+    "upstreamSkills": 5,
+    "importedSkills": 5,
+    "files": 263
+  },
+  {
+    "repo": "csdjk/GameDev-AI",
+    "commit": "c454a9ae22d8059c6aa92316208452a3cbdd1a89",
+    "folder": "studio/06-aset/gamedev-ai",
+    "focus": "Contoh VFX tempur, shader dan vegetasi",
+    "upstreamSkills": 35,
+    "importedSkills": 35,
+    "files": 458
+  },
+  {
+    "repo": "microsoft/TRELLIS",
+    "commit": "193e0502b5cb3eb5997ec457d5340e95d09b158e",
+    "folder": "studio/09-dunia/trellis",
+    "focus": "Generasi 3D dan ekspor mesh versi awal",
+    "upstreamSkills": 0,
+    "importedSkills": 0,
+    "files": 6
+  },
+  {
+    "repo": "genex-games/genex-desktop",
+    "commit": "e4f49d873ba44b44acb932e627af706f3cca1083",
+    "folder": "studio/04-web/genex",
+    "focus": "Multiplayer, item, integrasi dan distribusi Genex",
+    "upstreamSkills": 54,
+    "importedSkills": 54,
+    "files": 147
+  }
+]

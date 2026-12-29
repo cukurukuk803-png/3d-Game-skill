@@ -1,0 +1,116 @@
+{
+  "slug": "lava-flow",
+  "category": "material",
+  "title": {
+    "zh": "熔岩流与冷却结壳",
+    "en": "Cooling Lava"
+  },
+  "summary": {
+    "zh": "金色熔浆沿低矮的玄武岩河床蜿蜒流淌，在下游绕过冷却岩块，分成几股。熔泡接连破裂，火星从烟尘里升起。",
+    "en": "Golden lava winds through a low basalt riverbed and splits around cooling rocks downstream. Blisters burst and sparks rise through the ash."
+  },
+  "aliases": {
+    "zh": [
+      "岩浆",
+      "火山",
+      "流动",
+      "元素特效"
+    ],
+    "en": [
+      "magma",
+      "lava flow",
+      "Elemental VFX"
+    ]
+  },
+  "terms": [
+    "uv-advection",
+    "cellular-noise"
+  ],
+  "controls": [
+    {
+      "key": "crust",
+      "type": "range",
+      "label": {
+        "zh": "岩壳覆盖",
+        "en": "Crust cover"
+      },
+      "default": 0.55,
+      "min": 0.1,
+      "max": 0.95,
+      "step": 0.01
+    },
+    {
+      "key": "scale",
+      "type": "range",
+      "label": {
+        "zh": "结块密度",
+        "en": "Cell density"
+      },
+      "default": 2.5,
+      "min": 1,
+      "max": 5,
+      "step": 0.1
+    },
+    {
+      "key": "flow",
+      "type": "range",
+      "label": {
+        "zh": "流动速度",
+        "en": "Flow rate"
+      },
+      "default": 0.38,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "key": "heat",
+      "type": "range",
+      "label": {
+        "zh": "熔芯温度",
+        "en": "Core heat"
+      },
+      "default": 1,
+      "min": 0.3,
+      "max": 1.7,
+      "step": 0.05
+    },
+    {
+      "key": "relief",
+      "type": "range",
+      "label": {
+        "zh": "岩壳起伏",
+        "en": "Crust relief"
+      },
+      "default": 0.12,
+      "min": 0,
+      "max": 0.24,
+      "step": 0.01
+    },
+    {
+      "key": "tint",
+      "type": "color",
+      "label": {
+        "zh": "主色",
+        "en": "Main color"
+      },
+      "default": "#ff4b0a"
+    },
+    {
+      "key": "playRate",
+      "type": "range",
+      "label": {
+        "zh": "播放倍率",
+        "en": "Playback rate"
+      },
+      "default": 1,
+      "min": 0.1,
+      "max": 1.5,
+      "step": 0.05
+    }
+  ],
+  "elemental": {
+    "peak": 0.55,
+    "model": false
+  }
+}

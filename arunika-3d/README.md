@@ -1,5 +1,7 @@
 # Arunika 3D · Skill sandbox
 
+**AI wajib membuka [BACA-DULU.md](BACA-DULU.md) terlebih dahulu.** Jalankan `python3 -B scripts/arunika.py route "quest bercabang Godot"` untuk memilih rujukan, atau `python3 -B scripts/arunika.py skills "rigging" --source blender-skills` untuk mencari langsung. Paket Studio tersedia dalam 12 bagian. Ekstrak bersama Skill.zip ke induk direktori yang sama, atau gunakan checkout lengkap. Lihat [cakupan dan lisensi](KREDIT.md#studio).
+
 ## Versi 3.1.0 · 12 preset yang bisa dimainkan
 
 Ekstrak paket dan masuk ke folder arunika-3d. **PENJAGA-PIJAR.html** adalah game RPG contoh mandiri. Dekati kristal, tekan E untuk menyalakan, F untuk menyerang dan I untuk membuka tas. Pilih hadiah di depan mercusuar. Esc membuka jeda dan pengaturan. K menyimpan progres. Pada layar sentuh gunakan joystick dan tombol aksi.
@@ -142,7 +144,7 @@ python3 -B tests/teluk.py
 
 Semua preset dijalankan di browser sampai HUD muncul. Skenario blank menguji menang, kalah, perubahan tombol, simpan, muat, konfirmasi ulang, sentuhan dan kehilangan WebGL. Tes simulasi Node memakai input serta penempatan terkontrol untuk memeriksa hasil akhir tiap preset. Tes Teluk Bara mencakup gerak mobil, jeda, pemuatan ulang, suara dan pemulihan WebGL. Browser perangkat lunak tidak mengukur performa GPU atau menggantikan uji perangkat fisik.
 
-[Definisi GitHub Actions](ci/arunika.yml) dipasang di .github/workflows/arunika.yml pada root repo untuk menjalankan rangkaian ini. Tes arsip memerlukan checkout Git lengkap dengan Skill.zip. Pengujian model bahasa bersifat opsional dan terpisah dari CI.
+[Definisi GitHub Actions](ci/arunika.yml) dipasang di .github/workflows/arunika.yml pada root repo untuk menjalankan rangkaian ini. Tes arsip memerlukan checkout Git lengkap dengan Skill.zip dan 12 ZIP di paket/. Pengujian model bahasa bersifat opsional dan terpisah dari CI.
 
 ## Pencarian wajib dan audit
 

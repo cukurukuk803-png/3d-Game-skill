@@ -1,9 +1,11 @@
 ---
 name: arunika-3d
-description: Untuk bikin game 3D di sandbox, buat game Three.js, perbaiki game, buat simulasi gravitasi, animasi, kendaraan, kamera atau ekspor Android. Build, review, debug and package original 3D games in a sandbox. Use for Three.js, WebGL, game physics, gravity, PBR lighting, color, animation, rigging, camera, cutscenes, gameplay, dialogue, voice generation, asset search, offline demos or game design critique. Includes Indonesian playbooks, local source trees, executable modules and licensed assets.
+description: Untuk bikin game 3D di sandbox. Pilih skill lokal untuk quest, NPC, Godot, Unity, Unreal Engine, Phaser, PlayCanvas, Babylon.js, React Three Fiber, Blender, Three.js, perbaiki game, buat simulasi gravitasi, animasi, kendaraan, kamera atau ekspor Android. Build, review, debug and package original 3D games in a sandbox. Use for Three.js, WebGL, game physics, gravity, PBR lighting, color, animation, rigging, camera, cutscenes, gameplay, dialogue, voice generation, asset search, offline demos or game design critique. Includes Indonesian playbooks, local source trees, executable modules and licensed assets.
 ---
 
 # Arunika 3D
+
+**Wajib baca [BACA-DULU.md](BACA-DULU.md) sebelum membuka koleksi.** Ikuti peta tugas dan engine di sana. Baca skill terpilih beserta prasyaratnya.
 
 Bantu pengguna sampai ada hasil yang dapat dimainkan atau diuji. Pakai bahasa pengguna. Baca bagian yang cocok dengan tugas, buka kode seperlunya, lalu lakukan pekerjaan. Semua jalur di sini relatif terhadap folder yang berisi SKILL.md.
 
@@ -19,15 +21,15 @@ Tanya dulu jika genre atau konsep belum jelas, permintaan bertentangan, skor ser
 
 Utamakan ruang kerja pengguna. Periksa penanda engine, project.json, PROJECT_MEMORY.md, TASKS.md, NOTES.md dan ARCHITECTURE.md di direktori game. File dengan nama sama di root skill membahas toolkit. Hindari menimpa proyek aktif atau memuat seluruh direktori sources/. Untuk tugas yang tidak memerlukan terminal gunakan [mode teks](references/teks.md).
 
-1. Untuk proyek baru, buka [alur pembuatan](workflows/create-game.md). Rencanakan dengan `python3 scripts/arunika.py plan "brief pengguna"`. Baca field questions, preset, reason, secondary serta warning dari JSON. Buat folder baru melalui `python3 scripts/arunika.py new ../proyek "brief pengguna"`. Pilihan --preset mencakup rpg, open-world, racing, platformer, shooter, puzzle, horror, fighting, visual-novel, survival, tower-defense dan blank. Gunakan blank sebagai titik awal untuk genre yang belum dikenal. Sesuaikan perilaku, data dan tampilan dengan brief sebelum menyatakan selesai.
-2. Untuk proyek yang sudah ada, panggil `python3 scripts/arunika.py route "fitur yang diminta" --project ../proyek --limit 3` jika ada project.json Arunika. Tanpa metadata gunakan route tanpa --project. Buka hanya dokumentasi dan modul terpilih. Versi di proyek pengguna menjadi sumber utama.
+1. Untuk proyek baru dengan runtime Arunika (Three.js), buka [alur pembuatan](workflows/create-game.md). Rencanakan dengan `python3 scripts/arunika.py plan "brief pengguna"`. Baca field questions, preset, reason, secondary serta warning dari JSON. Buat folder baru melalui `python3 scripts/arunika.py new ../proyek "brief pengguna"`. Pilihan --preset mencakup rpg, open-world, racing, platformer, shooter, puzzle, horror, fighting, visual-novel, survival, tower-defense dan blank. Gunakan blank sebagai titik awal untuk genre yang belum dikenal. Sesuaikan perilaku, data dan tampilan dengan brief sebelum menyatakan selesai.
+2. Untuk proyek yang sudah ada, panggil `python3 scripts/arunika.py route "fitur yang diminta" --project ../proyek --limit 3` untuk mendeteksi engine. Tanpa folder proyek, sebutkan engine dalam kueri. Gunakan `python3 scripts/arunika.py skills "nama-skill"` untuk pencarian spesifik. Buka hanya dokumentasi dan modul terpilih. Versi di proyek pengguna menjadi sumber utama.
 3. Pilih [contoh mekanik melesat](workflows/new-mechanic.md), [tambah fitur](workflows/add-feature.md), [perbaiki bug](workflows/fix-bug.md), [optimasi](workflows/optimize-game.md), [migrasi](workflows/migrate.md) atau [ekspor](workflows/distribution.md). Ikuti [pembagian peran](workflows/team.md). Satu agen bisa menjalankan beberapa peran. Untuk engine lain baca [pilihan engine](workflows/engines.md).
 4. Lacak tugas dengan subperintah add, done dan note. Perbarui dokumentasi relasi modul lewat docs. Gunakan [jalur aset](pipelines/assets/README.md) dan [rig](pipelines/characters/README.md) untuk konten baru. Lihat [cakupan serta batas 20 sistem](TASKS.md).
 5. Ekspor lewat `python3 scripts/arunika.py build ../proyek --target web`. Buka [contoh mandiri Penjaga Pijar](PENJAGA-PIJAR.html) untuk melihat preset RPG. Mode Android memerlukan SDK untuk membuat APK.
 
 ## Pilih jalur sesuai kemampuan
 
-1. Periksa proyek yang ada dan instruksi lokalnya. Pertahankan engine, format, dan struktur yang sudah dipilih. Bila mulai dari nol dan pengguna tidak memilih engine, gunakan Three.js lokal. Kerjakan di salinan proyek atau folder baru, pertahankan master aset.
+1. Periksa proyek yang ada dan instruksi lokalnya. Pertahankan engine, format, dan struktur yang sudah dipilih. Bila mulai dari nol tanpa pilihan engine, pertimbangkan target dan toolchain di BACA-DULU.md. Three.js lokal cocok untuk sandbox web offline. Kerjakan di salinan proyek atau folder baru, pertahankan master aset.
 2. Jalankan `python3 scripts/kit.py doctor` bila Python tersedia. Tanpa Python, periksa Node dan browser. Tanpa internet, semua kode demo dan aset utama ada di sini. Jangan mewajibkan npm install.
 3. Untuk demo instan, kirim MAIN.html. Untuk menyunting, gunakan game/main.mjs, game/systems/, vendor/ dan assets/. Untuk menjalankan galeri dan studio gunakan `python3 scripts/kit.py serve`, buka http://127.0.0.1:3000/. Alternatif Node tersedia di README.md.
 4. Jika hanya punya shell tanpa GPU, jalankan tes dan audit rig. Periksa gambar dari renderer bila bisa. Tandai aspek visual yang belum dilihat. Tanpa alat eksekusi, gunakan [mode teks](references/teks.md). Hasilkan kode lengkap dan langkah pengujian, jangan mengaku telah menjalankannya.

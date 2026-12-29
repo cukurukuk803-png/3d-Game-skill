@@ -1,0 +1,165 @@
+{
+  "slug": "vfx-portal",
+  "category": "vfx",
+  "title": {
+    "zh": "旋涡传送门",
+    "en": "Vortex Portal"
+  },
+  "summary": {
+    "zh": "从两面都能看见星尘卷入旋涡。绕到侧面，门沿逐渐遮住深处，最后只留一线微光。",
+    "en": "Watch stardust spiral inward from either face. Orbit to the side as the rim hides the vortex and the opening narrows to a sliver of light."
+  },
+  "aliases": {
+    "zh": [
+      "传送门",
+      "能量环",
+      "旋涡",
+      "VFX Graph"
+    ],
+    "en": [
+      "portal",
+      "vortex",
+      "energy ring",
+      "visual effect graph"
+    ]
+  },
+  "terms": [
+    "particle-system",
+    "uv-advection",
+    "noise-mask",
+    "dissolve-edge"
+  ],
+  "controls": [
+    {
+      "key": "radius",
+      "type": "range",
+      "label": {
+        "zh": "入口半径",
+        "en": "Portal radius"
+      },
+      "default": 1.15,
+      "min": 0.65,
+      "max": 1.55,
+      "step": 0.05
+    },
+    {
+      "key": "twirl",
+      "type": "range",
+      "label": {
+        "zh": "旋涡强度",
+        "en": "Twirl"
+      },
+      "default": 4,
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    {
+      "key": "speed",
+      "type": "range",
+      "label": {
+        "zh": "流动速度",
+        "en": "Flow speed"
+      },
+      "default": 0.8,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "inflow",
+      "type": "range",
+      "label": {
+        "zh": "内吸速度",
+        "en": "Inward speed"
+      },
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "depth",
+      "type": "range",
+      "label": {
+        "zh": "内部深度",
+        "en": "Interior depth"
+      },
+      "default": 1.2,
+      "min": 0,
+      "max": 2.5,
+      "step": 0.05
+    },
+    {
+      "key": "refraction",
+      "type": "range",
+      "label": {
+        "zh": "空气扭曲",
+        "en": "Air distortion"
+      },
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "dissolve",
+      "type": "range",
+      "label": {
+        "zh": "溶解程度",
+        "en": "Dissolve"
+      },
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    {
+      "key": "sparks",
+      "type": "range",
+      "label": {
+        "zh": "星尘与火花密度",
+        "en": "Dust and spark density"
+      },
+      "default": 900,
+      "min": 0,
+      "max": 1800,
+      "step": 100
+    },
+    {
+      "key": "ringColor",
+      "type": "color",
+      "label": {
+        "zh": "能量环颜色",
+        "en": "Ring color"
+      },
+      "default": "#61e8ff"
+    },
+    {
+      "key": "portalColor",
+      "type": "color",
+      "label": {
+        "zh": "入口颜色",
+        "en": "Portal color"
+      },
+      "default": "#8264ff"
+    }
+  ],
+  "sourceRepo": "https://github.com/csdjk/LcL-VisualEffectGraph",
+  "sourceRevision": "5877f1cc643b2c778656754fa509327d0a3d7ddc",
+  "sourcePaths": [
+    "Assets/Scenes/PortalEffect/PortalEffect.vfx"
+  ],
+  "method": {
+    "zh": "在 (0, 0.05, 0) 放置朝向 ±Z 的零厚度圆形门洞。门下是带发光刻度的深色金属圆台，地面高度约为 −1.62。用镜像相机渲染带柔和衰减的地面倒影。环境光照可用程序生成。\n\n沿 s ∈ [0, 1] 取 65 个截面，用 LatheGeometry 绕轴旋转 128 段。令 q = 2.2s，截面半径为 radius × exp(−q)，轴向距离为 1.4 × depth × s × (0.72 + 0.28s)。内壁向远离观察者的一侧延伸，背面绕 Y 轴旋转 180°。计算相机到片元的视线与门平面的交点，交点在门洞外时丢弃内壁和内部星尘。内壁写入深度，星尘做深度测试并叠加发光。正侧面用屏幕空间细光缝收尾。\n\n用程序噪声扰动三条螺旋亮带，保留暗色间隙和幽暗的喉口。每帧分别累加时间 T += dt × speed 和内吸位移 D += dt × speed × inflow。沿 q − D 推进流纹，星尘角度为初始角 + 0.56T + twirl × q × (0.4 + 0.2q)。只在门沿外圈采样背景做折射，避开底座。",
+    "en": "Center a flat circular opening at (0, 0.05, 0) facing ±Z above a dark metal plinth with luminous ticks. Place the floor near Y = −1.62 and render a softly fading reflection with a mirrored camera. Procedural environment lighting is sufficient.\n\nSample 65 sections along s ∈ [0, 1] and revolve the profile with 128 LatheGeometry segments. Set q = 2.2s, radius at s = radius × exp(−q), and axial distance = 1.4 × depth × s × (0.72 + 0.28s). Extend the wall away from the viewer, rotating it 180° around Y for the rear view. Intersect each view ray with the entrance plane. Discard wall fragments and interior dust outside the opening. Write wall depth and depth-test additive dust. Fade to a narrow screen-space glint edge-on.\n\nDistort three bright spiral arms with procedural noise, leaving dark gaps and a dark throat. Accumulate T += dt × speed and D += dt × speed × inflow separately. Advance streaks along q − D and set dust angle to initial angle + 0.56T + twirl × q × (0.4 + 0.2q). Refract the backdrop only around the outer rim, excluding the plinth."
+  },
+  "checks": {
+    "zh": "从正反两面斜看，调节内部深度时旋涡中心相对门沿移动。正侧面只留细光缝。关闭空气扭曲后背景恢复。内吸速度归零时星尘仍绕转，流动速度归零时画面静止。完全溶解时光环、星尘、火花和折射一同消失。",
+    "en": "Adjust interior depth at an angle from either side. The core shifts relative to the rim. Only a thin seam remains edge-on. Set air distortion to zero to restore the background. At zero inward speed, dust keeps orbiting. Zero flow speed freezes all motion. Full dissolve removes light, particles and refraction."
+  },
+  "sourceNote": {
+    "zh": "根据原 VFX Graph 重建的 Three.js 网页示例，原始节点图见下方参考文件。",
+    "en": "A Three.js browser adaptation of the original VFX Graph. Original graph assets are linked below."
+  }
+}

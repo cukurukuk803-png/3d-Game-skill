@@ -2,14 +2,30 @@
 
 Skill berbahasa Indonesia untuk membuat game 3D di sandbox. 12 preset Three.js punya aturan main, cara menang dan kondisi kalah masing-masing. Paket mencakup kode, aset, rig, generator, tes dan game HTML offline. [Catatan rilis](arunika-3d/CHANGELOG.md) · [Panduan tambah mekanik](arunika-3d/workflows/new-mechanic.md) · [Evaluasi pemilihan preset](arunika-3d/eval/README.md)
 
-**[Unduh Skill.zip (96,7 MiB)](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
+**[Unduh Skill.zip](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
 
 ![Penjaga Pijar, contoh RPG dengan tiga lentera dan mercusuar](examples/Penjaga-Pijar.png)
 
+## Studio lintas engine
+
+**AI wajib membaca [BACA-DULU.md](arunika-3d/BACA-DULU.md) terlebih dahulu.** Peta tugas mengarahkan AI ke file asli sesuai engine, mekanik dan tahap produksi. Misalnya [desain quest bercabang](arunika-3d/studio/02-gameplay/game-agent/skills/game-narrative-quest-structure/SKILL.md), [state quest bagian 6](arunika-3d/studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) dan [arsitektur Godot](arunika-3d/studio/06-aset/scenario/skills/game-engines/godot/scenario-godot-architecture/SKILL.md).
+
+Koleksi distribusi mencakup **1.167 berkas SKILL.md** (1.105 isi unik) dari 29 repo, plus dokumentasi atau kode dari 14 repo lainnya. [Manifest 47 repo](arunika-3d/catalog/studio-sources.json) juga menandai materi khusus lokal dan [batas distribusi](arunika-3d/KREDIT.md#studio). Generator bawaan tetap menghasilkan Three.js. Unity, Unreal, Godot, PlayCanvas, Babylon.js, Phaser dan engine lain mengikuti alat masing-masing.
+
+- **Checkout lengkap** — salin seluruh folder `arunika-3d/`. Materi sudah diekstrak.
+- **ZIP modular** — ekstrak `Skill.zip` dan [12 paket Studio](paket/README.md) ke direktori induk yang sama. Pilih semua paket untuk koleksi distribusi lengkap. Untuk instalasi sebagian, perhatikan field `missing` di hasil router.
+
+```sh
+cd arunika-3d
+python3 -B scripts/arunika.py route "RPG quest bercabang di Godot"
+python3 -B scripts/arunika.py route "Niagara Unreal"
+python3 -B scripts/arunika.py skills "tilemap" --source phaser
+```
+
 ## Mulai
 
-1. Ekstrak `Skill.zip` atau buka folder [arunika-3d](arunika-3d/) setelah mengkloning repo.
-2. Arahkan agen AI ke [SKILL.md](arunika-3d/SKILL.md). Jika agen mendukung pemasangan skill berbasis folder, salin seluruh folder `arunika-3d` ke direktori skill miliknya.
+1. Ekstrak paket sesuai petunjuk di atas atau buka folder [arunika-3d](arunika-3d/) setelah mengkloning repo.
+2. Mulai dari [peta tugas](arunika-3d/BACA-DULU.md), kemudian buka [SKILL.md](arunika-3d/SKILL.md). Jika agen mendukung pemasangan skill berbasis folder, salin seluruh folder `arunika-3d` ke direktori skill miliknya.
 3. Buka salah satu file HTML di bawah dengan browser modern yang mendukung WebGL 2 dan import map. Jika browser memblokir file lokal, jalankan server sesuai petunjuk di bawah.
 
 | Game | File dalam folder arunika-3d | Isi |
@@ -60,9 +76,10 @@ python3 scripts/kit.py check
 node scripts/asset-scout.mjs selftest
 node --test tests/runtime.mjs tests/systems.mjs teluk-bara/tests/*.mjs
 python3 -B tests/generator.py
+python3 -B tests/studio.py
 python3 -B tests/archive.py
 ```
 
 [Tes browser dan CI](arunika-3d/README.md#tes-browser-dan-ci) · [Lisensi MIT untuk kode orisinal](LICENSE) · [Lisensi komponen pihak ketiga](arunika-3d/KREDIT.md)
 
-SHA-256 untuk `Skill.zip` 3.1.0 adalah `4311e458182987d2999652adbdec9395398e6ad277e23094b5cb6283b4a13902`.
+SHA-256 untuk `Skill.zip` 3.1.0 adalah `474e84646bf5bd0ec8da851c7d842a5cfcf6a847cff8c7275dd9a55ac56e5055`.

@@ -1,0 +1,125 @@
+{
+  "slug": "mesh-particles",
+  "category": "vfx",
+  "title": {
+    "zh": "动态网格粒子化",
+    "en": "Animated Mesh Particles"
+  },
+  "summary": {
+    "zh": "粒子从运动中的模型表面剥离，绕着触点拉出青蓝与琥珀色的弧线。",
+    "en": "Particles peel off an animated surface and curl around the pointer in cyan and amber arcs."
+  },
+  "aliases": {
+    "zh": [
+      "模型粒子化",
+      "网格采样",
+      "网格发射器",
+      "粒子拖尾",
+      "VFX Graph"
+    ],
+    "en": [
+      "mesh particles",
+      "surface emitter",
+      "particle trails",
+      "mesh sampling"
+    ]
+  },
+  "terms": [
+    "particle-system",
+    "skeletal-skinning"
+  ],
+  "controls": [
+    {
+      "key": "count",
+      "type": "range",
+      "label": {
+        "zh": "粒子数量",
+        "en": "Particle count"
+      },
+      "default": 4200,
+      "min": 400,
+      "max": 8000,
+      "step": 200
+    },
+    {
+      "key": "lifetime",
+      "type": "range",
+      "label": {
+        "zh": "粒子寿命",
+        "en": "Lifetime"
+      },
+      "default": 1.8,
+      "min": 0.3,
+      "max": 4,
+      "step": 0.1
+    },
+    {
+      "key": "spread",
+      "type": "range",
+      "label": {
+        "zh": "扩散强度",
+        "en": "Spread"
+      },
+      "default": 0.8,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "speed",
+      "type": "range",
+      "label": {
+        "zh": "粒子播放速度",
+        "en": "Particle speed"
+      },
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "showMesh",
+      "type": "toggle",
+      "label": {
+        "zh": "显示源网格",
+        "en": "Show source mesh"
+      },
+      "default": true
+    },
+    {
+      "key": "trails",
+      "type": "toggle",
+      "label": {
+        "zh": "显示粒子拖尾",
+        "en": "Particle trails"
+      },
+      "default": true
+    },
+    {
+      "key": "color",
+      "type": "color",
+      "label": {
+        "zh": "粒子颜色",
+        "en": "Particle color"
+      },
+      "default": "#58deff"
+    }
+  ],
+  "sourceRepo": "https://github.com/csdjk/LcL-VisualEffectGraph",
+  "sourceRevision": "5877f1cc643b2c778656754fa509327d0a3d7ddc",
+  "sourcePaths": [
+    "Assets/Scenes/MeshToParticle/MeshToParticle.vfx"
+  ],
+  "method": {
+    "zh": "按三角形面积选择发射点，粒子出生时记录网格当时的位置和法线。让发射带扫过网格，根据粒子年龄计算扩散与拖尾，拖动时让周围粒子绕触点偏转。 网页默认在 Quinn 的蒙皮姿态上取样。记录粒子的出生批次，只有更替时才重采样。每条拖尾沿先前时刻的轨迹细分，尾端渐隐，粒子重生时断开旧轨迹。",
+    "en": "Sample triangles in proportion to their area. Store each point and normal in the birth pose. Sweep the release band across the surface, advect particles by age and bend nearby trajectories around the pointer. Use the skinned pose of Quinn when available. Refresh the stored surface sample only on a new birth. Subdivide each trail along past positions, fade the tip and break the trail on respawn."
+  },
+  "checks": {
+    "zh": "拖动能改变释放带的高度。关闭拖尾后保留粒子，缩短寿命时旧粒子更早消失。",
+    "en": "Dragging changes the release height. Hiding trails leaves the particles visible. Shorter lifetimes retire old particles earlier."
+  },
+  "sourceNote": {
+    "zh": "网页使用 Quinn 骨骼动画演示表面发射，独立 Skill 保留程序形变网格输入。",
+    "en": "The website uses Quinn skeletal animation for surface emission; the standalone Skill retains a procedural mesh fallback."
+  }
+}

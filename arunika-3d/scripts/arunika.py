@@ -4,8 +4,10 @@ from pathlib import Path
 import argparse, datetime, uuid, hashlib, json, re, shutil, sys, tempfile, os
 
 if __package__:
+    from . import studio
     from .clarify import GENRES, STYLES, CAMERAS, analyze, positive
 else:
+    import studio
     from clarify import GENRES, STYLES, CAMERAS, analyze, positive
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -537,6 +539,10 @@ def main():
         c.add_argument("--mode", choices=["prototype", "production"], default="production")
         c.add_argument("--preset", choices=PRESETS)
         c.add_argument("--target", choices=["web", "android", "desktop"], default="web")
+    c = sub.add_parser("skills", help="Cari skill studio berdasarkan nama dan deskripsi")
+    c.add_argument("query")
+    c.add_argument("--source", default="")
+    c.add_argument("--limit", type=int, default=5)
     c = sub.add_parser("route")
     c.add_argument("query")
     c.add_argument("--project", type=Path)
@@ -594,21 +600,28 @@ def main():
                      "\nPerjelas brief, pakai --answer, atau --defaults untuk menerima asumsi.")
         return create(a.project.resolve(), idea, kind, a.target, a.app_id,
                       result, decisions, a.mode, cfg)
+    if a.cmd == "skills":
+        print(dump(studio.search(a.query, max(1, min(50, a.limit)), a.source)))
+        return
     if a.cmd == "route":
-        context = modules(a.query, max(1, min(8, a.limit)))
+        limit = max(1, min(8, a.limit))
+        engine, skills = studio.route(a.query, a.project, limit)
+        context = modules(a.query, limit) if engine in (None, "arunika") else []
         result = {
-            "readFirst": ["PROJECT_MEMORY.md", "TASKS.md", "NOTES.md", "ARCHITECTURE.md"]
-            if a.project
-            else ["SKILL.md", "workflows/create-game.md"],
-            "routes": context
-            or [{"files": ["workflows/add-feature.md", "ARCHITECTURE.md"]}],
+            "readFirst": [studio.GUIDE, "SKILL.md"],
+            "engine": engine,
+            "skills": skills,
+            "routes": context,
         }
-        if not context:
-            result["warning"] = (
-                "Tidak ada modul yang cocok. Coba kata lain atau buka alur tambah fitur."
-            )
-        if a.project:
+        if not context and not skills:
+            result["warning"] = "Tidak ada kecocokan. Coba skills dengan kata kunci lain."
+            result["routes"] = [{"files": ["workflows/add-feature.md", "ARCHITECTURE.md"]}]
+        if a.project and (a.project / "project.json").is_file() and engine in (None, "arunika"):
             d = load(a.project / "project.json")
+            if not isinstance(d, dict) or not {"title", "notes", "tasks"} <= d.keys():
+                print(dump(result))
+                return
+            result["readFirst"].extend(["PROJECT_MEMORY.md", "TASKS.md", "NOTES.md", "ARCHITECTURE.md"])
             result.update(
                 title=d["title"],
                 lastNotes=d["notes"][-3:],

@@ -34,3 +34,7 @@ Gunakan tests/generator.py untuk menguji hasil generator, tests/browser.py untuk
 - Lima preset baru memakai sesi bersama. Tiga gaya dan tiga kamera bisa dipilih terpisah dari genre. Editor mengekspor rute blank atau dialog visual-novel untuk --level.
 - Build produksi tetap menjadi default. Primitif sementara dalam prototype wajib terdaftar sebagai placeholder. Panel kredit dimasukkan saat build. Contoh HTML lama tetap merupakan cuplikan rilis terdahulu.
 - Lanjutkan dengan uji perangkat fisik, sesi penuh lewat browser bagi preset baru dan penyempurnaan konten tiap genre. Daftar perluasan ada di TASKS.md.
+
+## Koleksi Studio
+
+Peta awal ada di BACA-DULU.md. Router membaca tabel langsung agar jalur manual dan CLI sama. Materi asli dikelompokkan berdasarkan bidang dan sumber di studio/, di luar runtime dan ekspor game. Sesudah memperbarui sumber, cek commit dan lisensi di catalog/studio-sources.json, buat ulang indeks dengan `python3 -B scripts/studio.py` dan uji pemilihan file dengan `python3 -B tests/studio.py`. Paket tambahan dipisah per bidang. Batas materi lokal saja ada di KREDIT.md.
