@@ -33,8 +33,10 @@ def binary_check(ext,b):
         json.loads(b[20:20+size]);return 'GLB header + JSON'
     if ext=='fbx':assert b.startswith((b'Kaydara',b'; FBX'));return 'signature FBX'
     if ext=='ogg':assert b.startswith(b'OggS');return 'signature OGG'
-    if ext=='woff':assert b.startswith(b'wOFF');return 'signature WOFF'
-    if ext=='woff2':assert b.startswith(b'wOF2');return 'signature WOFF2'
+    if ext in ('woff','woff2'):
+        assert b[:4] in (b'wOFF',b'wOF2') and int.from_bytes(b[8:12],'big')==len(b)
+        typ='woff2' if b.startswith(b'wOF2') else 'woff'
+        return 'header '+typ.upper()+(' (ekstensi berbeda)' if typ!=ext else '')
     if ext=='pdf':assert b'%PDF-' in b[:1024];return 'signature PDF'
     if ext=='ttf':assert b[:4] in (b'\0\1\0\0',b'true',b'OTTO');return 'signature TTF'
     return 'baca byte'
@@ -87,6 +89,7 @@ def inspect(path,b,problem='',extra=''):
             except Exception as exc:
                 test='diagnostik '+type(exc).__name__
                 problem='A22'
+            if 'ekstensi berbeda' in test:ids.add('A27')
             note+='; '+test
             if ext!='zip' and not problem:
                 status='BELUM-DIVERIFIKASI'

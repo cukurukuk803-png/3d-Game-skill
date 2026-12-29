@@ -50,3 +50,53 @@ Sebelas perintah uji akhir berkode 0, termasuk browser dan Teluk Bara. Ekstraksi
 ## 11 • Perbaikan cakupan TypeScript
 
 Pemeriksaan silang mendapati satu berkas TypeScript belum masuk parser (akhir/pra-nul.txt:8). Pemisah NUL asli dinyatakan sebagai escape JavaScript di lintStreaks.ts:116. Pembalikan escape mereproduksi blob hulu, lihat akhir/nul.txt. Kedua pengimpor dan modulnya lolos parser statis. Tiga hitungan yang berubah menjadi 80.171 file distribusi, 15.007 lokal dan 453 salinan berbeda dari blob hulu. Terdapat 2.801 entri yang tidak disalin karena alasan per file. Salinan pasif di studio-lokal/ tidak ikut Git atau ZIP. Berikutnya verifikasi ulang korpus yang diperbarui dan kesetaraan semua laporan.
+
+## Membaca bukti
+
+- [Temuan dan semua lokasi](TEMUAN.md), [cakupan dan kebutuhan 47 sumber](SUMBER.md), [evaluasi router](ROUTER.md), [ledger setiap berkas dan isi ZIP](LEDGER.csv). Nama sebelum `!/` adalah arsip. Kolom sumber untuk isi paket memakai lokasi proyek asal. Metadata Git dan cache pemasangan yang diabaikan bukan bagian distribusi. Salinan terbatas di studio-lokal/ dicatat terpisah dari berkas terindeks.
+- [Biner](BINER.csv) mencatat SHA-256, hasil buka atau pemeriksaan struktur dan petunjuk pemakaian. Nama yang sama dalam satu repositori dapat ambigu. Rujukan nama tidak membuktikan jalur itu dimuat saat runtime. [Katalog hak 111 aset](ASET.csv) termasuk dependensi. [Lisensi](LISENSI.csv) dan [kredit](../arunika-3d/KREDIT.md) melengkapi keterangan per sumber. [Referensi nama](REFERENSI-BINER.csv) menggunakan kemunculan statis pertama yang ditemukan.
+- [Paket dan versi](DEPENDENSI.csv), [deklarasi versi](VERSI.csv), [klasifikasi jalur](JALUR.csv), [seluruh rujukan yang dipetakan ulang](TAUTAN.csv). Kolom BELUM-DIVERIFIKASI pada JALUR berarti parser tidak bisa memastikan target. `final/` adalah pengukuran setelah impor besar dan koreksi JSX. Tambahkan `tambahan/` untuk 13 file yang disamarkan. Untuk tiga path dari `nul/sintaks.csv`, gantikan hasil lama dengan `nul/`. [Perbandingan ulang](akhir/ulang.txt) memeriksa gabungan ini dengan pemindaian baru dari nol.
+- [Pola sensitif](final/sinyal.csv) mencatat token operasi dan nomor baris, bukan putusan adanya pelanggaran. Sintaks escape JSON juga dapat memicu tanda drive Windows. Pendeteksian ini memiliki positif palsu dan dapat melewatkan operasi tidak langsung. `OK` dalam sintaks.csv hanya berarti berkas dapat diparse. Status eksekusi mengikuti ledger dan tabel alat, termasuk BUTUH-GPU. Tidak ada model GPU atau skrip hulu yang dijalankan.
+- [Log akhir](akhir/status.txt), [hasil browser terperinci](akhir/browser-12.txt), [tes instalasi](akhir/ekstrak.txt), [uji kerusakan](akhir/integritas.txt), [pemeriksaan ulang ledger](akhir/validasi.txt). Laporan audit sendiri dicatat tanpa hash untuk menghindari ketergantungan melingkar. Referensi ke hash pin memakai Git blob ID. Hash berkas biasa di ledger memakai SHA-256.
+
+## Penilaian berdasarkan bukti
+
+Nilai ini adalah penilaian maintainer dengan skala 1–10, bukan persentase uji ataupun klaim rata-rata kualitas game.
+
+| Aspek | Nilai | Dasar dan batas |
+|---|---:|---|
+| A. Instruksi | 8 | Jalur awal wajib, 34 metadata diperbaiki, satu fixture dipertahankan. Ketepatan semantik semua deskripsi dan konflik instruksi hulu belum dinilai manual. |
+| B. Router | 9 | 150/150 pengembangan dan 30/30 uji terpisah terakhir tepat. Korpus ditulis manual. |
+| C. Jangkauan | 9 | 1.169 ID Studio ditemukan lewat pencarian lokal dan satu entri utama melalui panduan. Dua ID bergantung pada materi lokal. |
+| D. Kode | 6 | Parser per bahasa, daftar rujukan impor dan sinyal berisiko tersedia. Kompilasi lintas platform dan uji kerentanan transitif hulu belum lengkap. |
+| E. Generator | 9 | 12 preset diuji sampai hasil logika menang dan kalah di browser, dengan resize serta sentuh. Tidak ada tolok ukur GPU atau mutu visual. |
+| F. Paket | 10 | Semua anggota ZIP distribusi dibandingkan byte per byte dan diekstrak ke folder kosong. Pemasangan parsial dan tiga kegagalan integritas diuji. |
+| G. MCP dan AI | 5 | Tabel prasyarat dan jalur penyiapan per repo tersedia. Tidak ada verifikasi operasi menyeluruh di editor, model atau penyedia berbayar. |
+| H. Aset dan lisensi | 7 | Kredit katalog, hash, pemisahan lokal dan pemulihan ZIP diperiksa. Hak semua aset eksternal, pemakaian dinamis dan bukti visual belum lengkap. |
+| I. Dokumentasi | 7 | Perhitungan katalog dan perubahan hulu ditelusuri. Ada rujukan yang tidak dapat dipetakan dan target daring yang tidak tersedia saat offline. |
+
+## Cara mengulang
+
+Jalankan dari akar checkout lengkap dengan Python 3.12, Node 24, Chromium, ffprobe, Pillow, PyYAML, Playwright Python dan TypeScript 5.9.3 yang tersedia dari NODE_PATH. Jalankan `npm ci --ignore-scripts` hanya untuk lockfile inti arunika-3d saat menguji build. Set `LIBGL_ALWAYS_SOFTWARE=1` dan gunakan Chromium lokal. Tes validasi sumber dan hitungan lokal membutuhkan salinan terbatas yang sah pada jalur di FILE-HULU.csv. Checkout publik saja tidak berisi berkas itu.
+
+```sh
+bash audit/test_suite.sh cek
+python3 -B audit/test_install.py
+python3 -B audit/test_integrity.py
+python3 -B audit/test_serve.py
+LIBGL_ALWAYS_SOFTWARE=1 python3 -B audit/test_browser.py
+python3 -B audit/test_router.py . /tmp/skor.csv audit/buta.tsv --strict
+python3 -B audit/test_reach.py /tmp/id.csv
+python3 -B audit/test_static.py /tmp/arunika-scan
+python3 -B audit/test_delta.py /tmp/arunika-scan
+python3 -B audit/test_archived.py
+python3 -B audit/test_inventory.py
+python3 -B audit/test_ledger.py
+python3 -B audit/test_validate.py
+```
+
+Perintah penghasil laporan menulis ulang tabel terkait. Gunakan salinan kerja tersendiri untuk reproduksi dan simpan bukti asli. `test_sources.py` adalah tahap awal sebelum kurasi manual, memerlukan pohon Git dan clone pembanding. Kini ia memakai direktori temporer terpisah. Jangan mengganti distribusi dengan hasil pra-kurasi. Jalankan `test_inventory.py` untuk verifikasi setelah kurasi.
+
+## 12 • Kontrol independensi
+
+Ditemukan pasangan prompt berbeda kapitalisasi, prompts.tsv:13 dan buta.tsv:27. Korpus mentah tetap disimpan. Opsi --independent menyaring berdasarkan normalisasi serta memakai ekspektasi pengganti yang dibekukan dalam test_router.py sebelum dinilai. Tidak ada penyetelan router sesudah 748a3861. Pemeriksaan font tambahan menunjukkan satu nama .woff sebenarnya berisi data WOFF2. Parser diperbaiki agar memeriksa header dan panjang struktur asli. Bukti per berkas di BINER.csv dan A27.

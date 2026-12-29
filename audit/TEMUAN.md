@@ -2,7 +2,7 @@
 
 Lokasi awal merujuk 9d092a28. Path tanpa awalan audit/ relatif ke arunika-3d/ kecuali ZIP di akar. CSV yang disebut di setiap temuan melampirkan semua lokasi per kelompok. Angka parser menyatakan kandidat. Status DIPERBAIKI pada fixture berarti klasifikasi dan isolasi teruji, tanpa mengubah data negatif.
 
-26 kelompok, 21 DIPERBAIKI, 5 TIDAK-BISA. 0 KRITIS · 11 TINGGI · 10 SEDANG · 5 RENDAH
+27 kelompok, 22 DIPERBAIKI, 5 TIDAK-BISA. 0 KRITIS · 11 TINGGI · 10 SEDANG · 6 RENDAH
 
 ### [A01] Ledakan tidak membuka VFX engine
 
@@ -314,5 +314,17 @@ Lokasi awal merujuk 9d092a28. Path tanpa awalan audit/ relatif ke arunika-3d/ ke
 **Dampak:** Berkas tak terdistribusi dan cakupan pengujian kurang satu.  
 **Perbaikan:** Tulis pemisah yang ekuivalen dengan escape JavaScript, catat perubahan, hitung ulang manifest dan bangun ulang ZIP.  
 **Verifikasi:** audit/akhir/nul.txt membuktikan kecocokan blob setelah membalik perubahan. audit/nul/sintaks.csv dan audit/akhir/ulang.txt membuktikan ketiga berkas diuji.  
+**Status:** DIPERBAIKI  
+
+### [A27] Ekstensi font Babylon berbeda dari header
+
+**Tingkat:** RENDAH  
+**Posisi:** studio-lokal/babylon/packages/tools/sandbox/Assets/font.woff  
+**Bukti:** Perintah file melaporkan Web Open Font Format (Version 2), CFF, length 63292. Empat byte pertama 77 4f 46 32.  
+**Masalah:** Pengecekan awal hanya menerima WOFF 1 untuk nama ini.  
+**Penyebab:** Data memakai format WOFF2 dan nama .woff.  
+**Dampak:** Pemeriksaan berbasis ekstensi memberi positif palsu dan loader spesifik bisa memilih dekoder yang keliru.  
+**Perbaikan:** Deteksi kedua header dan validasi panjang berdasarkan data aktual. Pertahankan nama asli pada salinan lokal terbatas, gunakan tipe WOFF2 saat meninjau.  
+**Verifikasi:** audit/BINER.csv mencatat header WOFF2 (ekstensi berbeda), retensi lokal dan SHA-256. Render font BELUM-DIVERIFIKASI.  
 **Status:** DIPERBAIKI  
 
