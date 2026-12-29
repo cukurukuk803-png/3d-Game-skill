@@ -105,7 +105,7 @@ test.describe('group', {
 });
 ```
 
-You can now run tests that have a particular tag with [`--grep`](./test-cli.md#all-options) command line option.
+You can now run tests that have a particular tag with [`--grep`](test-cli-js.md#all-options) command line option.
 
 ```bash tab=bash-bash
 npx playwright test --grep @fast
@@ -242,7 +242,7 @@ test('user profile', async ({ page }) => {
 
 ## Runtime annotations
 
-While the test is already running, you can add annotations to [`test.info().annotations`](./api/class-testinfo#test-info-annotations).
+While the test is already running, you can add annotations to [`test.info().annotations`](test-api/class-testinfo.md#test-info-annotations).
 
 
 ```js title="example.spec.ts"
@@ -256,3 +256,5 @@ test('example test', async ({ page, browser }) => {
   // ...
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

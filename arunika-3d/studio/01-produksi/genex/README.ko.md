@@ -260,7 +260,7 @@ npm ci
 npm run studio:dev -- start --profile first-run --fixture app-basics
 ```
 
-풀 리퀘스트를 열기 전에 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요. 코딩 에이전트는 [AGENTS.md](AGENTS.md)부터 시작해요. 개발자를 위한 [제품 개요](docs/agent/context.md), [개발자 가이드](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md), [릴리스 운영](docs/release-operations.md) 문서도 있어요(아직 영어만).
+풀 리퀘스트를 열기 전에 [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요. 코딩 에이전트는 [AGENTS.md](AGENTS.upstream.md)부터 시작해요. 개발자를 위한 [제품 개요](docs/agent/context.md), [개발자 가이드](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md), [릴리스 운영](docs/release-operations.md) 문서도 있어요(아직 영어만).
 
 <a id="build-a-plugin"></a>
 
@@ -313,3 +313,5 @@ SHA-256을 `SHA256SUMS`에 적어 둬요.
 [개인정보](PRIVACY.md) · [보안](SECURITY.md) · [코드 서명 정책](#code-signing-policy) · [MIT 라이선스](LICENSE) · [서드파티 고지](THIRD-PARTY-NOTICES.md)
 
 <sub>Unreal Engine, Unity, Godot, Roblox를 비롯해 이 페이지의 제품 이름과 로고는 각 소유자의 것이에요. Genex는 이들과 제휴 관계가 아니에요.</sub>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

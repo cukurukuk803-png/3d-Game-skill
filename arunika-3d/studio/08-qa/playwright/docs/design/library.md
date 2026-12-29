@@ -41,7 +41,7 @@ Entries can be relative paths, alias paths (`@isomorphic/**`, `@utils/**`), or `
 
 **Key rule:** Client code NEVER imports server code. Server code NEVER imports client code. They communicate only through the protocol.
 
-**Vendored npm packages** (anything under `node_modules/`) go through `src/utilsBundle.ts` — a single bundled file that re-exports the vendored symbols. Adding a new dep or changing a DEPS.list entry for vendored code: see [vendor.md](../../.claude/skills/playwright-dev/vendor.md).
+**Vendored npm packages** (anything under `node_modules/`) go through `src/utilsBundle.ts` — a single bundled file that re-exports the vendored symbols. Adding a new dep or changing a DEPS.list entry for vendored code: see [vendor.md](../../claude-host/skills/playwright-dev/vendor.md).
 
 ## Protocol Layer
 
@@ -416,3 +416,5 @@ npm run test tests/library/browsercontext-cookies.spec.ts
 ### Configuration
 
 Both directories share a single config at `tests/library/playwright.config.ts`. It creates separate projects (`{browserName}-library` and `{browserName}-page`) pointing to their respective `testDir`.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

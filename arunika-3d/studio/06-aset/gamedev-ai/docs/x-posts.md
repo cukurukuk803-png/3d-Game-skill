@@ -10,7 +10,7 @@ https://csdjk.github.io/GameDev-AI/noise-dissolve/
 
 一张灰度图，怎么让怪物从中间破开？拖动阈值，再关掉边带，看哪些部分先消失。
 
-[互动预览](https://csdjk.github.io/GameDev-AI/noise-dissolve/) · [短片](../website/public/media/noise-dissolve.mp4) · [封面](../website/public/media/noise-dissolve.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/noise-dissolve/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/noise-dissolve.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/noise-dissolve.jpg)
 
 ## 瞄准边缘光
 
@@ -20,7 +20,7 @@ https://csdjk.github.io/GameDev-AI/fresnel-rim/
 
 瞄准敌人时，只让轮廓发亮。转动镜头，再调指数，看亮带从宽到窄。
 
-[互动预览](https://csdjk.github.io/GameDev-AI/fresnel-rim/) · [短片](../website/public/media/fresnel-rim.mp4) · [封面](../website/public/media/fresnel-rim.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/fresnel-rim/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/fresnel-rim.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/fresnel-rim.jpg)
 
 ## MatCap 外观切换
 
@@ -30,7 +30,7 @@ https://csdjk.github.io/GameDev-AI/matcap-lookdev/
 
 同一个形体，换一张球形查色图就能从陶土变成铬。打开查色图，能直接看到这道高光来自哪里。
 
-[互动预览](https://csdjk.github.io/GameDev-AI/matcap-lookdev/) · [短片](../website/public/media/matcap-lookdev.mp4) · [封面](../website/public/media/matcap-lookdev.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/matcap-lookdev/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/matcap-lookdev.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/matcap-lookdev.jpg)
 
 ## 流向贴图
 
@@ -40,7 +40,7 @@ https://csdjk.github.io/GameDev-AI/flow-map/
 
 水纹怎样绕着弯走？先看方向场，再看同一块表面上流动的细节。
 
-[互动预览](https://csdjk.github.io/GameDev-AI/flow-map/) · [短片](../website/public/media/flow-map.mp4) · [封面](../website/public/media/flow-map.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/flow-map/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/flow-map.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/flow-map.jpg)
 
 ## 三向投影
 
@@ -50,7 +50,7 @@ https://csdjk.github.io/GameDev-AI/triplanar-mapping/
 
 斜面贴图被拉长了？在同一块岩石上切换 UV 和三向投影，再用三种颜色看投影混合。
 
-[互动预览](https://csdjk.github.io/GameDev-AI/triplanar-mapping/) · [短片](../website/public/media/triplanar-mapping.mp4) · [封面](../website/public/media/triplanar-mapping.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/triplanar-mapping/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/triplanar-mapping.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/triplanar-mapping.jpg)
 
 ## 土狼时间
 
@@ -70,7 +70,7 @@ https://csdjk.github.io/GameDev-AI/instanced-grass/
 
 同一片草、同样的数量，切换两种绘制方式。读读本机的绘制调用和帧间隔。
 
-[互动预览](https://csdjk.github.io/GameDev-AI/instanced-grass/) · [短片](../website/public/media/instanced-grass.mp4) · [封面](../website/public/media/instanced-grass.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/instanced-grass/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/instanced-grass.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/instanced-grass.jpg)
 
 ## 网格纹理绘制
 
@@ -80,7 +80,7 @@ https://csdjk.github.io/GameDev-AI/mesh-painter/
 
 在三维表面画一笔，马上看见它落在二维纹理的哪个位置。模型和 UV 是怎么对应上的？
 
-[互动预览](https://csdjk.github.io/GameDev-AI/mesh-painter/) · [短片](../website/public/media/mesh-painter.mp4) · [封面](../website/public/media/mesh-painter.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/mesh-painter/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/mesh-painter.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/mesh-painter.jpg)
 
 ## 水墨挥斩
 
@@ -88,4 +88,6 @@ Drag to choose a view, tap to strike, then switch between ink, dry brush and ver
 
 来回拖动镜头，点一下挥刀。把浓墨换成飞白或朱砂，看看挥斩边缘和命中墨点的变化。调好手感后，可以把当前参数连同提示词一起复制。
 
-[互动预览](https://csdjk.github.io/GameDev-AI/ink-slash/) · [短片](../website/public/media/ink-slash.mp4) · [封面](../website/public/media/ink-slash.jpg)
+[互动预览](https://csdjk.github.io/GameDev-AI/ink-slash/) · [短片](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/ink-slash.mp4) · [封面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/website/public/media/ink-slash.jpg)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

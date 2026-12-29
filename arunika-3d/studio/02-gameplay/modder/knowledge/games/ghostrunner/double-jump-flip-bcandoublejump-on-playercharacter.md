@@ -242,7 +242,7 @@ than applying the old RVA to a different executable.
 - **Disable:** the original three instruction bytes were read back after stopping the helper. The helper
   was then enabled again and the replacement bytes were verified.
 
-![Full skill meter in active Ghostrunner gameplay after the native update correction](media/infinite-skill-energy-full-hud.png)
+[Full skill meter in active Ghostrunner gameplay after the native update correction](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/knowledge/games/ghostrunner/media/infinite-skill-energy-full-hud.png)
 
 **Not verified:** other game builds or storefronts, other abilities individually, Hel/DLC behavior,
 repeated level transitions under the final helper, long stress runs, automatic exit cleanup after closing
@@ -306,3 +306,5 @@ and full private logs are outside this contribution.
   velocity only with a separate in-game test. Other named jump variants were not implemented.
 - Test every initialized ability and Hel/DLC modes independently before claiming support for them.
 - Exercise repeated deaths, map travel, game exit and reattachment as dedicated lifecycle tests.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -16,7 +16,7 @@ A multi core friendly rigid body physics and collision detection library. Suitab
 |:-|
 |*A YouTube video showing a ragdoll pile simulated with Jolt Physics.*|
 
-For more demos and [videos](https://www.youtube.com/watch?v=pwyCW0yNKMA&list=PLYXVwtOr1CBxbA50jVg2dKUQvHW_5OOom) go to the [Samples](Docs/Samples.md) section. You can run the [Samples in a browser](https://jrouwe.nl/jolt/samples/Samples.html?RigPileTest) too.
+For more demos and [videos](https://www.youtube.com/watch?v=pwyCW0yNKMA&list=PLYXVwtOr1CBxbA50jVg2dKUQvHW_5OOom) go to the [Samples](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Docs/Samples.md) section. You can run the [Samples in a browser](https://jrouwe.nl/jolt/samples/Samples.html?RigPileTest) too.
 
 ## Design considerations
 
@@ -116,9 +116,9 @@ Why create yet another physics engine? Firstly, it has been a personal learning 
 
 ## Documentation
 
-To get started, look at the [HelloWorld](HelloWorld/HelloWorld.cpp) example. A [HelloWorld example using CMake FetchContent](https://github.com/jrouwe/JoltPhysicsHelloWorld) is also available to show how you can integrate Jolt Physics in a CMake project.
+To get started, look at the [HelloWorld](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/HelloWorld/HelloWorld.cpp) example. A [HelloWorld example using CMake FetchContent](https://github.com/jrouwe/JoltPhysicsHelloWorld) is also available to show how you can integrate Jolt Physics in a CMake project.
 
-Every feature in Jolt has its own sample. [Running the Samples application](Docs/Samples.md) and browsing through the [code](https://github.com/jrouwe/JoltPhysics/tree/master/Samples/Tests) is a great way to learn about the library!
+Every feature in Jolt has its own sample. [Running the Samples application](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Docs/Samples.md) and browsing through the [code](https://github.com/jrouwe/JoltPhysics/tree/master/Samples/Tests) is a great way to learn about the library!
 
 To learn more about Jolt go to the latest [Architecture and API documentation](https://jrouwe.github.io/JoltPhysics/). Documentation for [a specific release is also available](https://jrouwe.github.io/JoltPhysicsDocs/).
 
@@ -134,7 +134,7 @@ Some algorithms used by Jolt are described in detail in my GDC 2022 talk: Archit
 
 If you want to run on Platform Blue you'll need to provide your own build environment and PlatformBlue.h due to NDA requirements. This file is available on the Platform Blue developer forum.
 
-For build instructions go to the [Build](Build/README.md) section. When upgrading from an older version of the library go to the [Release Notes](Docs/ReleaseNotes.md) or [API Changes](Docs/APIChanges.md) sections.
+For build instructions go to the [Build](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Build/README.md) section. When upgrading from an older version of the library go to the [Release Notes](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Docs/ReleaseNotes.md) or [API Changes](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Docs/APIChanges.md) sections.
 
 ## Performance
 
@@ -143,13 +143,13 @@ If you're interested in how Jolt scales with multiple CPUs and compares to other
 ## Folder structure
 
 * Assets - This folder contains assets used by the TestFramework, Samples and JoltViewer.
-* Build - Contains everything needed to build the library, see the [Build](Build/README.md) section.
+* Build - Contains everything needed to build the library, see the [Build](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Build/README.md) section.
 * Docs - Contains documentation for the library.
 * HelloWorld - A simple application demonstrating how to use the Jolt Physics library.
 * Jolt - All source code for the library is in this folder.
 * JoltViewer - It is possible to record the output of the physics engine using the DebugRendererRecorder class (a .jor file), this folder contains the source code to an application that can visualize a recording. This is useful for e.g. visualizing the output of the PerformanceTest from different platforms. Currently available on Windows, macOS and Linux.
-* PerformanceTest - Contains a simple application that runs a [performance test](Docs/PerformanceTest.md) and collects timing information.
-* Samples - This contains the sample application, see the [Samples](Docs/Samples.md) section. Currently available on Windows, macOS and Linux.
+* PerformanceTest - Contains a simple application that runs a [performance test](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Docs/PerformanceTest.md) and collects timing information.
+* Samples - This contains the sample application, see the [Samples](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Docs/Samples.md) section. Currently available on Windows, macOS and Linux.
 * TestFramework - A rendering framework to visualize the results of the physics engine. Used by Samples and JoltViewer. Currently available on Windows, macOS and Linux.
 * UnitTests - A set of unit tests to validate the behavior of the physics engine.
 
@@ -171,7 +171,7 @@ If you're interested in how Jolt scales with multiple CPUs and compares to other
 * [Source Engine](https://github.com/Joshua-Ashton/VPhysics-Jolt)
 * Unreal Plugin [here](https://github.com/OversizedSunCoreDev/ArtilleryEco) and [here](https://github.com/Yadhu-S/UnrealJolt)
 
-See [a list of projects that use Jolt Physics here](Docs/ProjectsUsingJolt.md).
+See [a list of projects that use Jolt Physics here](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/Docs/ProjectsUsingJolt.md).
 
 ## License
 
@@ -179,6 +179,6 @@ The project is distributed under the [MIT license](LICENSE).
 
 ## Contributions
 
-All contributions are welcome! If you intend to make larger changes, please discuss first in the GitHub Discussion section. For non-trivial changes, we require that you agree to a [Contributor Agreement](ContributorAgreement.md). When you create a PR, [CLA assistant](https://cla-assistant.io/) will prompt you to sign it.
+All contributions are welcome! If you intend to make larger changes, please discuss first in the GitHub Discussion section. For non-trivial changes, we require that you agree to a [Contributor Agreement](https://github.com/jrouwe/JoltPhysics/blob/71ce8f55cefc1abcbbf12b14cba87492583fcc2c/ContributorAgreement.md). When you create a PR, [CLA assistant](https://cla-assistant.io/) will prompt you to sign it.
 
 Note that all PRs will be squashed before merging, so there's no need to force-push to git to keep the history clean.

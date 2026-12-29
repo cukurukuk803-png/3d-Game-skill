@@ -5,7 +5,7 @@ Version: 0.1.0 · Kind: source-backed remix example · Author: OpenMotion docume
 ## Reference and provenance
 
 - Source: [Hyperframes / canopy-part-title](https://github.com/heygen-com/hyperframes/tree/070b964d7b8cd844a893f0abbe8e0b7f1ac6d879/registry/blocks/canopy-part-title); Apache-2.0. Original source revision: `070b964d7b8cd844a893f0abbe8e0b7f1ac6d879`.
-- [Upstream reference video](../../assets/canopy-part-title/reference.mp4). The README pair is rendered from the bundled source with original versus changed content; it is not a blind reconstruction of the upstream MP4.
+- [Upstream reference video](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/assets/canopy-part-title/reference.mp4). The README pair is rendered from the bundled source with original versus changed content; it is not a blind reconstruction of the upstream MP4.
 - [Editable source](../../assets/canopy-part-title/index.html) · [Exact replacement preset](../../presets/canopy-part-title.json).
 - [Pack instructions](../../SKILL.md) · [Licenses and asset notes](../../NOTICE.md).
 
@@ -34,3 +34,5 @@ This preset uses the supplied code, type and artwork. No paid generation service
 Use two short phrases. This preset changes text only; changes to leaf count or sweep speed are separate creative revisions.
 
 Compare matching timestamps: entrance, main hold and exit. Record source hash, exact preset, render environment, output file and observed problems. Source reuse proves this content substitution can preserve the implementation; it does not prove arbitrary video reconstruction, a similarity percentage, or audience performance. See the pack's evidence manifest for checks actually completed.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

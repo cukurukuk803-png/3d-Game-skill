@@ -6,7 +6,7 @@ title: "Installation"
 
 Playwright was created specifically to accommodate the needs of end-to-end testing. Playwright supports all modern rendering engines including Chromium, WebKit, and Firefox. Test on Windows, Linux, and macOS, locally or on CI, headless or headed with native mobile emulation.
 
-The [Playwright library](./library.md) can be used as a general purpose browser automation tool, providing a powerful set of APIs to automate web applications, for both sync and async Python.
+The [Playwright library](library-python.md) can be used as a general purpose browser automation tool, providing a powerful set of APIs to automate web applications, for both sync and async Python.
 
 This introduction describes the Playwright Pytest plugin, which is the recommended way to write end-to-end tests.
 
@@ -27,7 +27,7 @@ apt-get update && apt-get install -y libatomic1
 
 ## Installing Playwright Pytest
 
-Playwright recommends using the official [Playwright Pytest plugin](./test-runners.md) to write end-to-end tests. It provides context isolation, running it on multiple browser configurations out of the box.
+Playwright recommends using the official [Playwright Pytest plugin](test-runners-python.md) to write end-to-end tests. It provides context isolation, running it on multiple browser configurations out of the box.
 
 Get started by installing Playwright and running the example test to see it in action.
 
@@ -101,7 +101,7 @@ def test_get_started_link(page: Page):
 
 ## Running the Example Test
 
-By default tests will be run on chromium. This can be configured via the [CLI options](./running-tests.md). Tests are run in headless mode meaning no browser UI will open up when running the tests. Results of the tests and test logs will be shown in the terminal.
+By default tests will be run on chromium. This can be configured via the [CLI options](running-tests-python.md). Tests are run in headless mode meaning no browser UI will open up when running the tests. Results of the tests and test logs will be shown in the terminal.
 
 ```bash
 pytest
@@ -152,7 +152,9 @@ uv add --upgrade pytest-playwright playwright
 
 ## What's next
 
-- [Write tests using web first assertions, page fixtures and locators](./writing-tests.md)
-- [Run single test, multiple tests, headed mode](./running-tests.md)
+- [Write tests using web first assertions, page fixtures and locators](writing-tests-python.md)
+- [Run single test, multiple tests, headed mode](running-tests-python.md)
 - [Generate tests with Codegen](./codegen.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-java-python.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

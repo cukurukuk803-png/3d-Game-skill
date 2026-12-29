@@ -12,7 +12,7 @@ You've installed the package and connected a client. Here's what to actually say
 
 ## Prerequisites
 
-- [Install](./install) is complete
+- [Install](install.md) is complete
 - The MCP for Unity status panel reads `Connected`
 - Your scene is open in the Unity Editor (any scene will do — even an empty one)
 
@@ -57,6 +57,8 @@ Each of these uses a different tool group — `core` for objects/scripts, `core`
 
 ## What to read next
 
-- [Choosing an MCP Client](./clients) — capability differences across clients
+- [Choosing an MCP Client](clients.md) — capability differences across clients
 - [Tool Groups](/guides/tool-groups) — enabling vfx, animation, ui, testing, etc.
 - [Tool reference](/reference/tools) — every available tool with parameters
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -54,7 +54,7 @@ foreach (var li in await page.GetByRole("listitem").AllAsync())
 Returns an array of `node.innerText` values for all matching nodes.
 
 :::warning[Asserting text]
-If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] with [`option: LocatorAssertions.toHaveText.useInnerText`] option to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] with [`option: LocatorAssertions.toHaveText.useInnerText`] option to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -86,7 +86,7 @@ var texts = await page.GetByRole(AriaRole.Link).AllInnerTextsAsync();
 Returns an array of `node.textContent` values for all matching nodes.
 
 :::warning[Asserting text]
-If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -631,7 +631,7 @@ await page.Locator("canvas").ClickAsync(new() {
 Returns the number of elements matching the locator.
 
 :::warning[Asserting count]
-If you need to assert the number of elements on the page, prefer [`method: LocatorAssertions.toHaveCount`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert the number of elements on the page, prefer [`method: LocatorAssertions.toHaveCount`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -1510,7 +1510,7 @@ await locator.ClickAsync();
 Returns the matching element's attribute value.
 
 :::warning[Asserting attributes]
-If you need to assert an element's attribute, prefer [`method: LocatorAssertions.toHaveAttribute`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert an element's attribute, prefer [`method: LocatorAssertions.toHaveAttribute`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 ### param: Locator.getAttribute.name
@@ -1718,7 +1718,7 @@ Returns the [`element.innerHTML`](https://developer.mozilla.org/en-US/docs/Web/A
 Returns the [`element.innerText`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/innerText).
 
 :::warning[Asserting text]
-If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] with [`option: LocatorAssertions.toHaveText.useInnerText`] option to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] with [`option: LocatorAssertions.toHaveText.useInnerText`] option to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 ### option: Locator.innerText.timeout = %%-input-timeout-%%
@@ -1736,7 +1736,7 @@ If you need to assert text on the page, prefer [`method: LocatorAssertions.toHav
 Returns the value for the matching `<input>` or `<textarea>` or `<select>` element.
 
 :::warning[Asserting value]
-If you need to assert input value, prefer [`method: LocatorAssertions.toHaveValue`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert input value, prefer [`method: LocatorAssertions.toHaveValue`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -1780,7 +1780,7 @@ Throws elements that are not an input, textarea or a select. However, if the ele
 Returns whether the element is checked. Throws if the element is not a checkbox or radio input.
 
 :::warning[Asserting checked state]
-If you need to assert that checkbox is checked, prefer [`method: LocatorAssertions.toBeChecked`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert that checkbox is checked, prefer [`method: LocatorAssertions.toBeChecked`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -1820,7 +1820,7 @@ var isChecked = await page.GetByRole(AriaRole.Checkbox).IsCheckedAsync();
 Returns whether the element is disabled, the opposite of [enabled](../actionability.md#enabled).
 
 :::warning[Asserting disabled state]
-If you need to assert that an element is disabled, prefer [`method: LocatorAssertions.toBeDisabled`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert that an element is disabled, prefer [`method: LocatorAssertions.toBeDisabled`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -1860,7 +1860,7 @@ Boolean disabled = await page.GetByRole(AriaRole.Button).IsDisabledAsync();
 Returns whether the element is [editable](../actionability.md#editable). If the target element is not an `<input>`, `<textarea>`, `<select>`, `[contenteditable]` and does not have a role allowing `[aria-readonly]`, this method throws an error.
 
 :::warning[Asserting editable state]
-If you need to assert that an element is editable, prefer [`method: LocatorAssertions.toBeEditable`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert that an element is editable, prefer [`method: LocatorAssertions.toBeEditable`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -1900,7 +1900,7 @@ Boolean editable = await page.GetByRole(AriaRole.Textbox).IsEditableAsync();
 Returns whether the element is [enabled](../actionability.md#enabled).
 
 :::warning[Asserting enabled state]
-If you need to assert that an element is enabled, prefer [`method: LocatorAssertions.toBeEnabled`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert that an element is enabled, prefer [`method: LocatorAssertions.toBeEnabled`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -1940,7 +1940,7 @@ Boolean enabled = await page.GetByRole(AriaRole.Button).IsEnabledAsync();
 Returns whether the element is hidden, the opposite of [visible](../actionability.md#visible).
 
 :::warning[Asserting visibility]
-If you need to assert that element is hidden, prefer [`method: LocatorAssertions.toBeHidden`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert that element is hidden, prefer [`method: LocatorAssertions.toBeHidden`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -1977,7 +1977,7 @@ Boolean hidden = await page.GetByRole(AriaRole.Button).IsHiddenAsync();
 Returns whether the element is [visible](../actionability.md#visible).
 
 :::warning[Asserting visibility]
-If you need to assert that element is visible, prefer [`method: LocatorAssertions.toBeVisible`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert that element is visible, prefer [`method: LocatorAssertions.toBeVisible`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 **Usage**
@@ -2860,7 +2860,7 @@ When all steps combined have not finished during the specified [`option: timeout
 Returns the [`node.textContent`](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent).
 
 :::warning[Asserting text]
-If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] to avoid flakiness. See [assertions guide](../test-assertions.md) for more details.
+If you need to assert text on the page, prefer [`method: LocatorAssertions.toHaveText`] to avoid flakiness. See [assertions guide](../test-assertions-js.md) for more details.
 :::
 
 ### option: Locator.textContent.timeout = %%-input-timeout-%%
@@ -3161,3 +3161,5 @@ await Expect(thirdColumn).ToHaveTextAsync(new[] { "Apple", "Banana", "Cherry" })
 - `locator` <[Locator]>
 
 Locator matching the parent elements to search within.
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

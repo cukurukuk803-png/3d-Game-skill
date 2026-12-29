@@ -2,7 +2,7 @@
 
 **A skill for Claude Code that takes you from an idea to a playable 3D browser game, and its trailer.**
 
-[![Zonavia](media/zonavia.webp)](media/trailer.mp4)
+[[Zonavia](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/zonavia.webp)](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/trailer.mp4)
 
 *Zonavia, a browser game made with this process. Click for the trailer with sound, or [play it in your browser](https://goahmedben.github.io/zonavia/).*
 
@@ -38,8 +38,8 @@ You need Claude Code, Node.js 20 or newer, Chrome or Edge, and a computer with a
 
 | | |
 |---|---|
-| ![Rings](media/zonavia-rings.jpg) | ![The Queen](media/zonavia-queen.jpg) |
-| ![A boss](media/zonavia-boss.jpg) | ![Story film](media/zonavia-film.jpg) |
+| [Rings](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/zonavia-rings.jpg) | [The Queen](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/zonavia-queen.jpg) |
+| [A boss](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/zonavia-boss.jpg) | [Story film](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/zonavia-film.jpg) |
 
 A dragon rider wakes a world of stone: four acts, five bosses, two endings, and a story film drawn from 3D models. It runs in the browser on a laptop without a gaming card.
 
@@ -58,7 +58,7 @@ node studio.js dev
 
 | | |
 |---|---|
-| ![The Last Lantern](media/last-lantern.jpg) | ![Pocket Rally](media/pocket-rally.jpg) |
+| [The Last Lantern](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/last-lantern.jpg) | [Pocket Rally](https://github.com/goahmedben/3d-game-studio/blob/f276ca281a472484aa4df6f38265dc688b07cf51/media/pocket-rally.jpg) |
 | `examples/knight`: three shrines, a boss, sunrise | `examples/racer`: three laps, three rivals, one drift button |
 
 `examples/flyer` is a third, very small one: a red plane and twelve rings.
@@ -77,3 +77,5 @@ Online multiplayer, huge open worlds, photo-real people, console builds. It make
 ## Licence
 
 Code and text: [MIT](LICENSE). Models, pictures and video: see [CREDITS.md](CREDITS.md).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

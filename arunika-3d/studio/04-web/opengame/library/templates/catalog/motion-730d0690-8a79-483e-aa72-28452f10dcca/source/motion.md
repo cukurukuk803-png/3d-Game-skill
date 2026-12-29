@@ -51,7 +51,7 @@
 
 荧光绿和洋红承担少量强强调；需要解释的文字回到黑白高对比，不让整屏都变成霓虹色。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-730d0690-8a79-483e-aa72-28452f10dcca/source/assets/reference-1.webp)
 
 ## 数字之后马上解释它
 
@@ -253,3 +253,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -70,7 +70,7 @@ the updates on [twitter](https://twitter.com/theatre_js) or write us an
 ## Development and contributing
 
 If you want to change the source of Theatre, have a look at the guide
-[here](./CONTRIBUTING.md).
+[here](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/CONTRIBUTING.md).
 
 ### Proposing fixes and changes
 

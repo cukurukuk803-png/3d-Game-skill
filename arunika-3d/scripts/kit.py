@@ -72,15 +72,24 @@ def check():
     manifest=ROOT/'SHA256SUMS'
     hashes=0
     missing_parts=set()
-    if manifest.exists():
-        for line in manifest.read_text(encoding='utf-8').splitlines():
+    pending=[(manifest,'')]
+    if not manifest.is_file():failures.append('SHA256SUMS')
+    while pending:
+        current,prefix=pending.pop()
+        if not current.is_file():continue
+        for line in current.read_text(encoding='utf-8').splitlines():
             expected,path=line.split('  ',1);f=(ROOT/path).resolve()
+            if prefix and not path.startswith(prefix):
+                failures.append(path)
+                continue
             if path.startswith('studio/'):
                 part=path.split('/')[1]
                 if not (ROOT/'studio'/part).exists():
                     missing_parts.add(part)
                     continue
             if ROOT not in f.parents or not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest()!=expected:failures.append(path)
+            elif not prefix and path.startswith('studio/') and path==f'studio/{part}/SHA256SUMS':
+                pending.append((f,f'studio/{part}/'))
             hashes+=1
     show(dict(ok=not failures,assets=checks,hashes=hashes,optionalPartsAbsent=sorted(missing_parts),sources=len(load_sources()),failures=failures))
     return int(bool(failures))

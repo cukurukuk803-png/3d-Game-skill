@@ -14,7 +14,7 @@
   "path": "sources/BehaviorTree/BehaviorTree.CPP",
   "code": 128,
   "files": 136,
-  "bytes": 1825581,
+  "bytes": 1825675,
   "sample": "sources/BehaviorTree/BehaviorTree.CPP/include/behaviortree_cpp/flatbuffers/bt_flatbuffer_helper.h",
   "revision": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
   "licenseFiles": [
@@ -80,7 +80,7 @@
   "path": "sources/isaac-mason/recast-navigation-js",
   "code": 27,
   "files": 36,
-  "bytes": 204043,
+  "bytes": 204331,
   "sample": "sources/isaac-mason/recast-navigation-js/packages/recast-navigation-core/src/arrays.ts",
   "revision": "8a2ece9f8b4947fcb328e17c7ac76c41744021b3",
   "licenseFiles": [
@@ -124,7 +124,7 @@
   "path": "sources/limbonaut/limboai",
   "code": 146,
   "files": 149,
-  "bytes": 327137,
+  "bytes": 327301,
   "sample": "sources/limbonaut/limboai/bt/bt_instance.cpp",
   "revision": "fb3ff803e97c0f0fd49f57c9b7ffb1f949f2c048",
   "licenseFiles": [
@@ -148,7 +148,7 @@
   "path": "sources/recastnavigation/recastnavigation",
   "code": 46,
   "files": 56,
-  "bytes": 844757,
+  "bytes": 845549,
   "sample": "sources/recastnavigation/recastnavigation/DetourTileCache/Include/DetourTileCacheBuilder.h",
   "revision": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1",
   "licenseFiles": [
@@ -214,7 +214,7 @@
   "path": "sources/mackron/miniaudio",
   "code": 2,
   "files": 5,
-  "bytes": 4170991,
+  "bytes": 4171240,
   "sample": "sources/mackron/miniaudio/miniaudio.c",
   "revision": "877ea4a7c2601c7b0f2a44e83dfac42e6470fea6",
   "licenseFiles": [
@@ -236,7 +236,7 @@
   "path": "sources/theatre-js/theatre",
   "code": 42,
   "files": 58,
-  "bytes": 451738,
+  "bytes": 451820,
   "sample": "sources/theatre-js/theatre/packages/core/src/sheets/TheatreSheet.ts",
   "revision": "6ea82b938ea49609489f6377ded693ccc6ee8f5b",
   "licenseFiles": [
@@ -258,7 +258,7 @@
   "path": "sources/tweenjs/tween.js",
   "code": 14,
   "files": 17,
-  "bytes": 201166,
+  "bytes": 201570,
   "sample": "sources/tweenjs/tween.js/src/Easing.ts",
   "revision": "09f2a635d7021d4f0c6be50a182ebc5be79ee2ba",
   "licenseFiles": [
@@ -327,7 +327,7 @@
   "path": "sources/IceCreamYou/THREE.Terrain",
   "code": 17,
   "files": 21,
-  "bytes": 217166,
+  "bytes": 217347,
   "sample": "sources/IceCreamYou/THREE.Terrain/src/brownian.js",
   "revision": "cea97f08bd2bd259966d831a24bf52395d345f01",
   "licenseFiles": [
@@ -371,7 +371,7 @@
   "path": "sources/Zylann/godot_voxel",
   "code": 183,
   "files": 189,
-  "bytes": 2071567,
+  "bytes": 2071816,
   "sample": "sources/Zylann/godot_voxel/generators/graph/program_graph.h",
   "revision": "e2716bbb1a088b65af18ef2f85c4c7a3c20ded0f",
   "licenseFiles": [
@@ -393,7 +393,7 @@
   "path": "sources/gkjohnson/three-bvh-csg",
   "code": 38,
   "files": 41,
-  "bytes": 186221,
+  "bytes": 186317,
   "sample": "sources/gkjohnson/three-bvh-csg/src/core/operations/operationsUtils.js",
   "revision": "7d33b1885fce105694196af65ed9e9ba814b882a",
   "licenseFiles": [
@@ -415,7 +415,7 @@
   "path": "sources/jwagner/simplex-noise.js",
   "code": 1,
   "files": 4,
-  "bytes": 26149,
+  "bytes": 26236,
   "sample": "sources/jwagner/simplex-noise.js/simplex-noise.ts",
   "revision": "6bfff874f5f0efed6375a9bf27fbd39b3cec6b4e",
   "licenseFiles": [
@@ -439,7 +439,7 @@
   "path": "sources/mapbox/delatin",
   "code": 1,
   "files": 4,
-  "bytes": 18030,
+  "bytes": 18119,
   "sample": "sources/mapbox/delatin/index.js",
   "revision": "9bb2f3455c0435bb66eafd9000a6f3161d8451a4",
   "licenseFiles": [
@@ -458,7 +458,7 @@
   "path": "sources/mapbox/earcut",
   "code": 1,
   "files": 4,
-  "bytes": 54565,
+  "bytes": 54643,
   "sample": "sources/mapbox/earcut/src/earcut.js",
   "revision": "90f0e763296627bc61213999a7595b5ee0492144",
   "licenseFiles": [
@@ -482,7 +482,7 @@
   "path": "sources/SanderMertens/flecs",
   "code": 424,
   "files": 427,
-  "bytes": 5356008,
+  "bytes": 5357604,
   "sample": "sources/SanderMertens/flecs/src/addons/json/serialize_query_info.c",
   "revision": "77d7b9ade28e577940ac7884620388d3f2e2c50c",
   "licenseFiles": [
@@ -555,7 +555,7 @@
   "path": "sources/avianphysics/avian",
   "code": 131,
   "files": 136,
-  "bytes": 2083774,
+  "bytes": 2083856,
   "sample": "sources/avianphysics/avian/src/utils.rs",
   "revision": "85e38751db4028363d02c683a8905da41f4edbaf",
   "licenseFiles": [
@@ -580,7 +580,7 @@
   "path": "sources/dimforge/rapier",
   "code": 425,
   "files": 440,
-  "bytes": 4922679,
+  "bytes": 4924913,
   "sample": "sources/dimforge/rapier/crates/rapier2d/tests/speed_cap.rs",
   "revision": "475caa3ff4646fd9a796b67d14116256f4962bc7",
   "licenseFiles": [
@@ -604,7 +604,7 @@
   "path": "sources/erincatto/box3d",
   "code": 110,
   "files": 116,
-  "bytes": 2461368,
+  "bytes": 2461529,
   "sample": "sources/erincatto/box3d/src/platform.h",
   "revision": "804557eb957ae77454c33f09b34a23bd4ffb0708",
   "licenseFiles": [
@@ -626,7 +626,7 @@
   "path": "sources/gkjohnson/three-mesh-bvh",
   "code": 78,
   "files": 81,
-  "bytes": 454336,
+  "bytes": 454687,
   "sample": "sources/gkjohnson/three-mesh-bvh/src/webgl/MeshBVHUniformStruct.js",
   "revision": "37ea8d772c9260e73df9f9731a4935d6b015836d",
   "licenseFiles": [
@@ -670,7 +670,7 @@
   "path": "sources/jrouwe/JoltPhysics",
   "code": 546,
   "files": 551,
-  "bytes": 4547422,
+  "bytes": 4548346,
   "sample": "sources/jrouwe/JoltPhysics/Jolt/Physics/StateRecorder.h",
   "revision": "71ce8f55cefc1abcbbf12b14cba87492583fcc2c",
   "licenseFiles": [
@@ -692,7 +692,7 @@
   "path": "sources/jrouwe/JoltPhysics.js",
   "code": 11,
   "files": 15,
-  "bytes": 852174,
+  "bytes": 852261,
   "sample": "sources/jrouwe/JoltPhysics.js/Examples/js/object_stream.js",
   "revision": "9ff0665b2fd97a53f929cd3b0e479c86a84bdce2",
   "licenseFiles": [
@@ -716,7 +716,7 @@
   "path": "sources/pmndrs/cannon-es",
   "code": 62,
   "files": 65,
-  "bytes": 436943,
+  "bytes": 437125,
   "sample": "sources/pmndrs/cannon-es/src/utils/Octree.ts",
   "revision": "dd971c4a604acdbb211955382e7a80de1f31edfb",
   "licenseFiles": [
@@ -738,7 +738,7 @@
   "path": "sources/colyseus/colyseus",
   "code": 43,
   "files": 47,
-  "bytes": 503258,
+  "bytes": 503424,
   "sample": "sources/colyseus/colyseus/packages/core/src/matchmaker/driver.ts",
   "revision": "1b972b075b7ba8711734f3dc26010385f7d74a8b",
   "licenseFiles": [
@@ -804,7 +804,7 @@
   "path": "sources/pmndrs/ecctrl",
   "code": 34,
   "files": 38,
-  "bytes": 259205,
+  "bytes": 259282,
   "sample": "sources/pmndrs/ecctrl/src/input/Joystick.tsx",
   "revision": "e2cab804f9f15661a642e76f52d09f0b2db63f35",
   "licenseFiles": [
@@ -824,7 +824,7 @@
   "path": "sources/KhronosGroup/glTF-Sample-Renderer",
   "code": 35,
   "files": 39,
-  "bytes": 383765,
+  "bytes": 384467,
   "sample": "sources/KhronosGroup/glTF-Sample-Renderer/source/Renderer/shaders/animation.glsl",
   "revision": "e7d11c9d02c747783915334ddb3927bc3891e24b",
   "licenseFiles": [
@@ -846,7 +846,7 @@
   "path": "sources/bevyengine/bevy",
   "code": 116,
   "files": 120,
-  "bytes": 2574154,
+  "bytes": 2574474,
   "sample": "sources/bevyengine/bevy/crates/bevy_light/src/volumetric.rs",
   "revision": "257d66e43afe776153eedb680bbf9171cd712f27",
   "licenseFiles": [
@@ -869,7 +869,7 @@
   "path": "sources/godotengine/godot",
   "code": 152,
   "files": 212,
-  "bytes": 1940748,
+  "bytes": 1940939,
   "sample": "sources/godotengine/godot/servers/rendering/renderer_rd/shaders/effects/fsr_upscale.glsl",
   "revision": "1d0a6fe97e8e19781f4915dafa6f745f795ce73e",
   "licenseFiles": [
@@ -891,7 +891,7 @@
   "path": "sources/AcademySoftwareFoundation/Imath",
   "code": 41,
   "files": 45,
-  "bytes": 1621319,
+  "bytes": 1622192,
   "sample": "sources/AcademySoftwareFoundation/Imath/src/Imath/ImathFrame.h",
   "revision": "a657a5160fbda640cda4e621d0e22184f9697dcc",
   "licenseFiles": [
@@ -915,7 +915,7 @@
   "path": "sources/YarnSpinnerTool/YarnSpinner",
   "code": 35,
   "files": 38,
-  "bytes": 739783,
+  "bytes": 739876,
   "sample": "sources/YarnSpinnerTool/YarnSpinner/YarnSpinner/YarnSpinner.Markup/IAttributeMarkerProcessor.cs",
   "revision": "be40c83ca03812590194fde354d216a44311c0c9",
   "licenseFiles": [
@@ -981,7 +981,7 @@
   "path": "sources/y-lohse/inkjs",
   "code": 149,
   "files": 329,
-  "bytes": 900036,
+  "bytes": 900272,
   "sample": "sources/y-lohse/inkjs/src/compiler/Parser/ParsedHierarchy/Variable/VariableReference.ts",
   "revision": "2365d0b2869dcc080b6370d00f8ef352b645ebbc",
   "licenseFiles": [
@@ -1049,7 +1049,7 @@
   "path": "sources/zeux/meshoptimizer",
   "code": 22,
   "files": 25,
-  "bytes": 760551,
+  "bytes": 760879,
   "sample": "sources/zeux/meshoptimizer/src/allocator.cpp",
   "revision": "67a14bf4845963b35b67f857234ab3baf62260d9",
   "licenseFiles": [
@@ -1071,7 +1071,7 @@
   "path": "sources/BabylonJS/Spector.js",
   "code": 163,
   "files": 167,
-  "bytes": 673385,
+  "bytes": 673815,
   "sample": "sources/BabylonJS/Spector.js/src/backend/utils/originFunctionHelper.ts",
   "revision": "0e8d1fc6d127ed03c1dcc457858682e7de5115d7",
   "licenseFiles": [
@@ -1093,7 +1093,7 @@
   "path": "sources/KhronosGroup/glTF-Validator",
   "code": 54,
   "files": 58,
-  "bytes": 423956,
+  "bytes": 424142,
   "sample": "sources/KhronosGroup/glTF-Validator/lib/src/gl.dart",
   "revision": "40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200",
   "licenseFiles": [
@@ -1116,7 +1116,7 @@
   "path": "sources/dataarts/dat.gui",
   "code": 22,
   "files": 26,
-  "bytes": 116106,
+  "bytes": 116188,
   "sample": "sources/dataarts/dat.gui/src/dat/color/interpret.js",
   "revision": "19c4725d03456ce5049e7131907fc0470326d5ae",
   "licenseFiles": [
@@ -1180,7 +1180,7 @@
   "path": "sources/GPUOpen-Effects/FidelityFX-FSR",
   "code": 2,
   "files": 5,
-  "bytes": 246085,
+  "bytes": 246180,
   "sample": "sources/GPUOpen-Effects/FidelityFX-FSR/ffx-fsr/ffx_fsr1.h",
   "revision": "a21ffb8f6c13233ba336352bdff293894c706575",
   "licenseFiles": [
@@ -1226,7 +1226,7 @@
   "path": "sources/KhronosGroup/glTF-Blender-IO",
   "code": 132,
   "files": 141,
-  "bytes": 1656321,
+  "bytes": 1656975,
   "sample": "sources/KhronosGroup/glTF-Blender-IO/addons/io_scene_gltf2/blender/exp/animation/sampled/shapekeys/sampler.py",
   "revision": "18ed65a97898dd0d45f31ffca26513cf3460c2a6",
   "licenseFiles": [
@@ -1250,7 +1250,7 @@
   "path": "sources/guillaumeblanc/ozz-animation",
   "code": 147,
   "files": 160,
-  "bytes": 2463683,
+  "bytes": 2463870,
   "sample": "sources/guillaumeblanc/ozz-animation/include/ozz/base/maths/internal/simd_math_config.h",
   "revision": "744eb9d99f606eda849acb0b1204f7a3dc20bca1",
   "licenseFiles": [
@@ -1274,7 +1274,7 @@
   "path": "sources/jsantell/THREE.IK",
   "code": 7,
   "files": 10,
-  "bytes": 31725,
+  "bytes": 31808,
   "sample": "sources/jsantell/THREE.IK/src/IKHelper.js",
   "revision": "cdd3650247ca32155a5667a01e729a7ce38de1c4",
   "licenseFiles": [
@@ -1322,7 +1322,7 @@
   "path": "sources/pixiv/three-vrm",
   "code": 136,
   "files": 139,
-  "bytes": 384105,
+  "bytes": 384186,
   "sample": "sources/pixiv/three-vrm/packages/three-vrm-core/src/humanoid/VRMRig.ts",
   "revision": "d381848d37a6342b9e4b0c1dc94a91e0d0b95648",
   "licenseFiles": [
@@ -1385,7 +1385,7 @@
   "path": "sources/k2-fsa/sherpa-onnx",
   "code": 57,
   "files": 60,
-  "bytes": 666641,
+  "bytes": 666723,
   "sample": "sources/k2-fsa/sherpa-onnx/sherpa-onnx/csrc/offline-tts-zipvoice-model-config.cc",
   "revision": "372085d359e260744843084ba9f5849a62ff96cb",
   "licenseFiles": [
@@ -1407,7 +1407,7 @@
   "path": "sources/AcademySoftwareFoundation/OpenColorIO",
   "code": 214,
   "files": 220,
-  "bytes": 1853960,
+  "bytes": 1854166,
   "sample": "sources/AcademySoftwareFoundation/OpenColorIO/src/OpenColorIO/ops/fixedfunction/FixedFunctionOpData.h",
   "revision": "3bbdb9a5771cd6003a5fc0224a8c4564351b93db",
   "licenseFiles": [

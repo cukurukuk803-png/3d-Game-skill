@@ -58,7 +58,7 @@ If you want to integrate navigation mesh generation into your project's asset pi
 
 ## Examples
 
-Live at the [examples website](https://recast-navigation-js.isaacmason.com); source in [`examples/src`](./examples/src).
+Live at the [examples website](https://recast-navigation-js.isaacmason.com); source in [`examples/src`](https://github.com/isaac-mason/recast-navigation-js/tree/8a2ece9f8b4947fcb328e17c7ac76c41744021b3/examples/src).
 
 <table>
   <tr>
@@ -277,7 +277,7 @@ Live at the [examples website](https://recast-navigation-js.isaacmason.com); sou
   </tr>
 </table>
 
-Demonstrations of how to use recast-navigation-js with different libraries and environments (vite, web workers, playcanvas, vanilla three.js, node) can be found in the [examples-integrations](./examples-integrations) and [examples-node](./examples-node) directories.
+Demonstrations of how to use recast-navigation-js with different libraries and environments (vite, web workers, playcanvas, vanilla three.js, node) can be found in the [examples-integrations](https://github.com/isaac-mason/recast-navigation-js/tree/8a2ece9f8b4947fcb328e17c7ac76c41744021b3/examples-integrations) and [examples-node](https://github.com/isaac-mason/recast-navigation-js/tree/8a2ece9f8b4947fcb328e17c7ac76c41744021b3/examples-node) directories.
 
 ## Installation
 

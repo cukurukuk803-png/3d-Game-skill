@@ -49,7 +49,7 @@
 
 黑色背景衬托照片马赛克，图块色彩可以多样，但整体边缘要清楚。数字采用厚实、留白充足的字形；控制框和锚点用细白线。
 
-![0.90s · 构图参考](assets/reference-2.webp)
+[0.90s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-030d40f1-a081-451c-b557-a0bea9703616/source/assets/reference-2.webp)
 
 ## 宽高变化时，内部也一起变化
 
@@ -205,3 +205,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

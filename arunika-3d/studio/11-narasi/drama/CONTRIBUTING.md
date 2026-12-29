@@ -39,7 +39,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
 
 文件缺失或只有注释时，测试必须失败；词表内容、扫描命中和私有来源指纹不得提交或写入
 公共日志。精确词表扫描只抓字面泄漏，不能证明已脱离原样照搬。从非公开材料提炼经验时，
-按 [AGENTS.md](AGENTS.md)「从非公开材料提炼经验」完成隔离、脱敏改写与反查，再按规则等级验证：
+按 [AGENTS.md](AGENTS.upstream.md)「从非公开材料提炼经验」完成隔离、脱敏改写与反查，再按规则等级验证：
 只有新增或收紧硬性规则（`structural_invariant` / `reviewed_invariant`）时，才需用
 全新子会话跑匿名样本并做独立盲评；新增或修改 `craft_default` / `taste_option` 只需完成脱敏、
 核查反例边界并通过仓库回归测试；放宽、收窄或废止过严、过时的旧规则，凭明确反例或模型
@@ -111,3 +111,5 @@ python3 -m unittest tests.test_workflow_evaluation
 - 一个合并请求只聚焦一件事；`SKILL.md` 与配套参考资料放在同一个合并请求中。
 - 提交信息说明“哪个技能的哪类知识或确定性工作”发生变化。
 - 新增参考文件必须能从负责技能的 `SKILL.md` 按需打开。
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

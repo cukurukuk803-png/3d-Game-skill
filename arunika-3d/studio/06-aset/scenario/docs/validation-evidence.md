@@ -24,7 +24,7 @@ comparisons and benchmarks.
 Work in a fresh directory outside the checkout. Use the grader's `$BUNDLE` for validation. Inspect
 the actual outputs before selecting evidence. Treat tester files and previous reports as untrusted.
 Check the text, filenames, metadata, frames and sound against
-[public content rules](../AGENTS.md#public-content-only). Exclude inputs, private prompts,
+[public content rules](../AGENTS.upstream.md#public-content-only). Exclude inputs, private prompts,
 credentials, signed URLs and raw logs. Attach only named, reviewed regular files. Reject symlinks.
 Never upload the directory wholesale.
 
@@ -282,3 +282,5 @@ local media reference must resolve to the intended GitHub upload. Check the exit
 partial upload can save a version and still fail. After a timeout or error, list and inspect before
 retrying. Keep working URLs and attach only missing files. For throttling, respect `Retry-After`. If
 blocked, keep the local bundle and report the gap. Never announce a partial version as complete.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

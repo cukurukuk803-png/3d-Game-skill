@@ -69,7 +69,7 @@
 
 用像素符号和短句打开深色段，随后给手机与波形。生活镜头铺满背景，输入框和少量文字浮在前面，每个场景只讲一种用途。
 
-![57.00s · 构图参考](assets/reference-4.webp)
+[57.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-db8581fb-3dc8-426e-8cc4-fd60debb5ced/source/assets/reference-4.webp)
 
 ## 修改图片时保留同一主体
 
@@ -272,3 +272,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

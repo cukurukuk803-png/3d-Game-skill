@@ -168,7 +168,7 @@ cargo run --example cubes --no-default-features --features "3d f64 parry-f64"
 | 0.15 | 0.2     |
 | 0.14 | 0.1     |
 
-Avian provides [migration guides](./migration-guides) for each version.
+Avian provides [migration guides](https://github.com/avianphysics/avian/tree/85e38751db4028363d02c683a8905da41f4edbaf/migration-guides) for each version.
 
 <details>
   <summary>Bevy XPBD versions (the predecessor of Avian)</summary>

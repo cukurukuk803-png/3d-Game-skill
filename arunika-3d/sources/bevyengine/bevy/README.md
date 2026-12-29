@@ -40,7 +40,7 @@ As a result, the Minimum Supported Rust Version (MSRV) is generally close to "th
 
 ## Community
 
-Before contributing or participating in discussions with the community, you should familiarize yourself with our [**Code of Conduct**](./CODE_OF_CONDUCT.md).
+Before contributing or participating in discussions with the community, you should familiarize yourself with our [**Code of Conduct**](https://github.com/bevyengine/bevy/blob/257d66e43afe776153eedb680bbf9171cd712f27/CODE_OF_CONDUCT.md).
 
 * **[Discord](https://discord.gg/bevy):** Bevy's official discord server.
 * **[Reddit](https://reddit.com/r/bevy):** Bevy's official subreddit.
@@ -118,9 +118,9 @@ If the README of a crate contains a 'License' header (or similar), the additiona
 The above licensing requirement still applies to contributions to those crates, and sections of those crates will carry those license terms.
 The [license](https://doc.rust-lang.org/cargo/reference/manifest.html#the-license-and-license-file-fields) field of each crate will also reflect this.
 
-The [assets](assets) included in this repository (for our [examples](./examples/README.md)) typically fall under different open licenses.
+The [assets](https://github.com/bevyengine/bevy/tree/257d66e43afe776153eedb680bbf9171cd712f27/assets) included in this repository (for our [examples](https://github.com/bevyengine/bevy/blob/257d66e43afe776153eedb680bbf9171cd712f27/examples/README.md)) typically fall under different open licenses.
 These will not be included in your game (unless copied in by you), and they are not distributed in the published bevy crates.
-See [CREDITS.md](CREDITS.md) for the details of the licenses of those files.
+See [CREDITS.md](https://github.com/bevyengine/bevy/blob/257d66e43afe776153eedb680bbf9171cd712f27/CREDITS.md) for the details of the licenses of those files.
 
 ### Your contributions
 

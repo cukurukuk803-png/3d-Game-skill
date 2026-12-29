@@ -185,7 +185,7 @@
 
 | 原畫 | 動態（圖生影片） | Sprite 結果（16 幀） |
 | --- | --- | --- |
-| <img src="../../src/video2dsprite-ryo/base.png" alt="洋紅背景上的 Ryo 原畫" width="200" /> | <img src="../../src/video2dsprite-ryo/run-6s-preview.gif" alt="Ryo 6 秒跑步影片預覽" width="220" /><br />[下載 MP4](../../src/video2dsprite-ryo/run-6s.mp4) | <img src="../../src/video2dsprite-ryo/preview-16.gif" alt="Ryo 16 幀跑步循環" width="150" /> |
+| <img src="../../src/video2dsprite-ryo/base.png" alt="洋紅背景上的 Ryo 原畫" width="200" /> | <img src="../../src/video2dsprite-ryo/run-6s-preview.gif" alt="Ryo 6 秒跑步影片預覽" width="220" /><br />[下載 MP4](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/video2dsprite-ryo/run-6s.mp4) | <img src="../../src/video2dsprite-ryo/preview-16.gif" alt="Ryo 16 幀跑步循環" width="150" /> |
 
 <p align="center">
   <img src="../../src/video2dsprite-ryo/strip-16.png" alt="Ryo 16 幀跑步 strip" width="720" />
@@ -218,3 +218,5 @@
     </td>
   </tr>
 </table>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

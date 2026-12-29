@@ -8,7 +8,7 @@ Discover templates on the creation page uses rounded Tabs from `open-design-ui-t
 
 The server exposes the positive public-asset list at `/design-system/`, with `/design-system` as the read-only catalog and `/web/design-system/` as a compatibility URL alias. Stable README logos and font-license paths are generated mirrors. No npm workspace dependency or separate publication is introduced.
 
-Brand materials are maintained in [the package Brandkit](../packages/design-system/brand/BRANDKIT.md) and [art direction](../packages/design-system/brand/MOTION_DESIGN.md); Library entries forward to those sources. They remain explicit creative context and do not automatically style authored videos. All Agents follow the [shared styling rules](../AGENTS.md#shared-design-system--required-for-every-agent).
+Brand materials are maintained in [the package Brandkit](../packages/design-system/brand/BRANDKIT.md) and [art direction](../packages/design-system/brand/MOTION_DESIGN.md); Library entries forward to those sources. They remain explicit creative context and do not automatically style authored videos. All Agents follow the [shared styling rules](../AGENTS.upstream.md#shared-design-system--required-for-every-agent).
 
 Explore is the workspace homepage. Project links open the editor directly. The home/session/browser rules below describe retained source surfaces, not additional MVP navigation. Native project iframes and export content never import application theme styles.
 
@@ -203,7 +203,7 @@ The shared `Skeleton` primitive uses `skeleton-base` and `skeleton-highlight` to
 
 ## Interaction and feedback contract
 
-This contract applies to new and changed product UI, including the editor, template discovery and native dialogs. The repository-wide entry is [AGENTS.md](../AGENTS.md#ui-design-system-and-interaction-feedback).
+This contract applies to new and changed product UI, including the editor, template discovery and native dialogs. The repository-wide entry is [AGENTS.md](../AGENTS.upstream.md#ui-design-system-and-interaction-feedback).
 
 | Situation | Required presentation |
 | --- | --- |
@@ -323,6 +323,8 @@ Every Agent authoring or reviewing Studio UI must check this list **before** wri
 - **Smooth, reduced-motion-safe transitions and tactile feedback.** Use shared duration and easing tokens (`--motion-duration-fast`, `--motion-duration-normal`, `--motion-ease-out`) for collapsible panels, expandable forms, row hover states, focus borders, and instant copy confirmation (`check-line` + `Copied`) alongside floating Toasts, disabling animations and transitions under `prefers-reduced-motion: reduce`.
 
 ### 6. Pre-write and browser self-check
-1. Before editing UI, re-read this checklist and [AGENTS.md](../AGENTS.md#ui-design-system-and-interaction-feedback).
+1. Before editing UI, re-read this checklist and [AGENTS.md](../AGENTS.upstream.md#ui-design-system-and-interaction-feedback).
 2. After building, inspect the live page in a real browser in **both light and dark themes** and at **wide and narrow widths**: verify paired inputs/selects/buttons share exact pixel heights and alignment, confirm cards/forms stretch full width without half-width shrink-wrapping or multi-line squished buttons, hover every row/tab/button, toggle active states, test inline rename (`Enter` / blur / `Escape`), open every `Popover`/`Select`/`Menu` (verifying a single floating surface with no inner box borders), navigate out of popovers, and verify loading/error transitions and `0` console errors.
 3. **Distill recurring style-review feedback into the rules.** Whenever the user points out a generalizable UI or styling defect (e.g., extra borders, double-boxed menus/Popovers, misaligned controls, or layout jitter), fix the defect and record the reusable constraint here as well as in `AGENTS.md` (cross-referencing this checklist) so future generated UI stays constrained against repeating it.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

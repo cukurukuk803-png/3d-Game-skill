@@ -11,7 +11,7 @@ There are breaking changes from previous versions of Phaser.
 
 ## Bitmap and Geometry Mask New Features
 
-![Masks](images/masks.png)
+[Masks](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/images/masks.png)
 
 * The Bitmap Mask constructor is now capable of creating an Image Game Object from the new optional arguments: `x, y, texture, frame` if no masked object is provided.
 * The Bitmap Mask now registers itself with the Game Object Factory. This means you can do `this.add.bitmapMask()` from within a Scene, for easier creation.
@@ -35,3 +35,5 @@ There are breaking changes from previous versions of Phaser.
 Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 📖 Read the [Phaser 3 API Docs](https://newdocs.phaser.io/) 💻 Browse 2000+ [Code Examples](https://labs.phaser.io) 🤝 Join the awesome [Phaser Discord](https://discord.gg/phaser)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

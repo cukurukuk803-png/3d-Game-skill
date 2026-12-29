@@ -260,7 +260,7 @@ npm ci
 npm run studio:dev -- start --profile first-run --fixture app-basics
 ```
 
-提交 pull request 之前请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；编程智能体请从 [AGENTS.md](AGENTS.md) 开始。开发者还可以看[产品概览](docs/agent/context.md)、[开发者指南](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md)和[发布流程](docs/release-operations.md)（目前只有英文版）。
+提交 pull request 之前请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；编程智能体请从 [AGENTS.md](AGENTS.upstream.md) 开始。开发者还可以看[产品概览](docs/agent/context.md)、[开发者指南](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md)和[发布流程](docs/release-operations.md)（目前只有英文版）。
 
 <a id="build-a-plugin"></a>
 
@@ -307,3 +307,5 @@ npm run plugin:doctor -- ~/studio-plugins/my-plugin      # 按 Genex 的方式�
 [隐私](PRIVACY.md) · [安全](SECURITY.md) · [代码签名政策](#code-signing-policy) · [MIT 许可证](LICENSE) · [第三方声明](THIRD-PARTY-NOTICES.md)
 
 <sub>Unreal Engine、Unity、Godot、Roblox 以及本页的其他产品名称和标志归各自所有者所有。Genex 与它们没有关联。</sub>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

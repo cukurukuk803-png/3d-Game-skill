@@ -3,7 +3,7 @@
 This is the reference for what is checked before code reaches `v2/main`: the
 stages of the pre-push gate, what GitHub CI runs and where, and how the two
 relate. The rule itself (run the gate before every push) is in
-[`AGENTS.md`](../AGENTS.md#before-pushing). Diagnosing a failing stage is the
+[`AGENTS.md`](../AGENTS.upstream.md#before-pushing). Diagnosing a failing stage is the
 `pre-push-gate` skill. This file is the only place the stage list is written
 out; everything else points here.
 
@@ -375,3 +375,5 @@ The lease covers `local:gate` and `local:gate:draft` only. A bare
   runs each. A count that makes gates fail on time limits, or finish no
   sooner in total, is too high. A value that is not a whole number of at
   least 1 is reported and treated as 1.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

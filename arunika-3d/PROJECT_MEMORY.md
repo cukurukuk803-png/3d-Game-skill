@@ -9,7 +9,7 @@ Membantu AI membuat game 3D orisinal di sandbox, menyambung pekerjaan lintas ses
 ## Keputusan yang dipertahankan
 
 - Three.js 0.180.0 dan ES modules lokal tetap menjadi inti. Python 3.9+ menangani perencanaan dan pengemasan tanpa npm. Node digunakan untuk Asset Scout. Blender hanya diperlukan untuk pekerjaan editor seperti dekimasi.
-- Koleksi 64 sumber, 94 entri aset, 17 model ber-rig dan dua demo terdahulu tetap tersedia di jalur semula. Data pengguna dan kredensial dikecualikan dari metadata contoh.
+- Koleksi 64 sumber, 111 entri aset, 17 model ber-rig dan dua demo terdahulu tetap tersedia di jalur semula. Data pengguna dan kredensial dikecualikan dari metadata contoh.
 - Generator membuat direktori baru. Ia menyalin runtime yang relevan dan model Knight hanya jika rig diaktifkan. Katalog sumber dan seluruh vendor tidak ikut ke dalam game hasil ekspor.
 - Rekam keputusan di project.json melalui CLI. PROJECT_MEMORY.md, TASKS.md dan ARCHITECTURE.md hasil generator adalah tampilan yang dapat diterbitkan ulang. Gunakan NOTES.md untuk tulisan manual yang perlu dipertahankan.
 - Pertahankan pemisahan state permainan dan objek GPU. Satu update tetap 60 Hz, satu pemilik perubahan inventaris dan satu klaim hadiah per quest.
@@ -38,3 +38,7 @@ Gunakan tests/generator.py untuk menguji hasil generator, tests/browser.py untuk
 ## Koleksi Studio
 
 Peta awal ada di BACA-DULU.md. Router membaca tabel langsung agar jalur manual dan CLI sama. Materi asli dikelompokkan berdasarkan bidang dan sumber di studio/, di luar runtime dan ekspor game. Sesudah memperbarui sumber, cek commit dan lisensi di catalog/studio-sources.json, buat ulang indeks dengan `python3 -B scripts/studio.py` dan uji pemilihan file dengan `python3 -B tests/studio.py`. Paket tambahan dipisah per bidang. Batas materi lokal saja ada di KREDIT.md.
+
+## Audit total
+
+Gunakan ID pada catalog/studio.json untuk membedakan nama yang sama. Jangan pernah mengaktifkan kumpulan sumber sebagai plugin. Uji ulang rute, indeks dan kemasan setelah mengubah BACA-DULU.md atau studio/. Bukti dan urutan kerja disimpan di audit/PROGRES.md di akar checkout.

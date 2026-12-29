@@ -21,7 +21,7 @@
 > 
 > 👉 **[Click here to explore the SkinTokens repository now!](https://github.com/VAST-AI-Research/SkinTokens)**
 
-![teaser](assets/doc/unirig_teaser.png)
+[teaser](https://github.com/VAST-AI-Research/UniRig/blob/6793c6640ff01c8fb389f3993434124bb43d2933/assets/doc/unirig_teaser.png)
 
 This repository contains the official implementation for the **SIGGRAPH'25 (TOG) UniRig** framework, a unified solution for automatic 3D model rigging, developed by Tsinghua University and [Tripo](https://www.tripo3d.ai).
 
@@ -33,7 +33,7 @@ Rigging 3D models – creating a skeleton and assigning skinning weights – is 
 
 Combining UniRig with keyframe animation produces these following results:
 
-| ![devil](assets/doc/devil.gif) | ![dragon](assets/doc/dragon.gif) | ![rabbit](assets/doc/rabbit.gif) |
+| [devil](https://github.com/VAST-AI-Research/UniRig/blob/6793c6640ff01c8fb389f3993434124bb43d2933/assets/doc/devil.gif) | [dragon](https://github.com/VAST-AI-Research/UniRig/blob/6793c6640ff01c8fb389f3993434124bb43d2933/assets/doc/dragon.gif) | [rabbit](https://github.com/VAST-AI-Research/UniRig/blob/6793c6640ff01c8fb389f3993434124bb43d2933/assets/doc/rabbit.gif) |
 |:-----------------------------:|:-------------------------------:|:-------------------------------:|
 
 The full UniRig system consists of two main stages:
@@ -288,7 +288,7 @@ The best results typically appear around epoch 120, after approximately 18 hours
 
 It is also noted that in ar training, lower validation CE loss does NOT necessarily imply better skeleton generation results. This can be verified in the following picture:
 
-![alt text](assets/doc/ar_training.png)
+[alt text](https://github.com/VAST-AI-Research/UniRig/blob/6793c6640ff01c8fb389f3993434124bb43d2933/assets/doc/ar_training.png)
 
 After training, change `resume_from_checkpoint` to path of the final model to see the results in the inference task. Create a new inference task named `rignet_ar_inference_scratch.yaml` in `configs/task`:
 
@@ -427,3 +427,5 @@ We would like to thank the following open-source projects and research works:
 - [Articulation-XL2.0](https://huggingface.co/datasets/Seed3D/Articulation-XL2.0) for a curated dataset
 
 We are grateful to the broader research community for their open exploration and contributions to the field of 3D generation.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

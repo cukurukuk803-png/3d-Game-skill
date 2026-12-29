@@ -49,7 +49,7 @@
 
 菜单与首次调用后打开技能文档，让名称和内容成为后续操作的共同参照。共享弹窗覆盖在文档上方，关闭后仍回到原内容。
 
-![13.00s · 构图参考](assets/reference-3.webp)
+[13.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-fb18104a-3399-4531-adf1-88e48414c7dc/source/assets/reference-3.webp)
 
 ## 共享与下载各讲清一个动作
 
@@ -244,3 +244,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

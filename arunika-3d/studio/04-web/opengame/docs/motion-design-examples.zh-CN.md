@@ -24,7 +24,7 @@
 
 **复用：** 编号观点、真人表达与辅助证据卡片。 **换成你的：** 创作者、口播主题、关键词与佐证素材。
 
-[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/presenter-listicle/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [原片](../library/skills/openmotion-presenter-story/assets/careerwithriya-reference.mp4) · [上游改编完整视频](../library/skills/openmotion-presenter-story/assets/careerwithriya-result.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/presenter-listicle/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [原片](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/careerwithriya-reference.mp4) · [上游改编完整视频](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/careerwithriya-result.mp4)
 
 #### 边讲边演示，把工作流变成故事
 
@@ -37,7 +37,7 @@
 
 **复用：** 真人与屏幕交替、简洁字幕和可读的插入画面。 **换成你的：** 你的录制、工作方法和屏幕素材。
 
-[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/workflow-demo/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [原片](../library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-reference.mp4) · [上游改编完整视频](../library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-result.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/workflow-demo/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [原片](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-reference.mp4) · [上游改编完整视频](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-result.mp4)
 
 #### 真人和产品，在同一个故事里
 
@@ -50,7 +50,7 @@
 
 **复用：** 开场、画中画、重点标注与结果展示。 **换成你的：** 产品、人物、实际操作与结尾表达。
 
-[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/product-walkthrough/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [原片](../library/skills/openmotion-presenter-story/assets/john-tagudin-capso-reference.mp4) · [上游改编完整视频](../library/skills/openmotion-presenter-story/assets/john-tagudin-capso-result.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/product-walkthrough/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [原片](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/john-tagudin-capso-reference.mp4) · [上游改编完整视频](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/john-tagudin-capso-result.mp4)
 
 > 用我的口播和屏幕录制复用这个结构。保留我的语气，按实际语音剪辑并对齐字幕；用截图、画中画和动效说明观点。先让我看带声音的预览，再交付可编辑工程和 MP4。
 
@@ -64,7 +64,7 @@
 
 **保留：portal 节奏、立体字与镜头推进.** **替换：标题、副标题和立体短句.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/wireframe-portal-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/wireframe-portal-title.json) · [MP4](../library/skills/openmotion-design-remix/previews/wireframe-portal-title.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/wireframe-portal-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/wireframe-portal-title.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/wireframe-portal-title.mp4)
 
 ### 树叶遮罩标题 · Understory → OpenMotion
 
@@ -75,7 +75,7 @@
 
 **保留：树叶扫过、景深、遮挡和阅读停留.** **替换：两段品牌文案.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/canopy-part-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/canopy-part-title.json) · [MP4](../library/skills/openmotion-design-remix/previews/canopy-part-title.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/canopy-part-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/canopy-part-title.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/canopy-part-title.mp4)
 
 ### 界面空间揭示 · Product tour → AI editing story
 
@@ -86,7 +86,7 @@
 
 **保留：倾斜画布、空间层级和连续镜头.** **替换：主标题、文档名称与社区文案.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/ui-3d-reveal/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/ui-3d-reveal.json) · [MP4](../library/skills/openmotion-design-remix/previews/ui-3d-reveal.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/ui-3d-reveal/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/ui-3d-reveal.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/ui-3d-reveal.mp4)
 
 ### 立体代码卡片 · loadConfig() → cutVideo()
 
@@ -97,7 +97,7 @@
 
 **保留：挤出厚度、语法配色与镜头运动.** **替换：函数、变量与展示代码.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-3d-extrude/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/code-3d-extrude.json) · [MP4](../library/skills/openmotion-design-remix/previews/code-3d-extrude.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-3d-extrude/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/code-3d-extrude.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/code-3d-extrude.mp4)
 
 ### 粒子聚合文字 · parse / optimize / emit → select / trim / render
 
@@ -108,7 +108,7 @@
 
 **保留：固定种子的粒子运动与聚合节奏.** **替换：流程名称与步骤.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-particle-assemble/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/code-particle-assemble.json) · [MP4](../library/skills/openmotion-design-remix/previews/code-particle-assemble.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-particle-assemble/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/code-particle-assemble.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/code-particle-assemble.mp4)
 
 ### 玻璃信息卡片 · Device widgets → creator workspace
 
@@ -119,7 +119,7 @@
 
 **保留：玻璃材质、卡片层级、错峰入场与进度动效.** **替换：标签、单位与功能叙事.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/liquid-glass-widgets/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/liquid-glass-widgets.json) · [MP4](../library/skills/openmotion-design-remix/previews/liquid-glass-widgets.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/liquid-glass-widgets/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [替换配置](../library/skills/openmotion-design-remix/presets/liquid-glass-widgets.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/liquid-glass-widgets.mp4)
 
 ## 怎么复用
 
@@ -141,3 +141,5 @@ UI 案例保留部分原品牌示意画面，不是当前 OpenMotion 界面截�
 | [Decision Tree](../template-library/decision-tree/index.html) | 换问题与路径，保留节点揭示逻辑；需要独立渲染新对比。 |
 
 [架构与提案](motion-md.zh-CN.md) · [社区贡献](../library/README.zh-CN.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

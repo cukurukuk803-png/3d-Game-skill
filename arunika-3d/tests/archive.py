@@ -11,6 +11,11 @@ files = subprocess.check_output(
     ["git", "ls-files", "-z", "."], cwd=ROOT
 ).decode().strip("\0").split("\0")
 manifest = (ROOT / "SHA256SUMS").read_text().splitlines()
+for sub in sorted((ROOT / "studio").glob("*/SHA256SUMS")):
+    lines = sub.read_text().splitlines()
+    assert all(line.split("  ", 1)[1].startswith(sub.parent.relative_to(ROOT).as_posix() + "/") for line in lines)
+    manifest.extend(lines)
+assert len(manifest) == len(files)-1
 assert set(files) == {"SHA256SUMS"} | {line.split("  ", 1)[1] for line in manifest}
 archives = defaultdict(set)
 for rel in files:

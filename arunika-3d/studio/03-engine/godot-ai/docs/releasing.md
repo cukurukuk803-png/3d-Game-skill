@@ -1,6 +1,6 @@
 # Releasing and self-update
 
-Part of the Godot AI agent guide — see [AGENTS.md](../AGENTS.md) for the
+Part of the Godot AI agent guide — see [AGENTS.md](../AGENTS.upstream.md) for the
 always-loaded rules.
 
 Godot AI v4 has one signed canonical tree and one update path, specified in
@@ -466,8 +466,8 @@ pass:
   with `GODOT_BIN` set. Cover current activation, the v3 capsule, legacy
   restart and tamper recovery. See [verification](verification.md) for manual checks.
 
-Use [qualification](../.github/workflows/release-qualification.yml) and
-[public validation](../.github/workflows/release-validation.yml) for the exact
+Use [qualification](../github-host/workflows/release-qualification.yml) and
+[public validation](../github-host/workflows/release-validation.yml) for the exact
 candidate. Keep the [one-time pre-v4 evidence](https://github.com/hi-godot/godot-ai/blob/91231285bbfdfd9a882288fdfa1b322f45352130/docs/verification/pre-v4-updater-one-time-evidence.md)
 separate from recurring checks.
 
@@ -560,3 +560,5 @@ it is not a claim that the runtime job downloaded or retained the archive.
 This gate authenticates the main executable only, not the complete app bundle,
 system libraries, runner image, or runner integrity. It does not replace the
 exact-candidate runtime checks and human approvals. Storm baselines are diagnostic.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

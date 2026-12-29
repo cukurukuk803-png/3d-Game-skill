@@ -16,7 +16,7 @@ How to add editor behaviour to the plugin in `plugins/EngineWire/`. Built-in con
 | add capabilities from a plugin of your own, without changing EngineWire | [Capabilities from another plugin](#capabilities-from-another-plugin) |
 | know what a review will ask of your code | [Rules for plugin code](#rules-for-plugin-code) |
 
-See the [catalog guide](../src/tools/catalog/AGENTS.md) for the TypeScript side and the [plugin guide](../plugins/EngineWire/AGENTS.md) for the C++ layout and area-specific rules.
+See the [catalog guide](../src/tools/catalog/AGENTS.upstream.md) for the TypeScript side and the [plugin guide](../plugins/EngineWire/AGENTS.upstream.md) for the C++ layout and area-specific rules.
 
 ## How a request reaches a handler
 
@@ -272,3 +272,5 @@ The bridge plugins are folders of their own beside the plugin (`plugins/EngineWi
 - [Testing Guide](testing-guide.md): the suites and the checks
 - [Security and receipts](security-and-receipts.md): scopes, consent, path gating, refusal codes
 - [Protocol](protocol.md): transports, version negotiation, cancellation
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

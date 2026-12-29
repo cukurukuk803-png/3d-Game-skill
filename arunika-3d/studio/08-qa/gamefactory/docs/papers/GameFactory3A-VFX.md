@@ -95,7 +95,7 @@ The benchmark stage is not part of this release yet. Textures, meshes and effect
 
 Effect trees are an asset type of this repository. The [VFX skill](../../agent_skills/asset_qa/vfx/SKILL.md) tells an agent how to write a tree, render it and read the report. [`operators/gen_vfx`](../../operators/gen_vfx/operator.py) renders one tree per task, and [`pipeline/assets_gen/gen_vfx/run.py`](../../pipeline/assets_gen/gen_vfx/run.py) runs a task list. The executor code is in `engine_adapters/<engine>/vfx/effect_tree/` for [Unreal Engine](../../engine_adapters/ue5/vfx/effect_tree/), [Unity](../../engine_adapters/unity3d/vfx/effect_tree/) and [Godot](../../engine_adapters/godot/vfx/effect_tree/); the stage projects and asset banks are downloaded from the dataset on first use.
 
-For spawning existing effect assets in a game, this repository also provides a [template VFX skill](../../agent_skills/engine_context/create-vfx-effects/SKILL.md) and interfaces for [Unreal Engine](../../engine_adapters/ue5/vfx/vfx_functions.py) and [Unity](../../engine_adapters/unity3d/vfx/Runtime/A3Game_VFX.cs). These are separate from the effect-tree executors.
+For spawning existing effect assets in a game, this repository also provides a [template VFX skill](../../agent_skills/engine_context/create-vfx-effects/SKILL.md) and interfaces for [Unreal Engine](../../engine_adapters/ue5/vfx/editor/vfx_functions.py) and [Unity](../../engine_adapters/unity3d/vfx/Runtime/A3Game_VFX.cs). These are separate from the effect-tree executors.
 
 ## Getting started
 
@@ -137,3 +137,5 @@ Each VFX-Bench prompt has a frozen checklist of about twelve atomic items. A sys
 ## License
 
 For the terms of the data, see the dataset card on Hugging Face. Third-party assets used for rendering are not covered and are not redistributed.
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

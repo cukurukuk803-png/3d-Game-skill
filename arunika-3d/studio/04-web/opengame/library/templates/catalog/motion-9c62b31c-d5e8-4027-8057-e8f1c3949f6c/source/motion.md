@@ -67,7 +67,7 @@
 
 先建立人物，再让相关手机、购物或服务物件进入。物件围绕人物形成关系，下一镜从其中一个物件继续。
 
-![24.98s · 构图参考](assets/reference-3.webp)
+[24.98s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-9c62b31c-d5e8-4027-8057-e8f1c3949f6c/source/assets/reference-3.webp)
 
 ## 镜头通过共享对象交接
 
@@ -269,3 +269,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

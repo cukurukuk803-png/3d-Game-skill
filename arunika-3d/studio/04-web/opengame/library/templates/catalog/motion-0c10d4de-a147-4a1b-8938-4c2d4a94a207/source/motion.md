@@ -49,7 +49,7 @@
 
 浅灰纸感底承托书写笔触，黑墨与细点线形成粗细对照。主字居中，少量索引退到边角；收尾短句可用稳重衬线，和技术小字区分。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-0c10d4de-a147-4a1b-8938-4c2d4a94a207/source/assets/reference-1.webp)
 
 ## 笔画散开后，保留数量关系
 
@@ -71,7 +71,7 @@
 
 多个网络先形成独立对象，再加入球体与科学图版。镜头拉远，给越来越多的图形腾出位置，保留统一细线和纸面材质。
 
-![10.00s · 构图参考](assets/reference-5.webp)
+[10.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-0c10d4de-a147-4a1b-8938-4c2d4a94a207/source/assets/reference-5.webp)
 
 ## 铺满以后，清场给产品说明
 
@@ -249,3 +249,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

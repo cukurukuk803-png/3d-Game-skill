@@ -4,7 +4,7 @@ The fastest and smallest JavaScript **polygon triangulation** library. 4KB gzipp
 [![Node](https://github.com/mapbox/earcut/actions/workflows/node.yml/badge.svg)](https://github.com/mapbox/earcut/actions/workflows/node.yml)
 [![](https://img.shields.io/badge/simply-awesome-brightgreen.svg)](https://github.com/mourner/projects)
 
-![Earcut triangulation example](earcut.png)
+[Earcut triangulation example](https://github.com/mapbox/earcut/blob/90f0e763296627bc61213999a7595b5ee0492144/earcut.png)
 
 Earcut is designed to be fast enough for real-time [triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) in the browser,
 favoring raw speed and simplicity over triangulation quality,

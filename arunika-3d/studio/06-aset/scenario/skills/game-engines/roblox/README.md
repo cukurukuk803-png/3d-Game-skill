@@ -92,12 +92,12 @@ The [live evidence](../../../tests/scenario-roblox-expert/evidence/README.md) sh
 test runs: four screen recordings, 30 screenshots with their test numbers, a one-page PDF per skill,
 a 3-page overview and the blind-test table. Each GIF below links to its MP4.
 
-[![An agent-driven playtest: the avatar walks to four pads that light up](../../../tests/scenario-roblox-expert/evidence/videos/scenario-roblox-expert-agent-playtest.gif)](../../../tests/scenario-roblox-expert/evidence/videos/scenario-roblox-expert-agent-playtest.mp4)
-[![The Looks kit switching lighting moods during a flythrough](../../../tests/scenario-roblox-expert/evidence/videos/scenario-roblox-environment-lighting-moods.gif)](../../../tests/scenario-roblox-expert/evidence/videos/scenario-roblox-environment-lighting-moods.mp4)
+[[An agent-driven playtest: the avatar walks to four pads that light up](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-expert-agent-playtest.gif)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-expert-agent-playtest.mp4)
+[[The Looks kit switching lighting moods during a flythrough](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-environment-lighting-moods.gif)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-environment-lighting-moods.mp4)
 
-![The spawn camera in four lighting looks](../../../tests/scenario-roblox-expert/evidence/screenshots/environment-2.jpg)
-![A HUD and shop laid out on a phone in landscape and portrait](../../../tests/scenario-roblox-expert/evidence/screenshots/ui-1.jpg)
-![A hat attached on the server, seated on the avatar in a playtest](../../../tests/scenario-roblox-expert/evidence/screenshots/assets-4.jpg)
+[The spawn camera in four lighting looks](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/environment-2.jpg)
+[A HUD and shop laid out on a phone in landscape and portrait](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/ui-1.jpg)
+[A hat attached on the server, seated on the avatar in a playtest](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/assets-4.jpg)
 
 ## Requirements
 
@@ -136,3 +136,5 @@ repository. The skills were written with this repository's names, frontmatter (`
 Paths such as `tests/code/...`, `tests/places/...` or `tests/live_evidence/...` inside the skills
 point to the build project (tests, live evidence) on the author's machine; they are provenance only
 and are not part of this repo.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

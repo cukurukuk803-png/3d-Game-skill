@@ -2,7 +2,7 @@
 
 The **rules** for skill maintenance — the four numbered requirements, the
 invocation-mode policy, the listing budget — are in
-[`AGENTS.md`](../AGENTS.md#maintaining-the-skills). This page is the _how_: what
+[`AGENTS.md`](../AGENTS.upstream.md#maintaining-the-skills). This page is the _how_: what
 makes a description fire, what makes an eval case measure the right thing, and
 the loop for tuning both. It exists because `verify:skills` can prove a skill is
 well-formed but cannot prove it is ever _reachable_, and the tool that measures
@@ -609,3 +609,5 @@ release changes the default model.
 7. `RUNS=5 npm run skills:eval` — the **whole** suite — is ≥80% on every
    first-move case, including the skills you did not touch, and the hand-off
    column is read on its own rather than against that number.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

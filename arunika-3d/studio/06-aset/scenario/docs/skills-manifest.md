@@ -10,7 +10,7 @@ Two files at the repository root, with different readers:
 The Scenario agent is the agent built into the Scenario app. The file and the field carry its role,
 not its product name, so a rename of the product breaks no consumer.
 
-[AGENTS.md](../AGENTS.md) "Adding a skill" says when to edit `scenario-agent.json`.
+[AGENTS.md](../AGENTS.upstream.md) "Adding a skill" says when to edit `scenario-agent.json`.
 
 ## Reading it
 
@@ -59,3 +59,5 @@ not its product name, so a rename of the product breaks no consumer.
     reach for a reason its text does not show.
 - The generator fails on a folder holding no skill, a name that is no skill, a skill an excluded
   folder already covers, and a duplicate.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -520,7 +520,7 @@ are used.
 
 ### [Flutter-EasySpeechRecognition](https://github.com/Jason-chen-coder/Flutter-EasySpeechRecognition)
 
-It extends [./flutter-examples/streaming_asr](./flutter-examples/streaming_asr) by
+It extends [./flutter-examples/streaming_asr](https://github.com/k2-fsa/sherpa-onnx/tree/372085d359e260744843084ba9f5849a62ff96cb/flutter-examples/streaming_asr) by
 downloading models inside the app to reduce the size of the app.
 
 Note: [[Team B] Sherpa AI backend](https://github.com/umgc/spring2025/pull/82) also uses

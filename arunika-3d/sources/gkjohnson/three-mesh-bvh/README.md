@@ -9,7 +9,7 @@
 
 A Bounding Volume Hierarchy (BVH) implementation to speed up raycasting and enable spatial queries against three.js meshes.
 
-![screenshot](./docs/example-sm.gif)
+[screenshot](https://github.com/gkjohnson/three-mesh-bvh/blob/37ea8d772c9260e73df9f9731a4935d6b015836d/docs/example-sm.gif)
 
 Casting 500 rays against an 80,000 polygon model at 60fps!
 
@@ -267,14 +267,14 @@ See the shader implementation in the [simple GPU Path Tracing example](https://g
 
 See the [docs site](https://gkjohnson.github.io/tools/docs/three-mesh-bvh/) for full API documentation.
 
-The same documentation is also available as markdown in [API.md](./API.md) and, for WebGPU, [WEBGPU_API.md](./WEBGPU_API.md).
+The same documentation is also available as markdown in [API.md](https://github.com/gkjohnson/three-mesh-bvh/blob/37ea8d772c9260e73df9f9731a4935d6b015836d/API.md) and, for WebGPU, [WEBGPU_API.md](https://github.com/gkjohnson/three-mesh-bvh/blob/37ea8d772c9260e73df9f9731a4935d6b015836d/WEBGPU_API.md).
 
 ## Gotchas
 
 - When querying the MeshBVH directly all shapes and geometry are expected to be specified in the local frame of the BVH. When using three.js' built in raycasting system all results are implicitly transformed into world coordinates.
 - A bounds tree can be generated for either an indexed or non-indexed `BufferGeometry`, but an index will
   be produced and retained as a side effect of the construction unless the "indirect" option is used.
-- The bounds hierarchy is _not_ dynamic, so geometry that uses morph targets or skinning cannot be used. Though if vertex positions are modified directly the [refit](./API.md#refit-1) function can be used to adjust the bounds tree.
+- The bounds hierarchy is _not_ dynamic, so geometry that uses morph targets or skinning cannot be used. Though if vertex positions are modified directly the [refit](https://github.com/gkjohnson/three-mesh-bvh/blob/37ea8d772c9260e73df9f9731a4935d6b015836d/API.md#refit-1) function can be used to adjust the bounds tree.
 - If the geometry is changed then a new bounds tree will need to be generated or refit.
 - [InterleavedBufferAttributes](https://threejs.org/docs/#api/en/core/InterleavedBufferAttribute) are not supported with the geometry index buffer attribute.
 - A separate bounds tree root is generated for each [geometry group](https://threejs.org/docs/#api/en/objects/Group), which could result in less than optimal raycast performance on geometry with lots of groups. Triangles excluded from these groups are not included in the BVH.

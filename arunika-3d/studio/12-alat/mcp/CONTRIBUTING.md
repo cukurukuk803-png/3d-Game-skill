@@ -15,7 +15,7 @@ who happen to have write access to this repository.
 ## Why this policy exists
 
 The reference servers are developed with an AI-assisted, prompt-driven workflow
-built around shared conventions and strict gates (see [`AGENTS.md`](./AGENTS.md)):
+built around shared conventions and strict gates (see [`AGENTS.md`](AGENTS.upstream.md)):
 seven independently published packages in two languages, each with its own
 tests, type checks, lint and release steps, all tracked on one project board.
 
@@ -147,7 +147,7 @@ All participation is governed by the [Code of Conduct](./CODE_OF_CONDUCT.md).
 ## For maintainers
 
 The rules for maintainers and the agents working for them are in
-[`AGENTS.md`](./AGENTS.md), and the procedures are in the skills it indexes. Before
+[`AGENTS.md`](AGENTS.upstream.md), and the procedures are in the skills it indexes. Before
 pushing, run `npm run format` at the repository root and then
 **`npm run local:gate`**, which runs every check CI runs for both languages:
 the repo-wide guards, each TypeScript server's checks (format check, lint
@@ -169,3 +169,5 @@ by date instead. [`RELEASING.md`](./RELEASING.md) describes both, and how a
 release is published.
 
 Thank you for helping make the MCP servers better for everyone!
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

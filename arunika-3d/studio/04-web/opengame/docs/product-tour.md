@@ -16,7 +16,7 @@ OpenMotion 的模板库把视频参考、Motion.md 和复刻指令放在同一�
 
 点击 **复刻模板**，复制包含准确模板名称和 ID 的指令，粘贴到自己的 Agent，再补充品牌规范、文案与素材。尚未安装时，指令会引导 Agent 阅读官方安装指南。
 
-![复刻模板指令](readme/live-product/remix.zh-CN.jpg)
+[复刻模板指令](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/live-product/remix.zh-CN.jpg)
 
 > 保留这个参考的镜头顺序、转场与节奏，把品牌、文案和产品画面换成我提供的材料。先在 Studio 中打开可编辑结果，确认后导出 MP4。
 
@@ -25,3 +25,5 @@ OpenMotion 的模板库把视频参考、Motion.md 和复刻指令放在同一�
 Agent 创建工程后，打开返回的 Studio 链接。检查镜头、字幕和声音，在时间轴中调整，再导出成片。参考视频与 Motion.md 提供创作指导；只有带可编辑源码的模板才可以直接创建源码副本。
 
 [安装指南](https://github.com/nexu-io/openmotion/blob/main/docs/install.md) · [Agent 接入](agent-adapters.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

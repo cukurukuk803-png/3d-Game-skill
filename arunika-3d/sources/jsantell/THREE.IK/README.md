@@ -16,7 +16,7 @@ There are many [open issues] regarding axis alignment, new constraints, alternat
 
 `$ npm install --save three three-ik`
 
-or include the build at [build/three-ik.js](build/three-ik.js):
+or include the build at [build/three-ik.js](https://github.com/jsantell/THREE.IK/blob/cdd3650247ca32155a5667a01e729a7ce38de1c4/build/three-ik.js):
 
 ```html
 <script src="build/three-ik.js"></script>

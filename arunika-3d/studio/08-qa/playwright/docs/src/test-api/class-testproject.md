@@ -4,7 +4,7 @@
 
 Playwright Test supports running multiple test projects at the same time. This is useful for running tests in multiple configurations. For example, consider running tests against multiple browsers. This type describes format of a project in the configuration file, to access resolved configuration parameters at run time use [FullProject].
 
-`TestProject` encapsulates configuration specific to a single project. Projects are configured in [`property: TestConfig.projects`] specified in the [configuration file](../test-configuration.md). Note that all properties of [TestProject] are available in the top-level [TestConfig], in which case they are shared between all projects. The exception is [`property: TestProject.webServer`]: top-level servers are started separately, for the whole run.
+`TestProject` encapsulates configuration specific to a single project. Projects are configured in [`property: TestConfig.projects`] specified in the [configuration file](../test-configuration-js.md). Note that all properties of [TestProject] are available in the top-level [TestConfig], in which case they are shared between all projects. The exception is [`property: TestProject.webServer`]: top-level servers are started separately, for the whole run.
 
 Here is an example configuration that runs every test in Chromium, Firefox and WebKit, both Desktop and Mobile versions.
 
@@ -140,7 +140,7 @@ Now `npx playwright test` only runs `chromium`, while `npx playwright test --pro
     - `threshold` ?<[float]> an acceptable perceived color difference between the same pixel in compared images, ranging from `0` (strict) and `1` (lax). `"pixelmatch"` comparator computes color difference in [YIQ color space](https://en.wikipedia.org/wiki/YIQ) and defaults `threshold` value to `0.2`.
     - `maxDiffPixels` ?<[int]> an acceptable amount of pixels that could be different, unset by default. Note that `threshold` defines which pixels are considered different.
     - `maxDiffPixelRatio` ?<[float]> an acceptable ratio of pixels that are different to the total amount of pixels, between `0` and `1` , unset by default. Note that `threshold` defines which pixels are considered different.
-  - `toPass` ?<[Object]> Configuration for the [expect(value).toPass()](../test-assertions.md) method.
+  - `toPass` ?<[Object]> Configuration for the [expect(value).toPass()](../test-assertions-js.md) method.
     - `timeout` ?<[int]> timeout for toPass method in milliseconds.
     - `intervals` ?<[Array]<[int]>> probe intervals for toPass method in milliseconds.
 
@@ -161,17 +161,17 @@ You can configure entire test project to concurrently run all tests in all files
 * since: v1.10
 - type: ?<[RegExp]|[Array]<[RegExp]>>
 
-Filter to only run tests with a title matching one of the patterns. For example, passing `grep: /cart/` should only run tests with "cart" in the title. Also available globally and in the [command line](../test-cli.md) with the `-g` option. The regular expression will be tested against the string that consists of the project name, the test file name, the `test.describe` name (if any), the test name and the test tags divided by spaces, e.g. `chromium my-test.spec.ts my-suite my-test`.
+Filter to only run tests with a title matching one of the patterns. For example, passing `grep: /cart/` should only run tests with "cart" in the title. Also available globally and in the [command line](../test-cli-js.md) with the `-g` option. The regular expression will be tested against the string that consists of the project name, the test file name, the `test.describe` name (if any), the test name and the test tags divided by spaces, e.g. `chromium my-test.spec.ts my-suite my-test`.
 
-`grep` option is also useful for [tagging tests](../test-annotations.md#tag-tests).
+`grep` option is also useful for [tagging tests](../test-annotations-js.md#tag-tests).
 
 ## property: TestProject.grepInvert
 * since: v1.10
 - type: ?<[RegExp]|[Array]<[RegExp]>>
 
-Filter to only run tests with a title **not** matching any of the patterns. This is the opposite of [`property: TestProject.grep`]. Also available globally and in the [command line](../test-cli.md) with the `--grep-invert` option.
+Filter to only run tests with a title **not** matching any of the patterns. This is the opposite of [`property: TestProject.grep`]. Also available globally and in the [command line](../test-cli-js.md) with the `--grep-invert` option.
 
-`grepInvert` option is also useful for [tagging tests](../test-annotations.md#tag-tests).
+`grepInvert` option is also useful for [tagging tests](../test-annotations-js.md#tag-tests).
 
 ## property: TestProject.ignoreSnapshots
 * since: v1.44
@@ -277,7 +277,7 @@ Whether to skip entries from `.gitignore` when searching for test files. By defa
   - `count` <[int]> The maximum number of retries given to a failed test when this entry applies.
   - `condition` ?<[RegExp]> Regular expression matched against the error messages of the failed attempt. An entry without a condition always applies.
 
-The maximum number of retry attempts given to failed tests. Learn more about [test retries](../test-retries.md#retries).
+The maximum number of retry attempts given to failed tests. Learn more about [test retries](../test-retries-js.md#retries).
 
 Set to a list to make the number of retries depend on the error, see [`property: TestConfig.retries`].
 
@@ -413,7 +413,7 @@ Use [`property: TestConfig.timeout`] to change this option for all projects.
 * since: v1.10
 - type: ?<[TestOptions]>
 
-Options for all tests in this project, for example [`property: TestOptions.browserName`]. Learn more about [configuration](../test-configuration.md) and see [available options][TestOptions].
+Options for all tests in this project, for example [`property: TestOptions.browserName`]. Learn more about [configuration](../test-configuration-js.md) and see [available options][TestOptions].
 
 ```js title="playwright.config.ts"
 import { defineConfig } from '@playwright/test';
@@ -510,3 +510,5 @@ export default defineConfig({
   ],
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

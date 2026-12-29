@@ -6,7 +6,7 @@ disable-model-invocation: false
 
 # Testing
 
-The **rules** are in [`AGENTS.md`](../../../AGENTS.md) under **Always test new
+The **rules** are in [`AGENTS.md`](../../../AGENTS.upstream.md) under **Always test new
 or modified code**: new behavior comes with tests, every TypeScript file clears
 the per-file coverage gate, test at the protocol level where you can, and keep
 expected error output off the console. This skill explains the harness each
@@ -336,3 +336,5 @@ A test that expects an error keeps it off the console. Spy on the logger for
 the duration of the test (`vi.spyOn(console, "error").mockImplementation(() =>
 {})`, restored afterwards), and pipe a spawned server's stderr rather than
 inheriting it.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

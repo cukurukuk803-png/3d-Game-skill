@@ -5,7 +5,7 @@ title: "Writing tests"
 
 ## Introduction
 
-Playwright assertions are created specifically for the dynamic web. Checks are automatically retried until the necessary conditions are met. Playwright comes with [auto-wait](./actionability.md) built in meaning it waits for elements to be actionable prior to performing actions. Playwright provides [assertThat](./test-assertions.md) overloads to write assertions.
+Playwright assertions are created specifically for the dynamic web. Checks are automatically retried until the necessary conditions are met. Playwright comes with [auto-wait](./actionability.md) built in meaning it waits for elements to be actionable prior to performing actions. Playwright provides [assertThat](test-assertions-csharp-java-python.md) overloads to write assertions.
 
 Take a look at the example test below to see how to write a test using web first assertions, locators and selectors.
 
@@ -48,7 +48,7 @@ public class App {
 
 ### Assertions
 
-Playwright provides [`assertThat`](./test-assertions.md) overloads which will wait until the expected condition is met.
+Playwright provides [`assertThat`](test-assertions-csharp-java-python.md) overloads which will wait until the expected condition is met.
 
 ```java
 import java.util.regex.Pattern;
@@ -93,6 +93,8 @@ Page page = context.newPage();
 
 ## What's Next
 
-- [Run single test, multiple tests, headed mode](./running-tests.md)
+- [Run single test, multiple tests, headed mode](running-tests-java.md)
 - [Generate tests with Codegen](./codegen.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-java-python.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

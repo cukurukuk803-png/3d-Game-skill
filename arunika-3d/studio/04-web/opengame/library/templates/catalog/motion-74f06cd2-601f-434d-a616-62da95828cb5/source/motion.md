@@ -51,7 +51,7 @@
 
 以业务问题贯穿多工具调用：数据说明发生什么，流程说明为何，幻灯片负责分享。
 
-![20.00s · 构图参考](assets/reference-3.webp)
+[20.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-74f06cd2-601f-434d-a616-62da95828cb5/source/assets/reference-3.webp)
 
 ## 卡片展开查看，再回到对话
 
@@ -269,3 +269,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

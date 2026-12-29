@@ -51,7 +51,7 @@
 
 以主动提醒→用户授权→任务结果建立代理能力，而不是只展示聊天滚动。
 
-![7.54s · 构图参考](assets/reference-2.webp)
+[7.54s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-14b59d59-5295-4014-9bf6-9103025baa0b/source/assets/reference-2.webp)
 
 ## 让结果接在授权之后
 
@@ -285,3 +285,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

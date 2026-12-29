@@ -5,7 +5,7 @@
 [![Discord Shield](https://img.shields.io/discord/740090768164651008?style=flat&colorA=000000&colorB=000000&label=discord&logo=discord&logoColor=ffffff)](https://discord.com/channels/740090768164651008/741751532592038022)
 [![Open in GitHub Codespaces](https://img.shields.io/static/v1?&message=Open%20in%20%20Codespaces&style=flat&colorA=000000&colorB=000000&label=GitHub&logo=github&logoColor=ffffff)](https://github.com/codespaces/new?template_repository=pmndrs%2Fdrei)
 
-[![logo](docs/logo.jpg)](https://codesandbox.io/s/bfplr)
+[[logo](https://github.com/pmndrs/drei/blob/cde4f6aedb2a8a2cc22ea6b6b5209ce4dca3d823/docs/logo.jpg)](https://codesandbox.io/s/bfplr)
 
 A growing collection of useful helpers and fully functional, ready-made abstractions for [@react-three/fiber](https://github.com/pmndrs/react-three-fiber).
 
@@ -866,3 +866,5 @@ $ docker run --init --rm \
     ghcr.io/pmndrs/playwright:drei \
       sh -c "corepack enable && yarn install && yarn build && yarn test"
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

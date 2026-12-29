@@ -7,7 +7,7 @@ title: "Library"
 
 Playwright Library provides unified APIs for launching and interacting with browsers, while Playwright Test provides all this plus a fully managed end-to-end Test Runner and experience.
 
-Under most circumstances, for end-to-end testing, you'll want to use `@playwright/test` (Playwright Test), and not `playwright` (Playwright Library) directly. To get started with Playwright Test, follow the [Getting Started Guide](./intro.md).
+Under most circumstances, for end-to-end testing, you'll want to use `@playwright/test` (Playwright Test), and not `playwright` (Playwright Library) directly. To get started with Playwright Test, follow the [Getting Started Guide](intro-js.md).
 
 ## Differences when using library
 
@@ -103,25 +103,25 @@ The key differences to note are as follows:
 | Installation | `npm install playwright` | `npm init playwright@latest` - note `install` vs. `init` |
 | Install browsers | Install `@playwright/browser-chromium`, `@playwright/browser-firefox` and/or `@playwright/browser-webkit` | `npx playwright install` or `npx playwright install chromium` for a single one |
 | `import` from | `playwright` | `@playwright/test` |
-| Initialization | Explicitly need to: <ol><li>Pick a browser to use, e.g. `chromium`</li><li>Launch browser with [`method: BrowserType.launch`]</li><li>Create a context with [`method: Browser.newContext`], <em>and</em> pass any context options explicitly, e.g. `devices['iPhone 11']`</li><li>Create a page with [`method: BrowserContext.newPage`]</li></ol> | An isolated `page` and `context` are provided to each test out-of the box, along with other [built-in fixtures](./test-fixtures.md#built-in-fixtures). No explicit creation. If referenced by the test in its arguments, the Test Runner will create them for the test. (i.e. lazy-initialization) |
-| Assertions | No built-in Web-First Assertions | [Web-First assertions](./test-assertions.md) like: <ul><li>[`method: PageAssertions.toHaveTitle`]</li><li>[`method: PageAssertions.toHaveScreenshot#1`]</li></ul> which auto-wait and retry for the condition to be met.|
+| Initialization | Explicitly need to: <ol><li>Pick a browser to use, e.g. `chromium`</li><li>Launch browser with [`method: BrowserType.launch`]</li><li>Create a context with [`method: Browser.newContext`], <em>and</em> pass any context options explicitly, e.g. `devices['iPhone 11']`</li><li>Create a page with [`method: BrowserContext.newPage`]</li></ol> | An isolated `page` and `context` are provided to each test out-of the box, along with other [built-in fixtures](test-fixtures-js.md#built-in-fixtures). No explicit creation. If referenced by the test in its arguments, the Test Runner will create them for the test. (i.e. lazy-initialization) |
+| Assertions | No built-in Web-First Assertions | [Web-First assertions](test-assertions-js.md) like: <ul><li>[`method: PageAssertions.toHaveTitle`]</li><li>[`method: PageAssertions.toHaveScreenshot#1`]</li></ul> which auto-wait and retry for the condition to be met.|
 | Timeouts | Defaults to 30s for most operations. | Most operations don't time out, but every test has a timeout that makes it fail (30s by default). |
-| Cleanup | Explicitly need to: <ol><li>Close context with [`method: BrowserContext.close`]</li><li>Close browser with [`method: Browser.close`]</li></ol> | No explicit close of [built-in fixtures](./test-fixtures.md#built-in-fixtures); the Test Runner will take care of it.
-| Running | When using the Library, you run the code as a node script, possibly with some compilation first. | When using the Test Runner, you use the `npx playwright test` command. Along with your [config](./test-configuration.md), the Test Runner handles any compilation and choosing what to run and how to run it. |
+| Cleanup | Explicitly need to: <ol><li>Close context with [`method: BrowserContext.close`]</li><li>Close browser with [`method: Browser.close`]</li></ol> | No explicit close of [built-in fixtures](test-fixtures-js.md#built-in-fixtures); the Test Runner will take care of it.
+| Running | When using the Library, you run the code as a node script, possibly with some compilation first. | When using the Test Runner, you use the `npx playwright test` command. Along with your [config](test-configuration-js.md), the Test Runner handles any compilation and choosing what to run and how to run it. |
 
 In addition to the above, Playwright Test, as a full-featured Test Runner, includes:
 
-- [Configuration Matrix and Projects](./test-configuration.md): In the above example, in the Playwright Library version, if we wanted to run with a different device or browser, we'd have to modify the script and plumb the information through. With Playwright Test, we can just specify the [matrix of configurations](./test-configuration.md) in one place, and it will create run the one test under each of these configurations.
-- [Parallelization](./test-parallel.md)
-- [Web-First Assertions](./test-assertions.md)
-- [Reporting](./test-reporters.md)
-- [Retries](./test-retries.md)
-- [Easily Enabled Tracing](./trace-viewer-intro.md)
+- [Configuration Matrix and Projects](test-configuration-js.md): In the above example, in the Playwright Library version, if we wanted to run with a different device or browser, we'd have to modify the script and plumb the information through. With Playwright Test, we can just specify the [matrix of configurations](test-configuration-js.md) in one place, and it will create run the one test under each of these configurations.
+- [Parallelization](test-parallel-js.md)
+- [Web-First Assertions](test-assertions-js.md)
+- [Reporting](test-reporters-js.md)
+- [Retries](test-retries-js.md)
+- [Easily Enabled Tracing](trace-viewer-intro-js.md)
 - and more…
 
 ## Usage
 
-Use npm or Yarn to install Playwright library in your Node.js project. See [system requirements](./intro.md#system-requirements).
+Use npm or Yarn to install Playwright library in your Node.js project. See [system requirements](intro-js.md#system-requirements).
 
 ```bash
 npm i -D playwright
@@ -184,7 +184,7 @@ firefox.launch({ headless: false, slowMo: 50 });
 
 ## Record scripts
 
-[Command line tools](./test-cli.md) can be used to record user interactions and generate JavaScript code.
+[Command line tools](test-cli-js.md) can be used to record user interactions and generate JavaScript code.
 
 ```bash
 npx playwright codegen wikipedia.org
@@ -325,3 +325,5 @@ TypeScript support will work out-of-the-box. Types can also be imported explicit
 ```js
 let page: import('playwright').Page;
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

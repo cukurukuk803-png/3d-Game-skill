@@ -49,7 +49,7 @@
 
 暖色台面上成对摆放手机，顶部和底部用舞台色块框住画面。不同语音球采用独立颜色，字幕用小号无衬线，固定在下方。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-16e994b2-cdba-45e1-b328-2af68af74985/source/assets/reference-1.webp)
 
 ## 每次横移只介绍一组
 
@@ -220,3 +220,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

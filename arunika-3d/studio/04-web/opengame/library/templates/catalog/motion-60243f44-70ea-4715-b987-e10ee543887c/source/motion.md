@@ -51,7 +51,7 @@
 
 前段先展示助手的交流方式，再发送一张具体参考图。不要同时把语音、日程、视频能力都塞进首屏。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-60243f44-70ea-4715-b987-e10ee543887c/source/assets/reference-1.webp)
 
 ## 从一条结果卡，展开到完整作品
 
@@ -246,3 +246,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

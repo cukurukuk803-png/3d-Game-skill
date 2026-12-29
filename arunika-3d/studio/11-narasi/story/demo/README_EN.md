@@ -13,7 +13,7 @@ Real output from the skills, browsable as files.
 > character/plot/setting files and tracking state.
 
 ## Cover generation example
-![Cover example — Sword Dao Supreme](封面-剑道独尊.png)
+[Cover example — Sword Dao Supreme](https://github.com/zenstory-ai/oh-story/blob/31cd89101807a036b8be303f51dc300ccdab4cbc/demo/%E5%B0%81%E9%9D%A2-%E5%89%91%E9%81%93%E7%8B%AC%E5%B0%8A.png)
 
 
 ## Deconstruction demo — Coiling Dragon
@@ -96,3 +96,5 @@ Per-chapter extraction (events / characters / settings / foreshadowing / timelin
 > `追踪/` was advanced to chapter 22 by the skill itself in that real session through `storyctl.js chapter commit`
 > (`state_revision` 2 → 3); every derived view is re-rendered from `_tracking-state.json` (`tracking_commit.js check` zero warnings). `.deslop-whitelist` was also
 > registered by the skill after reading `设定/文风.md`.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

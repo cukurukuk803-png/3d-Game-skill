@@ -73,7 +73,7 @@
 
 输入目标后先浏览页面，再出现生成后的页面。末段滚动查看主要区块，终端用对应条目总结结果，让观众知道任务落在哪里。
 
-![45.00s · 构图参考](assets/reference-5.webp)
+[45.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-60f0411c-316e-4b1c-8c15-c1c56527e53a/source/assets/reference-5.webp)
 
 ## 三组任务，各自有开头和结束
 
@@ -256,3 +256,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

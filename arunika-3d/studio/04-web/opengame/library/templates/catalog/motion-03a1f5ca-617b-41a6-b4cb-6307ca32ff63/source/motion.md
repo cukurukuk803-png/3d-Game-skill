@@ -49,7 +49,7 @@
 
 邮箱先建立使用场景，再打开新邮件。请求文字与附件同时可见，发送按钮靠近当前焦点；邮件主题和附件名要能直接解释任务。
 
-![8.01s · 构图参考](assets/reference-2.webp)
+[8.01s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-03a1f5ca-617b-41a6-b4cb-6307ca32ff63/source/assets/reference-2.webp)
 
 ## 发送后让出处理时间
 
@@ -257,3 +257,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

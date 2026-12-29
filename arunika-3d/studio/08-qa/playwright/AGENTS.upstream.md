@@ -189,15 +189,17 @@ When the root cause is in a browser and the fix does not belong in this repo:
 
 - **Firefox** is built in `microsoft/playwright-browsers`. File the bug as an issue there, labeled `browser-firefox`, with the condensed Playwright test as the repro and a link to the Playwright issue.
 - **WebKit** is built in `microsoft/playwright-webkit`. File the bug as an issue there, with the condensed Playwright test as the repro and a link to the Playwright issue.
-- **Chromium** bugs go upstream, to https://crbug.com/new, with a repro that needs no Playwright. Only a person can file there: write the report for them with the [playwright-chromium-report](.claude/skills/playwright-chromium-report/SKILL.md) skill. When a newer Chromium broke something that worked before, find the upstream commit first with the [playwright-bisect-chromium](.claude/skills/playwright-bisect-chromium/SKILL.md) skill.
+- **Chromium** bugs go upstream, to https://crbug.com/new, with a repro that needs no Playwright. Only a person can file there: write the report for them with the [playwright-chromium-report](claude-host/skills/playwright-chromium-report/SKILL.md) skill. When a newer Chromium broke something that worked before, find the upstream commit first with the [playwright-bisect-chromium](claude-host/skills/playwright-bisect-chromium/SKILL.md) skill.
 
 ## Development Guides
 
 Detailed guides for common development tasks:
 
 - **[Architecture: Client, Server, and Dispatchers](docs/design/library.md)** — package layout, protocol layer, ChannelOwner/SdkObject/Dispatcher base classes, DEPS rules, end-to-end RPC flow, object lifecycle
-- **[Adding and Modifying APIs](.claude/skills/playwright-dev/api.md)** — 6-step process: define docs → implement client → define protocol → implement dispatcher → implement server → write tests
-- **[MCP Tools and CLI Commands](.claude/skills/playwright-dev/tools.md)** — `defineTool()`/`defineTabTool()`, tool capabilities, CLI `declareCommand()`, config options, testing with MCP fixtures
-- **[Vendoring Dependencies](.claude/skills/playwright-dev/vendor.md)** — bundle architecture, esbuild setup, typed wrappers, adding deps to existing bundles
+- **[Adding and Modifying APIs](claude-host/skills/playwright-dev/api.md)** — 6-step process: define docs → implement client → define protocol → implement dispatcher → implement server → write tests
+- **[MCP Tools and CLI Commands](claude-host/skills/playwright-dev/tools.md)** — `defineTool()`/`defineTabTool()`, tool capabilities, CLI `declareCommand()`, config options, testing with MCP fixtures
+- **[Vendoring Dependencies](claude-host/skills/playwright-dev/vendor.md)** — bundle architecture, esbuild setup, typed wrappers, adding deps to existing bundles
 - **[Trace System](docs/design/trace-system-guide.md)** — trace format, recording, loading, trace viewer
 - **[Security of Servers](docs/design/server-security.md)** — `Host` and `Origin` checks, `--allowed-hosts`; read it before you add or change a server
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

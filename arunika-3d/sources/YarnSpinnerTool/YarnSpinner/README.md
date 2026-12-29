@@ -51,4 +51,4 @@ Yarn Spinner needs your help to be as awesome as it can be! You don't have to be
 * Our [issues repo](https://github.com/YarnSpinnerTool/IssuesDiscussion/issues) contains problems we're solving and features we're considering. Any issues you make will work to make Yarn Spinner better for everyone.
 * Follow [Yarn Spinner on Bluesky](https://bsky.app/profile/yarnspinner.dev), or [tell us about a game you're making with Yarn Spinner!](https://www.yarnspinner.dev/tell-us). 
 
-If you want to contribute to Yarn Spinner, [go read our contributor's guide!](CONTRIBUTING.md)
+If you want to contribute to Yarn Spinner, [go read our contributor's guide!](https://github.com/YarnSpinnerTool/YarnSpinner/blob/be40c83ca03812590194fde354d216a44311c0c9/CONTRIBUTING.md)

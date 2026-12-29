@@ -3,7 +3,7 @@
 This document records the repository's contribution model and the plan for the
 open backlog of outside pull requests it leaves behind. The policy itself is
 stated for contributors in [`CONTRIBUTING.md`](../CONTRIBUTING.md) and for agents
-in [`AGENTS.md`](../AGENTS.md) (Contributing); this document does not restate it
+in [`AGENTS.md`](../AGENTS.upstream.md) (Contributing); this document does not restate it
 beyond what the plan needs. The plan was written for
 [#4869](https://github.com/modelcontextprotocol/servers/issues/4869) (Part 9 of
 the agentic software factory, tracker
@@ -138,14 +138,14 @@ issue so triage can score it.
 
 Close each outside PR with the comment for its class, naming the harvest issue
 where there is one. Pace the closes as
-[`AGENTS.md` **Pacing GitHub calls**](../AGENTS.md#pacing-github-calls) says,
+[`AGENTS.md` **Pacing GitHub calls**](../AGENTS.upstream.md#pacing-github-calls) says,
 and stop on the first failed call rather than carrying on blind.
 
 Closing a PR does not delete it: its branch, diff and discussion stay readable,
 and the harvest issue links it.
 
 The comments are kept in one place, the `issue-triage` skill
-([Canned responses](../.claude/skills/issue-triage/SKILL.md#canned-responses)),
+([Canned responses](../claude-host/skills/issue-triage/SKILL.md#canned-responses)),
 so the sweep and later triage passes answer each class the same way: the
 **general** comment for every class except listings, new servers and
 archived servers (naming the harvest issue where there is one, or asking for an
@@ -189,3 +189,5 @@ Two related pieces:
   workflow, as maintainer PR #4528 proposed for new-server PRs, or a repository
   setting), was settled by the setting above: a PR from an account without
   access is stopped at creation rather than closed after it.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

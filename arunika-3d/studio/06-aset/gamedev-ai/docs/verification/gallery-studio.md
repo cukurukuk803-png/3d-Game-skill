@@ -2,7 +2,7 @@
 
 下图使用公开版实际 WebGL 画布。左右两列使用相同的展台、相机、参数和时间。水面取播放到 0.75 秒的画面。
 
-![几何角色、盒形遮罩和粒子交互水面的修正前后对照](gallery-studio-comparison.webp)
+[几何角色、盒形遮罩和粒子交互水面的修正前后对照](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/verification/gallery-studio-comparison.webp)
 
 ## Unity 对照与画面数值
 
@@ -41,3 +41,5 @@ python tools/verify-studio-controls.py http://localhost:5173/GameDev-AI/
 python tools/verify-gallery-playback.py http://localhost:5173/GameDev-AI/
 python tools/capture-effect-covers.py http://localhost:5173/GameDev-AI/ --verify
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

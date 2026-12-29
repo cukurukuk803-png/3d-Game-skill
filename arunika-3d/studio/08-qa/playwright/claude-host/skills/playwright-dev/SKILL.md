@@ -5,7 +5,7 @@ description: Explains how to develop Playwright - add APIs, MCP tools, CLI comma
 
 # Playwright Development Guide
 
-See [AGENTS.md](../../../AGENTS.md) for monorepo structure, build/test/lint commands, and coding conventions.
+See [AGENTS.md](../../../AGENTS.upstream.md) for monorepo structure, build/test/lint commands, and coding conventions.
 
 ## Detailed Guides
 
@@ -25,3 +25,5 @@ How Playwright works, in `docs/design/`:
 - [Trace System](../../../docs/design/trace-system-guide.md) — trace format, recording, loading, trace viewer
 - [WebView (iOS Safari) Backend](../../../docs/design/webview.md) — `webkit/webview/` against stock Mobile Safari; provisional-target pause/resume; what's upstream vs Playwright patches; local + CI test setup
 - [Security of Servers](../../../docs/design/server-security.md) — attackers and mitigations for every server that Playwright starts
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

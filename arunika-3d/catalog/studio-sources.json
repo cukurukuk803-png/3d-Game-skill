@@ -42,7 +42,7 @@
     "focus": "Prototipe web, mekanik, template dan desain visual",
     "upstreamSkills": 378,
     "importedSkills": 378,
-    "files": 19427
+    "files": 19430
   },
   {
     "repo": "CoplayDev/unity-mcp",
@@ -87,7 +87,7 @@
     "focus": "Kontrol Blender dari klien MCP",
     "upstreamSkills": 0,
     "importedSkills": 0,
-    "files": 95
+    "files": 97
   },
   {
     "repo": "EL4CTEO/blender-skills",
@@ -213,7 +213,7 @@
     "focus": "Motion graphics, teks, trailer dan subtitle",
     "upstreamSkills": 30,
     "importedSkills": 30,
-    "files": 11370
+    "files": 11374
   },
   {
     "repo": "anthropics/claude-code",
@@ -397,7 +397,7 @@
     "focus": "Integrasi editor Unreal melalui EngineWire",
     "upstreamSkills": 0,
     "importedSkills": 0,
-    "files": 5825
+    "files": 5826
   },
   {
     "repo": "phaserjs/phaser",
@@ -442,6 +442,6 @@
     "focus": "Multiplayer, item, integrasi dan distribusi Genex",
     "upstreamSkills": 54,
     "importedSkills": 54,
-    "files": 4833
+    "files": 4836
   }
 ]

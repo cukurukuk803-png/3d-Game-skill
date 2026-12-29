@@ -49,7 +49,7 @@
 
 绿、橙、蓝紫分别承载一句话。渐变亮部缓慢移动，细横纹贯穿背景；避免使用互不相关的装饰图形。
 
-![4.36s · 构图参考](assets/reference-3.webp)
+[4.36s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-9e5e7ea7-05f9-4ad0-9007-692af38ccc55/source/assets/reference-3.webp)
 
 ## 切片只用于句子交接
 
@@ -217,3 +217,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

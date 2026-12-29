@@ -85,7 +85,7 @@ public class TestExample {
 }
 ```
 
-See experimental [JUnit integration](./junit.md) to automatically initialize Playwright objects and more.
+See experimental [JUnit integration](junit-java.md) to automatically initialize Playwright objects and more.
 
 ### Running Tests in Parallel
 
@@ -355,3 +355,5 @@ public class TestExample {
   }
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -69,7 +69,7 @@
 
 起草时先呈现需要说明的事项和相关材料，再出现完整邮件。回复时保留来信，让建议文本贴近对话，发送动作放在内容可读之后。
 
-![43.00s · 构图参考](assets/reference-4.webp)
+[43.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-94fdb751-f3cf-4c08-906b-2bcf5dd73ecd/source/assets/reference-4.webp)
 
 ## 查找章节改用问题带路
 
@@ -256,3 +256,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

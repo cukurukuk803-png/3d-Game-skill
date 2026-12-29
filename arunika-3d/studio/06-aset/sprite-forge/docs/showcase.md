@@ -185,7 +185,7 @@ The 0.3 video pipeline on Ryo (base still → 6 s image-to-video → chroma key 
 
 | Base still | Motion (image-to-video) | Sprite result (16 frames) |
 | --- | --- | --- |
-| <img src="../src/video2dsprite-ryo/base.png" alt="Ryo base still on magenta" width="200" /> | <img src="../src/video2dsprite-ryo/run-6s-preview.gif" alt="Ryo 6 s run video preview" width="220" /><br />[Download MP4](../src/video2dsprite-ryo/run-6s.mp4) | <img src="../src/video2dsprite-ryo/preview-16.gif" alt="Ryo 16-frame run loop" width="150" /> |
+| <img src="../src/video2dsprite-ryo/base.png" alt="Ryo base still on magenta" width="200" /> | <img src="../src/video2dsprite-ryo/run-6s-preview.gif" alt="Ryo 6 s run video preview" width="220" /><br />[Download MP4](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/video2dsprite-ryo/run-6s.mp4) | <img src="../src/video2dsprite-ryo/preview-16.gif" alt="Ryo 16-frame run loop" width="150" /> |
 
 <p align="center">
   <img src="../src/video2dsprite-ryo/strip-16.png" alt="Ryo 16-frame run strip" width="720" />
@@ -218,3 +218,5 @@ When no image route exists, or when you ask for code-drawn art, `codeart2d` draw
     </td>
   </tr>
 </table>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

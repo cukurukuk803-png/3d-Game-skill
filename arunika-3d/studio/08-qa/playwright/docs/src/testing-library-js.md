@@ -5,22 +5,22 @@ title: "Migrating from Testing Library"
 
 ## Migration principles
 
-This guide describes migration to Playwright's [component testing](./test-components) from [DOM Testing Library](https://testing-library.com/docs/dom-testing-library/intro/), [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) and [Vue Testing Library](https://testing-library.com/docs/vue-testing-library/intro).
+This guide describes migration to Playwright's [component testing](test-components-js.md) from [DOM Testing Library](https://testing-library.com/docs/dom-testing-library/intro/), [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) and [Vue Testing Library](https://testing-library.com/docs/vue-testing-library/intro).
 
 :::note
 If you use DOM Testing Library in the browser (for example, you bundle end-to-end tests with webpack), you can switch directly to Playwright Test. Examples below are focused on component tests, but for end-to-end test you just need to replace `await mount` with `await page.goto('http://localhost:3000/')` to open the page under test.
 :::
 
-Playwright renders a component through a **story** — a small wrapper that embeds the component in one specific scenario — served from a **gallery** page by your own dev server. Where Testing Library calls `render()` inline in the test, Playwright moves that setup into the story and refers to it by id from the test. See [Component testing](./test-components) for how to set up the gallery.
+Playwright renders a component through a **story** — a small wrapper that embeds the component in one specific scenario — served from a **gallery** page by your own dev server. Where Testing Library calls `render()` inline in the test, Playwright moves that setup into the story and refers to it by id from the test. See [Component testing](test-components-js.md) for how to set up the gallery.
 
 ## Cheat Sheet
 
 | Testing Library                                                                 | Playwright                                                             |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [screen](https://testing-library.com/docs/queries/about#screen)                 | [page](./api/class-page) and [component](./api/class-locator)          |
-| [queries](https://testing-library.com/docs/queries/about)                       | [locators](./locators)                                                 |
-| [async helpers](https://testing-library.com/docs/dom-testing-library/api-async) | [assertions](./test-assertions)                                        |
-| [user events](https://testing-library.com/docs/user-event/intro)                | [actions](./api/class-locator)                                         |
+| [screen](https://testing-library.com/docs/queries/about#screen)                 | [page](api/class-page.md) and [component](api/class-locator.md)          |
+| [queries](https://testing-library.com/docs/queries/about)                       | [locators](locators.md)                                                 |
+| [async helpers](https://testing-library.com/docs/dom-testing-library/api-async) | [assertions](test-assertions-js.md)                                        |
+| [user events](https://testing-library.com/docs/user-event/intro)                | [actions](api/class-locator.md)                                         |
 | `await user.click(screen.getByText('Click me'))`                                | `await component.getByText('Click me').click()`                        |
 | `await user.click(await screen.findByText('Click me'))`                         | `await component.getByText('Click me').click()`                        |
 | `await user.type(screen.getByLabelText('Password'), 'secret')`                  | `await component.getByLabel('Password').fill('secret')`                |
@@ -90,18 +90,18 @@ Migration highlights (see inline comments in the Playwright Test code snippets):
 
 1. Whatever `render()` used to set up inline — props, providers, mock data — becomes a story export. Stories run in the browser, so live objects no longer have to cross into the test.
 1. Import everything from `@playwright/test`, for both component and end-to-end tests.
-1. Test function is given a `page` that is isolated from other tests, and `mount` that renders a story in this page. These are two of the [useful fixtures](./api/class-fixtures) in Playwright Test.
-1. Replace `render` with [`method: Fixtures.mount`], which takes a story id and returns a [component locator](./locators) scoped to the gallery root.
+1. Test function is given a `page` that is isolated from other tests, and `mount` that renders a story in this page. These are two of the [useful fixtures](test-api/class-fixtures.md) in Playwright Test.
+1. Replace `render` with [`method: Fixtures.mount`], which takes a story id and returns a [component locator](locators.md) scoped to the gallery root.
 1. Use locators created with [`method: Locator.locator`] or [`method: Page.locator`] to perform most of the actions.
-1. Use [assertions](./test-assertions) to verify the state.
+1. Use [assertions](test-assertions-js.md) to verify the state.
 
 ## Migrating queries
 
-All queries like `getBy...`, `findBy...`, `queryBy...` and their multi-element counterparts are replaced with `component.getBy...` locators. Locators always auto-wait and retry when needed, so you don't have to worry about choosing the right method. When you want to do a [list operation](./locators#lists), e.g. assert a list of texts, Playwright automatically performs multi-element operations.
+All queries like `getBy...`, `findBy...`, `queryBy...` and their multi-element counterparts are replaced with `component.getBy...` locators. Locators always auto-wait and retry when needed, so you don't have to worry about choosing the right method. When you want to do a [list operation](locators.md#lists), e.g. assert a list of texts, Playwright automatically performs multi-element operations.
 
 ## Replacing `waitFor`
 
-Playwright includes [assertions](./test-assertions) that automatically wait for the condition, so you don't usually need an explicit `waitFor`/`waitForElementToBeRemoved` call.
+Playwright includes [assertions](test-assertions-js.md) that automatically wait for the condition, so you don't usually need an explicit `waitFor`/`waitForElementToBeRemoved` call.
 
 ```js
 // Testing Library
@@ -115,7 +115,7 @@ await expect(page.getByText('the lion king')).toBeVisible();
 await expect(page.getByText('the mummy')).toBeHidden();
 ```
 
-When you cannot find a suitable assertion, use [`expect.poll`](./test-assertions#expectpoll) instead.
+When you cannot find a suitable assertion, use [`expect.poll`](test-assertions-js.md#expectpoll) instead.
 
 ```js
 await expect.poll(async () => {
@@ -144,13 +144,13 @@ Once you're on Playwright Test, you get a lot!
 
 - Full zero-configuration TypeScript support
 - Run tests across **all web engines** (Chrome, Firefox, Safari) on **any popular operating system** (Windows, macOS, Ubuntu)
-- Full support for multiple origins, [(i)frames](./api/class-frame), [tabs and contexts](./pages)
+- Full support for multiple origins, [(i)frames](api/class-frame.md), [tabs and contexts](pages.md)
 - Run tests in isolation in parallel across multiple browsers
-- Built-in test [artifact collection](./test-use-options.md#recording-options)
+- Built-in test [artifact collection](test-use-options-js.md#recording-options)
 
 You also get all these ✨ awesome tools ✨ that come bundled with Playwright Test:
-- [Visual Studio Code integration](./getting-started-vscode.md)
-- [UI mode](./test-ui-mode.md) for debugging tests with a time travel experience complete with watch mode.
+- [Visual Studio Code integration](getting-started-vscode-js.md)
+- [UI mode](test-ui-mode-js.md) for debugging tests with a time travel experience complete with watch mode.
 - [Playwright Inspector](./debug.md#playwright-inspector)
 - [Playwright Test Code generation](./codegen-intro.md)
 - [Playwright Tracing](./trace-viewer.md) for post-mortem debugging
@@ -159,8 +159,10 @@ You also get all these ✨ awesome tools ✨ that come bundled with Playwright T
 
 Learn more about Playwright Test runner:
 
-- [Getting Started](./intro)
-- [Component testing](./test-components)
+- [Getting Started](intro-js.md)
+- [Component testing](test-components-js.md)
 - [Locators](./locators.md)
-- [Assertions](./test-assertions)
-- [Auto-waiting](./actionability)
+- [Assertions](test-assertions-js.md)
+- [Auto-waiting](actionability.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

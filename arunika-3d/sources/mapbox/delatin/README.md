@@ -6,7 +6,7 @@ Delatin is a port of Michael Fogleman's [*hmm*](https://github.com/fogleman/hmm)
 
 ## [Live Demo](https://mapbox.github.io/delatin/)
 
-[![](delatin.png)](https://mapbox.github.io/delatin/)
+[[Media hulu](https://github.com/mapbox/delatin/blob/9bb2f3455c0435bb66eafd9000a6f3161d8451a4/delatin.png)](https://mapbox.github.io/delatin/)
 
 ## Example
 

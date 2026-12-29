@@ -190,7 +190,7 @@ test('basic test', async ({ page }) => {
 
 ## Fixture timeout
 
-By default, [fixture](./test-fixtures) shares timeout with the test. However, for slow fixtures, especially [worker-scoped](./test-fixtures#worker-scoped-fixtures) ones, it is convenient to have a separate timeout. This way you can keep the overall test timeout small, and give the slow fixture more time.
+By default, [fixture](test-fixtures-js.md) shares timeout with the test. However, for slow fixtures, especially [worker-scoped](test-fixtures-js.md#worker-scoped-fixtures) ones, it is convenient to have a separate timeout. This way you can keep the overall test timeout small, and give the slow fixture more time.
 
 ```js title="example.spec.ts"
 import { test as base, expect } from '@playwright/test';
@@ -208,3 +208,5 @@ test('example test', async ({ slowFixture }) => {
 ```
 
 API reference: [`method: Test.extend`].
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

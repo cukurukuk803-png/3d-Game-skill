@@ -46,7 +46,7 @@ Today, pixel art encompasses many approaches to these origins. All computer disp
 
 Modern pixel art can be created in various ways, such as with programs like Aseprite. Here's an example I created a while back: the Thunderfrog, some kind of shoot-em-up vehicle. This image is 194x184 (positively massive by traditional pixel art standards), with a 28 color palette (much more reasonable). In the enlarged image, you can see how few colors are actually used to suggest light and form. Note that the enlarged version is a sort of trick! It's using multiple pixels per square. If you look close, you can see that I cut off some pixels halfway at the top right. That's impossible if we're talking about _real_ pixels, which are the smallest possible subdivision of the display.
 
-!["Thunderfrog", a pixel art air vehicle by Ben Richards](thunderfrog.png) ![Detail of Thunderfrog showing enlarged pixels](thunderfrog-detail.png)
+["Thunderfrog", a pixel art air vehicle by Ben Richards](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog.png) [Detail of Thunderfrog showing enlarged pixels](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-detail.png)
 
 > Can you make pixel art with AI? The answer is still evolving, but generally, no. Most models have trained on pixel art upscaled for modern displays, where one block of color occupies many true pixels. This typically teaches the image models the wrong lessons. They tend to prioritize axis-aligned edges and flat regions of color, but the edges never line up with a grid, and the colors never describe a limited palette. And getting transparency is often impossible. These models just aren't built for the assumptions of pixel art - if you do use them, you'll either have to find very specialized tools, or do a lot of retouching.
 
@@ -64,7 +64,7 @@ So you often need to inflate your sprites. However, this introduces further diff
 
 ### Texture Filtering
 
-![A sprite with blurry linear texture filtering](thunderfrog-linear-filter.png)
+[A sprite with blurry linear texture filtering](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-linear-filter.png)
 
 Rendering hardware is built for 3D games portraying naturalistic worlds, and the crisp squares of raw pixels look very artificial. So GPUs provide **texture filtering**, which smoothly blends colors between pixels in a texture in `LINEAR` filtering mode.
 
@@ -78,7 +78,7 @@ It might seem that filtering is only a problem when you inflate your pixels, but
 
 ### Antialiasing and Supersampling
 
-![Aliased sprite detail](thunderfrog-aliased.png) ![Antialiased sprite detail](thunderfrog-antialiased.png)
+[Aliased sprite detail](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-aliased.png) [Antialiased sprite detail](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-antialiased.png)
 
 "Aliasing" is a flaw in 3D graphics. When you render a diagonal line naively, you might move from pixel to pixel. There are no smaller display units, right? Why should you bother considering finer detail?
 
@@ -147,11 +147,11 @@ Smooth pixel art uses special shader code to render crisp pixels with antialiase
 
 When used with pixel art at its original scale, this doesn't provide any enhancement. Here's a magnified view of our sprite at a sub-pixel position; you can see that it was supersampled and became blurry.
 
-![Unscaled smooth pixel art](thunderfrog-smooth-pixel-art-magnified.png)
+[Unscaled smooth pixel art](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-smooth-pixel-art-magnified.png)
 
 However, when you scale up your art, you can see that the antialiasing is restricted to the edges of the pixels. The square pixels are overall preserved. (This image is a magnified version of a scaled-up game, just so you can see what the pixels are doing.)
 
-![Scaled smooth pixel art](thunderfrog-smooth-pixel-art.png)
+[Scaled smooth pixel art](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-smooth-pixel-art.png)
 
 Consider smooth pixel art if:
 
@@ -248,11 +248,11 @@ This ensures that you are giving good information to Blocky. If you render with 
 
 For example, here's an object drawn without Blocky, using large pixels and no antialiasing.
 
-![Sprite drawn without Blocky filter](thunderfrog-blocky-before.png)
+[Sprite drawn without Blocky filter](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-blocky-before.png)
 
 And here's the same object drawn with Blocky. Note how the pixel grid now conforms to the screen orientation. If you compare image histograms, they are identical: no new colors were introduced by Blocky (although some might be lost).
 
-![Sprite drawn with Blocky filter](thunderfrog-blocky.png)
+[Sprite drawn with Blocky filter](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-blocky.png)
 
 ##### Pixelate Filter
 
@@ -260,7 +260,7 @@ The Pixelate filter works much like Blocky, and is likewise suited to simulating
 
 `this.cameras.main.filters.external.addPixelate(6);`
 
-![Sprite drawn with Pixelate filter](thunderfrog-pixelate.png)
+[Sprite drawn with Pixelate filter](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-pixelate.png)
 
 ##### Quantize Filter
 
@@ -284,7 +284,7 @@ this.cameras.main.filters.external.addQuantize({
 
 The result looks like this. Note how the dither has to mix pixels of different colors to approximate the original input. This would be fragile if any further filtering were applied.
 
-![Sprite drawn with Quantize filter](thunderfrog-quantize.png)
+[Sprite drawn with Quantize filter](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Pixel%20Art%20Guide/thunderfrog-quantize.png)
 
 ##### GradientMap Filter
 
@@ -344,3 +344,5 @@ Pixelate your game using `Blocky` or `Pixelate`.
 In addition, you now have reference to many ways pixel art can go wrong, giving you the tools to understand and resolve rendering problems.
 
 We hope you have a great time with pixel art. It's the foundational style upon which 2D game development is based.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

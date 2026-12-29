@@ -4,7 +4,7 @@
 
 ## Reference and creative intent
 
-[5 tools I use every day — Ali Abdaal](../../assets/ali-abdaal-workflow-reference.mp4), catalog ID `hf-reference-aroll-ali-abdaal-workflow`, alternates a desk-side presenter with tool and document visuals. Its [upstream remix](../../assets/ali-abdaal-workflow-result.mp4) uses another presenter and a different design-workspace story. These are attributed catalog demonstrations, not results produced by this recipe.
+[5 tools I use every day — Ali Abdaal](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-reference.mp4), catalog ID `hf-reference-aroll-ali-abdaal-workflow`, alternates a desk-side presenter with tool and document visuals. Its [upstream remix](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-result.mp4) uses another presenter and a different design-workspace story. These are attributed catalog demonstrations, not results produced by this recipe.
 
 Let the viewer understand both the person and the workflow: show the speaker for intent, the screen for evidence, and a short motion card for the takeaway. Each insert should answer the sentence immediately around it.
 
@@ -32,3 +32,5 @@ Use the creator's presenter take, actual screen recording or screenshots, an int
 ## Review and community handoff
 
 Watch with sound to check whether the visuals demonstrate the spoken claim, captions survive the cut map, inserts remain legible and the presenter returns naturally. Compare equivalent beats, not arbitrary adjacent frames. A shared package needs the accepted source project, content slots, motion rules, an edit map, permitted example assets and its own real comparison.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

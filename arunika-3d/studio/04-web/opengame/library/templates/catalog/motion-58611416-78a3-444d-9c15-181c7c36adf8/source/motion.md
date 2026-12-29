@@ -49,7 +49,7 @@
 
 开场用旅行画面和一个具体问题建立目标。生活镜头铺满画面；转入工具后用暖白底、聊天气泡和衬线说明，形成场景与论证的分工。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-58611416-78a3-444d-9c15-181c7c36adf8/source/assets/reference-1.webp)
 
 ## 账户连接是计划的前提
 
@@ -265,3 +265,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

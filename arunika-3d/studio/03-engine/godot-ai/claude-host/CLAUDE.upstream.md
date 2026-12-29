@@ -1,7 +1,7 @@
 # CLAUDE.md - Godot AI
 
 Claude Code loads this file automatically. The shared assistant instructions for
-this repository live in [AGENTS.md](../AGENTS.md). Read and follow `AGENTS.md` as
+this repository live in [AGENTS.md](../AGENTS.upstream.md). Read and follow `AGENTS.md` as
 the source of truth for project structure, development workflow, tool changes,
 testing expectations, worktree safety, and release compatibility.
 
@@ -31,3 +31,5 @@ from the relevant `AGENTS.md` section — load it when the task calls for it:
   nothing.
 - When updating general repo operating guidance, update `AGENTS.md` first. Keep
   this file limited to Claude-specific loading behavior and reminders.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

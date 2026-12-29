@@ -51,7 +51,7 @@
 
 每个任务按手机请求→桌面执行→手机确认闭环，三次重复同一语法但内容递进。
 
-![34.00s · 构图参考](assets/reference-4.webp)
+[34.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-5d05235e-aa1b-4c06-ad97-3ea6c41962a2/source/assets/reference-4.webp)
 
 ## 先聚焦请求，再展开执行端
 
@@ -285,3 +285,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

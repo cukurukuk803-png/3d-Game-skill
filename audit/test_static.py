@@ -2,6 +2,7 @@
 import sys,subprocess as sp,ast,re,os,json,csv,collections,urllib.parse,warnings
 from pathlib import Path
 import yaml
+from concurrent.futures import ThreadPoolExecutor
 warnings.filterwarnings('ignore',category=SyntaxWarning)
 out=Path(sys.argv[1])
 out.mkdir(exist_ok=True,parents=True)
@@ -39,7 +40,7 @@ def ref(p,n,r):
  if len(r)>512:return
  base=p.parent/r.split('?')[0].split('#')[0]
  if base.exists() or any(Path(str(base)+ext).exists() for ext in ('.ts','.tsx','.js','.jsx','.json','.py','.mjs','.d.ts')):return
- if base.suffix=='.js' and base.with_suffix('.ts').exists():return
+ if base.suffix in ('.js','.jsx','.mjs','.cjs') and any(base.with_suffix(e).exists() for e in ('.ts','.tsx','.mts','.cts','.d.ts')):return
  imports.writerow([p,n,r[:140],'relatif tidak ditemukan'])
 filters={'hapus':('rm','rmtree','remove','unlink'), 'jaringan':('fetch','request','axios','urlopen','beacon','curl','wget'),'host':('claude','codex','users/','home/','termux',':\\'), 'eksekusi':('eval','exec','system','subprocess','shell','|'), 'instruksi':('ignore','bypass','skip','sudo'), 'gpu':('cuda','requires')}
 for p in files:
@@ -108,9 +109,11 @@ for name,entries in names.items():
  if len(entries)>1:
     for p,n in entries:duplicates.writerow([p,n,name,len(entries)])
 print(len(files),'files',len(scripts),'JS/TS',flush=True)
-for i in range(0,len(scripts),600):
+def parse_js(i):
  r=sp.run(['node','--experimental-vm-modules','--no-warnings','audit/test_js.cjs'],input=json.dumps(scripts[i:i+600]),text=True,stdout=sp.PIPE,check=True)
- for row in r.stdout.splitlines():
+ return r.stdout
+for output in ThreadPoolExecutor(2).map(parse_js,range(0,len(scripts),600)):
+ for row in output.splitlines():
     p,issues,refs=json.loads(row)
     syntax.writerow([p,'node/TS','diagnostik' if issues else 'OK'])
     for n,issue in issues:checks.writerow([p,n,'JS/TS',issue])

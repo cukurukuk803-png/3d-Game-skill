@@ -21,7 +21,7 @@ card does **not** set a Status or a Priority.
 | 6 | **Status** on that card: `Todo` (or `In Progress` if you start now) | Always |
 | 7 | **Priority** on that card | Always |
 
-The rules behind each row are in [`AGENTS.md`](../../../AGENTS.md) under
+The rules behind each row are in [`AGENTS.md`](../../../AGENTS.upstream.md) under
 **Issue-driven work style**; this skill is the procedure. Rows 5–7 need the
 board's IDs, which only the `board-ops` skill holds, so **load `board-ops`
 before step 5**; it is step 5's first action.
@@ -198,3 +198,5 @@ never a scope label). That is
 normal on arrival, not a defect to fix the moment it lands: it is not approved
 yet, so it enters the board in **Incoming**, unmilestoned, through triage (the
 `issue-triage` skill), never through this flow.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

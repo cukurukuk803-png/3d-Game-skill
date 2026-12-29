@@ -6,7 +6,7 @@ JavaScript (TypeScript) tweening engine for easy animations, incorporating optim
 [![CDNJS][cdnjs-image]][cdnjs-url]
 [![NPM Downloads][downloads-image]][downloads-url]
 
-More languages: [English](./README.md), [简体中文](./README_zh-CN.md)
+More languages: [English](./README.md), [简体中文](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/README_zh-CN.md)
 
 ---
 
@@ -372,7 +372,7 @@ tools as a simple static HTML site.
 
 Update a single tween directly with `tween.update()`. When you need to manage
 multiple tweens together, create a group with `new Group()`. See
-[Controlling groups of tweens](docs/user_guide.md#controlling-groups-of-tweens).
+[Controlling groups of tweens](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/docs/user_guide.md#controlling-groups-of-tweens).
 
 ## Manual build
 
@@ -406,8 +406,8 @@ where `path/to` is replaced with the location where you placed the file.
 
 # Documentation
 
-- [User guide](./docs/user_guide.md)
-- [Contributor guide](./docs/contributor_guide.md)
+- [User guide](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/docs/user_guide.md)
+- [Contributor guide](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/docs/contributor_guide.md)
 - [Tutorial](https://web.archive.org/web/20220601192930/http://learningthreejs.com/blog/2011/08/17/tweenjs-for-smooth-animation/) using tween.js with three.js
 - Also: [libtween](https://github.com/jsm174/libtween), a port of tween.js to C by [jsm174](https://github.com/jsm174)
 
@@ -429,7 +429,7 @@ If you want to add any feature or change existing features, you _must_ run the
 tests to make sure you didn't break anything else. Any pull request (PR) needs
 to have updated passing tests for feature changes (or new passing tests for new
 features or fixes) in `src/tests.ts` to be accepted. See
-[contributing](CONTRIBUTING.md) for more information.
+[contributing](https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/CONTRIBUTING.md) for more information.
 
 # People
 

@@ -4,7 +4,7 @@
 
 Playwright Test provides many options to configure test environment, [Browser], [BrowserContext] and more.
 
-These options are usually provided in the [configuration file](../test-configuration.md) through [`property: TestConfig.use`] and [`property: TestProject.use`].
+These options are usually provided in the [configuration file](../test-configuration-js.md) through [`property: TestConfig.use`] and [`property: TestProject.use`].
 
 ```js title="playwright.config.ts"
 import { defineConfig } from '@playwright/test';
@@ -101,7 +101,7 @@ export default defineConfig({
 });
 ```
 
-Learn more about [various timeouts](../test-timeouts.md).
+Learn more about [various timeouts](../test-timeouts-js.md).
 
 ## property: TestOptions.bypassCSP = %%-context-option-bypasscsp-%%
 * since: v1.10
@@ -346,7 +346,7 @@ export default defineConfig({
 });
 ```
 
-When passing an array of credentials to [`method: Test.use`], wrap it into an extra array, see [fixture options](../test-fixtures.md#fixtures-options).
+When passing an array of credentials to [`method: Test.use`], wrap it into an extra array, see [fixture options](../test-fixtures-js.md#fixtures-options).
 
 ```js title="example.spec.ts"
 test.use({
@@ -486,7 +486,7 @@ export default defineConfig({
 });
 ```
 
-Learn more about [various timeouts](../test-timeouts.md).
+Learn more about [various timeouts](../test-timeouts-js.md).
 
 ## property: TestOptions.offline = %%-context-option-offline-%%
 * since: v1.10
@@ -633,7 +633,7 @@ export default defineConfig({
 });
 ```
 
-Learn more about [automatic screenshots](../test-use-options.md#recording-options).
+Learn more about [automatic screenshots](../test-use-options-js.md#recording-options).
 
 ## property: TestOptions.storageState = %%-js-python-context-option-storage-state-%%
 * since: v1.10
@@ -722,7 +722,7 @@ export default defineConfig({
     - `screen` ?<[boolean]> Capture a screenshot of the page on every action. Optional.
   - `sources` ?<[boolean]> Whether to include source files for trace actions. Defaults to true. Optional.
 
-Whether to record trace for each test. Defaults to `'off'`. The initial run of a test is the "first run"; subsequent runs caused by [retries](../test-retries.md) are "retries".
+Whether to record trace for each test. Defaults to `'off'`. The initial run of a test is the "first run"; subsequent runs caused by [retries](../test-retries-js.md) are "retries".
 * `'off'`: Do not record trace.
 * `'on'`: Record and keep a trace for every run.
 * `'on-first-retry'`: Record and keep a trace only for the first retry of a test.
@@ -731,7 +731,7 @@ Whether to record trace for each test. Defaults to `'off'`. The initial run of a
 * `'retain-on-first-failure'`: Record a trace only for the first run of a test (not for retries), and keep it only if that run failed.
 * `'retain-on-failure-and-retries'`: Record a trace for every run, and keep it for any run that failed or that is a retry.
 
-See [trace modes](../test-use-options.md#trace-modes) for a side-by-side comparison of what each mode records and keeps.
+See [trace modes](../test-use-options-js.md#trace-modes) for a side-by-side comparison of what each mode records and keeps.
 
 For more control, pass an object that specifies `mode` and trace features to enable.
 
@@ -747,7 +747,7 @@ export default defineConfig({
 });
 ```
 
-Learn more about [recording trace](../test-use-options.md#recording-options).
+Learn more about [recording trace](../test-use-options-js.md#recording-options).
 
 ## property: TestOptions.userAgent = %%-context-option-useragent-%%
 * since: v1.10
@@ -787,7 +787,7 @@ export default defineConfig({
       - `position` "AnnotatePosition" ?<"top-left"|"top"|"top-right"|"bottom-left"|"bottom"|"bottom-right"> Position of the test information overlay. Defaults to `"top-left"`.
       - `fontSize` ?<[int]> Font size of the test information in pixels. Defaults to `14`.
 
-Whether to record video for each test. Defaults to `'off'`. The initial run of a test is the "first run"; subsequent runs caused by [retries](../test-retries.md) are "retries".
+Whether to record video for each test. Defaults to `'off'`. The initial run of a test is the "first run"; subsequent runs caused by [retries](../test-retries-js.md) are "retries".
 * `'off'`: Do not record video.
 * `'on'`: Record and keep a video for every run.
 * `'on-first-retry'`: Record and keep a video only for the first retry of a test.
@@ -796,7 +796,7 @@ Whether to record video for each test. Defaults to `'off'`. The initial run of a
 * `'retain-on-first-failure'`: Record a video only for the first run of a test (not for retries), and keep it only if that run failed.
 * `'retain-on-failure-and-retries'`: Record a video for every run, and keep it for any run that failed or that is a retry.
 
-See [video modes](../test-use-options.md#video-modes) for a side-by-side comparison of what each mode records and keeps.
+See [video modes](../test-use-options-js.md#video-modes) for a side-by-side comparison of what each mode records and keeps.
 
 To control video size, pass an object with `mode` and `size` properties. If video size is not specified, it will be equal to [`property: TestOptions.viewport`] scaled down to fit into 800x800. If `viewport` is not configured explicitly the video size defaults to 800x450. Actual picture of each page will be scaled down if necessary to fit the specified size.
 
@@ -816,7 +816,7 @@ export default defineConfig({
 });
 ```
 
-Learn more about [recording video](../test-use-options.md#recording-options).
+Learn more about [recording video](../test-use-options-js.md#recording-options).
 
 ## property: TestOptions.viewport = %%-context-option-viewport-%%
 * since: v1.10
@@ -847,3 +847,5 @@ export default defineConfig({
   },
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -5,7 +5,7 @@ description: Audit Open Design UI usage and component contributions before revie
 
 # Check Open Design UI compliance
 
-This Skill is read-only unless a failing check is being fixed. Read [AGENTS.md](../../../AGENTS.md), `node_modules/open-design-ui/registry.json` and the affected source files.
+This Skill is read-only unless a failing check is being fixed. Read [AGENTS.md](../../../AGENTS.upstream.md), `node_modules/open-design-ui/registry.json` and the affected source files.
 
 1. Run `npm run design:check`. It checks token freshness, theme parity, contrast, import boundaries, native-control baselines and registry adoption.
 2. For component usage or styling changes also run `npm run typecheck:studio`, `npm run build:studio` and the focused tests. Use `npm run check` for the repository gate when the change touches shared rules or configuration.
@@ -14,3 +14,5 @@ This Skill is read-only unless a failing check is being fixed. Read [AGENTS.md](
 5. Report each finding with the file, the violated rule, the smallest repair and the exact check that remains.
 
 Do not lower a baseline to hide an un-migrated control. Do not mark a component enforced before a real consumer has been verified.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

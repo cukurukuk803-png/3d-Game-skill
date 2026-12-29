@@ -11,7 +11,7 @@
 > 各例中由 skill 生成的**输出**是：拆文报告、情节节点、写作手法、角色/剧情/设定档案与追踪状态文件。
 
 ## 封面生成示例
-![封面示例 — 剑道独尊](封面-剑道独尊.png)
+[封面示例 — 剑道独尊](https://github.com/zenstory-ai/oh-story/blob/31cd89101807a036b8be303f51dc300ccdab4cbc/demo/%E5%B0%81%E9%9D%A2-%E5%89%91%E9%81%93%E7%8B%AC%E5%B0%8A.png)
 
 
 ## 拆文 demo — 盘龙
@@ -93,3 +93,5 @@ demo/长篇/让你管账号，你高燃混剪炸全网/
 
 > `追踪/` 已由 skill 在第 22 章真实会话里通过 `storyctl.js chapter commit` 推进到第 22 章（`state_revision` 2 → 3），各追踪文件全部由
 > `_tracking-state.json` 自动重新生成（`tracking_commit.js check` 零警告）；`.deslop-whitelist` 也是 skill 读了 `设定/文风.md` 后自己登记的。
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

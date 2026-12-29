@@ -1,6 +1,6 @@
 # Source folders
 
-Notes for the external developer. Root rules are in [AGENTS.md](../AGENTS.md); house terms
+Notes for the external developer. Root rules are in [AGENTS.md](../AGENTS.upstream.md); house terms
 are in the [glossary](../docs/agent/glossary.md). Never add developer `AGENTS.md` or `CLAUDE.md`
 files inside `harness-seed/` or `game-template/`: `scripts/build.mjs` copies both trees into
 every user's workspace, where in-app engines read them.
@@ -86,3 +86,5 @@ every user's workspace, where in-app engines read them.
   [the feature map](../docs/agent/feature-map.md); keep existing selectors and aria-labels
   stable because smoke runners use them.
 - UI work follows [the design workflow](../docs/agent/design.md).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

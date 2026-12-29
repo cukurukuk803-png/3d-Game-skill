@@ -284,7 +284,7 @@ A more complete explanation follows:
 
 `fragmentKey` and `vertexKey`: The key of the fragment and vertex shaders in the game cache. The `fragmentSource` and `vertexSource` properties will override these options, if present.
 
-![Shader with default vertex and fragment shaders](default-fragment-shader.png)
+[Shader with default vertex and fragment shaders](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Shader%20Guide/default-fragment-shader.png)
 
 `initialUniforms`: A list of uniforms to set, once, when the shader program is created. You should assign textures to units here if you do not expect to swap textures after creation.
 
@@ -463,7 +463,7 @@ Each filter can set padding using `filterController.setPaddingOverride()`. Pass 
 
 Here's a simple diagram of padding and the internal/external context.
 
-![Internal and external padding on filters](filter-padding.png)
+[Internal and external padding on filters](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Shader%20Guide/filter-padding.png)
 
 The external context is _usually_ the screen, but if you are rendering objects inside other objects, the external context might be the internal context of another filter.
 
@@ -697,3 +697,5 @@ Some Addition Makers configure the addition with some variable. You might want t
 ## Further Steps
 
 There are many more intricate possibilities in Phaser 4, but the areas covered by this guide should be enough for most uses, and it shows you all the key areas. To learn more, try digging into the Phaser source code at https://github.com/phaserjs/phaser and see how we've used the principles explained here. We have not explained the systems used to set up GPU resources, including index buffers, VAOs, and attribute binding, as they are relevant only when designing vertex shaders with their own attribute schemes. Shaders and Filters use quads managed by the Phaser 4 renderer, which keeps everything simple.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

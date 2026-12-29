@@ -444,5 +444,7 @@ See the [extension guide](https://github.com/microsoft/playwright/blob/main/pack
 
 - [Explore the full Playwright CLI documentation](https://playwright.dev/agent-cli/introduction)
 - [Set up Playwright MCP for agentic loops](./getting-started-mcp.md)
-- [Write tests using web-first assertions, page fixtures, and locators](./writing-tests.md)
+- [Write tests using web-first assertions, page fixtures, and locators](writing-tests-js.md)
 - [Learn more about the Trace Viewer](./trace-viewer.md)
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

@@ -7,7 +7,7 @@ disable-model-invocation: false
 # Board operations
 
 The rules about _what_ a card's Status and Priority should be live in
-[`AGENTS.md`](../../../AGENTS.md) under **Issue-driven work style**. This skill is
+[`AGENTS.md`](../../../AGENTS.upstream.md) under **Issue-driven work style**. This skill is
 the _mechanics_: the exact `gh` calls, the IDs, and the ways the board can be
 damaged.
 
@@ -573,3 +573,5 @@ the one under _Projects → Servers V2_.**
 Nothing syncs them, in either direction, and they will happily disagree.
 **Never delete the org-level field**: it belongs to the whole org. Don't set it
 either; a value there is a _reporter's_ opinion, not the board's Priority.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

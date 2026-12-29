@@ -6,4 +6,6 @@ Artwork: [Lobe Icons](https://github.com/lobehub/lobe-icons), static SVG package
 
 Agent badges in the [adjacent folder](../agents): The [Codex](https://developers.openai.com/codex/) icon also appears in the walkthrough. The other icons come from the [Claude Code docs](https://code.claude.com/docs/mintlify-assets/_mintlify/favicons/claude-code/pLsy-mRpNksna2sx/_generated/favicon/android-chrome-192x192.png), [DeepSeek Harness repository](https://github.com/deepseek-ai/deepseek-harness/blob/master/apps/web/public/icon-192.png) and [WorkBuddy website](https://download.codebuddy.cn/web/workbuddy/eb02746771ab068964c9ce8804176ef2692ddd80/assets/logo.svg). Each mark identifies its respective client.
 
-The [agent buttons](../agents) pair each client name with its mark. The [gallery](../agents/local-agents.png) and [mobile layout](../agents/local-agents.mobile.png) feature WorkBuddy alongside the other local agents. See the [artwork credits](../ASSETS.md#agent-logos).
+The [agent buttons](../agents) pair each client name with its mark. The [gallery](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/agents/local-agents.png) and [mobile layout](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/agents/local-agents.mobile.png) feature WorkBuddy alongside the other local agents. See the [artwork credits](../ASSETS.md#agent-logos).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

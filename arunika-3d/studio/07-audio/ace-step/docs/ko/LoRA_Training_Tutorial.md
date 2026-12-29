@@ -150,10 +150,10 @@ Close your eyes and feel the sound
 [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder)를 사용하여 BPM과 키 어노테이션을 온라인으로 취득합니다:
 
 1. 웹 페이지를 열고 **Browse my files**를 클릭하여 처리할 오디오 파일을 선택합니다 (한 번에 너무 많이 처리하면 멈출 수 있으므로, 분할 처리 후 CSV를 병합하는 것을 권장합니다). 처리는 로컬에서 수행되며 서버에 업로드되지 않습니다.
-   ![key-bpm-finder-0.jpg](../pics/key-bpm-finder-0.jpg)
+   [key-bpm-finder-0.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-0.jpg)
 
 2. 처리 완료 후, **Export CSV**를 클릭하여 CSV 파일을 다운로드합니다.
-   ![key-bpm-finder-1.jpg](../pics/key-bpm-finder-1.jpg)
+   [key-bpm-finder-1.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-1.jpg)
 
 3. CSV 파일 내용 예시:
 
@@ -190,10 +190,10 @@ Gradio UI를 시작합니다 (시작 스크립트 또는 `acestep/acestep_v15_pi
 ### 단계 1: 모델 로드
 
 - **LM으로 캡션을 생성해야 하는 경우:** 초기화 시 사용할 LM 모델(acestep-5Hz-lm-0.6B / 1.7B / 4B)을 선택합니다.
-  ![](../pics/00_select_model_to_load.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load.jpg)
 
 - **LM이 필요하지 않은 경우:** LM 모델을 선택하지 마세요.
-  ![](../pics/00_select_model_to_load_1.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load_1.jpg)
 
 ### 단계 2: 데이터 로드
 
@@ -209,7 +209,7 @@ Gradio UI를 시작합니다 (시작 스크립트 또는 `acestep/acestep_v15_pi
 | `{파일명}.json` | 어노테이션 메타데이터 (caption / bpm / keyscale / timesignature / language) |
 | `*.csv` | BPM / Key 일괄 어노테이션 (Key-BPM-Finder에서 내보내기) |
 
-![](../pics/01_load_dataset_path.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/01_load_dataset_path.jpg)
 
 ### 단계 3: 데이터셋 미리보기 및 조정
 
@@ -222,7 +222,7 @@ Gradio UI를 시작합니다 (시작 스크립트 또는 `acestep/acestep_v15_pi
 - **Custom Trigger Tag**를 입력하세요 (현재 효과가 제한적이며, `Replace Caption` 이외의 옵션이면 괜찮습니다)
 - **Genre Ratio**는 캡션 대신 장르를 사용하는 샘플 비율을 제어합니다. 현재 LM이 생성하는 장르 설명은 캡션에 비해 부족하므로 0으로 유지하세요
 
-![](../pics/02_preview_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/02_preview_dataset.jpg)
 
 ### 단계 4: Auto Label Data
 
@@ -230,19 +230,19 @@ Gradio UI를 시작합니다 (시작 스크립트 또는 `acestep/acestep_v15_pi
 - 데이터에 캡션이 없는 경우, LM 추론을 통해 생성할 수 있습니다
 - BPM / Key 값이 없는 경우, 먼저 [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder)로 취득하세요. LM으로 직접 생성하면 환각이 발생합니다
 
-![](../pics/03_label_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/03_label_data.jpg)
 
 ### 단계 5: 데이터 미리보기 및 편집
 
 필요한 경우, 데이터를 항목별로 검토하고 수정할 수 있습니다. **각 데이터 편집 후 반드시 저장을 클릭하세요.**
 
-![](../pics/04_edit_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/04_edit_data.jpg)
 
 ### 단계 6: 데이터셋 저장
 
 저장 경로를 입력하고 데이터셋을 JSON 파일로 저장합니다.
 
-![](../pics/05_save_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/05_save_dataset.jpg)
 
 ### 단계 7: 전처리를 통한 Tensor 파일 생성
 
@@ -250,7 +250,7 @@ Gradio UI를 시작합니다 (시작 스크립트 또는 `acestep/acestep_v15_pi
 
 Tensor 파일 저장 경로를 입력하고 전처리를 시작한 후 완료를 기다립니다.
 
-![](../pics/06_preprocess_tensor.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/06_preprocess_tensor.jpg)
 
 ---
 
@@ -275,7 +275,7 @@ Tensor 파일 저장 경로를 입력하고 전처리를 시작한 후 완료를
 
 3. **Start Training**을 클릭하고 학습 완료를 기다립니다.
 
-![](../pics/07_train.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/07_train.jpg)
 
 ---
 
@@ -283,7 +283,7 @@ Tensor 파일 저장 경로를 입력하고 전처리를 시작한 후 완료를
 
 1. 학습 완료 후 **Gradio를 재시작**하고 모델을 다시 로드합니다 (LM 모델은 선택하지 마세요).
 2. 모델 초기화 완료 후, 학습된 LoRA 가중치를 로드합니다.
-   ![](../pics/08_load_lora.jpg)
+   [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/08_load_lora.jpg)
 3. 음악 생성을 시작합니다.
 
 축하합니다! LoRA 학습의 전체 과정을 완료했습니다.
@@ -308,3 +308,5 @@ LoRA 학습을 더 세밀하게 제어하고 싶다면 — 수정된 타임스�
 | [The Settings Wizard](../sidestep/The%20Settings%20Wizard.md) | 위자드 설정 전체 참조 |
 | [Model Management](../sidestep/Model%20Management.md) | 체크포인트 구조 및 파인튜닝 모델 지원 |
 | [Windows Notes](../sidestep/Windows%20Notes.md) | Windows 전용 설정 및 해결 방법 |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

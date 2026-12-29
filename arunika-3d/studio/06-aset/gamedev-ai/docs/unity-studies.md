@@ -72,4 +72,6 @@ npm run preview -- --port 4895
 
 以下为迁移到统一摄影棚前、使用原机位时的历史对照。旧版查看器在本机完整资源与公开资源上分别完成 162/162 个浏览器实绘。以 0–1 的 RGB 计算，162 组编辑器参考帧的 MAE 中位数为 0.0212，SSIM 中位数为 0.9204。另有 161 组 Play 第八帧参考，MAE 中位数为 0.0222，SSIM 中位数为 0.9164。各场景的具体值见下表。ShaderToy 体积雾偏暗，部分阴影、反射和运行期随机布局仍有差异。
 
-[逐场运行与差异记录](verification/unity-studies.csv) · [Unity 与 Three.js 同机位画面对照](verification/unity-studies.jpg)
+[逐场运行与差异记录](verification/unity-studies.csv) · [Unity 与 Three.js 同机位画面对照](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/verification/unity-studies.jpg)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

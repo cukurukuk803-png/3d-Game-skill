@@ -4,7 +4,7 @@
 
 从效果馆卡片进入详情页，用 Chromium 的 WebGL 画布逐项取样。此前合并在同一卡片下的抖动透明、卡通脸部、像素化纹理烘焙已恢复为独立效果。497 项均已绘出。本机完整素材版另有 121 个可见入口使用专属封面，已从这些页面逐一重载校验。公开版首帧与卡片的平均 RGB 差值中位数为 0.96/255，最大值为 2.47/255。逐项记录含稳定的详情页地址、原始文件、参考帧指标和抽检结果。[下载逐项 CSV](gallery-fidelity.csv)
 
-![实际网页与 Unity 原机位对照：深度纹理、Mip 层级和径向模糊](gallery-fidelity-examples.webp)
+[实际网页与 Unity 原机位对照：深度纹理、Mip 层级和径向模糊](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/verification/gallery-fidelity-examples.webp)
 
 [几何角色比例、遮罩与水面 HDR 的前后对照](gallery-studio.md)
 
@@ -72,3 +72,5 @@ LearnURP 原相机的采集器随仓库提供。[UrpReferenceFrames.cs](../../to
 ```text
 -batchmode -force-d3d11 -quit -projectPath <LearnURP工作副本> -executeMethod UrpReferenceFrames.Run -logFile <日志路径>
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

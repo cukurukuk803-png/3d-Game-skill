@@ -10,7 +10,7 @@ configurations for common CI providers.
 3 steps to get your tests running on CI:
 
 1. **Ensure CI agent can run browsers**: Use [our Docker image](./docker.md)
-   in Linux agents or install your dependencies using the [CLI](./browsers#install-system-dependencies).
+   in Linux agents or install your dependencies using the [CLI](browsers.md#install-system-dependencies).
 1. **Install Playwright**:
    ```bash js
    # Install NPM packages
@@ -48,7 +48,7 @@ configurations for common CI providers.
 ## Workers
 * langs: js
 
-We recommend setting [workers](./api/class-testconfig.md#test-config-workers) to "1" in CI environments to prioritize stability and reproducibility. Running tests sequentially ensures each test gets the full system resources, avoiding potential conflicts. However, if you have a powerful self-hosted CI system, you may enable [parallel](./test-parallel.md) tests. For wider parallelization, consider [sharding](./test-parallel.md#shard-tests-between-multiple-machines) - distributing tests across multiple CI jobs.
+We recommend setting [workers](test-api/class-testconfig.md#test-config-workers) to "1" in CI environments to prioritize stability and reproducibility. Running tests sequentially ensures each test gets the full system resources, avoiding potential conflicts. However, if you have a powerful self-hosted CI system, you may enable [parallel](test-parallel-js.md) tests. For wider parallelization, consider [sharding](test-parallel-js.md#shard-tests-between-multiple-machines) - distributing tests across multiple CI jobs.
 
 ```js title="playwright.config.ts"
 import { defineConfig, devices } from '@playwright/test';
@@ -62,7 +62,7 @@ export default defineConfig({
 ## Global timeout
 * langs: js
 
-Always set a [global timeout](./test-timeouts.md#global-timeout) in CI. By default a test run has no upper bound, so a suite that hangs, or that slowly grows past the job limit of your CI provider, is killed by the runner mid-run and does not produce the test report.
+Always set a [global timeout](test-timeouts-js.md#global-timeout) in CI. By default a test run has no upper bound, so a suite that hangs, or that slowly grows past the job limit of your CI provider, is killed by the runner mid-run and does not produce the test report.
 
 With [`property: TestConfig.globalTimeout`] set, Playwright stops the run itself.
 
@@ -79,7 +79,7 @@ The examples below therefore do not set a job-level timeout such as `timeout-min
 
 ## CI configurations
 
-The [Command line tools](./browsers#install-system-dependencies) can be used to install all operating system dependencies in CI.
+The [Command line tools](browsers.md#install-system-dependencies) can be used to install all operating system dependencies in CI.
 
 ### GitHub Actions
 
@@ -204,7 +204,7 @@ jobs:
 #### On push/pull_request (sharded)
 * langs: js
 
-GitHub Actions supports [sharding tests between multiple jobs](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs). Check out our [sharding doc](./test-sharding) to learn more about sharding and to see a [GitHub actions example](./test-sharding.md#github-actions-example) of how to configure a job to run your tests on multiple machines as well as how to merge the HTML reports.
+GitHub Actions supports [sharding tests between multiple jobs](https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs). Check out our [sharding doc](test-sharding-js.md) to learn more about sharding and to see a [GitHub actions example](test-sharding-js.md#github-actions-example) of how to configure a job to run your tests on multiple machines as well as how to merge the HTML reports.
 
 #### Via Containers
 
@@ -473,7 +473,7 @@ For Windows or macOS agents, no additional configuration is required, just insta
 For Linux agents, you can use [our Docker container](./docker.md) with Azure
 Pipelines support [running containerized
 jobs](https://docs.microsoft.com/en-us/azure/devops/pipelines/process/container-phases?view=azure-devops).
-Alternatively, you can use [Command line tools](./browsers#install-system-dependencies) to install all necessary dependencies.
+Alternatively, you can use [Command line tools](browsers.md#install-system-dependencies) to install all necessary dependencies.
 
 For running the Playwright tests use this pipeline task:
 
@@ -1031,7 +1031,7 @@ DEBUG=pw:browser dotnet test
 
 ## Running headed
 
-By default, Playwright launches browsers in headless mode. See in our [Running tests](./running-tests.md#run-tests-in-headed-mode) guide how to run tests in headed mode.
+By default, Playwright launches browsers in headless mode. See in our [Running tests](running-tests-js.md#run-tests-in-headed-mode) guide how to run tests in headed mode.
 
 On Linux agents, headed execution requires [Xvfb](https://en.wikipedia.org/wiki/Xvfb) to be installed. Our [Docker image](./docker.md) and GitHub Action have Xvfb pre-installed. To run browsers in headed mode with Xvfb, add `xvfb-run` before the actual command.
 
@@ -1047,3 +1047,5 @@ xvfb-run mvn test
 ```bash csharp
 xvfb-run dotnet test
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

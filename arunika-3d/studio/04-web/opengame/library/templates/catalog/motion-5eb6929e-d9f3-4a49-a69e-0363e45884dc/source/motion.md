@@ -69,7 +69,7 @@
 
 舞鞋、手和琴键提供短而密的动作，整个人物提供清楚的舞姿。双人段让动作相互回应，群舞段增加人数和横向空间。
 
-![25.00s · 构图参考](assets/reference-4.webp)
+[25.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-5eb6929e-d9f3-4a49-a69e-0363e45884dc/source/assets/reference-4.webp)
 
 ## 把场面逐次扩大
 
@@ -259,3 +259,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

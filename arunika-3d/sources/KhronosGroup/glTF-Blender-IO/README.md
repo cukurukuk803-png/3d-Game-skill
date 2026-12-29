@@ -1,4 +1,4 @@
-[![Blender](misc/Blender_logo.png)](http://www.blender.org/) [![glTF](misc/glTF_logo.png)](https://www.khronos.org/gltf/)
+[[Blender](https://github.com/KhronosGroup/glTF-Blender-IO/blob/18ed65a97898dd0d45f31ffca26513cf3460c2a6/misc/Blender_logo.png)](http://www.blender.org/) [[glTF](https://github.com/KhronosGroup/glTF-Blender-IO/blob/18ed65a97898dd0d45f31ffca26513cf3460c2a6/misc/glTF_logo.png)](https://www.khronos.org/gltf/)
 
 Blender glTF 2.0 Importer and Exporter
 ======================================
@@ -40,12 +40,12 @@ This project contains all features from the [previous exporter](https://github.c
 
 The shared codebase is organized into common (Blender-independent) and Blender-specific packages:
 
-![Packages](docs/packages.png)
+[Packages](https://github.com/KhronosGroup/glTF-Blender-IO/blob/18ed65a97898dd0d45f31ffca26513cf3460c2a6/docs/packages.png)
 Package organization
 
 This structure allows common code to be reused by third-party Python packages working with the glTF 2.0 format.
 
-![Process](docs/io_process.png)
+[Process](https://github.com/KhronosGroup/glTF-Blender-IO/blob/18ed65a97898dd0d45f31ffca26513cf3460c2a6/docs/io_process.png)
 Import & export process
 
 The main importer and exporter interface is the Python glTF scene representation.
@@ -55,13 +55,13 @@ For import, glTF data is parsed and written into the Python glTF scene descripti
 Installation
 ------------
 
-The Khronos glTF 2.0 importer and exporter is enabled by default in [Blender 2.8](https://www.blender.org/2-8/) and higher. To reinstall it — for example, when testing recent or upcoming changes — copy the `addons/io_scene_gltf2` folder into the `scripts/addons_core/` directory of the Blender installation, then enable it under the *Add-ons* tab. For additional development documentation, see [Debugging](DEBUGGING.md).
+The Khronos glTF 2.0 importer and exporter is enabled by default in [Blender 2.8](https://www.blender.org/2-8/) and higher. To reinstall it — for example, when testing recent or upcoming changes — copy the `addons/io_scene_gltf2` folder into the `scripts/addons_core/` directory of the Blender installation, then enable it under the *Add-ons* tab. For additional development documentation, see [Debugging](https://github.com/KhronosGroup/glTF-Blender-IO/blob/18ed65a97898dd0d45f31ffca26513cf3460c2a6/DEBUGGING.md).
 
 Debugging
 ---------
 
 - [Debug with PyCharm](https://code.blender.org/2015/10/debugging-python-code-with-pycharm) **NOTE:** If you are using Blender 2.80+, you need the [updated debugger script](https://github.com/ux3d/random-blender-addons/blob/master/remote_debugger.py)
-- [Debug with VSCode](DEBUGGING.md)
+- [Debug with VSCode](https://github.com/KhronosGroup/glTF-Blender-IO/blob/18ed65a97898dd0d45f31ffca26513cf3460c2a6/DEBUGGING.md)
 
 Continuous Integration Tests
 ----------------------------
@@ -94,4 +94,4 @@ If you need to update your local repository, you can use the [following document
 Some Technical documentation
 ----------------------------
 
-Want to fix some bugs or add some enhancement? You will find some technical overview of this addon [here](Technical.md)
+Want to fix some bugs or add some enhancement? You will find some technical overview of this addon [here](https://github.com/KhronosGroup/glTF-Blender-IO/blob/18ed65a97898dd0d45f31ffca26513cf3460c2a6/Technical.md)

@@ -415,7 +415,7 @@ To store your snapshots in a separate file, use the `toMatchAriaSnapshot` method
 await expect(page.getByRole('main')).toMatchAriaSnapshot({ name: 'main.aria.yml' });
 ```
 
-By default, snapshots from a test file `example.spec.ts` are placed in the `example.spec.ts-snapshots` directory. As snapshots should be the same across browsers, only one snapshot is saved even if testing with multiple browsers. Should you wish, you can customize the [snapshot path template](./api/class-testconfig#test-config-snapshot-path-template) using the following configuration:
+By default, snapshots from a test file `example.spec.ts` are placed in the `example.spec.ts-snapshots` directory. As snapshots should be the same across browsers, only one snapshot is saved even if testing with multiple browsers. Should you wish, you can customize the [snapshot path template](test-api/class-testconfig.md#test-config-snapshot-path-template) using the following configuration:
 
 ```js
 export default defineConfig({
@@ -633,3 +633,5 @@ or `aria-required="true"`, render as `[required]`. A native `required` attribute
 ```yaml title="aria snapshot"
 - textbox "Email" [required]
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

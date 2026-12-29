@@ -4,8 +4,8 @@ This document is the overview of how work gets done in this repository: the
 rules, the procedures, the gates and the scheduled automation that let a
 coding agent, driven by a maintainer, take an approved issue to a merged PR. It
 is written for someone who was not part of building it. It explains rather
-than rules: the rules themselves live in [`AGENTS.md`](../AGENTS.md) and the
-procedures in [`.claude/skills/`](../.claude/skills), and where this page and
+than rules: the rules themselves live in [`AGENTS.md`](../AGENTS.upstream.md) and the
+procedures in [`.claude/skills/`](../claude-host/skills), and where this page and
 those disagree, they win.
 
 The model was adapted from the
@@ -53,8 +53,8 @@ across the repository.
 
 | Layer          | Where                                                     | Holds                                                                                                                       | Loaded                                                |
 | -------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| **Rules**      | [`AGENTS.md`](../AGENTS.md)                               | The conventions a reviewer cites against a diff: branches, versions, dependencies, testing, protocol idioms, language rules | In full, at the start of every session                |
-| **Procedures** | [`.claude/skills/*/SKILL.md`](../.claude/skills) (eleven) | Multi-step recipes with live commands and IDs: creating an issue, triage, board mechanics, the PR flow, releases            | On demand, when a description matches or by `/<name>` |
+| **Rules**      | [`AGENTS.md`](../AGENTS.upstream.md)                               | The conventions a reviewer cites against a diff: branches, versions, dependencies, testing, protocol idioms, language rules | In full, at the start of every session                |
+| **Procedures** | [`.claude/skills/*/SKILL.md`](../claude-host/skills) (eleven) | Multi-step recipes with live commands and IDs: creating an issue, triage, board mechanics, the PR flow, releases            | On demand, when a description matches or by `/<name>` |
 
 The split exists because the two fail differently. A skill loads conditionally
 and can drop out of a long session's context when it is compacted, so a rule
@@ -249,3 +249,5 @@ and QA, leaving a person two decisions: whether an issue is worth doing, and
 whether a milestone is ready to release. None of that exists here yet. The
 nearest step is the GitHub App (#5061), which lets the sweeps place their own
 issues on the board instead of waiting for a triage pass.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

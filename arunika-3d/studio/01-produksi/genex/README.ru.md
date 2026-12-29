@@ -260,7 +260,7 @@ npm ci
 npm run studio:dev -- start --profile first-run --fixture app-basics
 ```
 
-Прежде чем открыть pull request, прочитай [CONTRIBUTING.md](CONTRIBUTING.md), а ИИ-агенту дай [AGENTS.md](AGENTS.md). Для разработчиков есть ещё [обзор продукта](docs/agent/context.md), [руководство](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md) и страница о [выпуске релизов](docs/release-operations.md), пока только на английском.
+Прежде чем открыть pull request, прочитай [CONTRIBUTING.md](CONTRIBUTING.md), а ИИ-агенту дай [AGENTS.md](AGENTS.upstream.md). Для разработчиков есть ещё [обзор продукта](docs/agent/context.md), [руководство](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md) и страница о [выпуске релизов](docs/release-operations.md), пока только на английском.
 
 <a id="build-a-plugin"></a>
 
@@ -313,3 +313,5 @@ npm run plugin:doctor -- ~/studio-plugins/my-plugin      # проверить т
 [Конфиденциальность](PRIVACY.md) · [Безопасность](SECURITY.md) · [Политика подписи кода](#code-signing-policy) · [Лицензия MIT](LICENSE) · [Стороннее ПО](THIRD-PARTY-NOTICES.md)
 
 <sub>Unreal Engine, Unity, Godot, Roblox и другие названия и логотипы на этой странице принадлежат их владельцам. Genex с ними не связан.</sub>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

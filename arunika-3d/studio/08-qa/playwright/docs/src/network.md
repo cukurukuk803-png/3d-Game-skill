@@ -810,4 +810,6 @@ It might be that you are using a mock tool such as Mock Service Worker (MSW). Wh
 ######
 * langs: js
 
-If you're interested in not solely using Service Workers for testing and network mocking, but in routing and listening for requests made by Service Workers themselves, please see [this guide](./service-workers.md).
+If you're interested in not solely using Service Workers for testing and network mocking, but in routing and listening for requests made by Service Workers themselves, please see [this guide](service-workers-js-python.md).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

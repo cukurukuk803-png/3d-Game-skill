@@ -96,7 +96,7 @@ export const test = base.extend<TestOptions>({
 });
 ```
 
-We can use this option in the test, similarly to [fixtures](./test-fixtures.md).
+We can use this option in the test, similarly to [fixtures](test-fixtures-js.md).
 
 ```js title="example.spec.ts"
 import { test } from './my-test';
@@ -145,7 +145,7 @@ export default defineConfig<TestOptions>({
 });
 ```
 
-We can also use the option in a fixture. Learn more about [fixtures](./test-fixtures.md).
+We can also use the option in a fixture. Learn more about [fixtures](test-fixtures-js.md).
 
 ```js tab=js-js title="my-test.js"
 const base = require('@playwright/test');
@@ -192,7 +192,7 @@ export const test = base.extend<TestOptions>({
 ```
 
 :::note
-Parameterized projects behavior has changed in version 1.18. [Learn more](./release-notes#breaking-change-custom-config-options).
+Parameterized projects behavior has changed in version 1.18. [Learn more](release-notes-js.md#breaking-change-custom-config-options).
 :::
 
 ## Passing Environment Variables
@@ -325,3 +325,5 @@ for (const record of records) {
   });
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

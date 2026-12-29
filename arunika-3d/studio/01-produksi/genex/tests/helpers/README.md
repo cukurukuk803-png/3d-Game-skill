@@ -2,7 +2,7 @@
 
 What each helper in this folder stands in for, and which tests use it. Names without a folder are
 files here; `conformance/…` and `fixtures/…` are under `tests/`. The list is not complete: the
-folder listing wins. Rules for tests are in [tests/AGENTS.md](../AGENTS.md).
+folder listing wins. Rules for tests are in [tests/AGENTS.md](../AGENTS.upstream.md).
 
 - `core-lite.ts`: a real `StudioCore` after `init()` without the harness or engines. Its folders
   are real paths: the development containment check refuses a games root reached through a link
@@ -111,7 +111,7 @@ folder listing wins. Rules for tests are in [tests/AGENTS.md](../AGENTS.md).
 - `claude-rules.ts`: whether Claude Code would deny a path by an absolute rule, matched as CLI
   2.1.281 does (node-ignore, case-blind) for the shapes `src/substrate/engines/claude-permissions.ts` writes.
 - `leftover-children.ts`: the runners' per-file check for child processes left running
-  ([tests/AGENTS.md](../AGENTS.md#runner)).
+  ([tests/AGENTS.md](../AGENTS.upstream.md#runner)).
 - `pe-image.ts`: minimal Windows PE images naming the DLLs a test gives (import and delay-load
   tables, a machine type), for the package's Visual C++ runtime checks.
 - `chunk-store.ts`: chunked native builds made by hand (a manifest and stored chunks cut at a fixed
@@ -130,3 +130,5 @@ folder listing wins. Rules for tests are in [tests/AGENTS.md](../AGENTS.md).
 - `processes.ts`: `running(pid)`, whether a process still runs. A test that proves a stop left
   nothing behind asks it, not `process.kill(pid, 0)`, which also finds a process that exited but
   is not reaped yet.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

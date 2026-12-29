@@ -11,7 +11,7 @@ How the packages in this repository are versioned and published, and what to do 
 `everything`, `filesystem`, `memory` and `sequentialthinking` use **semver**, managed by [changesets](https://github.com/changesets/changesets).
 
 - A PR that changes what one of them publishes includes a **changeset**: a small file under [`.changeset/`](.changeset/README.md), created with `npm run changeset`, naming the package, the bump type and the line that becomes its CHANGELOG entry.
-- Merged changesets accumulate on `v2/main`. On every push there, [`version-packages.yml`](.github/workflows/version-packages.yml) creates or updates one rolling **"Version Packages" PR** that consumes them: it bumps each affected `package.json`, writes the package's `CHANGELOG.md`, deletes the consumed changeset files and refreshes `package-lock.json`. Merging that PR is what changes a version.
+- Merged changesets accumulate on `v2/main`. On every push there, [`version-packages.yml`](github-host/workflows/version-packages.yml) creates or updates one rolling **"Version Packages" PR** that consumes them: it bumps each affected `package.json`, writes the package's `CHANGELOG.md`, deletes the consumed changeset files and refreshes `package-lock.json`. Merging that PR is what changes a version.
 - Each server reports that same version in its MCP `serverInfo`, read from `package.json` at run time, so the bump needs no matching source edit.
 
 Semver policy:
@@ -28,7 +28,7 @@ The semver line starts at **`1.0.0`** for all four packages. Their earlier relea
 
 `fetch`, `git` and `time` use **CalVer** (`2026.8.1`). pip and uv have no dist-tags and always install the numerically highest version, so the existing `2026.x` line on PyPI has to keep climbing.
 
-A maintainer dispatches the **Prepare Python Release** workflow ([`prepare-python-release.yml`](.github/workflows/prepare-python-release.yml)) on `v2/main`, giving it the number of the milestone's release issue. It runs [`scripts/prepare-python-release.mjs`](scripts/prepare-python-release.mjs), which stamps today's date onto each Python package with a shipped change since its last version bump, refreshes its `uv.lock`, and opens a PR whose body starts with `Closes #<release issue>`. A package with no such change is left alone.
+A maintainer dispatches the **Prepare Python Release** workflow ([`prepare-python-release.yml`](github-host/workflows/prepare-python-release.yml)) on `v2/main`, giving it the number of the milestone's release issue. It runs [`scripts/prepare-python-release.mjs`](scripts/prepare-python-release.mjs), which stamps today's date onto each Python package with a shipped change since its last version bump, refreshes its `uv.lock`, and opens a PR whose body starts with `Closes #<release issue>`. A package with no such change is left alone.
 
 GitHub only lists a `workflow_dispatch` workflow that exists on the default branch (`main`). Until the first milestone merge carries this one there, run the same script locally on a branch cut from `origin/v2/main` and open the PR by hand:
 
@@ -45,7 +45,7 @@ node scripts/prepare-python-release.mjs    # prints one "name: old -> new" line 
 
 Publishing is triggered by a maintainer **publishing a GitHub Release** whose tag is on `main`. There is no scheduled or merge-triggered release. The release tag is only a label: it carries no version, and nothing compares it with one. What the workflow does check is where the tag points: a Release whose commit is not on `main` fails before any publish job can start, since `main` only receives reviewed milestone merges.
 
-[`release.yml`](.github/workflows/release.yml) runs on `release: published`, checked out at the release tag. It handles every package as its own pair of jobs, a build and a publish (`fail-fast: false`, so one package's failure never blocks another):
+[`release.yml`](github-host/workflows/release.yml) runs on `release: published`, checked out at the release tag. It handles every package as its own pair of jobs, a build and a publish (`fail-fast: false`, so one package's failure never blocks another):
 
 | Job | Holds | Does |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ When the job fails, the packages are already published and are unaffected. A pac
 
 ## Cutting a release
 
-A release ships one **milestone**. The step-by-step procedure, with its commands, is the [`release` skill](.claude/skills/release/SKILL.md) (`/release`); this is its shape.
+A release ships one **milestone**. The step-by-step procedure, with its commands, is the [`release` skill](claude-host/skills/release/SKILL.md) (`/release`); this is its shape.
 
 1. **A release issue**, `Release vX.Y.Z`, is filed for the milestone. Every PR below references it, and it stays open until the Release is published.
 2. **Preparation PRs land on `v2/main`**, each starting with `Closes #<release issue>`:
@@ -102,7 +102,7 @@ A release ships one **milestone**. The step-by-step procedure, with its commands
    - the **Prepare Python Release** PR (Python), which keeps its `Closes #N` line and is also linked to the release issue with `addCloseIssueReferences`, since on `v2/main` a closing keyword is only a cross-reference.
 
    A milestone that touches both languages and needs an audit fix has all three. They are merged before the next step starts.
-3. **The merge PR** takes `v2/main` into `main`. It is a pure merge: its branch is `origin/v2/main` with no commits of its own, and the merged tree equals `origin/v2/main`'s. Its body starts with `Part of #<release issue>`, not `Closes`, because `main` is the default branch and a closing keyword there would close the issue before anything is published. It is merged with a merge commit, never squashed. `main`'s ruleset requires its **Source is v2/main** check ([`main-source.yml`](.github/workflows/main-source.yml)), which runs on `pull_request_target`. GitHub has blocked that event by default in public repositories since 2026-12-02 ([docs](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)), so the check starts only because a repository Actions policy, `main-source: allow pull_request_target` (Settings → Actions; enforcement Active, rule "Restrict events" allowing `pull_request_target`, scoped to the workflow path `.github/workflows/main-source.yml`), allows it (#5827). If the check shows `startup_failure` with no jobs and never reports, the policy is missing, disabled or no longer matches the path: restore it, then close and reopen the PR to start a fresh run. The `release` skill reads the policy back before the merge PR opens.
+3. **The merge PR** takes `v2/main` into `main`. It is a pure merge: its branch is `origin/v2/main` with no commits of its own, and the merged tree equals `origin/v2/main`'s. Its body starts with `Part of #<release issue>`, not `Closes`, because `main` is the default branch and a closing keyword there would close the issue before anything is published. It is merged with a merge commit, never squashed. `main`'s ruleset requires its **Source is v2/main** check ([`main-source.yml`](github-host/workflows/main-source.yml)), which runs on `pull_request_target`. GitHub has blocked that event by default in public repositories since 2026-12-02 ([docs](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)), so the check starts only because a repository Actions policy, `main-source: allow pull_request_target` (Settings → Actions; enforcement Active, rule "Restrict events" allowing `pull_request_target`, scoped to the workflow path `.github/workflows/main-source.yml`), allows it (#5827). If the check shows `startup_failure` with no jobs and never reports, the policy is missing, disabled or no longer matches the path: restore it, then close and reopen the PR to start a fresh run. The `release` skill reads the policy back before the merge PR opens.
 4. **The release ledger** is linked from the merge PR. It records, for the merge branch's tree: `npm run local:gate`; `npm run pack:verify` for each package; each server-facing issue in the milestone exercised through a client; and a targeted probe for each issue with no client surface. The maintainers approve the merge on it. A finding is fixed on `v2/main` and merged in again, never committed to the merge branch.
 5. **A maintainer publishes a GitHub Release** targeting the merge commit on `main` (the commit the ledger verified, chosen by SHA rather than by the branch name, which may have moved). [`scripts/release-notes.mjs`](scripts/release-notes.mjs) (`npm run release:notes`) writes the notes, one section per published package with its PRs and a Thanks section for the community members whose issues and advisories (`--advisory`) the release addresses and whose prototypes ship in it (`--thank`), and with `--draft` creates the draft Release under a tag named for the milestone (`vX.Y.Z`). The maintainer reads the draft and publishes it. The tag is a label, not a version.
 6. **The build jobs run, then the maintainer approves the `release` environment deployments.** Each package publishes if its version is not on the registry yet; the rest skip cleanly. Once they finish, one more deployment asks for approval: `publish-mcp-registry`, which lists the published versions in the MCP Registry.
@@ -133,3 +133,5 @@ gh run rerun <run-id> --failed --repo modelcontextprotocol/servers
 ## Environment approvals
 
 The `release` environment's required-reviewer list is configured in the repository settings (Settings → Environments → `release`). Reviewer rights come only from that list: repository admin does not confer deployment approval.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

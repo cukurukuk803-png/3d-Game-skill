@@ -34,7 +34,7 @@ export default defineConfig({
 });
 ```
 
-Learn more about [conditional retries](./test-retries.md#conditional-retries) and [retry strategies](./test-retries.md#retry-strategy).
+Learn more about [conditional retries](test-retries-js.md#conditional-retries) and [retry strategies](test-retries-js.md#retry-strategy).
 
 ### 🌐 Project-specific web servers
 
@@ -121,7 +121,7 @@ MP4 recording is Chromium-only. Use `.webm` for VP9 recording in any browser. Th
 #### Reports and test information
 
 - The HTML report and Trace Viewer now have a **Blink** mode that alternates between expected and actual images to help inspect screenshot mismatches.
-- The [JUnit reporter](./test-reporters.md#junit-reporter) now supports `addFileAttribute` and `fileRoot` options to include test file paths in the report.
+- The [JUnit reporter](test-reporters-js.md#junit-reporter) now supports `addFileAttribute` and `fileRoot` options to include test file paths in the report.
 - New [`property: FullProject.workers`] exposes the project's worker limit as a number, with percentages resolved.
 - New [`property: FullProject.webServer`] exposes the project's web server settings as an array.
 - New [`property: TestInfo.locks`] lists locks declared for a test, including inherited locks. It does not indicate whether a lock is currently held.
@@ -167,9 +167,9 @@ Our CI runs the test runner tests under Bun 1.4.3 on Linux. Some features work d
 
 ### 🚨 Reports with only failures
 
-New [`failures`](./test-reporters.md#failures-reporter) reporter prints failures and successful retries as they occur, followed by a summary, without progress output.
+New [`failures`](test-reporters-js.md#failures-reporter) reporter prints failures and successful retries as they occur, followed by a summary, without progress output.
 
-New `onlyFailures` option of the HTML, JSON and JUnit reporters [keeps only](./test-reporters.md#report-only-failures) tests with unexpected outcomes, flaky tests and interrupted tests:
+New `onlyFailures` option of the HTML, JSON and JUnit reporters [keeps only](test-reporters-js.md#report-only-failures) tests with unexpected outcomes, flaky tests and interrupted tests:
 
 ```js title="playwright.config.ts"
 import { defineConfig } from '@playwright/test';
@@ -184,7 +184,7 @@ export default defineConfig({
 
 ### 🎯 Test runner
 
-- New built-in `-exclusive-` [test lock](./test-parallel.md#test-locks) runs a test only when no other tests are running. All other tests continue to run in parallel with each other:
+- New built-in `-exclusive-` [test lock](test-parallel-js.md#test-locks) runs a test only when no other tests are running. All other tests continue to run in parallel with each other:
 
   ```js
   test('restart the server', { lock: '-exclusive-' }, async () => {
@@ -209,7 +209,7 @@ export default defineConfig({
 
 ### Breaking Changes ⚠️
 
-- TypeScript class fields now follow [`useDefineForClassFields`](./test-typescript.md#tsconfig-class-fields) from your `tsconfig.json`, the same as `tsc`. It is enabled for `ES2022` and later targets, and when `target` is not specified. A field initializer that reads a constructor parameter property now fails, because the initializer runs first:
+- TypeScript class fields now follow [`useDefineForClassFields`](test-typescript-js.md#tsconfig-class-fields) from your `tsconfig.json`, the same as `tsc`. It is enabled for `ES2022` and later targets, and when `target` is not specified. A field initializer that reads a constructor parameter property now fails, because the initializer runs first:
 
   ```js
   class LoginPage {
@@ -244,7 +244,7 @@ export default defineConfig({
 
 ### Announcements
 
-* ⚠️ Playwright no longer tests on Node.js 20. Use Node.js 22, 24 or 26, as listed in the [system requirements](./intro.md#system-requirements).
+* ⚠️ Playwright no longer tests on Node.js 20. Use Node.js 22, 24 or 26, as listed in the [system requirements](intro-js.md#system-requirements).
 * 🐳 [Docker images](./docker.md) now include Node.js 26 instead of Node.js 24, and the latest patch of Chromium on the same branch.
 
 ### Browser Versions
@@ -356,7 +356,7 @@ export default defineConfig({
   npx playwright test --shuffle 271828182
   ```
 
-- New `lock` option in [`method: Test.describe.configure`] adds [test locks](./test-parallel.md#test-locks) to all tests in a file or a group:
+- New `lock` option in [`method: Test.describe.configure`] adds [test locks](test-parallel-js.md#test-locks) to all tests in a file or a group:
 
   ```js
   test.describe.configure({ lock: 'user-settings' });
@@ -420,7 +420,7 @@ await expect(thirdColumn).toHaveText(['Apple', 'Banana', 'Cherry']);
   });
   ```
 
-- JSX in your test files now follows your `tsconfig.json`. Playwright compiles JSX in test files according to the `jsx`, `jsxFactory`, `jsxFragmentFactory` and `jsxImportSource` [tsconfig options](./test-typescript.md#tsconfig-jsx-options), and defaults to the automatic runtime from `react/jsx-runtime`.
+- JSX in your test files now follows your `tsconfig.json`. Playwright compiles JSX in test files according to the `jsx`, `jsxFactory`, `jsxFragmentFactory` and `jsxImportSource` [tsconfig options](test-typescript-js.md#tsconfig-jsx-options), and defaults to the automatic runtime from `react/jsx-runtime`.
 
 - `--update-snapshots=missing` now passes the test run. Tests that only create missing snapshots now pass in the `'missing'` mode of [`property: TestConfig.updateSnapshots`], so that CI can generate new snapshots and verify the existing ones in a single run. The mode used when the option is not specified is now called `'default'` and behaves as before: missing snapshots are written and the test fails.
 
@@ -442,7 +442,7 @@ This version was also tested against the following stable channels:
 ### 🔒 Test locks
 
 Tests that access a shared resource — an external service, a global account setting — can now declare a named `lock`.
-Tests that share a lock name never run concurrently, across files, workers and [projects](./test-projects.md), while
+Tests that share a lock name never run concurrently, across files, workers and [projects](test-projects-js.md), while
 everything else keeps running in parallel:
 
 ```js
@@ -452,7 +452,7 @@ test('update user settings', { lock: 'user-settings' }, async ({ page }) => {
 ```
 
 A test can hold multiple locks, and [`method: Test.describe`] accepts a `lock` for the whole group.
-Learn more about [test locks](./test-parallel.md#test-locks).
+Learn more about [test locks](test-parallel-js.md#test-locks).
 
 ### 🪟 Locate across frames
 
@@ -541,12 +541,12 @@ const user = await response.json(); // typed as User
 
 #### Miscellaneous
 
-- New built-in [`perfetto`](./test-reporters.md#perfetto-reporter) reporter writes a Trace Event Format file for the [Perfetto UI](https://ui.perfetto.dev) or `chrome://tracing`, rendering the test run as a timeline with a lane per worker.
+- New built-in [`perfetto`](test-reporters-js.md#perfetto-reporter) reporter writes a Trace Event Format file for the [Perfetto UI](https://ui.perfetto.dev) or `chrome://tracing`, rendering the test run as a timeline with a lane per worker.
 - The HTML report renders a duration waterfall next to test steps.
 
 ### Announcements
 
-* ⚠️ The experimental `@playwright/experimental-ct-react`, `@playwright/experimental-ct-react17` and `@playwright/experimental-ct-vue` packages will no longer be updated. Follow the [migration guide](./test-components.md#migration-from-the-experimental-packages) to move to the stories model introduced in 1.62. Story ids passed to [`method: Fixtures.mount`] can now be typed through the generated `Stories` registry.
+* ⚠️ The experimental `@playwright/experimental-ct-react`, `@playwright/experimental-ct-react17` and `@playwright/experimental-ct-vue` packages will no longer be updated. Follow the [migration guide](test-components-js.md#migration-from-the-experimental-packages) to move to the stories model introduced in 1.62. Story ids passed to [`method: Fixtures.mount`] can now be typed through the generated `Stories` registry.
 * ⚠️ Ubuntu 20.04 is not supported anymore.
 * 🐧 On Linux arm64, Playwright now downloads the [Chrome for Testing](https://developer.chrome.com/blog/chrome-for-testing) build of Chromium, the same build used on all other platforms.
 
@@ -565,7 +565,7 @@ This version was also tested against the following stable channels:
 
 ### 🧱 New component testing model
 
-[Component testing](./test-components.md) moves to a **stories and galleries** model.
+[Component testing](test-components-js.md) moves to a **stories and galleries** model.
 A **story** wraps your component in one specific scenario — hard-coded props, mock data, providers — and a
 **gallery** page that you serve renders stories on demand. The new [`method: Fixtures.mount`] fixture navigates
 to the gallery, mounts a story by id, and returns a [Locator] scoped to the story's root element:
@@ -743,7 +743,7 @@ const items = await page.sessionStorage.items();
 
 #### Test runner
 
-- The [`property: TestOptions.video`] option now supports the same set of modes as `trace`: new `'on-all-retries'`, `'retain-on-first-failure'` and `'retain-on-failure-and-retries'` values. See the [video modes table](./test-use-options.md#video-modes) for which runs are recorded and kept in each mode.
+- The [`property: TestOptions.video`] option now supports the same set of modes as `trace`: new `'on-all-retries'`, `'retain-on-first-failure'` and `'retain-on-failure-and-retries'` values. See the [video modes table](test-use-options-js.md#video-modes) for which runs are recorded and kept in each mode.
 - Supported `expect.soft.poll(...)`.
 - New [`property: FullConfig.argv`] — a snapshot of `process.argv` from the runner process, handy for reading custom arguments passed after the `--` separator.
 - New [`property: FullConfig.failOnFlakyTests`] mirrors the config option, so reporters can explain why a flaky run failed.
@@ -1156,9 +1156,9 @@ This version was also tested against the following stable channels:
 
 ### Timeline
 
-If you're using [merged reports](./test-sharding.md#merging-reports-from-multiple-environments), the HTML report Speedboard tab now shows the Timeline:
+If you're using [merged reports](test-sharding-js.md#merging-reports-from-multiple-environments), the HTML report Speedboard tab now shows the Timeline:
 
-![Timeline chart in the HTML report](./images/timeline.png)
+[Timeline chart in the HTML report](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/timeline.png)
 
 ### UI Mode and Trace Viewer Improvements
 
@@ -1200,7 +1200,7 @@ This version was also tested against the following stable channels:
 
 In HTML reporter, there's a new tab we call "Speedboard":
 
-![Speedboard](./images/speedboard.png)
+[Speedboard](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/speedboard.png)
 
 It shows you all your executed tests sorted by slowness,
 and can help you understand where your test suite is taking longer than expected.
@@ -1212,7 +1212,7 @@ Playwright now runs on [Chrome for Testing](https://googlechromelabs.github.io/c
 
 We're expecting no functional changes to come from this switch. The biggest change is the new icon and title in your toolbar.
 
-![new and old logo](./images/cft-logo-change.png)
+[new and old logo](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/cft-logo-change.png)
 
 If you still see an unexpected behaviour change, please [file an issue](https://github.com/microsoft/playwright/issues/new).
 
@@ -1255,11 +1255,11 @@ After 3 years of being deprecated, we removed `page.accessibility` from our API.
 
 ### New APIs
 
-- New property [`property: TestConfig.tag`] adds a tag to all tests in this run. This is useful when using [merge-reports](./test-sharding.md#merging-reports-from-multiple-shards).
+- New property [`property: TestConfig.tag`] adds a tag to all tests in this run. This is useful when using [merge-reports](test-sharding-js.md#merging-reports-from-multiple-shards).
 - [`event: Worker.console`] event is emitted when JavaScript within the worker calls one of console API methods, e.g. console.log or console.dir. [`method: Worker.waitForEvent`] can be used to wait for it.
 - [`method: Locator.description`] returns locator description previously set with [`method: Locator.describe`], and [`method: Locator.toString`] now uses the description when available.
 - New option [`option: Locator.click.steps`] in [`method: Locator.click`] and [`method: Locator.dragTo`] that configures the number of `mousemove` events emitted while moving the mouse pointer to the target element.
-- Network requests issued by [Service Workers](./service-workers.md#network-events-and-routing) are now reported and can be routed through the [BrowserContext](./api/class-browsercontext.md), only in Chromium. You can opt out using the `PLAYWRIGHT_DISABLE_SERVICE_WORKER_NETWORK` environment variable.
+- Network requests issued by [Service Workers](service-workers-js-python.md#network-events-and-routing) are now reported and can be routed through the [BrowserContext](./api/class-browsercontext.md), only in Chromium. You can opt out using the `PLAYWRIGHT_DISABLE_SERVICE_WORKER_NETWORK` environment variable.
 - Console messages from Service Workers are dispatched through [`event: Worker.console`]. You can opt out of this using the `PLAYWRIGHT_DISABLE_SERVICE_WORKER_CONSOLE` environment variable.
 
 ### Miscellaneous
@@ -1301,13 +1301,13 @@ npx playwright init-agents --loop=claude
 npx playwright init-agents --loop=opencode
 ```
 
-[Learn more about Playwright Test Agents](./test-agents.md)
+[Learn more about Playwright Test Agents](test-agents-js.md)
 
 ### New APIs
 
 - New methods [`method: Page.consoleMessages`] and [`method: Page.pageErrors`] for retrieving the most recent console messages from the page
 - New method [`method: Page.requests`] for retrieving the most recent network requests from the page
-- Added [`--test-list` and `--test-list-invert`](./test-cli.md#test-list) to allow manual specification of specific tests from a file
+- Added [`--test-list` and `--test-list-invert`](test-cli-js.md#test-list) to allow manual specification of specific tests from a file
 
 ### UI Mode and HTML Reporter
 
@@ -1678,9 +1678,9 @@ await expect(page.locator('body')).toMatchAriaSnapshot(`
 `);
 ```
 
-You can generate this assertion with [Test Generator](./codegen) and update the expected snapshot with `--update-snapshots` command line flag.
+You can generate this assertion with [Test Generator](codegen.md) and update the expected snapshot with `--update-snapshots` command line flag.
 
-Learn more in the [aria snapshots guide](./aria-snapshots).
+Learn more in the [aria snapshots guide](aria-snapshots.md).
 
 ### Test runner
 
@@ -1885,7 +1885,7 @@ export default defineConfig({
 });
 ```
 
-You can also provide client certificates to a particular [test project](./api/class-testproject#test-project-use) or as a parameter of [`method: Browser.newContext`] and [`method: APIRequest.newContext`].
+You can also provide client certificates to a particular [test project](test-api/class-testproject.md#test-project-use) or as a parameter of [`method: Browser.newContext`] and [`method: APIRequest.newContext`].
 
 ### `--only-changed` cli option
 
@@ -1923,7 +1923,7 @@ test('example test', async ({ mount }) => {
 });
 ```
 
-This fixture is only available in [component tests](./test-components#handling-network-requests).
+This fixture is only available in [component tests](test-components-js.md#handling-network-requests).
 
 ### UI Mode / Trace Viewer Updates
 
@@ -1937,8 +1937,8 @@ This fixture is only available in [component tests](./test-components#handling-n
 ### Miscellaneous
 
 - New `maxRetries` option in [`method: APIRequestContext.fetch`] which retries on the `ECONNRESET` network error.
-- New option to [box a fixture](./test-fixtures#box-fixtures) to minimize the fixture exposure in test reports and error messages.
-- New option to provide a [custom fixture title](./test-fixtures#custom-fixture-title) to be used in test reports and error messages.
+- New option to [box a fixture](test-fixtures-js.md#box-fixtures) to minimize the fixture exposure in test reports and error messages.
+- New option to provide a [custom fixture title](test-fixtures-js.md#custom-fixture-title) to be used in test reports and error messages.
 
 ### Browser Versions
 
@@ -2096,7 +2096,7 @@ await page.removeLocatorHandler(locator);
 
 **Miscellaneous options**
 
-- [`multipart`](./api/class-apirequestcontext#api-request-context-fetch-option-multipart) option in `apiRequestContext.fetch()` now accepts [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) and supports repeating fields with the same name.
+- [`multipart`](api/class-apirequestcontext.md#api-request-context-fetch-option-multipart) option in `apiRequestContext.fetch()` now accepts [`FormData`](https://developer.mozilla.org/en-US/docs/Web/API/FormData) and supports repeating fields with the same name.
   ```js
   const formData = new FormData();
   formData.append('file', new File(['let x = 2024;'], 'f1.js', { type: 'text/javascript' }));
@@ -2107,14 +2107,14 @@ await page.removeLocatorHandler(locator);
   ```
 
 - `expect(callback).toPass({ intervals })` can now be configured by `expect.toPass.intervals` option globally in [`property: TestConfig.expect`] or per project in [`property: TestProject.expect`].
-- `expect(page).toHaveURL(url)` now supports `ignoreCase` [option](./api/class-pageassertions#page-assertions-to-have-url-option-ignore-case).
-- [`property: TestProject.ignoreSnapshots`](./api/class-testproject#test-project-ignore-snapshots) allows to configure  per project whether to skip screenshot expectations.
+- `expect(page).toHaveURL(url)` now supports `ignoreCase` [option](api/class-pageassertions.md#page-assertions-to-have-url-option-ignore-case).
+- [`property: TestProject.ignoreSnapshots`](test-api/class-testproject.md#test-project-ignore-snapshots) allows to configure  per project whether to skip screenshot expectations.
 
 **Reporter API**
 
 - New method [`method: Suite.entries`] returns child test suites and test cases in their declaration order. [`property: Suite.type`] and [`property: TestCase.type`] can be used to tell apart test cases and suites in the list.
-- [Blob](./test-reporters#blob-reporter) reporter now allows overriding report file path with a single option `outputFile`. The same option can also be specified as `PLAYWRIGHT_BLOB_OUTPUT_FILE` environment variable that might be more convenient on CI/CD.
-- [JUnit](./test-reporters#junit-reporter) reporter now supports `includeProjectInTestName` option.
+- [Blob](test-reporters-js.md#blob-reporter) reporter now allows overriding report file path with a single option `outputFile`. The same option can also be specified as `PLAYWRIGHT_BLOB_OUTPUT_FILE` environment variable that might be more convenient on CI/CD.
+- [JUnit](test-reporters-js.md#junit-reporter) reporter now supports `includeProjectInTestName` option.
 
 **Command line**
 
@@ -2249,7 +2249,7 @@ await page.getByRole('link', { name: 'Collection of blue and white' }).click();
 await expect(page.getByRole('heading', { name: 'Light and easy' })).toBeVisible();
 ```
 
-- `expect(callback).toPass()` timeout can now be configured by `expect.toPass.timeout` option [globally](./api/class-testconfig#test-config-expect) or in [project config](./api/class-testproject#test-project-expect)
+- `expect(callback).toPass()` timeout can now be configured by `expect.toPass.timeout` option [globally](test-api/class-testconfig.md#test-config-expect) or in [project config](test-api/class-testproject.md#test-project-expect)
 
 - [`event: ElectronApplication.console`] event is emitted when Electron main process calls console API methods.
 ```js
@@ -2262,7 +2262,7 @@ electronApp.on('console', async msg => {
 await electronApp.evaluate(() => console.log('hello', 5, { foo: 'bar' }));
 ```
 
-- [New syntax](./test-annotations#tag-tests) for adding tags to the tests (@-tokens in the test title are still supported):
+- [New syntax](test-annotations-js.md#tag-tests) for adding tags to the tests (@-tokens in the test title are still supported):
 ```js
 test('test customer login', {
   tag: ['@fast', '@login'],
@@ -2275,12 +2275,12 @@ test('test customer login', {
 npx playwright test --grep @fast
 ```
 
-- `--project` command line [flag](./test-cli#all-options) now supports '*' wildcard:
+- `--project` command line [flag](test-cli-js.md#all-options) now supports '*' wildcard:
 ```sh
 npx playwright test --project='*mobile*'
 ```
 
-- [New syntax](./test-annotations#annotate-tests) for test annotations:
+- [New syntax](test-annotations-js.md#annotate-tests) for test annotations:
 ```js
 test('test full report', {
   annotation: [
@@ -2292,7 +2292,7 @@ test('test full report', {
 });
 ```
 
-- [`method: Page.pdf`] accepts two new options [`tagged`](./api/class-page#page-pdf-option-tagged) and [`outline`](./api/class-page#page-pdf-option-outline).
+- [`method: Page.pdf`] accepts two new options [`tagged`](api/class-page.md#page-pdf-option-tagged) and [`outline`](api/class-page.md#page-pdf-option-outline).
 
 ### Announcements
 
@@ -2317,7 +2317,7 @@ This version was also tested against the following stable channels:
 - New method [`method: BrowserContext.unrouteAll`] removes all routes registered by [`method: BrowserContext.route`] and [`method: BrowserContext.routeFromHAR`]. Optionally allows to wait for ongoing routes to finish, or ignore any errors from them.
 - New options [`option: Page.screenshot.style`] in [`method: Page.screenshot`] and [`option: Locator.screenshot.style`] in [`method: Locator.screenshot`] to add custom CSS to the page before taking a screenshot.
 - New option `stylePath` for methods [`method: PageAssertions.toHaveScreenshot#1`] and [`method: LocatorAssertions.toHaveScreenshot#1`] to apply a custom stylesheet while making the screenshot.
-- New `fileName` option for [Blob reporter](./test-reporters#blob-reporter), to specify the name of the report to be created.
+- New `fileName` option for [Blob reporter](test-reporters-js.md#blob-reporter), to specify the name of the report to be created.
 
 ### Browser Versions
 
@@ -2407,7 +2407,7 @@ test('pass', async ({ page }) => {
 });
 ```
 
-See the documentation [for a full example](./test-assertions#add-custom-matchers-using-expectextend).
+See the documentation [for a full example](test-assertions-js.md#add-custom-matchers-using-expectextend).
 
 ### Merge test fixtures
 
@@ -2602,7 +2602,7 @@ Using `merge-reports` tool requires the following steps:
   npx playwright merge-reports --reporter html ./all-blob-reports
   ```
 
-  Read more in [our documentation](./test-sharding.md).
+  Read more in [our documentation](test-sharding-js.md).
 
 ### 📚 Debian 12 Bookworm Support
 
@@ -2661,7 +2661,7 @@ This version was also tested against the following stable channels:
 
   <img src="https://github.com/microsoft/playwright/assets/746130/13094128-259b-477a-8bbb-c1181178e8a2" alt="Playwright UI Mode" width="1274" height="722" />
 
-* UI mode and trace viewer mark network requests handled with [`method: Page.route`] and [`method: BrowserContext.route`] handlers, as well as those issued via the [API testing](./api-testing):
+* UI mode and trace viewer mark network requests handled with [`method: Page.route`] and [`method: BrowserContext.route`] handlers, as well as those issued via the [API testing](api-testing-js.md):
 
   <img src="https://github.com/microsoft/playwright/assets/746130/0df2d4b6-faa3-465c-aff3-c435b430bfe1" alt="Trace Viewer" width="1970" height="1204" />
 
@@ -2753,7 +2753,7 @@ This version was also tested against the following stable channels:
     ],
   });
   ```
-* New method [`expect.configure`](./test-assertions.md#expectconfigure) to
+* New method [`expect.configure`](test-assertions-js.md#expectconfigure) to
   create pre-configured expect instance with its own defaults such as `timeout`
   and `soft`.
 
@@ -2882,7 +2882,7 @@ This version was also tested against the following stable channels:
 
 ### Introducing UI Mode (preview)
 
-New [UI Mode](./test-ui-mode.md) lets you explore, run and debug tests. Comes with a built-in watch mode.
+New [UI Mode](test-ui-mode-js.md) lets you explore, run and debug tests. Comes with a built-in watch mode.
 
 <img src="https://user-images.githubusercontent.com/746130/227004851-3901a691-4f8e-43d6-8d6b-cbfeafaeb999.png" alt="Playwright UI Mode" width="2784" height="1824" />
 
@@ -2990,7 +2990,7 @@ This version was also tested against the following stable channels:
 
 Note: **component tests only**, does not affect end-to-end tests.
 
-`playwright-ct.config` configuration file for [component testing](./test-components.md) now requires calling `defineConfig`.
+`playwright-ct.config` configuration file for [component testing](test-components-js.md) now requires calling `defineConfig`.
 
 ```js
 // Before
@@ -3096,7 +3096,7 @@ This version was also tested against the following stable channels:
     }).toPass();
     ```
 
-  Read more in [our documentation](./test-assertions.md#expecttopass).
+  Read more in [our documentation](test-assertions-js.md#expecttopass).
 
 - Automatically capture **full page screenshot** on test failure:
     ```js title="playwright.config.ts"
@@ -3562,7 +3562,7 @@ Note that the new methods [`method: Page.routeFromHAR`] and [`method: BrowserCon
 * Support for Vue2 via the [`@playwright/experimental-ct-vue2`](https://www.npmjs.com/package/@playwright/experimental-ct-vue2) package.
 * Support for component tests for [create-react-app](https://www.npmjs.com/package/create-react-app) with components in `.js` files.
 
-Read more about [component testing with Playwright](./test-components).
+Read more about [component testing with Playwright](test-components-js.md).
 
 ### Miscellaneous
 
@@ -3641,7 +3641,7 @@ WebServer is now considered "ready" if request to the specified url has any of t
   });
   ```
 
-  Read more in [our documentation](./test-components).
+  Read more in [our documentation](test-components-js.md).
 
 - Role selectors that allow selecting elements by their [ARIA role](https://www.w3.org/TR/wai-aria-1.2/#roles), [ARIA attributes](https://www.w3.org/TR/wai-aria-1.2/#aria-attributes) and [accessible name](https://w3c.github.io/accname/#dfn-accessible-name).
 
@@ -3708,7 +3708,7 @@ WebServer is now considered "ready" if request to the specified url has any of t
   ```
 
   `expect.poll` supports most synchronous matchers, like `.toBe()`, `.toContain()`, etc.
-  Read more in [our documentation](./test-assertions.md#expectpoll).
+  Read more in [our documentation](test-assertions-js.md#expectpoll).
 
 ### Behavior Changes
 
@@ -3779,7 +3779,7 @@ This version was also tested against the following stable channels:
   };
   ```
 
-- [Trace Viewer](./trace-viewer) now shows [API testing requests](./api-testing).
+- [Trace Viewer](trace-viewer.md) now shows [API testing requests](api-testing-js.md).
 - [`method: Locator.highlight`] visually reveals element(s) for easier debugging.
 
 ### Announcements
@@ -3821,7 +3821,7 @@ This version was also tested against the following stable channels:
   await expect.soft(page.locator('#title')).toHaveText('Make another order');
   ```
 
-  Read more in [our documentation](./test-assertions#soft-assertions)
+  Read more in [our documentation](test-assertions-js.md#soft-assertions)
 
 - You can now specify a **custom expect message** as a second argument to the `expect` and `expect.soft` functions, for example:
 
@@ -3847,7 +3847,7 @@ This version was also tested against the following stable channels:
         6 |
   ```
 
-  Read more in [our documentation](./test-assertions#custom-expect-message)
+  Read more in [our documentation](test-assertions-js.md#custom-expect-message)
 - By default, tests in a single file are run in order. If you have many independent tests in a single file, you can now
   run them in parallel with [`method: Test.describe.configure`].
 
@@ -3861,7 +3861,7 @@ This version was also tested against the following stable channels:
   }).click();
   ```
 
-  Read more in [locator documentation](./api/class-locator#locator-locator)
+  Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 - New [`method: Locator.page`]
 - [`method: Page.screenshot`] and [`method: Locator.screenshot`] now automatically hide blinking caret
@@ -3898,19 +3898,19 @@ This version was also tested against the following stable channels:
 ### Locator Improvements
 
 - [`method: Locator.dragTo`]
-- [`expect(locator).toBeChecked({ checked })`](./api/class-locatorassertions#locator-assertions-to-be-checked)
+- [`expect(locator).toBeChecked({ checked })`](api/class-locatorassertions.md#locator-assertions-to-be-checked)
 - Each locator can now be optionally filtered by the text it contains:
     ```js
     await page.locator('li', { hasText: 'my item' }).locator('button').click();
     ```
-    Read more in [locator documentation](./api/class-locator#locator-locator)
+    Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 
 ### Testing API improvements
 
-- [`expect(response).toBeOK()`](./test-assertions)
-- [`testInfo.attach()`](./api/class-testinfo#test-info-attach)
-- [`test.info()`](./api/class-test#test-info)
+- [`expect(response).toBeOK()`](test-assertions-js.md)
+- [`testInfo.attach()`](test-api/class-testinfo.md#test-info-attach)
+- [`test.info()`](test-api/class-test.md#test-info)
 
 ### Improved TypeScript Support
 
@@ -3937,12 +3937,12 @@ This will create a Playwright Test configuration file, optionally add examples, 
 
 ### New APIs & changes
 
-- new [`testCase.repeatEachIndex`](./api/class-testcase#test-case-repeat-each-index) API
-- [`acceptDownloads`](./api/class-browser#browser-new-context-option-accept-downloads) option now defaults to `true`
+- new [`testCase.repeatEachIndex`](test-reporter-api/class-testcase.md#test-case-repeat-each-index) API
+- [`acceptDownloads`](api/class-browser.md#browser-new-context-option-accept-downloads) option now defaults to `true`
 
 ### Breaking change: custom config options
 
-Custom config options are a convenient way to parametrize projects with different values. Learn more in [this guide](./test-parameterize#parameterized-projects).
+Custom config options are a convenient way to parametrize projects with different values. Learn more in [this guide](test-parameterize-js.md#parameterized-projects).
 
 Previously, any fixture introduced through [`method: Test.extend`] could be overridden in the [`property: TestProject.use`] config section. For example,
 
@@ -4003,7 +4003,7 @@ This version was also tested against the following stable channels:
 
 ### Frame Locators
 
-Playwright 1.17 introduces [frame locators](./api/class-framelocator) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
+Playwright 1.17 introduces [frame locators](api/class-framelocator.md) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
 
 <img src="https://user-images.githubusercontent.com/746130/142082759-2170db38-370d-43ec-8d41-5f9941f57d83.png" alt="Graphics" width="600" height="237" />
 
@@ -4014,7 +4014,7 @@ const locator = page.frameLocator('#my-iframe').locator('text=Submit');
 await locator.click();
 ```
 
-Read more at [our documentation](./api/class-framelocator).
+Read more at [our documentation](api/class-framelocator.md).
 
 ### Trace Viewer Update
 
@@ -4046,15 +4046,15 @@ Playwright Trace Viewer is now **available online** at https://trace.playwright.
 
 ### New APIs
 
-- Tracing now supports a [`'title'`](./api/class-tracing#tracing-start-option-title) option
-- Page navigations support a new [`'commit'`](./api/class-page#page-goto) waiting option
-- HTML reporter got [new configuration options](./test-reporters#html-reporter)
-- [`testConfig.snapshotDir` option](./api/class-testconfig#test-config-snapshot-dir)
-- [`testInfo.parallelIndex`](./api/class-testinfo#test-info-parallel-index)
-- [`testInfo.titlePath`](./api/class-testinfo#test-info-title-path)
-- [`testOptions.trace`](./api/class-testoptions#test-options-trace) has new options
+- Tracing now supports a [`'title'`](api/class-tracing.md#tracing-start-option-title) option
+- Page navigations support a new [`'commit'`](api/class-page.md#page-goto) waiting option
+- HTML reporter got [new configuration options](test-reporters-js.md#html-reporter)
+- [`testConfig.snapshotDir` option](test-api/class-testconfig.md#test-config-snapshot-dir)
+- [`testInfo.parallelIndex`](test-api/class-testinfo.md#test-info-parallel-index)
+- [`testInfo.titlePath`](test-api/class-testinfo.md#test-info-title-path)
+- [`testOptions.trace`](test-api/class-testoptions.md#test-options-trace) has new options
 - [`expect.toMatchSnapshot`](./api/class-genericassertions.md) supports subdirectories
-- [`reporter.printsToStdio()`](./api/class-reporter#reporter-prints-to-stdio)
+- [`reporter.printsToStdio()`](test-reporter-api/class-reporter.md#reporter-prints-to-stdio)
 
 
 ## Version 1.16
@@ -4068,7 +4068,7 @@ Playwright Trace Viewer is now **available online** at https://trace.playwright.
 
 #### API Testing
 
-Playwright 1.16 introduces new [API Testing](./api/class-apirequestcontext) that lets you send requests to the server directly from Node.js!
+Playwright 1.16 introduces new [API Testing](api/class-apirequestcontext.md) that lets you send requests to the server directly from Node.js!
 Now you can:
 
 - test your server API
@@ -4087,7 +4087,7 @@ test('context fetch', async ({ page }) => {
 });
 ```
 
-To do a stand-alone request from node.js to an API endpoint, use **new [`request` fixture](./api/class-fixtures#fixtures-request)**:
+To do a stand-alone request from node.js to an API endpoint, use **new [`request` fixture](test-api/class-fixtures.md#fixtures-request)**:
 
 ```js
 import { test, expect } from '@playwright/test';
@@ -4099,11 +4099,11 @@ test('context fetch', async ({ request }) => {
 });
 ```
 
-Read more about it in our [API testing guide](./api-testing).
+Read more about it in our [API testing guide](api-testing-js.md).
 
 #### Response Interception
 
-It is now possible to do response interception by combining [API Testing](./api-testing) with [request interception](./network#modify-requests).
+It is now possible to do response interception by combining [API Testing](api-testing-js.md) with [request interception](network.md#modify-requests).
 
 For example, we can blur all the images on the page:
 
@@ -4126,7 +4126,7 @@ test('response interception', async ({ page }) => {
 });
 ```
 
-Read more about [response interception](./network#modify-responses).
+Read more about [response interception](network.md#modify-responses).
 
 #### New HTML reporter
 
@@ -4142,7 +4142,7 @@ trace and image artifacts.
 
 <img src="https://user-images.githubusercontent.com/746130/138324311-94e68b39-b51a-4776-a446-f60037a77f32.png" alt="html reporter" width="720" height="1536" />
 
-Read more about [our reporters](./test-reporters#html-reporter).
+Read more about [our reporters](test-reporters-js.md#html-reporter).
 
 ### 🎭 Playwright Library
 
@@ -4169,7 +4169,7 @@ Read more about [`method: Locator.waitFor`].
 
 Playwright Docker image is now published for Arm64 so it can be used on Apple Silicon.
 
-Read more about [Docker integration](./docker).
+Read more about [Docker integration](docker.md).
 
 ### 🎭 Playwright Trace Viewer
 
@@ -4178,7 +4178,7 @@ Read more about [Docker integration](./docker).
 - API testing is integrated with trace viewer
 - better visual attribution of action targets
 
-Read more about [Trace Viewer](./trace-viewer).
+Read more about [Trace Viewer](trace-viewer.md).
 
 ### Browser Versions
 
@@ -4242,11 +4242,11 @@ test.describe.parallel('group', () => {
 });
 ```
 
-By default, tests in a single file are run in order. If you have many independent tests in a single file, you can now run them in parallel with [test.describe.parallel(title, callback)](./api/class-test#test-describe-parallel).
+By default, tests in a single file are run in order. If you have many independent tests in a single file, you can now run them in parallel with [test.describe.parallel(title, callback)](test-api/class-test.md#test-describe-parallel).
 
 #### 🛠 Add `--debug` CLI flag
 
-By using `npx playwright test --debug` it will enable the [Playwright Inspector](./debug#playwright-inspector) for you to debug your tests.
+By using `npx playwright test --debug` it will enable the [Playwright Inspector](debug.md#playwright-inspector) for you to debug your tests.
 
 ### Browser Versions
 
@@ -4275,11 +4275,11 @@ Pass `strict: true` into your action calls to opt in.
 await page.click('button', { strict: true });
 ```
 
-#### 📍 New [**Locators API**](./api/class-locator)
+#### 📍 New [**Locators API**](api/class-locator.md)
 
 Locator represents a view to the element(s) on the page. It captures the logic sufficient to retrieve the element at any given moment.
 
-The difference between the [Locator](./api/class-locator) and [ElementHandle](./api/class-elementhandle) is that the latter points to a particular element, while [Locator](./api/class-locator) captures the logic of how to retrieve that element.
+The difference between the [Locator](api/class-locator.md) and [ElementHandle](api/class-elementhandle.md) is that the latter points to a particular element, while [Locator](api/class-locator.md) captures the logic of how to retrieve that element.
 
 Also, locators are **"strict" by default**!
 
@@ -4288,7 +4288,7 @@ const locator = page.locator('button');
 await locator.click();
 ```
 
-Learn more in the [documentation](./api/class-locator).
+Learn more in the [documentation](api/class-locator.md).
 
 #### 🧩 Experimental [**React**](./other-locators.md) and [**Vue**](./other-locators.md) selector engines
 
@@ -4328,33 +4328,33 @@ Consider the following example:
 await expect(page.locator('.status')).toHaveText('Submitted');
 ```
 
-Playwright Test will be re-testing the node with the selector `.status` until fetched Node has the `"Submitted"` text. It will be re-fetching the node and checking it over and over, until the condition is met or until the timeout is reached. You can either pass this timeout or configure it once via the [`testProject.expect`](./api/class-testproject#test-project-expect) value in test config.
+Playwright Test will be re-testing the node with the selector `.status` until fetched Node has the `"Submitted"` text. It will be re-fetching the node and checking it over and over, until the condition is met or until the timeout is reached. You can either pass this timeout or configure it once via the [`testProject.expect`](test-api/class-testproject.md#test-project-expect) value in test config.
 
 By default, the timeout for assertions is not set, so it'll wait forever, until the whole test times out.
 
 List of all new assertions:
 
-- [`expect(locator).toBeChecked()`](./api/class-locatorassertions#locator-assertions-to-be-checked)
-- [`expect(locator).toBeDisabled()`](./api/class-locatorassertions#locator-assertions-to-be-disabled)
-- [`expect(locator).toBeEditable()`](./api/class-locatorassertions#locator-assertions-to-be-editable)
-- [`expect(locator).toBeEmpty()`](./api/class-locatorassertions#locator-assertions-to-be-empty)
-- [`expect(locator).toBeEnabled()`](./api/class-locatorassertions#locator-assertions-to-be-enabled)
-- [`expect(locator).toBeFocused()`](./api/class-locatorassertions#locator-assertions-to-be-focused)
-- [`expect(locator).toBeHidden()`](./api/class-locatorassertions#locator-assertions-to-be-hidden)
-- [`expect(locator).toBeVisible()`](./api/class-locatorassertions#locator-assertions-to-be-visible)
-- [`expect(locator).toContainText(text, options?)`](./api/class-locatorassertions#locator-assertions-to-contain-text)
-- [`expect(locator).toHaveAttribute(name, value)`](./api/class-locatorassertions#locator-assertions-to-have-attribute)
-- [`expect(locator).toHaveClass(expected)`](./api/class-locatorassertions#locator-assertions-to-have-class)
-- [`expect(locator).toHaveCount(count)`](./api/class-locatorassertions#locator-assertions-to-have-count)
-- [`expect(locator).toHaveCSS(name, value)`](./api/class-locatorassertions#locator-assertions-to-have-css)
-- [`expect(locator).toHaveId(id)`](./api/class-locatorassertions#locator-assertions-to-have-id)
-- [`expect(locator).toHaveJSProperty(name, value)`](./api/class-locatorassertions#locator-assertions-to-have-js-property)
-- [`expect(locator).toHaveText(expected, options)`](./api/class-locatorassertions#locator-assertions-to-have-text)
-- [`expect(page).toHaveTitle(title)`](./api/class-pageassertions#page-assertions-to-have-title)
-- [`expect(page).toHaveURL(url)`](./api/class-pageassertions#page-assertions-to-have-url)
-- [`expect(locator).toHaveValue(value)`](./api/class-locatorassertions#locator-assertions-to-have-value)
+- [`expect(locator).toBeChecked()`](api/class-locatorassertions.md#locator-assertions-to-be-checked)
+- [`expect(locator).toBeDisabled()`](api/class-locatorassertions.md#locator-assertions-to-be-disabled)
+- [`expect(locator).toBeEditable()`](api/class-locatorassertions.md#locator-assertions-to-be-editable)
+- [`expect(locator).toBeEmpty()`](api/class-locatorassertions.md#locator-assertions-to-be-empty)
+- [`expect(locator).toBeEnabled()`](api/class-locatorassertions.md#locator-assertions-to-be-enabled)
+- [`expect(locator).toBeFocused()`](api/class-locatorassertions.md#locator-assertions-to-be-focused)
+- [`expect(locator).toBeHidden()`](api/class-locatorassertions.md#locator-assertions-to-be-hidden)
+- [`expect(locator).toBeVisible()`](api/class-locatorassertions.md#locator-assertions-to-be-visible)
+- [`expect(locator).toContainText(text, options?)`](api/class-locatorassertions.md#locator-assertions-to-contain-text)
+- [`expect(locator).toHaveAttribute(name, value)`](api/class-locatorassertions.md#locator-assertions-to-have-attribute)
+- [`expect(locator).toHaveClass(expected)`](api/class-locatorassertions.md#locator-assertions-to-have-class)
+- [`expect(locator).toHaveCount(count)`](api/class-locatorassertions.md#locator-assertions-to-have-count)
+- [`expect(locator).toHaveCSS(name, value)`](api/class-locatorassertions.md#locator-assertions-to-have-css)
+- [`expect(locator).toHaveId(id)`](api/class-locatorassertions.md#locator-assertions-to-have-id)
+- [`expect(locator).toHaveJSProperty(name, value)`](api/class-locatorassertions.md#locator-assertions-to-have-js-property)
+- [`expect(locator).toHaveText(expected, options)`](api/class-locatorassertions.md#locator-assertions-to-have-text)
+- [`expect(page).toHaveTitle(title)`](api/class-pageassertions.md#page-assertions-to-have-title)
+- [`expect(page).toHaveURL(url)`](api/class-pageassertions.md#page-assertions-to-have-url)
+- [`expect(locator).toHaveValue(value)`](api/class-locatorassertions.md#locator-assertions-to-have-value)
 
-#### ⛓ Serial mode with [`describe.serial`](./api/class-test#test-describe-serial)
+#### ⛓ Serial mode with [`describe.serial`](test-api/class-test.md#test-describe-serial)
 
 Declares a group of tests that should always be run serially. If one of the tests fails, all subsequent tests are skipped. All tests in a group are retried together.
 
@@ -4365,9 +4365,9 @@ test.describe.serial('group', () => {
 });
 ```
 
-Learn more in the [documentation](./api/class-test#test-describe-serial).
+Learn more in the [documentation](test-api/class-test.md#test-describe-serial).
 
-#### 🐾 Steps API with [`test.step`](./api/class-test#test-step)
+#### 🐾 Steps API with [`test.step`](test-api/class-test.md#test-step)
 
 Split long tests into multiple steps using `test.step()` API:
 
@@ -4388,7 +4388,7 @@ Step information is exposed in reporters API.
 
 #### 🌎 Launch web server before running tests
 
-To launch a server during the tests, use the [`webServer`](./test-webserver) option in the configuration file. The server will wait for a given url to be available before running the tests, and the url will be passed over to Playwright as a [`baseURL`](./api/class-testoptions#test-options-base-url) when creating a context.
+To launch a server during the tests, use the [`webServer`](test-webserver-js.md) option in the configuration file. The server will wait for a given url to be available before running the tests, and the url will be passed over to Playwright as a [`baseURL`](test-api/class-testoptions.md#test-options-base-url) when creating a context.
 
 ```js title="playwright.config.ts"
 import { defineConfig } from '@playwright/test';
@@ -4402,7 +4402,7 @@ export default defineConfig({
 });
 ```
 
-Learn more in the [documentation](./test-webserver).
+Learn more in the [documentation](test-webserver-js.md).
 
 ### Browser Versions
 
@@ -4417,7 +4417,7 @@ Learn more in the [documentation](./test-webserver).
 #### Playwright Test
 
 - **⚡️ Introducing [Reporter API](https://github.com/microsoft/playwright/blob/65a9037461ffc15d70cdc2055832a0c5512b227c/packages/playwright-test/types/testReporter.d.ts)** which is already used to create an [Allure Playwright reporter](https://github.com/allure-framework/allure-js/pull/297).
-- **⛺️ New [`baseURL` fixture](./test-configuration#basic-configuration)** to support relative paths in tests.
+- **⛺️ New [`baseURL` fixture](test-configuration-js.md#basic-configuration)** to support relative paths in tests.
 
 
 #### Playwright
@@ -4432,12 +4432,12 @@ Learn more in the [documentation](./test-webserver).
 
 #### New and Overhauled Guides
 
-- [Intro](./intro.md)
+- [Intro](intro-js.md)
 - [Authentication](./auth.md)
-- [Chrome Extensions](./chrome-extensions.md)
-- [Playwright Test Annotations](./test-annotations.md)
-- [Playwright Test Configuration](./test-configuration.md)
-- [Playwright Test Fixtures](./test-fixtures.md)
+- [Chrome Extensions](chrome-extensions-js-python.md)
+- [Playwright Test Annotations](test-annotations-js.md)
+- [Playwright Test Configuration](test-configuration-js.md)
+- [Playwright Test Fixtures](test-fixtures-js.md)
 
 #### Browser Versions
 
@@ -4459,7 +4459,7 @@ Learn more in the [documentation](./test-webserver).
 
 #### ⚡️ Introducing Playwright Test
 
-[Playwright Test](./intro.md) is a **new test runner** built from scratch by Playwright team specifically to accommodate end-to-end testing needs:
+[Playwright Test](intro-js.md) is a **new test runner** built from scratch by Playwright team specifically to accommodate end-to-end testing needs:
 
 - Run tests across all browsers.
 - Execute tests in parallel.
@@ -4490,7 +4490,7 @@ Running:
 npx playwright test
 ```
 
-👉  Read more in [Playwright Test documentation](./intro.md).
+👉  Read more in [Playwright Test documentation](intro-js.md).
 
 #### 🧟‍♂️ Introducing Playwright Trace Viewer
 
@@ -4580,7 +4580,7 @@ This version of Playwright was also tested against the following stable channels
 ## Version 1.10
 
 - [Playwright for Java v1.10](https://github.com/microsoft/playwright-java) is **now stable**!
-- Run Playwright against **Google Chrome** and **Microsoft Edge** stable channels with the [new channels API](./browsers).
+- Run Playwright against **Google Chrome** and **Microsoft Edge** stable channels with the [new channels API](browsers.md).
 - Chromium screenshots are **fast** on Mac & Windows.
 
 #### Bundled Browser Versions
@@ -4596,7 +4596,7 @@ This version of Playwright was also tested against the following stable channels
 
 #### New APIs
 
-- [`method: BrowserType.launch`] now accepts the new `'channel'` option. Read more in [our documentation](./browsers).
+- [`method: BrowserType.launch`] now accepts the new `'channel'` option. Read more in [our documentation](browsers.md).
 
 
 ## Version 1.9
@@ -4628,12 +4628,12 @@ This version of Playwright was also tested against the following stable channels
 ## Version 1.8
 
 - [Selecting elements based on layout](./other-locators.md#css-matching-elements-based-on-layout) with `:left-of()`, `:right-of()`, `:above()` and `:below()`.
-- Playwright now includes [command line interface](./test-cli.md), former playwright-cli.
+- Playwright now includes [command line interface](test-cli-js.md), former playwright-cli.
   ```bash js
   npx playwright --help
   ```
 - [`method: Page.selectOption`] now waits for the options to be present.
-- New methods to [assert element state](./actionability#assertions) like [`method: Page.isEditable`].
+- New methods to [assert element state](actionability.md#assertions) like [`method: Page.isEditable`].
 
 #### New APIs
 
@@ -4675,3 +4675,5 @@ This version of Playwright was also tested against the following stable channels
 - Chromium 89.0.4344.0
 - Mozilla Firefox 84.0b9
 - WebKit 14.1
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

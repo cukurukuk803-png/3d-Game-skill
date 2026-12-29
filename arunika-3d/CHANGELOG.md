@@ -1,5 +1,10 @@
 # Riwayat rilis
 
+## Audit pada cabang audit-total
+
+- Distribusi Studio mencakup 47 sumber tercatat, 43 dengan berkas yang dapat dibagikan. 1.167 SKILL.md memiliki ID jalur tersendiri. Empat repo dibatasi ke salinan lokal.
+- Perbaikan peta tugas, mode offline, batas akses pratinjau dan manifest per bagian. Laporan serta bukti di audit/ pada checkout. Angka versi terdahulu di bawah ini adalah catatan historis.
+
 ## 3.1.0 · 28 Desember 2026
 
 - Pencarian aset wajib per kategori, jurnal sumber dan pemeriksaan build. Tambahan 11 SFX OGG dan 6 tekstur VFX PNG CC0. Tujuh contoh dikemas ulang dengan efek lokal dan kontrol lanskap yang diperbaiki.

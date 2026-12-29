@@ -6,9 +6,9 @@ a pixel), and a trial at a coarse scale. The web map and the in-game map are tar
 `[stage 3, not built]`.
 
 The sample's:
-[`../assets/sample/world/terrace_coast_en.jpg`](../assets/sample/world/terrace_coast_en.jpg),
-[`back_country_en.jpg`](../assets/sample/world/back_country_en.jpg),
-[`sample_en.jpg`](../assets/sample/world/sample_en.jpg) (the world).
+[`../assets/sample/world/terrace_coast_en.jpg`](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/skills/game-engines/unreal/scenario-unreal-cartography/assets/sample/world/terrace_coast_en.jpg),
+[`back_country_en.jpg`](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/skills/game-engines/unreal/scenario-unreal-cartography/assets/sample/world/back_country_en.jpg),
+[`sample_en.jpg`](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/skills/game-engines/unreal/scenario-unreal-cartography/assets/sample/world/sample_en.jpg) (the world).
 
 ## One painter
 
@@ -257,3 +257,5 @@ vertical fraction (north edge - north) / height. Apply the engine's axis order, 
 exactly once. Test a non-origin tile center and the inverse click both in isolation and in the
 assembled frame. A stale page must not pass because its labeled neighbors are current. The texture
 importer should reject a mismatched handover before retiring the previous texture.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

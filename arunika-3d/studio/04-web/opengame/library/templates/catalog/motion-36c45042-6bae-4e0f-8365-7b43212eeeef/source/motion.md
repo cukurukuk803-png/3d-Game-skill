@@ -51,7 +51,7 @@
 
 低照度实拍微距；金属、纸张与暖色仪表；少量居中衬线字。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-36c45042-6bae-4e0f-8365-7b43212eeeef/source/assets/reference-1.webp)
 
 ## 短切推进，长停落版
 
@@ -92,7 +92,7 @@
 
 换主题需要重新选择含相似弧形、刻度或周期动作的素材；不只替换最后标题。
 
-![10.84s · 构图参考](assets/reference-6.webp)
+[10.84s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-36c45042-6bae-4e0f-8365-7b43212eeeef/source/assets/reference-6.webp)
 
 ## 配色与字形
 
@@ -260,3 +260,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -1,4 +1,4 @@
-# ![inkjs](media/inkjs.png)
+# [inkjs](https://github.com/y-lohse/inkjs/blob/2365d0b2869dcc080b6370d00f8ef352b645ebbc/media/inkjs.png)
 
 ![build](https://github.com/y-lohse/inkjs/workflows/Build/badge.svg)
 [![npm](https://img.shields.io/npm/v/inkjs.svg)](https://www.npmjs.com/package/inkjs)
@@ -177,11 +177,11 @@ const jsonBytecode = story.ToJson();
 // the generated json can be further re-used
 ```
 
-You can use this in combination with [Webpack and TypeScript](docs/working-with-typescript-and-webpack.md).
+You can use this in combination with [Webpack and TypeScript](https://github.com/y-lohse/inkjs/blob/2365d0b2869dcc080b6370d00f8ef352b645ebbc/docs/working-with-typescript-and-webpack.md).
 
 ### Differences with the C# Compiler
 
-See [Differences with the C# Compiler](docs/compiler-differences.md).
+See [Differences with the C# Compiler](https://github.com/y-lohse/inkjs/blob/2365d0b2869dcc080b6370d00f8ef352b645ebbc/docs/compiler-differences.md).
 
 ## Using TypeScript
 

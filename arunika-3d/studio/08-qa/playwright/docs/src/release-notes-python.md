@@ -96,7 +96,7 @@ print(str(normalized))
 
 ### Announcements
 
-- Playwright for Python now bundles Node.js 26 instead of Node.js 24. On Linux, Node.js 26 requires `libatomic.so.1`. Minimal images, including `python:*-slim`, may need [`libatomic1` installed](./intro.md#linux-system-dependency) before running Playwright, including `playwright install --with-deps`.
+- Playwright for Python now bundles Node.js 26 instead of Node.js 24. On Linux, Node.js 26 requires `libatomic.so.1`. Minimal images, including `python:*-slim`, may need [`libatomic1` installed](intro-python.md#linux-system-dependency) before running Playwright, including `playwright install --with-deps`.
 
 ### Browser Versions
 
@@ -674,7 +674,7 @@ Playwright now runs on [Chrome for Testing](https://googlechromelabs.github.io/c
 
 We're expecting no functional changes to come from this switch. The biggest change is the new icon and title in your toolbar.
 
-![new and old logo](./images/cft-logo-change.png)
+[new and old logo](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/cft-logo-change.png)
 
 If you still see an unexpected behaviour change, please [file an issue](https://github.com/microsoft/playwright/issues/new).
 
@@ -689,7 +689,7 @@ After 3 years of being deprecated, we removed `page.accessibility` from our API.
 - [`event: Worker.console`] event is emitted when JavaScript within the worker calls one of console API methods, e.g. console.log or console.dir. [`method: Worker.waitForEvent`] can be used to wait for it.
 - [`method: Locator.description`] returns locator description previously set with [`method: Locator.describe`].
 - New option [`option: Locator.click.steps`] in [`method: Locator.click`] and [`method: Locator.dragTo`] that configures the number of `mousemove` events emitted while moving the mouse pointer to the target element.
-- Network requests issued by [Service Workers](./service-workers.md#network-events-and-routing) are now reported and can be routed through the [BrowserContext](./api/class-browsercontext.md), only in Chromium. You can opt out using the `PLAYWRIGHT_DISABLE_SERVICE_WORKER_NETWORK` environment variable.
+- Network requests issued by [Service Workers](service-workers-js-python.md#network-events-and-routing) are now reported and can be routed through the [BrowserContext](./api/class-browsercontext.md), only in Chromium. You can opt out using the `PLAYWRIGHT_DISABLE_SERVICE_WORKER_NETWORK` environment variable.
 - Console messages from Service Workers are dispatched through [`event: Worker.console`]. You can opt out of this using the `PLAYWRIGHT_DISABLE_SERVICE_WORKER_CONSOLE` environment variable.
 
 ### Browser Versions
@@ -882,7 +882,7 @@ This version was also tested against the following stable channels:
 
 ### Async Pytest Plugin
 
-* [Playwright's Pytest plugin](./test-runners.md) now has support for [Async Fixtures](https://playwright.dev/python/docs/test-runners#async-fixtures).
+* [Playwright's Pytest plugin](test-runners-python.md) now has support for [Async Fixtures](https://playwright.dev/python/docs/test-runners#async-fixtures).
 
 ### Miscellaneous
 
@@ -929,9 +929,9 @@ expect(page.locator('body')).to_match_aria_snapshot('''
 ''')
 ```
 
-You can generate this assertion with [Test Generator](./codegen) or by calling [`method: Locator.ariaSnapshot`].
+You can generate this assertion with [Test Generator](codegen.md) or by calling [`method: Locator.ariaSnapshot`].
 
-Learn more in the [aria snapshots guide](./aria-snapshots).
+Learn more in the [aria snapshots guide](aria-snapshots.md).
 
 ### Tracing groups
 
@@ -1202,7 +1202,7 @@ page.remove_locator_handler(locator)
 
 **Miscellaneous options**
 
-- [`method: PageAssertions.toHaveURL`] now supports `ignore_case` [option](./api/class-pageassertions#page-assertions-to-have-url-option-ignore-case).
+- [`method: PageAssertions.toHaveURL`] now supports `ignore_case` [option](api/class-pageassertions.md#page-assertions-to-have-url-option-ignore-case).
 
 ### Browser Versions
 
@@ -1415,10 +1415,10 @@ This version was also tested against the following stable channels:
 
 ### Highlights
 
-* New [--full-page-screenshot](./test-runners.md#cli-arguments) command line flag allows taking a
+* New [--full-page-screenshot](test-runners-python.md#cli-arguments) command line flag allows taking a
 full page screenshot on failure.
 
-* It is now possible to override the context options for a single test by using the [browser_context_args](./test-runners.md#fixtures) marker.
+* It is now possible to override the context options for a single test by using the [browser_context_args](test-runners-python.md#fixtures) marker.
 
 * `pytest-playwright` is now also getting published [on Anaconda](https://anaconda.org/Microsoft/pytest-playwright/)
 
@@ -1567,7 +1567,7 @@ This version was also tested against the following stable channels:
 
 ### New APIs
 
-- Custom expect message, see [test assertions documentation](./test-assertions.md#custom-expect-message).
+- Custom expect message, see [test assertions documentation](test-assertions-csharp-java-python.md#custom-expect-message).
 - New options [`option: Page.routeFromHAR.updateMode`] and [`option: Page.routeFromHAR.updateContent`] in [`method: Page.routeFromHAR`] and [`method: BrowserContext.routeFromHAR`].
 - Chaining existing locator objects, see [locator docs](./locators.md#matching-inside-a-locator) for details.
 - New option [`option: Tracing.startChunk.name`] in method [`method: Tracing.startChunk`].
@@ -2060,7 +2060,7 @@ This version was also tested against the following stable channels:
 - New options for methods [`method: Page.screenshot`], [`method: Locator.screenshot`] and [`method: ElementHandle.screenshot`]:
   * Option `animations: "disabled"` rewinds all CSS animations and transitions to a consistent state
   * Option `mask: Locator[]` masks given elements, overlaying them with pink `#FF00FF` boxes.
-- [Trace Viewer](./trace-viewer) now shows [API testing requests](./api-testing).
+- [Trace Viewer](trace-viewer.md) now shows [API testing requests](api-testing-python.md).
 - [`method: Locator.highlight`] visually reveals element(s) for easier debugging.
 
 ### Announcements
@@ -2094,7 +2094,7 @@ This version was also tested against the following stable channels:
   page.locator("article", has=page.locator(".highlight")).click()
   ```
 
-  Read more in [locator documentation](./api/class-locator#locator-locator)
+  Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 - New [`method: Locator.page`]
 - [`method: Page.screenshot`] and [`method: Locator.screenshot`] now automatically hide blinking caret
@@ -2116,7 +2116,7 @@ This version was also tested against the following stable channels:
 
 ### API Testing
 
-Playwright for Python 1.18 introduces new [API Testing](./api/class-apirequestcontext) that lets you send requests to the server directly from Python!
+Playwright for Python 1.18 introduces new [API Testing](api/class-apirequestcontext.md) that lets you send requests to the server directly from Python!
 Now you can:
 
 - test your server API
@@ -2135,11 +2135,11 @@ res = await page.request.get("http://example.com/foo.json")
 res = page.request.get("http://example.com/foo.json")
 ```
 
-Read more in [our documentation](./api/class-apirequestcontext).
+Read more in [our documentation](api/class-apirequestcontext.md).
 
 ### Web-First Assertions
 
-Playwright for Python 1.18 introduces [Web-First Assertions](./test-assertions).
+Playwright for Python 1.18 introduces [Web-First Assertions](test-assertions-csharp-java-python.md).
 
 Consider the following example:
 
@@ -2166,7 +2166,7 @@ fetched Node has the `"Submitted"` text. It will be re-fetching the node and
 checking it over and over, until the condition is met or until the timeout is
 reached. You can pass this timeout as an option.
 
-Read more in [our documentation](./test-assertions).
+Read more in [our documentation](test-assertions-csharp-java-python.md).
 
 ### Locator Improvements
 
@@ -2180,13 +2180,13 @@ Read more in [our documentation](./test-assertions).
     page.locator("li", has_text="my item").locator("button").click()
     ```
 
-    Read more in [locator documentation](./api/class-locator#locator-locator)
+    Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 
 ### New APIs & changes
 
-- [`accept_downloads`](./api/class-browser#browser-new-context-option-accept-downloads) option now defaults to `True`.
-- [`sources`](./api/class-tracing#tracing-start-option-sources) option to embed sources into traces.
+- [`accept_downloads`](api/class-browser.md#browser-new-context-option-accept-downloads) option now defaults to `True`.
+- [`sources`](api/class-tracing.md#tracing-start-option-sources) option to embed sources into traces.
 
 ### Browser Versions
 
@@ -2205,7 +2205,7 @@ This version was also tested against the following stable channels:
 
 ### Frame Locators
 
-Playwright 1.17 introduces [frame locators](./api/class-framelocator) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
+Playwright 1.17 introduces [frame locators](api/class-framelocator.md) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
 
 <img src="https://user-images.githubusercontent.com/746130/142082759-2170db38-370d-43ec-8d41-5f9941f57d83.png" alt="Graphics" width="600" height="237" />
 
@@ -2216,7 +2216,7 @@ locator = page.frame_locator("my-frame").locator("text=Submit")
 locator.click()
 ```
 
-Read more at [our documentation](./api/class-framelocator).
+Read more at [our documentation](api/class-framelocator.md).
 
 ### Trace Viewer Update
 
@@ -2248,8 +2248,8 @@ Playwright Trace Viewer is now **available online** at https://trace.playwright.
 
 ### New APIs
 
-- Tracing now supports a [`'title'`](./api/class-tracing#tracing-start-option-title) option
-- Page navigations support a new [`'commit'`](./api/class-page#page-goto) waiting option
+- Tracing now supports a [`'title'`](api/class-tracing.md#tracing-start-option-title) option
+- Page navigations support a new [`'commit'`](api/class-page.md#page-goto) waiting option
 
 
 ## Version 1.16
@@ -2274,14 +2274,14 @@ Read more about [`method: Locator.waitFor`].
 
 Playwright Docker image is now published for Arm64 so it can be used on Apple Silicon.
 
-Read more about [Docker integration](./docker).
+Read more about [Docker integration](docker.md).
 
 ### 🎭 Playwright Trace Viewer
 
 - run trace viewer with `npx playwright show-trace` and drop trace files to the trace viewer PWA
 - better visual attribution of action targets
 
-Read more about [Trace Viewer](./trace-viewer).
+Read more about [Trace Viewer](trace-viewer.md).
 
 ### Browser Versions
 
@@ -2344,11 +2344,11 @@ Pass `strict=true` into your action calls to opt in.
 page.click("button", strict=True)
 ```
 
-#### 📍 New [**Locators API**](./api/class-locator)
+#### 📍 New [**Locators API**](api/class-locator.md)
 
 Locator represents a view to the element(s) on the page. It captures the logic sufficient to retrieve the element at any given moment.
 
-The difference between the [Locator](./api/class-locator) and [ElementHandle](./api/class-elementhandle) is that the latter points to a particular element, while [Locator](./api/class-locator) captures the logic of how to retrieve that element.
+The difference between the [Locator](api/class-locator.md) and [ElementHandle](api/class-elementhandle.md) is that the latter points to a particular element, while [Locator](api/class-locator.md) captures the logic of how to retrieve that element.
 
 Also, locators are **"strict" by default**!
 
@@ -2357,7 +2357,7 @@ locator = page.locator("button")
 locator.click()
 ```
 
-Learn more in the [documentation](./api/class-locator).
+Learn more in the [documentation](api/class-locator.md).
 
 #### 🧩 Experimental [**React**](./other-locators.md) and [**Vue**](./other-locators.md) selector engines
 
@@ -2405,9 +2405,9 @@ button.click("button >> visible=true")
 
 #### New and Overhauled Guides
 
-- [Intro](./intro.md)
+- [Intro](intro-python.md)
 - [Authentication](./auth.md)
-- [Chrome Extensions](./chrome-extensions.md)
+- [Chrome Extensions](chrome-extensions-js-python.md)
 
 
 #### Browser Versions
@@ -2515,7 +2515,7 @@ This version of Playwright was also tested against the following stable channels
 ## Version 1.10
 
 - [Playwright for Java v1.10](https://github.com/microsoft/playwright-java) is **now stable**!
-- Run Playwright against **Google Chrome** and **Microsoft Edge** stable channels with the [new channels API](./browsers).
+- Run Playwright against **Google Chrome** and **Microsoft Edge** stable channels with the [new channels API](browsers.md).
 - Chromium screenshots are **fast** on Mac & Windows.
 
 #### Bundled Browser Versions
@@ -2531,7 +2531,7 @@ This version of Playwright was also tested against the following stable channels
 
 #### New APIs
 
-- [`method: BrowserType.launch`] now accepts the new `'channel'` option. Read more in [our documentation](./browsers).
+- [`method: BrowserType.launch`] now accepts the new `'channel'` option. Read more in [our documentation](browsers.md).
 
 
 ## Version 1.9
@@ -2568,7 +2568,7 @@ This version of Playwright was also tested against the following stable channels
   playwright --help
   ```
 - [`method: Page.selectOption`] now waits for the options to be present.
-- New methods to [assert element state](./actionability#assertions) like [`method: Page.isEditable`].
+- New methods to [assert element state](actionability.md#assertions) like [`method: Page.isEditable`].
 
 #### New APIs
 
@@ -2610,3 +2610,5 @@ This version of Playwright was also tested against the following stable channels
 - Chromium 89.0.4344.0
 - Mozilla Firefox 84.0b9
 - WebKit 14.1
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -82,7 +82,7 @@ Lua error.
 For pygame, install `pygame-ce==2.5.8`. For LÖVE on Linux, set `LOVE_BIN` to an absolute
 path to the 11.5 executable. The tests render through Mesa with offscreen SDL and null
 audio. If SDL cannot initialize OpenGL on a headless Ubuntu machine, check the EGL,
-GLES and Mesa packages listed in the [CI workflow](../.github/workflows/ci.yml).
+GLES and Mesa packages listed in the [CI workflow](../github-host/workflows/ci.yml).
 
 Additional local checks included Godot 4.7.2 and 4.8, Godot .NET, Ebitengine v2.10.7
 native and WebAssembly builds, Defold 1.14.2, Luau 0.750 compilation and the Lune 0.11.2
@@ -139,3 +139,5 @@ for the supported paths.
   document how agents discover skills and how to package supporting files.
   The [installer’s agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
   maps agent names to project directories.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

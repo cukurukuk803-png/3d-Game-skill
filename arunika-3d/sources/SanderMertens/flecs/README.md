@@ -1,4 +1,4 @@
-![flecs](docs/img/logo.png)
+[flecs](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/logo.png)
 
 [![Version](https://img.shields.io/github/v/release/sandermertens/flecs?include_prereleases&style=for-the-badge)](https://github.com/SanderMertens/flecs/releases)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](https://github.com/SanderMertens/flecs/blob/master/LICENSE)
@@ -25,7 +25,7 @@ Flecs is a fast and lightweight Entity Component System that lets you build game
 - [Statistics addon](https://www.flecs.dev/flecs/group__c__addons__stats.html) for profiling ECS performance
 - A web-based UI for monitoring & controlling your apps:
 
-[![Flecs Explorer](docs/img/explorer.png)](https://flecs.dev/explorer)
+[[Flecs Explorer](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/explorer.png)](https://flecs.dev/explorer)
 
 To support the project, give it a star 🌟 !
 
@@ -104,55 +104,55 @@ int main(int argc, char *argv[]) {
 If you have a project you'd like to share, let me know on [Discord](https://discord.gg/BEzP5Rgrrp)!
 
 ### Tempest Rising
-[![Tempest Rising](docs/img/projects/tempest_rising.png)](https://store.steampowered.com/app/1486920/Tempest_Rising/)
+[[Tempest Rising](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/tempest_rising.png)](https://store.steampowered.com/app/1486920/Tempest_Rising/)
 
 ### Territory Control 2
-[![image](docs/img/projects/territory_control.png)](https://store.steampowered.com/app/690290/Territory_Control_2/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/territory_control.png)](https://store.steampowered.com/app/690290/Territory_Control_2/)
 
 ### Resistance is Brutal
-[![image](docs/img/projects/resistance_is_brutal.jpg)](https://store.steampowered.com/app/3378140/Resistance_Is_Brutal/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/resistance_is_brutal.jpg)](https://store.steampowered.com/app/3378140/Resistance_Is_Brutal/)
 
 ### Appulse
-[![image](docs/img/projects/appulse.jpg)](https://store.steampowered.com/app/3498700/Appulse/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/appulse.jpg)](https://store.steampowered.com/app/3498700/Appulse/)
 
 ### Rescue Ops: Wildfire
-[![image](docs/img/projects/rescue_ops_wildfire.png)](https://store.steampowered.com/app/2915770/Rescue_Ops_Wildfire/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/rescue_ops_wildfire.png)](https://store.steampowered.com/app/2915770/Rescue_Ops_Wildfire/)
 
 ### Age of Respair
-[![image](docs/img/projects/age_of_respair.png)](https://store.steampowered.com/app/3164360/Age_of_Respair/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/age_of_respair.png)](https://store.steampowered.com/app/3164360/Age_of_Respair/)
 
 ### FEAST
-[![image](docs/img/projects/feast.jpg)](https://store.steampowered.com/app/3823480/FEAST/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/feast.jpg)](https://store.steampowered.com/app/3823480/FEAST/)
 
 ### Gloam Vault
-[![image](docs/img/projects/gloam_vault.png)](https://store.steampowered.com/app/3460840/Gloamvault/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/gloam_vault.png)](https://store.steampowered.com/app/3460840/Gloamvault/)
 
 ### Antimatcher
-[![image](docs/img/projects/antimatcher.png)](https://store.steampowered.com/app/4336520/AntiMatcher/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/antimatcher.png)](https://store.steampowered.com/app/4336520/AntiMatcher/)
 
 ### Writ of Battle
-[![image](docs/img/projects/writ_of_battle.jpg)](https://store.steampowered.com/app/4445990/Writ_of_Battle/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/writ_of_battle.jpg)](https://store.steampowered.com/app/4445990/Writ_of_Battle/)
 
 ### Extermination Shock
-[![image](docs/img/projects/extermination_shock.png)](https://store.steampowered.com/app/2510820/Extermination_Shock/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/extermination_shock.png)](https://store.steampowered.com/app/2510820/Extermination_Shock/)
 
 ### The Forge
-[![image](docs/img/projects/the_forge.jpg)](https://github.com/ConfettiFX/The-Forge)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/the_forge.jpg)](https://github.com/ConfettiFX/The-Forge)
 
 ### ECS survivors
-[![image](docs/img/projects/ecs_survivors.png)](https://laurent-voisard.itch.io/ecs-survivors/)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/ecs_survivors.png)](https://laurent-voisard.itch.io/ecs-survivors/)
 
 ### 8402
-[![image](docs/img/projects/8402.png)](https://voidlucky.itch.io/8402)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/8402.png)](https://voidlucky.itch.io/8402)
 
 ### Tome Tumble Tournament
-[![image](docs/img/projects/tome_tumble.png)](https://terzalo.itch.io/tome-tumble-tournament)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/tome_tumble.png)](https://terzalo.itch.io/tome-tumble-tournament)
 
 ### Sol Survivor
-[![image](docs/img/projects/sol_survivor.png)](https://nicok.itch.io/sol-survivor-demo)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/sol_survivor.png)](https://nicok.itch.io/sol-survivor-demo)
 
 ### After Sun
-[![image](docs/img/projects/after_sun.png)](https://github.com/foxnne/aftersun)
+[[image](https://github.com/SanderMertens/flecs/blob/77d7b9ade28e577940ac7884620388d3f2e2c50c/docs/img/projects/after_sun.png)](https://github.com/foxnne/aftersun)
 
 ## Flecs Hub
 [Flecs Hub](https://github.com/flecs-hub) is a collection of repositories that show how Flecs can be used to build game systems like input handling, hierarchical transforms and rendering.

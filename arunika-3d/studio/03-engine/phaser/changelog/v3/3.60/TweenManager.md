@@ -4,7 +4,7 @@ Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 ## New Feature - New Tween Manager
 
-![Tween Manager](images/tweens.png)
+[Tween Manager](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/images/tweens.png)
 
 TODO - TweenData to class
 TODO - TweenData and Tween State methods
@@ -69,3 +69,5 @@ The following are further updates within the Tween system:
 Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 📖 Read the [Phaser 3 API Docs](https://newdocs.phaser.io/) 💻 Browse 2000+ [Code Examples](https://labs.phaser.io) 🤝 Join the awesome [Phaser Discord](https://discord.gg/phaser)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

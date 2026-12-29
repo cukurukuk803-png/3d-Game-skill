@@ -7,7 +7,7 @@ title: "Installation"
 
 Playwright was created specifically to accommodate the needs of end-to-end testing. Playwright supports all modern rendering engines including Chromium, WebKit, and Firefox. Test on Windows, Linux, and macOS, locally or on CI, headless or headed with native mobile emulation.
 
-You can choose to use MSTest, NUnit, or xUnit [base classes](./test-runners.md) that Playwright provides to write end-to-end tests. These classes support running tests on multiple browser engines, parallelizing tests, adjusting launch/context options and getting a [Page]/[BrowserContext] instance per test out of the box. Alternatively you can use the [library](./library.md) to manually write the testing infrastructure.
+You can choose to use MSTest, NUnit, or xUnit [base classes](test-runners-csharp.md) that Playwright provides to write end-to-end tests. These classes support running tests on multiple browser engines, parallelizing tests, adjusting launch/context options and getting a [Page]/[BrowserContext] instance per test out of the box. Alternatively you can use the [library](library-csharp.md) to manually write the testing infrastructure.
 
 1. Start by creating a new project with `dotnet new`. This will create the `PlaywrightTests` directory which includes a `UnitTest1.cs` file:
 
@@ -273,13 +273,13 @@ public class UnitTest1: PageTest
 
 ## Running the Example Tests
 
-By default tests will be run on Chromium. This can be configured via the `PLAYWRIGHT_BROWSER` environment variable, or by adjusting the [launch configuration options](./running-tests.md). Tests are run in headless mode meaning no browser will open up when running the tests. Results of the tests and test logs will be shown in the terminal.
+By default tests will be run on Chromium. This can be configured via the `PLAYWRIGHT_BROWSER` environment variable, or by adjusting the [launch configuration options](running-tests-csharp.md). Tests are run in headless mode meaning no browser will open up when running the tests. Results of the tests and test logs will be shown in the terminal.
 
 ```bash
 dotnet test
 ```
 
-See our doc on [Running and Debugging Tests](./running-tests.md) to learn more about running tests in headed mode, running multiple tests, running specific configurations etc.
+See our doc on [Running and Debugging Tests](running-tests-csharp.md) to learn more about running tests in headed mode, running multiple tests, running specific configurations etc.
 
 ## System requirements
 
@@ -290,9 +290,11 @@ See our doc on [Running and Debugging Tests](./running-tests.md) to learn more a
 
 ## What's next
 
-- [Write tests using web first assertions, page fixtures and locators](./writing-tests.md)
-- [Run single test, multiple tests, headed mode](./running-tests.md)
+- [Write tests using web first assertions, page fixtures and locators](writing-tests-csharp.md)
+- [Run single test, multiple tests, headed mode](running-tests-csharp.md)
 - [Generate tests with Codegen](./codegen-intro.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-csharp.md)
 - [Run tests on CI](./ci-intro.md)
-- [Learn more about the MSTest, NUnit, xUnit and xUnit v3 base classes](./test-runners.md)
+- [Learn more about the MSTest, NUnit, xUnit and xUnit v3 base classes](test-runners-csharp.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

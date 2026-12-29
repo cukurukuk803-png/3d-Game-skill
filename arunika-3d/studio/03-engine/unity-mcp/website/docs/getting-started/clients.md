@@ -37,7 +37,7 @@ MCP for Unity auto-configures every client the package detects on your machine. 
 
 ## Manual configuration
 
-If auto-config doesn't run (offline machine, sandboxed install, etc.), copy the snippet under **Manual MCP client configuration** in [Install](./install) into your client's MCP config file.
+If auto-config doesn't run (offline machine, sandboxed install, etc.), copy the snippet under **Manual MCP client configuration** in [Install](install.md) into your client's MCP config file.
 
 ## Per-client toggle locations
 
@@ -54,3 +54,5 @@ Everything else just connects on next launch.
 ## When you update the package
 
 Run **Window → MCP for Unity → Configure All Detected Clients** any time. It's safe to re-run — the configurator writes idempotently.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

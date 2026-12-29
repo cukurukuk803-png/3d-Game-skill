@@ -109,7 +109,7 @@ learn more about them.
 ## Assertions
 * langs: python
 
-Playwright includes [assertions](./test-assertions.md) that will wait until the expected condition is met. Using these assertions allows making the tests non-flaky and resilient. For example, this code will wait until the page gets the title containing "Playwright":
+Playwright includes [assertions](test-assertions-csharp-java-python.md) that will wait until the expected condition is met. Using these assertions allows making the tests non-flaky and resilient. For example, this code will wait until the page gets the title containing "Playwright":
 
 ```python
 import re
@@ -118,7 +118,7 @@ from playwright.sync_api import expect
 expect(page).to_have_title(re.compile("Playwright"))
 ```
 
-Here is the list of the most popular async assertions. Note that there are [many more](./test-assertions.md) to get familiar with:
+Here is the list of the most popular async assertions. Note that there are [many more](test-assertions-csharp-java-python.md) to get familiar with:
 
 | Assertion | Description |
 | :- | :- |
@@ -136,7 +136,7 @@ Here is the list of the most popular async assertions. Note that there are [many
 
 ### Test isolation
 
-The Playwright Pytest plugin is based on the concept of test fixtures such as the [built in page fixture](./test-runners.md), which is passed into your test. Pages are [isolated between tests due to the Browser Context](./browser-contexts), which is equivalent to a brand new browser profile, where every test gets a fresh environment, even when multiple tests run in a single Browser.
+The Playwright Pytest plugin is based on the concept of test fixtures such as the [built in page fixture](test-runners-python.md), which is passed into your test. Pages are [isolated between tests due to the Browser Context](browser-contexts.md), which is equivalent to a brand new browser profile, where every test gets a fresh environment, even when multiple tests run in a single Browser.
 
 ```python title="test_example.py"
 from playwright.sync_api import Page
@@ -176,7 +176,9 @@ def test_main_navigation(page: Page):
 
 ## What's next
 
-- [Run single test, multiple tests, headed mode](./running-tests.md)
+- [Run single test, multiple tests, headed mode](running-tests-python.md)
 - [Generate tests with Codegen](./codegen-intro.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-java-python.md)
 - [Run tests on CI with GitHub Actions](./ci-intro.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

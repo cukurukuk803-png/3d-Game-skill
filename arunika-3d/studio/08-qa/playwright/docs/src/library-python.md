@@ -5,7 +5,7 @@ title: "Getting started - Library"
 
 ## Installation
 
-On Linux, the bundled Node.js requires `libatomic.so.1`. If it is missing, [install `libatomic1`](./intro.md#linux-system-dependency) before running the commands below.
+On Linux, the bundled Node.js requires `libatomic.so.1`. If it is missing, [install `libatomic1`](intro-python.md#linux-system-dependency) before running the commands below.
 
 [<img src="https://badge.fury.io/py/playwright.svg" alt="PyPI version" width="132" height="20" />](https://pypi.python.org/pypi/playwright/)
 
@@ -205,3 +205,5 @@ Playwright's API is not thread-safe. If you are using Playwright in a multi-thre
 ### Cancelling `asyncio` tasks
 
 Cancelling a task that is running a Playwright call is not supported and results in undefined behavior. If an operation has to outlive its caller, run it in a separate task and protect it with [`asyncio.shield()`](https://docs.python.org/3/library/asyncio-task.html#asyncio.shield).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

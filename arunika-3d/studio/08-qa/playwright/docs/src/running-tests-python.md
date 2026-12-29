@@ -71,9 +71,9 @@ To run your tests in parallel, use the `--numprocesses` flag followed by the num
   pytest --numprocesses 2
   ```
 
-  (This assumes `pytest-xdist` is installed. For more information see [here](./test-runners.md#parallelism-running-multiple-tests-at-once).)
+  (This assumes `pytest-xdist` is installed. For more information see [here](test-runners-python.md#parallelism-running-multiple-tests-at-once).)
 
-For more information, see [Playwright Pytest usage](./test-runners.md) or the Pytest documentation for [general CLI usage](https://docs.pytest.org/en/stable/usage.html).
+For more information, see [Playwright Pytest usage](test-runners-python.md) or the Pytest documentation for [general CLI usage](https://docs.pytest.org/en/stable/usage.html).
 
 ## Debugging tests
 
@@ -139,5 +139,7 @@ Check out our [debugging guide](./debug.md) to learn more about the [Playwright 
 ## What's next
 
 - [Generate tests with Codegen](./codegen.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-java-python.md)
 - [Run your tests on CI with GitHub Actions](./ci-intro.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

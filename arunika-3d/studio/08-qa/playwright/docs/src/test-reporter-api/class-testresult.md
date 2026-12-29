@@ -28,7 +28,7 @@ The list of annotations applicable to the current test. Includes:
 
 Annotations are available during test execution through [`property: TestInfo.annotations`].
 
-Learn more about [test annotations](../test-annotations.md).
+Learn more about [test annotations](../test-annotations-js.md).
 
 ## property: TestResult.duration
 * since: v1.10
@@ -55,7 +55,7 @@ Errors thrown during the test execution.
 
 When test is retried multiple times, each retry attempt is given a sequential number.
 
-Learn more about [test retries](../test-retries.md#retries).
+Learn more about [test retries](../test-retries-js.md#retries).
 
 ## property: TestResult.startTime
 * since: v1.10
@@ -93,10 +93,12 @@ List of steps inside this test run.
 
 Index of the worker where the test was run. If the test was not run a single time, for example when the user interrupted testing, the only result will have a `workerIndex` equal to `-1`.
 
-Learn more about [parallelism and sharding](../test-parallel.md) with Playwright Test.
+Learn more about [parallelism and sharding](../test-parallel-js.md) with Playwright Test.
 
 ## property: TestResult.parallelIndex
 * since: v1.30
 - type: <[int]>
 
 The index of the worker between `0` and `workers - 1`. It is guaranteed that workers running at the same time have a different `parallelIndex`.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -294,7 +294,7 @@ node --experimental-strip-types --test tests/tracking.test.ts
 npm run test:studio -- studio/src/motion/tracking.test.ts
 ```
 
-Before branch publication, follow the [local validation guidance](../AGENTS.md#local-validation),
+Before branch publication, follow the [local validation guidance](../AGENTS.upstream.md#local-validation),
 including affected install and packaging checks. The list above covers tracking
 changes, not every documentation edit. Documentation-only edits need link/content
 checks and applicable repository gates, not invented product events.
@@ -351,3 +351,5 @@ No report is guaranteed: the bounded queue is process-local and can lose data on
 crash, overflow or permanent rejection. Do not use its counts as guaranteed billing
 or unique-person evidence. Adding an event does not authorize changing receiver
 settings, publishing the private tracking package or merging the feature PR.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

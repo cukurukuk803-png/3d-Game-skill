@@ -26,7 +26,7 @@
 | 新增案例、`website/unity/`、`website/urp/`、`skills/` 或独立示例 | [案例接入](docs/agents/案例接入.md)中对应来源 |
 | 特效、公共宿主、展台、相机、资源、后处理、后端或性能 | [渲染与迁移](docs/agents/渲染与迁移.md)，包括 `website/catalog/` 和 `website/ui/` 中的渲染逻辑 |
 | 任意预览角色、漫游、草海或树林，包括 `skills/instanced-grass/` 的调用方 | [草海与角色](docs/agents/草海与角色.md)中对应小节 |
-| 清单、工具、批量回归或全馆验收 | [工具与证据](tools/AGENTS.md) |
+| 清单、工具、批量回归或全馆验收 | [工具与证据](tools/AGENTS.upstream.md) |
 
 ## 人形角色与漫游
 
@@ -54,3 +54,5 @@
 | S2 单例、材质、参数 | `npm run build`、相关回归和真实预览。固定时间与机位对照，逐项验证参数可达且生效。静帧看不出变化时复现时间、运动、点击、笔刷或碰撞条件。 |
 | S3 共享模块、展台、资源 | 在 S2 基础上追踪直接与间接调用方，覆盖受影响的入口、连续切换、失败恢复、资源释放和独立回放。 |
 | S4 渲染架构或全馆迁移 | 在 S3 基础上执行全馆逐例视觉、功能、性能、资源和独立包验收，按批保留基线与回滚路径。 |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

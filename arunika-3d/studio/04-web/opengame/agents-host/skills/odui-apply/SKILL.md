@@ -5,7 +5,7 @@ description: Apply an existing Open Design UI component in OpenMotion Studio. Us
 
 # Apply an Open Design UI component
 
-Read the repository [instructions](../../../AGENTS.md) and the installed `open-design-ui` registry (`node_modules/open-design-ui/registry.json`, live catalogue at <https://ui.open-design.ai>) before editing. The registry is the source of truth for each component package import, export name, and adoption mode.
+Read the repository [instructions](../../../AGENTS.upstream.md) and the installed `open-design-ui` registry (`node_modules/open-design-ui/registry.json`, live catalogue at <https://ui.open-design.ai>) before editing. The registry is the source of truth for each component package import, export name, and adoption mode.
 
 1. Inspect the target call site and record its behavior, accessible name, layout and visual states.
 2. Use the package entry point from `open-design-ui/registry.json`, such as `open-design-ui/button`, `open-design-ui/icon-button`, `open-design-ui/slider`, or `open-design-ui/icons`. Keep product state and handlers in the feature and preserve layout classes that remain necessary.
@@ -14,3 +14,5 @@ Read the repository [instructions](../../../AGENTS.md) and the installed `open-d
 5. Run `npm run design:check` and the affected Studio checks. Exercise the real consumer with keyboard input and both themes when the change affects interaction or appearance.
 
 Report the component and call site changed, the behavior exercised and any verification still pending.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

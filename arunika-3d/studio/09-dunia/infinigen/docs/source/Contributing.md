@@ -70,7 +70,7 @@ See [concrete.py](../../src/infinigen2/shaders/base_materials/concrete.py) for a
 
 ### Rendering
 
-See the [landing page](Infinigen2) for the everyday render commands (quick render, GT render, many renders locally).
+See the [landing page](Infinigen2.md) for the everyday render commands (quick render, GT render, many renders locally).
 
 View frames as a video slideshow instead:
 ```bash
@@ -158,3 +158,5 @@ def brick_concrete_rand(
     )
     return brick_concrete_result
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

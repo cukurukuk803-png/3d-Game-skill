@@ -83,7 +83,7 @@ the exact revisions and the check that you used. Then decide where the fix belon
 - Playwright relied on behavior that Chromium changed on purpose: fix Playwright, in the roll PR or
   before it.
 - Chromium has a bug: it goes to https://crbug.com/new with the commit and a repro that needs no
-  Playwright. Only a person can file there, see "Browser bugs" in [AGENTS.md](../../../AGENTS.md).
+  Playwright. Only a person can file there, see "Browser bugs" in [AGENTS.md](../../../AGENTS.upstream.md).
 
 ## Limits
 
@@ -95,3 +95,5 @@ the exact revisions and the check that you used. Then decide where the fix belon
 - Two versions of the same release branch (`159.0.8154.6` and `159.0.8154.13`) have the same position.
   The script stops with an error, because there are no per-commit builds between them. Read
   `https://chromium.googlesource.com/chromium/src/+log/<old-version>..<new-version>` instead.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

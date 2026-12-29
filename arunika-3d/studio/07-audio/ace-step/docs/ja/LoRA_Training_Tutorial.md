@@ -150,10 +150,10 @@ Close your eyes and feel the sound
 [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder) を使用してBPMとキーのアノテーションをオンラインで取得します：
 
 1. ウェブページを開き、**Browse my files** をクリックして処理する音声ファイルを選択します（一度に多すぎるとフリーズする場合があります。分割して処理し、CSVを結合することを推奨）。処理はローカルで行われ、サーバーにはアップロードされません。
-   ![key-bpm-finder-0.jpg](../pics/key-bpm-finder-0.jpg)
+   [key-bpm-finder-0.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-0.jpg)
 
 2. 処理完了後、**Export CSV** をクリックしてCSVファイルをダウンロードします。
-   ![key-bpm-finder-1.jpg](../pics/key-bpm-finder-1.jpg)
+   [key-bpm-finder-1.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-1.jpg)
 
 3. CSVファイルの内容例：
 
@@ -190,10 +190,10 @@ Gradio UIを起動します（起動スクリプトまたは `acestep/acestep_v1
 ### ステップ 1：モデルの読み込み
 
 - **LMでキャプションを生成する場合：** 初期化時に使用したいLMモデル（acestep-5Hz-lm-0.6B / 1.7B / 4B）を選択します。
-  ![](../pics/00_select_model_to_load.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load.jpg)
 
 - **LMを使用しない場合：** LMモデルを選択しないでください。
-  ![](../pics/00_select_model_to_load_1.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load_1.jpg)
 
 ### ステップ 2：データの読み込み
 
@@ -209,7 +209,7 @@ Gradio UIを起動します（起動スクリプトまたは `acestep/acestep_v1
 | `{ファイル名}.json` | アノテーションメタデータ（caption / bpm / keyscale / timesignature / language） |
 | `*.csv` | BPM / Key の一括アノテーション（Key-BPM-Finderからエクスポート） |
 
-![](../pics/01_load_dataset_path.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/01_load_dataset_path.jpg)
 
 ### ステップ 3：データセットのプレビューと調整
 
@@ -222,7 +222,7 @@ Gradio UIを起動します（起動スクリプトまたは `acestep/acestep_v1
 - **Custom Trigger Tag** を入力してください（現在は効果が限定的です。`Replace Caption` 以外であれば問題ありません）
 - **Genre Ratio** はキャプションの代わりにジャンルを使用するサンプルの割合を制御します。現在のLMが生成するジャンル記述はキャプションに遠く及ばないため、0のままにして��ださい
 
-![](../pics/02_preview_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/02_preview_dataset.jpg)
 
 ### ステップ 4：Auto Label Data
 
@@ -230,19 +230,19 @@ Gradio UIを起動します（起動スクリプトまたは `acestep/acestep_v1
 - データにキャプションがない場合は、LM推論で生成できます
 - BPM / Key の値が不足している場合は、まず [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder) で取得してください。LMによる直接生成はハルシネーションが発生します
 
-![](../pics/03_label_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/03_label_data.jpg)
 
 ### ステップ 5：データのプレビューと編集
 
 必要に応じて、データを一件ずつ確認・修正できます。**各データの編集後は必ず保存をクリックしてください。**
 
-![](../pics/04_edit_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/04_edit_data.jpg)
 
 ### ステップ 6：データセットの保存
 
 保存パスを入力し、データセットをJSONファイルとして保存します。
 
-![](../pics/05_save_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/05_save_dataset.jpg)
 
 ### ステップ 7：前処理によるTensorファイルの生成
 
@@ -250,7 +250,7 @@ Gradio UIを起動します（起動スクリプトまたは `acestep/acestep_v1
 
 Tensorファイルの保存パスを入力し、前処理を開始して完了を待ちます。
 
-![](../pics/06_preprocess_tensor.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/06_preprocess_tensor.jpg)
 
 ---
 
@@ -275,7 +275,7 @@ Tensorファイルの保存パスを入力し、前処理を開始して完了�
 
 3. **Start Training** をクリックし、トレーニングの完了を待ちます。
 
-![](../pics/07_train.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/07_train.jpg)
 
 ---
 
@@ -283,7 +283,7 @@ Tensorファイルの保存パスを入力し、前処理を開始して完了�
 
 1. トレーニング完了後、**Gradioを再起動**し、モデルを再読み込みします（LMモデルは選択しないでください）。
 2. モデルの初期化完了後、トレーニング済みのLoRAウェイトを読み込みます。
-   ![](../pics/08_load_lora.jpg)
+   [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/08_load_lora.jpg)
 3. 音楽生成を開始します。
 
 おめでとうございます！LoRAトレーニングの全プロセスが完了しました。
@@ -308,3 +308,5 @@ LoRAトレーニングをより細かく制御したい場合——修正され�
 | [The Settings Wizard](../sidestep/The%20Settings%20Wizard.md) | ウィザード設定の完全リファレンス |
 | [Model Management](../sidestep/Model%20Management.md) | チェックポイント構造とファインチューンサポート |
 | [Windows Notes](../sidestep/Windows%20Notes.md) | Windows固有のセットアップと回避策 |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -2,9 +2,9 @@
 
 This change makes font choice actionable: **40 inspectable families, role and brand guidance, actual-copy comparisons, verified on-demand acquisition, and versioned font/license import**. It replaces an underspecified choice with a reviewable path from the brief to the rendered words. A fixed-scene EVA study demonstrates a useful local outcome: two independent blinded model reviewers found less repetitive technical typography and clearer text roles in the final treatment, while all original wording, artwork, animation and audio were preserved.
 
-![Original on the left; final treatment on the right, both at 12 seconds](../../examples/typography-eva/comparison-12s.png)
+[Original on the left; final treatment on the right, both at 12 seconds](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/examples/typography-eva/comparison-12s.png)
 
-[Watch the synchronized 24-second comparison](../../examples/typography-eva/synchronized-comparison.mp4) · [Case, source delta and evidence](../../examples/typography-eva/README.md) · [Catalog and usage](../fonts.md)
+[Watch the synchronized 24-second comparison](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/examples/typography-eva/synchronized-comparison.mp4) · [Case, source delta and evidence](../../examples/typography-eva/README.md) · [Catalog and usage](../fonts.md)
 
 ## The problem and the implemented response
 
@@ -63,3 +63,5 @@ Deterministic checks cover resource discovery, hash/cache failure and repair, un
 ## Supported conclusion
 
 The PR delivers a concrete, maintainable selection-and-delivery workflow and a visible positive fixed-scene example. The strongest aesthetic evidence supports **purposeful font roles plus treatment, with original information preserved**. Stable new-Skill superiority across scenes remains an evaluation target; catalog size or a single converged result is not a substitute for that evidence.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

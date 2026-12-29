@@ -19,11 +19,11 @@ All tests run in worker processes. These processes are OS processes, running ind
 
 You can't communicate between the workers. Playwright Test reuses a single worker as much as it can to make testing faster, so multiple test files are usually run in a single worker one after another.
 
-Workers are always shutdown after a [test failure](./test-retries.md#failures) to guarantee pristine environment for following tests.
+Workers are always shutdown after a [test failure](test-retries-js.md#failures) to guarantee pristine environment for following tests.
 
 ## Limit workers
 
-You can control the maximum number of parallel worker processes via [command line](./test-cli.md) or in the [configuration file](./test-configuration.md).
+You can control the maximum number of parallel worker processes via [command line](test-cli-js.md) or in the [configuration file](test-configuration-js.md).
 
 From the command line:
 ```bash
@@ -127,7 +127,7 @@ test('runs second', async () => {
 
 ## Test locks
 
-A few tests in your suite may access a shared resource that does not support concurrent access, for example an external service or a global account setting. You can declare named locks on such tests, so that tests sharing a lock name never run at the same time, while all other tests continue to run in parallel. Locks work across files, worker processes and [projects](./test-projects.md).
+A few tests in your suite may access a shared resource that does not support concurrent access, for example an external service or a global account setting. You can declare named locks on such tests, so that tests sharing a lock name never run at the same time, while all other tests continue to run in parallel. Locks work across files, worker processes and [projects](test-projects-js.md).
 
 ```js title="settings.spec.ts"
 import { test, expect } from '@playwright/test';
@@ -222,12 +222,12 @@ test('exports a CSV', async ({ page }, testInfo) => {
 
 ### Keep tests independent
 
-Above all, [keep your tests isolated](./writing-tests.md#test-isolation) from one another. A test that leaks state through a module-level variable or depends on another test's side effects works when tests run in order, but breaks the moment they run in parallel or in a different order. Set up everything a test needs in that test or in a [fixture](./test-fixtures.md#creating-a-fixture), and never rely on another test having run first.
+Above all, [keep your tests isolated](writing-tests-js.md#test-isolation) from one another. A test that leaks state through a module-level variable or depends on another test's side effects works when tests run in order, but breaks the moment they run in parallel or in a different order. Set up everything a test needs in that test or in a [fixture](test-fixtures-js.md#creating-a-fixture), and never rely on another test having run first.
 
 ## Shard tests between multiple machines
 
 Playwright Test can shard a test suite, so that it can be executed on multiple machines.
-See [sharding guide](./test-sharding.md) for more details.
+See [sharding guide](test-sharding-js.md) for more details.
 
 ```bash
 npx playwright test --shard=2/3
@@ -267,7 +267,7 @@ You can leverage `process.env.TEST_WORKER_INDEX` or [`property: TestInfo.workerI
 isolate user data in the database between tests running on different workers. All tests run by the worker
 reuse the same user.
 
-Create `playwright/fixtures.ts` file that will [create `dbUserName` fixture](./test-fixtures#creating-a-fixture)
+Create `playwright/fixtures.ts` file that will [create `dbUserName` fixture](test-fixtures-js.md#creating-a-fixture)
 and initialize a new user in the test database. Use [`property: TestInfo.workerIndex`] to differentiate
 between workers.
 
@@ -371,3 +371,5 @@ export default defineConfig({
 Do not define your tests directly in a helper file. This could lead to unexpected results because your
 tests are now dependent on the order of `import`/`require` statements. Instead, wrap tests in a function that will be explicitly called by a test list file, as in the example above.
 :::
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

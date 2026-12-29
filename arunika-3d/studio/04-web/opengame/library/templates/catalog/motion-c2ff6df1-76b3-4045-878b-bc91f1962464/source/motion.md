@@ -49,7 +49,7 @@
 
 先建立市场场景，再用请求新增蔬果。新素材进入后成为可选子对象，位置与比例服从原有场景，父容器保持稳定。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-c2ff6df1-76b3-4045-878b-bc91f1962464/source/assets/reference-1.webp)
 
 ## 手工编辑让可编辑性变得可见
 
@@ -256,3 +256,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

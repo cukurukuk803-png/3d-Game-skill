@@ -50,14 +50,14 @@ These examples were rendered from [synthetic-snapshot.json](synthetic-snapshot.j
 unchanged helper. [Synthetic checks](synthetic-checks.json) record a separate browser and PDF
 review. Download [dashboard.html](example/dashboard.html) and open it locally to try the filters.
 
-![Synthetic dashboard overview](screenshots/dashboard-overview.png)
+[Synthetic dashboard overview](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-admin-analytics/evidence/screenshots/dashboard-overview.png)
 
 The filtered example selects one fictional identity, one model, and one inclusive day. Overall
 consumption remains labeled for the original full period.
 
-![Synthetic dashboard with combined filters](screenshots/dashboard-filtered.png)
+[Synthetic dashboard with combined filters](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-admin-analytics/evidence/screenshots/dashboard-filtered.png)
 
-[Mobile screenshot](screenshots/dashboard-mobile.png)
+[Mobile screenshot](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-admin-analytics/evidence/screenshots/dashboard-mobile.png)
 
 ## Synthetic PDF and exports
 
@@ -67,11 +67,11 @@ report.
 
 | Overview                                               | Accounting and identities                              |
 | ------------------------------------------------------ | ------------------------------------------------------ |
-| ![Synthetic PDF page 1](screenshots/report-page-1.png) | ![Synthetic PDF page 2](screenshots/report-page-2.png) |
+| [Synthetic PDF page 1](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-admin-analytics/evidence/screenshots/report-page-1.png) | [Synthetic PDF page 2](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-admin-analytics/evidence/screenshots/report-page-2.png) |
 
 | Models per identity                                    | Identities per model                                   |
 | ------------------------------------------------------ | ------------------------------------------------------ |
-| ![Synthetic PDF page 3](screenshots/report-page-3.png) | ![Synthetic PDF page 4](screenshots/report-page-4.png) |
+| [Synthetic PDF page 3](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-admin-analytics/evidence/screenshots/report-page-3.png) | [Synthetic PDF page 4](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-admin-analytics/evidence/screenshots/report-page-4.png) |
 
 [Markdown report](example/report.md), [monthly CSV](example/models-monthly.csv),
 [top models per user](example/top-models-per-user.csv), and
@@ -100,3 +100,5 @@ desktop 1440 by 1050 and mobile 390 by 844 viewports.
 
 Run `/skills:validate scenario-admin-analytics` for a new live application test after substantive
 changes. Keep its private data outside the repository.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

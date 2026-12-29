@@ -24,7 +24,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Reuse:** Numbered ideas, presenter-led delivery and proof cards. **Make it yours:** Creator, spoken topic, keywords and supporting examples.
 
-[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/presenter-listicle/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [Original](../library/skills/openmotion-presenter-story/assets/careerwithriya-reference.mp4) · [Full upstream remix](../library/skills/openmotion-presenter-story/assets/careerwithriya-result.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/presenter-listicle/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [Original](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/careerwithriya-reference.mp4) · [Full upstream remix](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/careerwithriya-result.mp4)
 
 #### Show the workflow while you tell the story
 
@@ -37,7 +37,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Reuse:** Presenter / screen rhythm, quiet captions and readable inserts. **Make it yours:** Your recording, your workflow and your screen captures.
 
-[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/workflow-demo/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [Original](../library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-reference.mp4) · [Full upstream remix](../library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-result.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/workflow-demo/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [Original](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-reference.mp4) · [Full upstream remix](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/ali-abdaal-workflow-result.mp4)
 
 #### Put the presenter and the product in one story
 
@@ -50,7 +50,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Reuse:** Hook, picture-in-picture, callouts and a visible result. **Make it yours:** Product, presenter, demonstration and closing message.
 
-[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/product-walkthrough/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [Original](../library/skills/openmotion-presenter-story/assets/john-tagudin-capso-reference.mp4) · [Full upstream remix](../library/skills/openmotion-presenter-story/assets/john-tagudin-capso-result.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-presenter-story/references/product-walkthrough/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-presenter-story/SKILL.md) · [Original](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/john-tagudin-capso-reference.mp4) · [Full upstream remix](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/john-tagudin-capso-result.mp4)
 
 > Use my camera and screen recordings with this structure. Keep my voice, edit around the actual speech and align captions. Use screenshots, picture-in-picture and motion to explain each point. Show a preview with sound, then deliver the editable project and MP4.
 
@@ -64,7 +64,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Keep: Portal timing, dimensional lettering and camera push.** **Replace: Title, subtitle and the 3D phrase.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/wireframe-portal-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/wireframe-portal-title.json) · [MP4](../library/skills/openmotion-design-remix/previews/wireframe-portal-title.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/wireframe-portal-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/wireframe-portal-title.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/wireframe-portal-title.mp4)
 
 ### Canopy typography · Understory → OpenMotion
 
@@ -75,7 +75,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Keep: Leaf sweeps, depth, occlusion and reading holds.** **Replace: Two brand headlines.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/canopy-part-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/canopy-part-title.json) · [MP4](../library/skills/openmotion-design-remix/previews/canopy-part-title.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/canopy-part-title/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/canopy-part-title.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/canopy-part-title.mp4)
 
 ### Interface reveal · Product tour → AI editing story
 
@@ -86,7 +86,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Keep: Tilted canvas, depth hierarchy and continuous camera.** **Replace: Hero headline, document and community copy.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/ui-3d-reveal/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/ui-3d-reveal.json) · [MP4](../library/skills/openmotion-design-remix/previews/ui-3d-reveal.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/ui-3d-reveal/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/ui-3d-reveal.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/ui-3d-reveal.mp4)
 
 ### Dimensional code · loadConfig() → cutVideo()
 
@@ -97,7 +97,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Keep: Extruded slab, syntax colors and the camera move.** **Replace: Function, variables and displayed calls.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-3d-extrude/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/code-3d-extrude.json) · [MP4](../library/skills/openmotion-design-remix/previews/code-3d-extrude.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-3d-extrude/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/code-3d-extrude.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/code-3d-extrude.mp4)
 
 ### Particle assembly · parse / optimize / emit → select / trim / render
 
@@ -108,7 +108,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Keep: Seeded particle motion and assembly rhythm.** **Replace: Pipeline name and steps.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-particle-assemble/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/code-particle-assemble.json) · [MP4](../library/skills/openmotion-design-remix/previews/code-particle-assemble.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/code-particle-assemble/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/code-particle-assemble.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/code-particle-assemble.mp4)
 
 ### Glass information cards · Device widgets → creator workspace
 
@@ -119,7 +119,7 @@ These three pairs are **reference / upstream-remix demonstrations from the exist
 
 **Keep: Glass treatment, card hierarchy, stagger and meters.** **Replace: Labels, units and feature story.**
 
-[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/liquid-glass-widgets/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/liquid-glass-widgets.json) · [MP4](../library/skills/openmotion-design-remix/previews/liquid-glass-widgets.mp4)
+[MOTION_DESIGN.md](../library/skills/openmotion-design-remix/references/liquid-glass-widgets/MOTION_DESIGN.md) · [Skill](../library/skills/openmotion-design-remix/SKILL.md) · [Content preset](../library/skills/openmotion-design-remix/presets/liquid-glass-widgets.json) · [MP4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-design-remix/previews/liquid-glass-widgets.mp4)
 
 ## Reuse the package
 
@@ -141,3 +141,5 @@ The interface examples retain some upstream brand artwork and are not current Op
 | [Decision Tree](../template-library/decision-tree/index.html) | Replace questions and branches while preserving the reveal logic; a new comparison still needs to be rendered. |
 
 [Architecture and proposal](motion-md.md) · [Community contributions](../library/README.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

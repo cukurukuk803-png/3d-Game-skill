@@ -4,7 +4,7 @@ Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 ## New Feature - Updated Particle System
 
-![Particles](images/particles1.png)
+[Particles](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/images/particles1.png)
 
 The Particle system has been mostly rewritten to give it a much needed overhaul. This makes the API cleaner, the Game Objects a lot more memory efficient and also introduces several great new features. In order to do this, we had to make some breaking changes. The largest being the way in which particles are now created.
 
@@ -241,7 +241,7 @@ emitter.addDeathZone({ type: 'onEnter', source: circle });
 * `ParticleEmitter.getDeathZone` is a new method that Particles call when they are updated in order to check if they intersect with any of the Death Zones.
 * The property `ParticleEmitter.deathZone` has been removed. It has been replaced with the new `ParticleEmitter.deathZones` array-based property.
 
-![Particles](images/particles2.png)
+[Particles](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/images/particles2.png)
 
 ### Particle Colors
 
@@ -459,3 +459,5 @@ Another potentially breaking change is the removal of two internal private count
 Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 📖 Read the [Phaser 3 API Docs](https://newdocs.phaser.io/) 💻 Browse 2000+ [Code Examples](https://labs.phaser.io) 🤝 Join the awesome [Phaser Discord](https://discord.gg/phaser)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -116,10 +116,10 @@ Contributions of any kind are welcome!
 # Contributing
 
 We encourage you to contribute to Colyseus! Please check out the [Contributing
-guide](.github/CONTRIBUTING.md) for guidelines about how to proceed. Join us!
+guide](https://github.com/colyseus/colyseus/blob/1b972b075b7ba8711734f3dc26010385f7d74a8b/.github/CONTRIBUTING.md) for guidelines about how to proceed. Join us!
 
 Everyone interacting in Colyseus and its sub-projects' codebases, issue trackers
-and chat rooms is expected to follow the [code of conduct](.github/CODE_OF_CONDUCT.md).
+and chat rooms is expected to follow the [code of conduct](https://github.com/colyseus/colyseus/blob/1b972b075b7ba8711734f3dc26010385f7d74a8b/.github/CODE_OF_CONDUCT.md).
 
 # License
 

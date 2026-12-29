@@ -12,7 +12,7 @@ The package SVG is the single maintained source, referenced directly by all READ
 
 The README follows the original OpenMotion layout: centered brand mark and positioning, hero, two rows of compact badges, section navigation and language links. The first badge row covers Stars, Node, license and the maker; the second links the project and community. Reused badges remain in [the existing badge directory](../badges). The OpenGame [project badge](badges/project.svg) and [Stars badge](badges/stars.svg) preserve that geometry. The Stars value is a **3-star snapshot verified on November 24, 2026**, not OpenMotion's count.
 
-[29 Agent identities](agents.webp) appear **after quick start**, with a left-aligned count and link to the agent setup section. The editable compositions are [agents.html](agents.html) and [agents.mobile.html](agents.mobile.html). Names and icons reuse the maintained [client registry](../../../shared/local-agents.ts), [provider icon mapping](../../../packages/design-system/provider-icons.js) and [icon sprite](../../../packages/design-system/icons.svg). Labels follow the current 29-entry registry. Aider, AtomCode and IBM Bob retain the application's generic glyphs instead of invented logos.
+[29 Agent identities](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/agents.webp) appear **after quick start**, with a left-aligned count and link to the agent setup section. The editable compositions are [agents.html](agents.html) and [agents.mobile.html](agents.mobile.html). Names and icons reuse the maintained [client registry](../../../shared/local-agents.ts), [provider icon mapping](../../../packages/design-system/provider-icons.js) and [icon sprite](../../../packages/design-system/icons.svg). Labels follow the current 29-entry registry. Aider, AtomCode and IBM Bob retain the application's generic glyphs instead of invented logos.
 
 The Agent gallery is 1309 × 350, with a 650 × 1000 narrow-screen variant selected below 600 px. Both are HTML captures encoded as WebP at quality 90. Individual agent buttons in the BYOA section reuse [the original badge assets](../agents).
 
@@ -38,9 +38,9 @@ The source Studio was built with `npm run build:studio` using Node.js 26.11.1 an
 
 | Image | Actual state |
 | --- | --- |
-| [Creation entry](studio-create.webp) | Game Studio genre selector, template discovery and prompt composer |
-| [Playable preview](studio-play.webp) | Game Studio alongside Harbor Skirmish in the Artifact Viewer |
-| [Source view](studio-code.webp) | The same game's HTML in the viewer's Code mode |
+| [Creation entry](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/studio-create.webp) | Game Studio genre selector, template discovery and prompt composer |
+| [Playable preview](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/studio-play.webp) | Game Studio alongside Harbor Skirmish in the Artifact Viewer |
+| [Source view](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/studio-code.webp) | The same game's HTML in the viewer's Code mode |
 
 These are captures of the repository's current interface, which retains OpenDesign branding and existing navigation labels. The source application detects locally installed agents; the screenshot session did not install or reconnect an MCP integration, submit a prompt, run an Agent creation task, generate game assets or publish a game. The user's desktop client was not started.
 
@@ -52,16 +52,16 @@ The six standalone captures were made from the source games in fresh headless Ch
 
 | Capture | Editable game source | Captured state |
 | --- | --- | --- |
-| [Harbor Skirmish](harbor-skirmish.webp) | [Source](../../../templates/games/harbor-skirmish) | First wave after `#playBtn` |
-| [Rooftop Roast](rooftop-roast.webp) | [Source](../../../templates/games/rooftop-roast) | Active game after `#start` |
-| [Drift Dash](drift-dash.webp) | [Source](../../../templates/games/drift-dash) | Initial race/tutorial |
-| [Pin Rescue](pin-rescue.webp) | [Source](../../../templates/games/pin-rescue) | First puzzle/tutorial |
-| [Sort Stack](sort-stack.webp) | [Source](../../../templates/games/sort-stack) | First puzzle/tutorial |
-| [Tilt Temple](tilt-temple.webp) | [Source](../../../templates/games/tilt-temple) | First maze/tutorial |
+| [Harbor Skirmish](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/harbor-skirmish.webp) | [Source](../../../templates/games/harbor-skirmish) | First wave after `#playBtn` |
+| [Rooftop Roast](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/rooftop-roast.webp) | [Source](../../../templates/games/rooftop-roast) | Active game after `#start` |
+| [Drift Dash](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/drift-dash.webp) | [Source](../../../templates/games/drift-dash) | Initial race/tutorial |
+| [Pin Rescue](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/pin-rescue.webp) | [Source](../../../templates/games/pin-rescue) | First puzzle/tutorial |
+| [Sort Stack](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/sort-stack.webp) | [Source](../../../templates/games/sort-stack) | First puzzle/tutorial |
+| [Tilt Temple](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/tilt-temple.webp) | [Source](../../../templates/games/tilt-temple) | First maze/tutorial |
 
 ## Hero artwork
 
-[cover.html](cover.html) is the editable composition for [cover.webp](cover.webp). It combines the real [Studio preview screenshot](studio-play.webp), typography and [hero-world.webp](hero-world.webp), a generated background. The background is a game-themed illustration, not a game frame or a product feature. No generated UI is used.
+[cover.html](cover.html) is the editable composition for [cover.webp](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/cover.webp). It combines the real [Studio preview screenshot](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/studio-play.webp), typography and [hero-world.webp](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/opengame/hero-world.webp), a generated background. The background is a game-themed illustration, not a game frame or a product feature. No generated UI is used.
 
 Art direction: a midnight-blue and teal game world with warm amber lighting, a seaside miniature town, curved racing road, collectible coin, floating platform blocks and a glowing portal. Keep the headline area quiet and the real product interface dominant. No text, logos or interface panels were requested in the generated layer. The illustration was generated using the imagegen tool, then encoded as WebP at quality 80.
 
@@ -72,3 +72,5 @@ The composition uses the shared Albert Sans font. Its gaming palette is editoria
 [manifest.json](manifest.json) records image sizes, SHA-256 hashes, source-file hashes, viewports and capture types. All display images are below 1 MiB and GitHub's 5 MB image proxy limit. Screenshot review does not establish human fun, real-device performance, sound quality, public hosting or a completed Agent connection.
 
 Original code uses the repository [license](../../../LICENSE). Third-party game assets keep their original terms. Agent badges reuse [the existing local badge assets](../agents), with provider provenance maintained in [the design system](../../../packages/design-system/providers). [Font notices](../../../packages/design-system/fonts/NOTICES.txt) remain with the shared fonts.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

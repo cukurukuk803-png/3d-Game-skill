@@ -64,7 +64,7 @@
 
 团队消息之后回到项目总览，让观众再次看到文件、任务和成果。总览使用较宽构图，详情使用局部近景；收放变化服务于归属关系。
 
-![50.00s · 构图参考](assets/reference-5.webp)
+[50.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-d17c7cfb-5ccf-4c2d-be92-e485a181671d/source/assets/reference-5.webp)
 
 ## 让项目边界轻于内容
 
@@ -246,3 +246,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

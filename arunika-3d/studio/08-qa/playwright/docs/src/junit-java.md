@@ -7,7 +7,7 @@ title: "JUnit (experimental)"
 
 With a few lines of code, you can hook up Playwright to your favorite Java test runner.
 
-In [JUnit](https://junit.org/junit5/), you can use Playwright [fixtures](./junit.md#fixtures) to automatically initialize [Playwright], [Browser], [BrowserContext] or [Page]. In the example below, all three test methods use the same
+In [JUnit](https://junit.org/junit5/), you can use Playwright [fixtures](junit-java.md#fixtures) to automatically initialize [Playwright], [Browser], [BrowserContext] or [Page]. In the example below, all three test methods use the same
 [Browser]. Each test uses its own [BrowserContext] and [Page].
 
 ```java
@@ -74,7 +74,7 @@ Here is a list of the pre-defined fixtures:
 |browserContext|[BrowserContext]   |Isolated context for this test run. The `page` fixture belongs to this context as well.|
 |browser       |[Browser]          |Browsers are shared across tests to optimize resources.|
 |playwright    |[Playwright]       |Playwright instance is shared between tests running on the same thread.|
-|request       |[APIRequestContext]|Isolated APIRequestContext for this test run. Learn how to do [API testing](./api-testing).|
+|request       |[APIRequestContext]|Isolated APIRequestContext for this test run. Learn how to do [API testing](api-testing-java.md).|
 
 ## Customizing options
 
@@ -176,3 +176,5 @@ junit.jupiter.execution.parallel.mode.classes.default = concurrent
 junit.jupiter.execution.parallel.config.strategy=dynamic
 junit.jupiter.execution.parallel.config.dynamic.factor=0.5
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

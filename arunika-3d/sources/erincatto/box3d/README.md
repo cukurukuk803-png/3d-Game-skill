@@ -137,7 +137,7 @@ find_package(box3d 0.1 REQUIRED)
 target_link_libraries(my_app PRIVATE box3d::box3d)
 ```
 
-See [`docs/hello.md`](docs/hello.md) for a minimal first program.
+See [`docs/hello.md`](https://github.com/erincatto/box3d/blob/804557eb957ae77454c33f09b34a23bd4ffb0708/docs/hello.md) for a minimal first program.
 
 ## Compatibility
 
@@ -155,7 +155,7 @@ AVX2.
 
 ## Documentation
 
-The user manual lives in [`docs/`](docs/) and is built with Doxygen. Enable the `BOX3D_DOCS` CMake option and build the `doc` target.
+The user manual lives in [`docs/`](https://github.com/erincatto/box3d/tree/804557eb957ae77454c33f09b34a23bd4ffb0708/docs) and is built with Doxygen. Enable the `BOX3D_DOCS` CMake option and build the `doc` target.
 
 ## Community
 

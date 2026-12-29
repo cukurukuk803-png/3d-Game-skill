@@ -4,7 +4,7 @@ Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 ## New Feature - Spector.js WebGL Debugger
 
-![Spector.js WebGL Debugger](images/spectorjs.png)
+[Spector.js WebGL Debugger](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/images/spectorjs.png)
 
 The Debug build of Phaser, or a build with the `WEBGL_DEBUG` flag set in the Webpack Config, will now have a version of Spector.js included within it.
 
@@ -26,3 +26,5 @@ You can call the following functions from your game code to control Spector:
 Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 📖 Read the [Phaser 3 API Docs](https://newdocs.phaser.io/) 💻 Browse 2000+ [Code Examples](https://labs.phaser.io) 🤝 Join the awesome [Phaser Discord](https://discord.gg/phaser)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

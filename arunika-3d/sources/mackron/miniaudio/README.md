@@ -142,7 +142,7 @@ int main(int argc, char** argv)
 }
 ```
 
-More examples can be found in the [examples](examples) folder or online here: https://miniaud.io/docs/examples/
+More examples can be found in the [examples](https://github.com/mackron/miniaudio/tree/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/examples) folder or online here: https://miniaud.io/docs/examples/
 
 
 Building
@@ -182,7 +182,7 @@ Supported Platforms
 
 miniaudio should compile clean on other platforms, but it will not include any support for playback or capture
 by default. To support that, you would need to implement a custom backend. You can do this without needing to
-modify the miniaudio source code. See the [custom_backend](examples/custom_backend.c) example.
+modify the miniaudio source code. See the [custom_backend](https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/examples/custom_backend.c) example.
 
 Backends
 --------
@@ -205,7 +205,7 @@ Backends
 
 Security
 ========
-See the miniaudio [security policy](.github/SECURITY.md).
+See the miniaudio [security policy](https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/.github/SECURITY.md).
 
 
 License

@@ -260,7 +260,7 @@ npm ci
 npm run studio:dev -- start --profile first-run --fixture app-basics
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request; coding agents start at [AGENTS.md](AGENTS.md). For developers there are also a [product overview](docs/agent/context.md), a [field guide](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md) and [release operations](docs/release-operations.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request; coding agents start at [AGENTS.md](AGENTS.upstream.md). For developers there are also a [product overview](docs/agent/context.md), a [field guide](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md) and [release operations](docs/release-operations.md).
 
 <a id="build-a-plugin"></a>
 
@@ -313,3 +313,5 @@ plugins and services have their own policies.
 [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Code signing policy](#code-signing-policy) · [MIT license](LICENSE) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 <sub>Unreal Engine, Unity, Godot, Roblox and the other product names and logos here belong to their owners. Genex is not affiliated with them.</sub>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

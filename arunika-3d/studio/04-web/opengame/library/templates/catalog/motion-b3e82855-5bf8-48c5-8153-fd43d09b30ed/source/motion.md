@@ -49,7 +49,7 @@
 
 先建立项目容器，再进入代理输入和回答。斜视构图保持一致方向，镜头靠近当前操作区时仍保留项目标题或一部分侧栏，说明对话属于同一工作区。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-b3e82855-5bf8-48c5-8153-fd43d09b30ed/source/assets/reference-1.webp)
 
 ## 追问之后展示依据
 
@@ -256,3 +256,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

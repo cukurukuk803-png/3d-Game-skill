@@ -51,7 +51,7 @@
 
 入口→扫描→问题→修复→PR 顺序必须完整，结果层级随深入而展开。
 
-![35.00s · 构图参考](assets/reference-5.webp)
+[35.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-4ac56dc1-dd84-452a-9d74-7388e49b7dbd/source/assets/reference-5.webp)
 
 ## 详情展开后，再触发修复
 
@@ -278,3 +278,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

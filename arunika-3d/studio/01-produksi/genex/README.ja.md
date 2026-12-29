@@ -260,7 +260,7 @@ npm ci
 npm run studio:dev -- start --profile first-run --fixture app-basics
 ```
 
-プルリクエストを出す前に[CONTRIBUTING.md](CONTRIBUTING.md)を読んでください。コーディングエージェントは[AGENTS.md](AGENTS.md)から始めます。開発者向けには[製品の概要](docs/agent/context.md)、[開発者ガイド](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md)、[リリース作業](docs/release-operations.md)もあります（今のところ英語のみ）。
+プルリクエストを出す前に[CONTRIBUTING.md](CONTRIBUTING.md)を読んでください。コーディングエージェントは[AGENTS.md](AGENTS.upstream.md)から始めます。開発者向けには[製品の概要](docs/agent/context.md)、[開発者ガイド](docs/STUDIO-DEVELOPER-FIELD-GUIDE.md)、[リリース作業](docs/release-operations.md)もあります（今のところ英語のみ）。
 
 <a id="build-a-plugin"></a>
 
@@ -303,3 +303,5 @@ Windowsビルドに署名するのは、このリポジトリのソースからG
 [プライバシー](PRIVACY.md) · [セキュリティ](SECURITY.md) · [コード署名ポリシー](#code-signing-policy) · [MITライセンス](LICENSE) · [サードパーティーの表記](THIRD-PARTY-NOTICES.md)
 
 <sub>Unreal Engine、Unity、Godot、Robloxなど、このページの製品名とロゴは各所有者のものです。Genexはこれらの企業と提携していません。</sub>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

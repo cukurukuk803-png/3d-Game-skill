@@ -49,7 +49,7 @@
 
 开场先给本地选项和设备状态，使用深色界面与青色细线强调当前选择。标题使用衬线字，设置与文件信息用无衬线字；把设备标识放在输入附近，后续仍可找到。
 
-![14.00s · 构图参考](assets/reference-2.webp)
+[14.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-faceb915-f2c3-4dac-972b-a146d31eef72/source/assets/reference-2.webp)
 
 ## 用不同产物推进演示
 
@@ -261,3 +261,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -1,6 +1,6 @@
 # MCP Tools and CLI Commands: Architecture
 
-To add a tool, a command or a config option, see the [development guide](../../.claude/skills/playwright-dev/tools.md).
+To add a tool, a command or a config option, see the [development guide](../../claude-host/skills/playwright-dev/tools.md).
 
 ## Directory Structure
 
@@ -95,3 +95,5 @@ CLI mode:
     → backend.callTool(toolName, toolParams)
     → Response formatted → printed to stdout
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -1,6 +1,6 @@
 # Phaser - HTML5 Game Framework
 
-![Phaser Banner](changelog/v4/assets/phaser4-logo.png "Phaser Banner")
+[Phaser Banner](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v4/assets/phaser4-logo.png "Phaser Banner")
 
 [![Discord](https://img.shields.io/discord/244245946873937922?style=for-the-badge)](https://discord.gg/phaser)
 ![JSDelivr](https://img.shields.io/jsdelivr/npm/hm/phaser?style=for-the-badge)
@@ -240,7 +240,7 @@ Cheers,
 
 [Rich](mailto:rich@phaser.io) and the whole team at Phaser Studio
 
-![boogie](changelog/v4/assets/space-dance.gif)
+[boogie](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v4/assets/space-dance.gif)
 
 **Visit** the [Phaser website](https://phaser.io)<br />
 **Play** some [amazing games](https://phaser.io/games)<br />
@@ -257,3 +257,5 @@ The Phaser logo and characters are &copy; 2011 - 2026 Phaser Studio Inc.
 All rights reserved.
 
 "Above all, video games are meant to be just one thing: fun. Fun for everyone." - Satoru Iwata
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

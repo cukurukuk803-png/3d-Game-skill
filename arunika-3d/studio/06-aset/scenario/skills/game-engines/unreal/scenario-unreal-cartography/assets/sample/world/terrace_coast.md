@@ -2,7 +2,7 @@
 
 The sheet of a region, as step 10 of the process writes it: from the data and the check's own lines,
 never typed from memory. Data: [`terrace_coast/`](terrace_coast/). Picture:
-[`terrace_coast_en.jpg`](terrace_coast_en.jpg).
+[`terrace_coast_en.jpg`](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/skills/game-engines/unreal/scenario-unreal-cartography/assets/sample/world/terrace_coast_en.jpg).
 
 ## Where it lies, and what each side ends on
 
@@ -61,3 +61,5 @@ shore. A ford where the tower path crosses it.
 ## What is a proposal
 
 Everything: the sample exists to show the files and the checks, not to be built.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

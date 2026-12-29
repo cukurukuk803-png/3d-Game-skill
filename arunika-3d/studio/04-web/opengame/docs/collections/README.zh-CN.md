@@ -10,9 +10,9 @@
 
 | 影片或片段 | 建议观察 | 来源 |
 | --- | --- | --- |
-| [Pond：新 Linux 系统 · 12 秒](../readme/media/jake-pond-reference.mp4) | 这么短的系统介绍里，观众在第几秒能认出产品？ | @bflycomputer；Hyperframes 参考编号 `hf-reference-jake-pond` |
-| [Firecrawl Free Keyless · 32 秒](../readme/media/remix-firecrawl-reference.mp4) | 一支开发者工具发布片，如何分配产品主张与功能演示的时间？ | @ericciarla；Hyperframes 参考编号 `hf-reference-remix-firecrawl` |
-| [Firecrawl 集成展示 · 5 秒](../readme/media/M945-clip.mp4) | 单看一个转场：如何从醒目的数字过渡到集成伙伴的展示？ | [@ericciarla 原帖](https://x.com/ericciarla/status/2093375835679977570)；编号 `hf-moment-M945` |
+| [Pond：新 Linux 系统 · 12 秒](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/jake-pond-reference.mp4) | 这么短的系统介绍里，观众在第几秒能认出产品？ | @bflycomputer；Hyperframes 参考编号 `hf-reference-jake-pond` |
+| [Firecrawl Free Keyless · 32 秒](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/remix-firecrawl-reference.mp4) | 一支开发者工具发布片，如何分配产品主张与功能演示的时间？ | @ericciarla；Hyperframes 参考编号 `hf-reference-remix-firecrawl` |
+| [Firecrawl 集成展示 · 5 秒](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/M945-clip.mp4) | 单看一个转场：如何从醒目的数字过渡到集成伙伴的展示？ | [@ericciarla 原帖](https://x.com/ericciarla/status/2093375835679977570)；编号 `hf-moment-M945` |
 
 可以借鉴参考片的镜头节奏和转场，改编时请使用自己的素材并注明原作者。[素材索引](../readme/RESOURCES.md)列有来源和使用说明。
 
@@ -146,3 +146,5 @@
 计划中的公开集合站按**选题 → 品牌 → 影片**组织。选题可以是一家科技公司不同时期的发布片，也可以是一份 a16z 消费 AI 榜单，或 2026 年某个月公布融资的公司。榜单用来挑公司，不代表其宣传片本身的质量排名。
 
 每条资源先给出原片、作者和预览；完成风格描述后附上 [Motion.md](../motion-md.zh-CN.md)；工程经过打开、改稿和导出验证后，再附上可复用模板。现在即可使用这份资源索引；公开的品牌／榜单合集和 Motion Arena 仍在规划。
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

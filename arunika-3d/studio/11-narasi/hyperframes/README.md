@@ -100,7 +100,7 @@ Then try: _Using `/hyperframes`, create a 10-second product intro with a fade-in
 
 ### Agent skills marketplace
 
-Primary entry: [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json). Point any agent that reads that file at this repo, then install `hyperframes@hyperframes`. Claude Code and Codex manifests are included for those agents; they are not required for the generic marketplace path.
+Primary entry: [`.agents/plugins/marketplace.json`](agents-host/plugins/marketplace.json). Point any agent that reads that file at this repo, then install `hyperframes@hyperframes`. Claude Code and Codex manifests are included for those agents; they are not required for the generic marketplace path.
 
 ```bash
 # Agents that use .agents/plugins/marketplace.json:
@@ -382,3 +382,5 @@ GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/heygen-com/hyperframes.git
 ## License
 
 [Apache 2.0](LICENSE)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

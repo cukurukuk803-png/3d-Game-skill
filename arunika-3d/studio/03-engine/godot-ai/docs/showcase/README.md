@@ -1,6 +1,6 @@
 # Signal HUD
 
-[Download the complete HUD project (ZIP)](../downloads/Signal-HUD.zip?raw=true)
+[Download the complete HUD project (ZIP)](https://github.com/hi-godot/godot-ai/blob/a4ea572a052938d789604631da68430210cb817d/docs/downloads/Signal-HUD.zip?raw=true)
 
 1. Extract the ZIP. Keep all the files together in the `Signal-HUD` folder.
 2. In the Godot 4.7 or 4.8 Project Manager, click **Import** and select that folder.
@@ -18,4 +18,6 @@ Press a key or click its icon to take control. **Space** switches between manual
 
 [Signal](signal.gd) handles timing and input. [Skyline](skyline.gd) draws the city once. [Transit](transit.gd) animates the traffic and road. [Interface](interface.gd) draws the instruments, log and cooldowns.
 
-The [README clip](../images/signal.webp) starts with the [early 2026 recording](../images/huddemo.gif) and wipes into eight seconds of this scene. The [original HUD source](https://github.com/hi-godot/cyberpunk-hud-demo) remains available separately.
+The [README clip](https://github.com/hi-godot/godot-ai/blob/a4ea572a052938d789604631da68430210cb817d/docs/images/signal.webp) starts with the [early 2026 recording](https://github.com/hi-godot/godot-ai/blob/a4ea572a052938d789604631da68430210cb817d/docs/images/huddemo.gif) and wipes into eight seconds of this scene. The [original HUD source](https://github.com/hi-godot/cyberpunk-hud-demo) remains available separately.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -150,10 +150,10 @@ Close your eyes and feel the sound
 Use [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder) to obtain BPM and key annotations online:
 
 1. Open the webpage and click **Browse my files** to select the audio files to process (processing too many at once may cause the page to freeze — batch processing and merging CSVs is recommended). Processing is done locally and files are not uploaded to a server.
-   ![key-bpm-finder-0.jpg](../pics/key-bpm-finder-0.jpg)
+   [key-bpm-finder-0.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-0.jpg)
 
 2. After processing, click **Export CSV** to download the CSV file.
-   ![key-bpm-finder-1.jpg](../pics/key-bpm-finder-1.jpg)
+   [key-bpm-finder-1.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-1.jpg)
 
 3. CSV file content example:
 
@@ -190,10 +190,10 @@ Launch the Gradio UI (via the startup script or by running `acestep/acestep_v15_
 ### Step 1: Load Models
 
 - **If you need to use LM for caption generation:** Select the desired LM model during initialization (acestep-5Hz-lm-0.6B / 1.7B / 4B).
-  ![](../pics/00_select_model_to_load.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load.jpg)
 
 - **If you don't need LM:** Do not select any LM model.
-  ![](../pics/00_select_model_to_load_1.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load_1.jpg)
 
 ### Step 2: Load Data
 
@@ -209,7 +209,7 @@ The scanner automatically recognizes the following files:
 | `{filename}.json` | Annotation metadata (caption / bpm / keyscale / timesignature / language) |
 | `*.csv` | Batch BPM / Key annotations (exported from Key-BPM-Finder) |
 
-![](../pics/01_load_dataset_path.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/01_load_dataset_path.jpg)
 
 ### Step 3: Review and Adjust Dataset
 
@@ -222,7 +222,7 @@ The scanner automatically recognizes the following files:
 - Enter a **Custom Trigger Tag** (currently has limited effect; any option other than `Replace Caption` is fine)
 - **Genre Ratio** controls the proportion of samples using genre instead of caption. Since the current LM-generated genre descriptions are far less descriptive than captions, keep this at 0
 
-![](../pics/02_preview_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/02_preview_dataset.jpg)
 
 ### Step 4: Auto Label Data
 
@@ -230,19 +230,19 @@ The scanner automatically recognizes the following files:
 - If your data lacks captions, use LM inference to generate them
 - If BPM / Key values are missing, obtain them via [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder) first — generating them directly with LM will produce hallucinations
 
-![](../pics/03_label_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/03_label_data.jpg)
 
 ### Step 5: Review and Edit Data
 
 If needed, you can review and modify data entry by entry. **Remember to click Save after editing each entry.**
 
-![](../pics/04_edit_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/04_edit_data.jpg)
 
 ### Step 6: Save Dataset
 
 Enter a save path to export the dataset as a JSON file.
 
-![](../pics/05_save_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/05_save_dataset.jpg)
 
 ### Step 7: Preprocess and Generate Tensor Files
 
@@ -250,7 +250,7 @@ Enter a save path to export the dataset as a JSON file.
 
 Enter the save path for tensor files, click to start preprocessing, and wait for it to complete.
 
-![](../pics/06_preprocess_tensor.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/06_preprocess_tensor.jpg)
 
 ---
 
@@ -275,7 +275,7 @@ Enter the save path for tensor files, click to start preprocessing, and wait for
 
 3. Click **Start Training** and wait for training to complete.
 
-![](../pics/07_train.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/07_train.jpg)
 
 ---
 
@@ -361,7 +361,7 @@ The endpoint mirrors the LoRA training API (`POST /v1/training/start`), with LoK
 
 1. After training completes, **restart Gradio** and reload models (do not select the LM model).
 2. Once the model is initialized, load the trained LoRA weights.
-   ![](../pics/08_load_lora.jpg)
+   [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/08_load_lora.jpg)
 3. Start generating music.
 
 Congratulations! You have completed the entire LoRA training workflow.
@@ -386,3 +386,5 @@ For users who want more control over LoRA training — including corrected times
 | [The Settings Wizard](../sidestep/The%20Settings%20Wizard.md) | Complete wizard settings reference |
 | [Model Management](../sidestep/Model%20Management.md) | Checkpoint structure and fine-tune support |
 | [Windows Notes](../sidestep/Windows%20Notes.md) | Windows-specific setup and workarounds |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

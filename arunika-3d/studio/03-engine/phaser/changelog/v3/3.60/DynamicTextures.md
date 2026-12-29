@@ -4,7 +4,7 @@ Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 ## New Feature - Dynamic Textures and Render Textures
 
-![Dynamic Textures](images/dynamictextures.png)
+[Dynamic Textures](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/images/dynamictextures.png)
 
 A Dynamic Texture is a special texture that allows you to draw textures, frames and most kind of Game Objects directly to it.
 
@@ -78,3 +78,5 @@ You should use a Render Texture if you need to display the texture in-game on a 
 Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 📖 Read the [Phaser 3 API Docs](https://newdocs.phaser.io/) 💻 Browse 2000+ [Code Examples](https://labs.phaser.io) 🤝 Join the awesome [Phaser Discord](https://discord.gg/phaser)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

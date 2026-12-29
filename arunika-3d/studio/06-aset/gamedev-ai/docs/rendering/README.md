@@ -10,7 +10,7 @@
 
 运行 `npm run dev`，在控制台给出的项目根地址后加 `render-lab/?route=C&case=rainbow`。支持 `route=A|B|C|auto` 和 `case=stage|fresnel|dissolve|particles|rainbow`。下拉框选择请求路径，标题右侧显示实际路径。桌面 TSL 自动选择仅用于实验页，触屏及窄屏选 A。强制 C 在初始化后还要检查实际后端，失败显示回退并新建 A。测量脚本使用严格选择接口，遇到后端不符就停止该次测试。
 
-![独立对照入口](results/lab-desktop.png)
+[独立对照入口](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/lab-desktop.png)
 
 ## 当前架构
 
@@ -113,19 +113,19 @@ flowchart LR
 
 **验证结论**
 
-- 五组原型在 HDR 路径的全图最低 99.99251%，中心区最低 99.98962%。[消融的局部差分](results/dissolve-960-default-diff-C.png)集中在阈值边缘和倒影，960 × 540 默认帧有 25 个像素的任一通道差超过 12。菲涅尔的透镜、轮廓与反射位置一致。地面纹理和[深度](results/stage-960-depth-C.png)方向一致。
-- 关闭 HDR 并直出时，[粒子差分](results/particles-960-direct-diff-C.png)沿各粒子的半透明边缘分布，中心区最低 97.11843%。同样关闭镜面并保留 HDR 即可通过。为透明叠加保留线性中间目标。不能用整图背景占比掩盖局部失败。
+- 五组原型在 HDR 路径的全图最低 99.99251%，中心区最低 99.98962%。[消融的局部差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/dissolve-960-default-diff-C.png)集中在阈值边缘和倒影，960 × 540 默认帧有 25 个像素的任一通道差超过 12。菲涅尔的透镜、轮廓与反射位置一致。地面纹理和[深度](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/stage-960-depth-C.png)方向一致。
+- 关闭 HDR 并直出时，[粒子差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/particles-960-direct-diff-C.png)沿各粒子的半透明边缘分布，中心区最低 97.11843%。同样关闭镜面并保留 HDR 即可通过。为透明叠加保留线性中间目标。不能用整图背景占比掩盖局部失败。
 - 两种输出方案使用相同颜色与深度输入。正常画面在两种分辨率下逐像素相同，深度显示最低 99.99251%。现代路径用 RenderPipeline 能减少一次最终绘制，CPU P95 并无一致降幅，可优先用于下一轮现代合成。保留显式路径作为读写对照。镜像增加一次反射场景提交，菲涅尔 B 从 15 增至 23 次绘制，关闭反射可直接跳过该场景提交。
 - 展台 A/B/C 冷页面中位数分别为 322.4 / 343.7 / 410 ms，热编译为 23.1 / 38.85 / 6.5 ms。WebGPU 热编译较短，未表现出普遍的帧时间优势。正式案例继续用 A。详细数据和各消融项见[测试表](results/README.md)。
 - [连续切换与恢复](results/recovery.json)每条路径循环 100 次，保持单画布和同一渲染器。每 10 次在黑洞实例取样，几何和纹理计数未持续增长。WebGL 丢失后暂停调度，恢复时重置历史和计时查询，失效租约不再复用。详情页若 8 秒仍未恢复则走原有备用预览。实验 B 丢失后重建 A。C 仅注入设备丢失回调，未触发物理显卡重置。
 
 ### 在馆回归
 
-在同一台机器用 Git 基线模块覆盖服务和升级后服务比较，保持原项目展台。黑洞逐 0.05 秒采 201 帧，再测 0.25 和 2 倍的四个时刻。[209 帧记录](results/gallery.json)最低 99.99998% 以上。[稳定期](results/gallery-70-after.png)和[爆发期](results/gallery-175-after.png)的主体、地面和原有构图均保持。参数极值对齐旧版本，未把刻意放大的效果强制缩回默认构图。
+在同一台机器用 Git 基线模块覆盖服务和升级后服务比较，保持原项目展台。黑洞逐 0.05 秒采 201 帧，再测 0.25 和 2 倍的四个时刻。[209 帧记录](results/gallery.json)最低 99.99998% 以上。[稳定期](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-70-after.png)和[爆发期](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-175-after.png)的主体、地面和原有构图均保持。参数极值对齐旧版本，未把刻意放大的效果强制缩回默认构图。
 
-[另七项结果](results/gallery-smoke.json)使用项目封面时钟固定推进 30 帧。[展台](results/gallery-stage-after.png)、[菲涅尔](results/gallery-fresnel-after.png)、[消融](results/gallery-dissolve-after.png)、[网格粒子](results/gallery-particles-after.png)和[全屏调色](results/gallery-post-after.png)分别与旧版本一致。[SSR](results/gallery-ssr-after.png)与 [SSPR](results/gallery-sspr-after.png)均超过 99.9998%，SSR 的[微小差异](results/gallery-ssr-diff.png)集中在倒影边缘。原有网格粒子下边缘仍有粒子离开取景区。以上均为原有 A 路径回归。
+[另七项结果](results/gallery-smoke.json)使用项目封面时钟固定推进 30 帧。[展台](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-stage-after.png)、[菲涅尔](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-fresnel-after.png)、[消融](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-dissolve-after.png)、[网格粒子](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-particles-after.png)和[全屏调色](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-post-after.png)分别与旧版本一致。[SSR](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-ssr-after.png)与 [SSPR](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-sspr-after.png)均超过 99.9998%，SSR 的[微小差异](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-ssr-diff.png)集中在倒影边缘。原有网格粒子下边缘仍有粒子离开取景区。以上均为原有 A 路径回归。
 
-[性能面板](results/gallery-panel.png)、[上下文恢复](results/gallery-restored.png)和[窄屏](results/lab-mobile.png)有实际截图。验证了旧黑洞链接、调参、键盘撤销、重置、刷新、同页上下文复用、原诊断模式，以及屏蔽 WebGPU 后强制 C 退 A 和桌面自动选择 B。移动验证仅为 320 × 568、375 × 667、390 × 844 触控和减少动态效果模拟。未接入物理手机。全馆所有组合、长时功耗和跨厂商结果仍待验证。
+[性能面板](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-panel.png)、[上下文恢复](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/gallery-restored.png)和[窄屏](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/lab-mobile.png)有实际截图。验证了旧黑洞链接、调参、键盘撤销、重置、刷新、同页上下文复用、原诊断模式，以及屏蔽 WebGPU 后强制 C 退 A 和桌面自动选择 B。移动验证仅为 320 × 568、375 × 667、390 × 844 触控和减少动态效果模拟。未接入物理手机。全馆所有组合、长时功耗和跨厂商结果仍待验证。
 
 ## 测量口径和复跑
 
@@ -170,3 +170,5 @@ python tools/verify-reproduction.py http://127.0.0.1:5208/GameDev-AI/
 | 3 桌面试用 | 微表面 PBR 和网格粒子已接入详情。扩大默认范围前要补齐全部展台设置和独立源码路径的 98% 对照、人工复核、交互与性能检查 | 移除该例现代许可，保留参数、默认值和旧链接，下一次租约使用 A |
 | 4 待验收 | L3 逐例验证历史重投影、反射空洞、深度及多采样。L4 保留教学输入和原生行为，单独评估 Unity 适配及旧 GPU 桥 | 按案例恢复原材质、通道和资源持有者，禁止混用不同设备的纹理 |
 | 5 待真机 | 手机至少覆盖实际目标设备的触控、温升、内存和重复恢复，确认后再扩大兼容范围 | 移动默认继续使用 A |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

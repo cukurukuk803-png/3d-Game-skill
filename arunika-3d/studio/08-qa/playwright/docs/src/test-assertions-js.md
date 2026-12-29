@@ -20,7 +20,7 @@ await expect(page.getByTestId('status')).toHaveText('Submitted');
 
 Playwright will be re-testing the element with the test id of `status` until the fetched element has the `"Submitted"` text. It will re-fetch the element and check it over and over, until the condition is met or until the timeout is reached. You can either pass this timeout or configure it once via the [`property: TestConfig.expect`] value in the test config.
 
-By default, the timeout for assertions is set to 5 seconds. Learn more about [various timeouts](./test-timeouts.md).
+By default, the timeout for assertions is set to 5 seconds. Learn more about [various timeouts](test-timeouts-js.md).
 
 ## Auto-retrying assertions
 
@@ -278,7 +278,7 @@ await expect(async () => {
 });
 ```
 
-Note that by default `toPass` has timeout 0 and does not respect custom [expect timeout](./test-timeouts.md#expect-timeout).
+Note that by default `toPass` has timeout 0 and does not respect custom [expect timeout](test-timeouts-js.md#expect-timeout).
 
 ## Add custom matchers using expect.extend
 
@@ -409,3 +409,5 @@ test('passes', async ({ database }) => {
   await expect(database).toHaveDatabaseUser('admin');
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

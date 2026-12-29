@@ -1,4 +1,4 @@
-[![logo](media/icon/ozz-grey-256.png)](http://guillaumeblanc.github.io/ozz-animation/)
+[[logo](https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/media/icon/ozz-grey-256.png)](http://guillaumeblanc.github.io/ozz-animation/)
 
 ozz-animation
 =============
@@ -39,7 +39,7 @@ Contributing
 
 All contributions are welcome: code reviews, bug reports, bug fixes, samples, features, platforms, testing, documentation, optimizations...
 
-Please read [CONTRIBUTING](CONTRIBUTING.md) file for more details about how to submit bugs or contribute to the code.
+Please read [CONTRIBUTING](https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/CONTRIBUTING.md) file for more details about how to submit bugs or contribute to the code.
 
 License
 -------

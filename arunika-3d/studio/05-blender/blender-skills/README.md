@@ -15,7 +15,7 @@ Give your coding agent **28 Blender skills** and **45 headless tools** to build 
 
 Each skill teaches the agent how to approach a Blender task, which tools to run and how to check the result. Work on a saved `.blend` in the background or connect a live Blender session to include unsaved edits.
 
-[Compare renders and animations](https://el4cteo.github.io/blender-skills/comparison/) · [Browse skills](AGENTS.md#skills) · [Installation guide](docs/install.md) · [Changelog](CHANGELOG.md)
+[Compare renders and animations](https://el4cteo.github.io/blender-skills/comparison/) · [Browse skills](AGENTS.upstream.md#skills) · [Installation guide](docs/install.md) · [Changelog](CHANGELOG.md)
 
 ## What can I ask for?
 
@@ -130,7 +130,7 @@ In a test scene, swapping joint assignments passed a rest-pose check. Sampling t
 
 ## Development
 
-Edit the shared helper in `shared/_bpyx.py` and run `python tools/sync_shared.py` after changes. See [AGENTS.md](AGENTS.md) for the execution contract and test guidance.
+Edit the shared helper in `shared/_bpyx.py` and run `python tools/sync_shared.py` after changes. See [AGENTS.md](AGENTS.upstream.md) for the execution contract and test guidance.
 
 ```bash
 python tools/sync_shared.py --check
@@ -163,3 +163,5 @@ The routing test is a lexical regression check. The Blender suite executes real 
 Free and open source. If it saves you time, [sponsoring](https://github.com/sponsors/EL4CTEO) keeps it maintained. Company sponsors get a logo and link here, no paid recommendations.
 
 [MIT License](LICENSE)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

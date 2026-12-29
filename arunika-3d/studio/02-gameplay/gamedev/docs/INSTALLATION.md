@@ -159,7 +159,7 @@ reopen the project and [check your agent’s directory](COMPATIBILITY.md#where-e
 
 ## Claude Code plugin
 
-This repository also works as a [Claude Code marketplace](../.claude-plugin/marketplace.json).
+This repository also works as a [Claude Code marketplace](../claude-plugin-host/marketplace.json).
 To install the full library and router with the native plugin on Claude Code 2.1.292 or later, run
 
 ```bash
@@ -409,3 +409,5 @@ Gemini). Then ask a question that should trigger it — for `godot-tilemap`, som
 "set up a tilemap with autotiling in Godot" — and confirm the skill activates. The router says
 which skill it is using. If nothing starts, check that the
 [router line](#make-skills-start-on-their-own) is in the file your agent reads.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

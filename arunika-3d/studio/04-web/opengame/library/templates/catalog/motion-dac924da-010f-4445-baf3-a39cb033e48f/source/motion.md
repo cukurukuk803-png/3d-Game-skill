@@ -85,7 +85,7 @@
 
 字幕建议两行内，按词而非随机字符揭示；音频同步需要另行对齐。
 
-![6.00s · 构图参考](assets/reference-4.webp)
+[6.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-dac924da-010f-4445-baf3-a39cb033e48f/source/assets/reference-4.webp)
 
 ## 配色与字形
 
@@ -232,3 +232,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

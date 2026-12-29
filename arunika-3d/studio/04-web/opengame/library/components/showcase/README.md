@@ -4,9 +4,11 @@ Editable source and browser dependencies for four more README demonstrations. Co
 
 | Component | Local source | Reference film |
 | --- | --- | --- |
-| App Showcase | [Source](app-showcase/index.html) | [Video](../../../docs/readme/media/app-showcase.mp4) |
-| Glass Shard Title | [Source](glass-shard-title/index.html) | [Video](../../../docs/readme/media/glass-shard-title.mp4) |
-| NYC Paris Flight | [Source](nyc-paris-flight/index.html) | [Video](../../../docs/readme/media/nyc-paris-flight.mp4) |
-| Aurora | [Source](aurora/index.html) | [Video](../../../docs/readme/media/aurora.mp4) |
+| App Showcase | [Source](app-showcase/index.html) | [Video](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/app-showcase.mp4) |
+| Glass Shard Title | [Source](glass-shard-title/index.html) | [Video](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/glass-shard-title.mp4) |
+| NYC Paris Flight | [Source](nyc-paris-flight/index.html) | [Video](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/nyc-paris-flight.mp4) |
+| Aurora | [Source](aurora/index.html) | [Video](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/aurora.mp4) |
 
 The Glass Shard source uses a locally authored SVG lighting texture because the pinned upstream registry lists a missing matcap file. Its editable source may therefore shade differently from the original reference film. All four retain their original source authorship; see [NOTICE](NOTICE.md).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

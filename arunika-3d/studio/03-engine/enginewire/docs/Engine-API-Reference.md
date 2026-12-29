@@ -2157,7 +2157,7 @@ FieldComp->ApplyStayDynamicField(bEnabled, Location, Radius);  // Force kinemati
 - See [EngineWire Runtime](../plugins/EngineWireRuntime/README.md) for the separate game plugin's limited interface.
 
 ### Thread Safety
-- Use the [subsystem request queue](../plugins/EngineWire/Source/EngineWire/Private/Core/AGENTS.md) for editor work. Do not access editor objects from a socket thread.
+- Use the [subsystem request queue](../plugins/EngineWire/Source/EngineWire/Private/Core/AGENTS.upstream.md) for editor work. Do not access editor objects from a socket thread.
 - Scheduling a game-thread callback does not by itself preserve object lifetime or the caller's authorization. Use the plugin's [latent work and transaction rules](editor-plugin-extension.md#threads).
 
 ### Garbage Collection
@@ -2178,7 +2178,7 @@ if (!IsValid(Object))
 
 ## Quick Reference: Module Dependencies
 
-These are module names to investigate, not a list to paste into a build file. Check the owning module's `Build.cs`, optional-plugin gates and [module boundaries](../plugins/EngineWire/AGENTS.md) before adding a dependency.
+These are module names to investigate, not a list to paste into a build file. Check the owning module's `Build.cs`, optional-plugin gates and [module boundaries](../plugins/EngineWire/AGENTS.upstream.md) before adding a dependency.
 
 | Feature Area | Related Modules |
 |--------------|------------------|
@@ -2225,3 +2225,5 @@ These are module names to investigate, not a list to paste into a build file. Ch
 <p align="right"><sub><a href="#find-the-shelf">Back to the shelves</a></sub></p>
 
 *Original baseline: UE 5.6. Consult the target engine's API and the owning EngineWire module for current signatures.*
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

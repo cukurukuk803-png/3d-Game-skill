@@ -85,7 +85,7 @@
 
 ## 🔔 Staying ahead
 Star ACE-Step on GitHub and be instantly notified of new releases
-![](assets/star.gif)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/assets/star.gif)
 
 ## 🤝 Partners
 
@@ -329,3 +329,5 @@ If you find this project useful for your research, please consider citing:
 	note={GitHub repository}
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

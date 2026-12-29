@@ -28,8 +28,8 @@ Here is a list of the pre-defined fixtures that you are likely to use most of th
 |Fixture    |Type               |Description                      |
 |:----------|:------------------|:--------------------------------|
 |page       |[Page]             |Isolated page for this test run. |
-|context    |[BrowserContext]   |Isolated context for this test run. The `page` fixture belongs to this context as well. Learn how to [configure context](./test-configuration.md). |
-|browser    |[Browser]          |Browsers are shared across tests to optimize resources. Learn how to [configure browsers](./test-configuration.md). |
+|context    |[BrowserContext]   |Isolated context for this test run. The `page` fixture belongs to this context as well. Learn how to [configure context](test-configuration-js.md). |
+|browser    |[Browser]          |Browsers are shared across tests to optimize resources. Learn how to [configure browsers](test-configuration-js.md). |
 |browserName|[string]           |The name of the browser currently running the test. Either `chromium`, `firefox` or `webkit`.|
 |request    |[APIRequestContext]|Isolated [APIRequestContext](./api/class-apirequestcontext.md) instance for this test run. It has its own cookie storage, separate from the browser context. To share cookies with the browser, use [`property: BrowserContext.request`] or [`property: Page.request`].|
 
@@ -350,7 +350,7 @@ export const test = base.extend({
 
 ## Worker-scoped fixtures
 
-Playwright Test uses [worker processes](./test-parallel.md) to run test files. Similar to how test fixtures are set up for individual test runs, worker fixtures are set up for each worker process. That's where you can set up services, run servers, etc. Playwright Test will reuse the worker process for as many test files as it can, provided their worker fixtures match and hence environments are identical.
+Playwright Test uses [worker processes](test-parallel-js.md) to run test files. Similar to how test fixtures are set up for individual test runs, worker fixtures are set up for each worker process. That's where you can set up services, run servers, etc. Playwright Test will reuse the worker process for as many test files as it can, provided their worker fixtures match and hence environments are identical.
 
 Below we'll create an `account` fixture that will be shared by all tests in the same worker, and override the `page` fixture to log in to this account for each test. To generate unique accounts, we'll use the [`property: WorkerInfo.workerIndex`] that is available to any test or fixture. Note the tuple-like syntax for the worker fixture - we have to pass `{scope: 'worker'}` so that test runner sets this fixture up once per worker.
 
@@ -457,7 +457,7 @@ Unlike regular test-scoped fixtures, each [worker-scoped](#worker-scoped-fixture
 
 ## Fixtures-options
 
-Playwright Test supports running multiple test projects that can be configured separately. You can use "option" fixtures to make your configuration options declarative and type safe. Learn more about [parameterizing tests](./test-parameterize.md).
+Playwright Test supports running multiple test projects that can be configured separately. You can use "option" fixtures to make your configuration options declarative and type safe. Learn more about [parameterizing tests](test-parameterize-js.md).
 
 Below we'll create a `defaultItem` option in addition to the `todoPage` fixture from other examples. This option will be set in the configuration file. Note the tuple syntax and `{ option: true }` argument.
 
@@ -761,7 +761,7 @@ export const test = base.extend({
 });
 ```
 
-This is useful for non-interesting helper fixtures. For example, an [automatic](./test-fixtures.md#automatic-fixtures) fixture that sets up some common data can be safely hidden from a test report.
+This is useful for non-interesting helper fixtures. For example, an [automatic](test-fixtures-js.md#automatic-fixtures) fixture that sets up some common data can be safely hidden from a test report.
 
 You can also mark the fixture as `box: 'self'` to only hide that particular fixture, but include all the steps inside the fixture in the test report.
 
@@ -838,4 +838,6 @@ test('basic', async ({ }) => {
   // ...
 });
 ```
-Note that the fixtures will still run once per [worker process](./test-parallel.md#worker-processes), but you don't need to redeclare them in every file.
+Note that the fixtures will still run once per [worker process](test-parallel-js.md#worker-processes), but you don't need to redeclare them in every file.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

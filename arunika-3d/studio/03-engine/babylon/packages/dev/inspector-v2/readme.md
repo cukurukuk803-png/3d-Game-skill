@@ -623,8 +623,10 @@ If you want your service to be explicitly enabled by the user (a more niche feat
         serviceDefinitions: [MyServiceDefinition1, MyServiceDefinition2],
     } as const;
     ```
-2. Add an entry for your new extension in [`builtInsExtensionFeed.ts`](./src/extensibility/builtInsExtensionFeed.ts). This includes:
+2. Add an entry for your new extension in [`builtInsExtensionFeed.ts`](../sharedUiComponents/src/modularTool/extensibility/builtInsExtensionFeed.ts). This includes:
 
     - Define the metadata for the extension.
     - Add the metadata to the extensions array.
     - Add a block of code to `getExtensionModuleAsync` that dynamically imports your extension module (the file with the default export).
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

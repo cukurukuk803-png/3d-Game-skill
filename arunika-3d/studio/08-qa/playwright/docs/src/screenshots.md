@@ -31,7 +31,7 @@ await Page.ScreenshotAsync(new()
 });
 ```
 
-[Screenshots API](./api/class-page#page-screenshot) accepts many parameters for image format, clip area, quality, etc. Make sure to check them out.
+[Screenshots API](api/class-page.md#page-screenshot) accepts many parameters for image format, clip area, quality, etc. Make sure to check them out.
 
 ## Full page screenshots
 
@@ -118,3 +118,5 @@ page.locator(".header").screenshot(path="screenshot.png")
 ```csharp
 await page.Locator(".header").ScreenshotAsync(new() { Path = "screenshot.png" });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

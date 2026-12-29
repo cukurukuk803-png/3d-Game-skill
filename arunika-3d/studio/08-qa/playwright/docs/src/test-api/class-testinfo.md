@@ -23,7 +23,7 @@ test('basic test', async ({ page }, testInfo) => {
 
 The list of annotations applicable to the current test. Includes annotations from the test, annotations from all [`method: Test.describe`] groups the test belongs to and file-level annotations for the test file.
 
-Learn more about [test annotations](../test-annotations.md).
+Learn more about [test annotations](../test-annotations-js.md).
 
 ## property: TestInfo.attachments
 * since: v1.10
@@ -109,7 +109,7 @@ Column number where the currently running test is declared.
 * since: v1.10
 - type: <[FullConfig]>
 
-Processed configuration from the [configuration file](../test-configuration.md).
+Processed configuration from the [configuration file](../test-configuration-js.md).
 
 
 ## property: TestInfo.duration
@@ -215,7 +215,7 @@ Test function as passed to `test(title, testFunction)`.
 * since: v1.43
 - type: <[Array]<[string]>>
 
-Tags that apply to the test. Learn more about [tags](../test-annotations.md#tag-tests).
+Tags that apply to the test. Learn more about [tags](../test-annotations-js.md#tag-tests).
 
 :::note
 Any changes made to this list while the test is running will not be visible to test reporters.
@@ -225,7 +225,7 @@ Any changes made to this list while the test is running will not be visible to t
 * since: v1.66
 - type: <[Array]<[string]>>
 
-List of locks declared for the test, including locks declared directly on the test and those inherited from enclosing scopes. This property only reflects declared locks and does not indicate whether a lock is currently held. Learn more about [test locks](../test-parallel.md#test-locks).
+List of locks declared for the test, including locks declared directly on the test and those inherited from enclosing scopes. This property only reflects declared locks and does not indicate whether a lock is currently held. Learn more about [test locks](../test-parallel-js.md#test-locks).
 
 ## property: TestInfo.testId
 * since: v1.32
@@ -284,26 +284,26 @@ Path segments to append at the end of the resulting path.
 
 The index of the worker between `0` and `workers - 1`. It is guaranteed that workers running at the same time have a different `parallelIndex`. When a worker is restarted, for example after a failure, the new worker process has the same `parallelIndex`.
 
-Also available as `process.env.TEST_PARALLEL_INDEX`. Learn more about [parallelism and sharding](../test-parallel.md) with Playwright Test.
+Also available as `process.env.TEST_PARALLEL_INDEX`. Learn more about [parallelism and sharding](../test-parallel-js.md) with Playwright Test.
 
 ## property: TestInfo.project
 * since: v1.10
 - type: <[FullProject]>
 
-Processed project configuration from the [configuration file](../test-configuration.md).
+Processed project configuration from the [configuration file](../test-configuration-js.md).
 
 
 ## property: TestInfo.repeatEachIndex
 * since: v1.10
 - type: <[int]>
 
-Specifies a unique repeat index when running in "repeat each" mode. This mode is enabled by passing `--repeat-each` to the [command line](../test-cli.md).
+Specifies a unique repeat index when running in "repeat each" mode. This mode is enabled by passing `--repeat-each` to the [command line](../test-cli-js.md).
 
 ## property: TestInfo.retry
 * since: v1.10
 - type: <[int]>
 
-Specifies the retry number when the test is retried after a failure. The first test run has [`property: TestInfo.retry`] equal to zero, the first retry has it equal to one, and so on. Learn more about [retries](../test-retries.md#retries).
+Specifies the retry number when the test is retried after a failure. The first test run has [`property: TestInfo.retry`] equal to zero, the first retry has it equal to one, and so on. Learn more about [retries](../test-retries-js.md#retries).
 
 ```js
 import { test, expect } from '@playwright/test';
@@ -325,9 +325,9 @@ test('my test', async ({ page }, testInfo) => {
 ## method: TestInfo.setTimeout
 * since: v1.10
 
-Changes the timeout for the currently running test. Zero means no timeout. Learn more about [various timeouts](../test-timeouts.md).
+Changes the timeout for the currently running test. Zero means no timeout. Learn more about [various timeouts](../test-timeouts-js.md).
 
-Timeout is usually specified in the [configuration file](../test-configuration.md), but it could be useful to change the timeout in certain scenarios:
+Timeout is usually specified in the [configuration file](../test-configuration-js.md), but it could be useful to change the timeout in certain scenarios:
 
 ```js
 import { test, expect } from '@playwright/test';
@@ -442,7 +442,7 @@ Use of [`property: TestInfo.snapshotSuffix`] is discouraged. Please use [`proper
 snapshot paths.
 :::
 
-Suffix used to differentiate snapshots between multiple test configurations. For example, if snapshots depend on the platform, you can set `testInfo.snapshotSuffix` equal to `process.platform`. In this case `expect(value).toMatchSnapshot(snapshotName)` will use different snapshots depending on the platform. Learn more about [snapshots](../test-snapshots.md).
+Suffix used to differentiate snapshots between multiple test configurations. For example, if snapshots depend on the platform, you can set `testInfo.snapshotSuffix` equal to `process.platform`. In this case `expect(value).toMatchSnapshot(snapshotName)` will use different snapshots depending on the platform. Learn more about [snapshots](../test-snapshots-js.md).
 
 ## property: TestInfo.status
 * since: v1.10
@@ -465,9 +465,9 @@ test.afterEach(async ({}, testInfo) => {
 * since: v1.10
 - type: <[int]>
 
-Timeout in milliseconds for the currently running test. Zero means no timeout. Learn more about [various timeouts](../test-timeouts.md).
+Timeout in milliseconds for the currently running test. Zero means no timeout. Learn more about [various timeouts](../test-timeouts-js.md).
 
-Timeout is usually specified in the [configuration file](../test-configuration.md)
+Timeout is usually specified in the [configuration file](../test-configuration-js.md)
 
 ```js
 import { test, expect } from '@playwright/test';
@@ -496,4 +496,6 @@ The full title path starting with the test file name.
 
 The unique index of the worker process that is running the test. When a worker is restarted, for example after a failure, the new worker process gets a new unique `workerIndex`.
 
-Also available as `process.env.TEST_WORKER_INDEX`. Learn more about [parallelism and sharding](../test-parallel.md) with Playwright Test.
+Also available as `process.env.TEST_WORKER_INDEX`. Learn more about [parallelism and sharding](../test-parallel-js.md) with Playwright Test.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

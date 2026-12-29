@@ -58,7 +58,7 @@ The pre-commit hook regenerates `website/docs/reference/` whenever you touch a t
 
 ## Reporting Bugs / Requesting Features
 
-Use the issue templates under [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/). For security concerns, see [SECURITY.md](SECURITY.md) — do **not** open a public issue.
+Use the issue templates under [`.github/ISSUE_TEMPLATE/`](github-host/ISSUE_TEMPLATE). For security concerns, see [SECURITY.md](SECURITY.md) — do **not** open a public issue.
 
 ## Code of Conduct
 
@@ -69,3 +69,5 @@ See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Be excellent to each other.
 - [GitHub Issues](https://github.com/CoplayDev/unity-mcp/issues) — bugs, features
 - [Discord](https://discord.gg/y4p8KfzrN4) — chat with maintainers and other contributors
 - [Discussions](https://github.com/CoplayDev/unity-mcp/discussions) — design ideas, broad questions
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

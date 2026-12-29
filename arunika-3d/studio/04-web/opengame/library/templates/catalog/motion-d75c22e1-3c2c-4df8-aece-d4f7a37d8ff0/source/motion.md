@@ -51,7 +51,7 @@
 
 前段建立图册语境，中段让不同媒介共享数字 5 轮廓；观众识别依赖稳定外形而非固定纹理。
 
-![9.00s · 构图参考](assets/reference-3.webp)
+[9.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-d75c22e1-3c2c-4df8-aece-d4f7a37d8ff0/source/assets/reference-3.webp)
 
 ## 用切镜更换材质
 
@@ -244,3 +244,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

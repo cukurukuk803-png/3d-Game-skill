@@ -22,7 +22,7 @@ This library comes in 7 flavours:
 - `debug-wasm-compat-multithread` - Same as `wasm-compat-multithread` but with debug checking enabled (outputs errors to the console and enables the debug renderer).
 - `wasm-multithread` - Same as `wasm` but with multi threading enabled.
 
-See [falling_shapes.html](Examples/falling_shapes.html) for an example on how to use the library.
+See [falling_shapes.html](https://github.com/jrouwe/JoltPhysics.js/blob/9ff0665b2fd97a53f929cd3b0e479c86a84bdce2/Examples/falling_shapes.html) for an example on how to use the library.
 
 ### Documentation
 

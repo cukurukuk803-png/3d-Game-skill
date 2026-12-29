@@ -5,7 +5,7 @@ every number the info views show (and several they don't), a detailed map you ca
 turns the numbers into concrete suggestions, full-screen charts, and a day/night comparison that recommends a
 budget for each period. It builds nothing, changes no budget and never writes to the simulation.
 
-![The city view: zoning, roads, transport lines, district labels and the advisor](media/city.png)
+[The city view: zoning, roads, transport lines, district labels and the advisor](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/examples/cities-skylines-city-dashboard/media/city.png)
 
 It was built and run in October 2026 on Arch Linux with the **native Linux Steam build of Cities: Skylines
 1.21.1-f9** (Steam build 22724702, Unity 5.6.7f1), compiled with Mono `mcs` 6.12. Not tested: Windows, macOS,
@@ -66,8 +66,8 @@ first time the game sees it; after that it respects **Content Manager → Mods �
 - **Day and night:** usage of each budget item in both periods (average and recent peak) and the budget each
   period needs, with the weekly cost or saving. It only measures while the simulation runs.
 
-![Deathcare reach: the east of the city is out of reach of the only crematorium](media/deathcare-reach.png)
-![Day and night: usage per period and the budget each one asks for](media/day-and-night.png)
+[Deathcare reach: the east of the city is out of reach of the only crematorium](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/examples/cities-skylines-city-dashboard/media/deathcare-reach.png)
+[Day and night: usage per period and the budget each one asks for](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/examples/cities-skylines-city-dashboard/media/day-and-night.png)
 
 URL shortcuts: `#lixo`, `#saude`, `#trafego` … open a view directly (the ids are the Portuguese names, see
 below); `?x=-500&z=-2600&zoom=2` opens the map at a point.
@@ -141,3 +141,5 @@ Built by Claude Code (Opus 5.5) for a Cities: Skylines player, who reviewed the 
 for what the game's own panels do not show. Cities: Skylines is by Colossal Order and Paradox Interactive; nothing
 of theirs is in this folder. The Paradox modding wiki (`skylines.paradoxwikis.com/Modding_API`) documents the
 `IUserMod` entry point this uses.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

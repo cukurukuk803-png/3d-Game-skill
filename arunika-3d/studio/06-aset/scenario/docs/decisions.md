@@ -1,6 +1,6 @@
 # Decisions
 
-The history and evidence behind rules in [AGENTS.md](../AGENTS.md). AGENTS.md states each rule; this
+The history and evidence behind rules in [AGENTS.md](../AGENTS.upstream.md). AGENTS.md states each rule; this
 file records why, so a settled question is reopened only with new evidence.
 
 ## Word budget
@@ -164,3 +164,5 @@ below. The last point is evidence for the application test.
   #614 added them later.
 - **Live tests find more than plans.** 53 of the 55 skills tested live in #627 to #630 and #637 had
   their text changed after the test. 17 of the 26 plan-only tests in #627 needed no fix.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

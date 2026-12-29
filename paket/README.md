@@ -4,15 +4,15 @@ Ekstrak [Skill.zip](../Skill.zip) lalu bagian yang dibutuhkan ke induk folder ya
 
 | Bagian | Indeks | File | SHA-256 |
 |---|---|---:|---|
-| [01-produksi](01-produksi.zip) | [Buka](../arunika-3d/studio/01-produksi/INDEX.md) | 506 | `d93213665c4d18b6da39715286ed779ffa2290e2bfd4b2ab11b211c26cb5c153` |
-| [02-gameplay](02-gameplay.zip) | [Buka](../arunika-3d/studio/02-gameplay/INDEX.md) | 424 | `b772f1924557f90d513f18d263ff6116a839a5e0d411aca6065bf1c4c96f9618` |
-| [03-engine](03-engine.zip) | [Buka](../arunika-3d/studio/03-engine/INDEX.md) | 90 | `da1c5612cb5139eee7e93cd6d784cded3b17ed2d144e4a33b93a7c18d37b5de7` |
-| [04-web](04-web.zip) | [Buka](../arunika-3d/studio/04-web/INDEX.md) | 1948 | `3419e914da9f97f65203f03bed25743d76350f535506995cfa912f33abf790ff` |
-| [05-blender](05-blender.zip) | [Buka](../arunika-3d/studio/05-blender/INDEX.md) | 163 | `f6ddcd0ead97cc9f7d76139988c468bad46aab2c52cc51d2c96e0ff86456e0d9` |
-| [06-aset](06-aset.zip) | [Buka](../arunika-3d/studio/06-aset/INDEX.md) | 3054 | `7ac7a609245cb6ca0c7741409a966492b84860a39383f224944239c2a78cf5d3` |
-| [07-audio](07-audio.zip) | [Buka](../arunika-3d/studio/07-audio/INDEX.md) | 65 | `3b54198b01ed8821840e05489b0b95ed163ea6b0d8455f50482c2b9a195a71b3` |
-| [08-qa](08-qa.zip) | [Buka](../arunika-3d/studio/08-qa/INDEX.md) | 702 | `e582ae9f5d7fa03c108f046478cbd09490670806ae9ca4b71f27fbcdef5fb69e` |
-| [09-dunia](09-dunia.zip) | [Buka](../arunika-3d/studio/09-dunia/INDEX.md) | 45 | `20762825073041d1c0d5e8507f3f977aa3e38cc215314d76cc3cfbdc042d8f49` |
-| [10-karakter](10-karakter.zip) | [Buka](../arunika-3d/studio/10-karakter/INDEX.md) | 14 | `1b262ed25486bb9884c0f3d9bb7c0ce8c77f656cbb55f265895912fbeba6fb74` |
-| [11-narasi](11-narasi.zip) | [Buka](../arunika-3d/studio/11-narasi/INDEX.md) | 1136 | `c610eaf512d05b2700087e75cef6eb1b78f85eb39882831922d1c4b3f10de3c3` |
-| [12-alat](12-alat.zip) | [Buka](../arunika-3d/studio/12-alat/INDEX.md) | 455 | `f3c5fd953c89e56720d96b37a5ffd0c40ff23da021bc9954343a15ccc9d90caa` |
+| [01-produksi](01-produksi.zip) | [Buka](../arunika-3d/studio/01-produksi/INDEX.md) | 5632 | `f609ffc3b76ea42cc7642c081bd9a0b2e4ef5c0eb2173f2603bbbfa999e83333` |
+| [02-gameplay](02-gameplay.zip) | [Buka](../arunika-3d/studio/02-gameplay/INDEX.md) | 1295 | `bfeeda96fbe4e4e1c0922fa01a77ce817a72f5ef61869f5abd3b2e86927c6706` |
+| [03-engine](03-engine.zip) | [Buka](../arunika-3d/studio/03-engine/INDEX.md) | 24850 | `0c1b6cdd08396185d4b5de064f56c811dc865b9b9e7ceff04b912fd1566f5b7c` |
+| [04-web](04-web.zip) | [Buka](../arunika-3d/studio/04-web/INDEX.md) | 20284 | `43aa30c5d4c8f074d0c30581ed2fff88fc44f7da01ce2b77c982040f7e6678d3` |
+| [05-blender](05-blender.zip) | [Buka](../arunika-3d/studio/05-blender/INDEX.md) | 337 | `3ee183c3137be84bd68dd3ff5840ba4a82641a6dc0030f1868133b8260ed2dbe` |
+| [06-aset](06-aset.zip) | [Buka](../arunika-3d/studio/06-aset/INDEX.md) | 5463 | `1b215f38e1ce460e6fe2fd6c0d061d01412e9d7920fb6ddca8d1f706a8e724ce` |
+| [07-audio](07-audio.zip) | [Buka](../arunika-3d/studio/07-audio/INDEX.md) | 1743 | `43b4320537dee6dc37f507d86a2173ccfa11f43c4c3a9d425188ed1c334526f8` |
+| [08-qa](08-qa.zip) | [Buka](../arunika-3d/studio/08-qa/INDEX.md) | 3995 | `4d6b62e14aecc7dbd447467e916d2fee8804995fe72297bf8178ccd63f0c14a9` |
+| [09-dunia](09-dunia.zip) | [Buka](../arunika-3d/studio/09-dunia/INDEX.md) | 2139 | `12ebdcffbb4487463cf06c50818705959e29091195971303553f1f9e9b18c070` |
+| [10-karakter](10-karakter.zip) | [Buka](../arunika-3d/studio/10-karakter/INDEX.md) | 356 | `5efd58eccfa0e5757e4aa376f4148368048c29dae8694973f3639e4cb6e7e097` |
+| [11-narasi](11-narasi.zip) | [Buka](../arunika-3d/studio/11-narasi/INDEX.md) | 13139 | `741110f8bd50f5fa8c768458ab55a7e61e5b66673e2a422235be26aa326fa111` |
+| [12-alat](12-alat.zip) | [Buka](../arunika-3d/studio/12-alat/INDEX.md) | 961 | `d64d5108f7377302234af2903a75ffbbfeec3e78a17a8482c8014c4fc5ed4353` |

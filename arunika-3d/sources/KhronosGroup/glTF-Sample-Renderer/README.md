@@ -1,6 +1,6 @@
 # Khronos glTF Sample Renderer
 
-[![](assets/images/ToyCar.jpg)](https://github.khronos.org/glTF-Sample-Viewer-Release/)
+[[Media hulu](https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/e7d11c9d02c747783915334ddb3927bc3891e24b/assets/images/ToyCar.jpg)](https://github.khronos.org/glTF-Sample-Viewer-Release/)
 
 This is the official [Khronos glTF](https://www.khronos.org/gltf/) Sample Renderer, supporting glTF 2.0 and 2.1, using [WebGL](https://www.khronos.org/webgl/).
 
@@ -75,7 +75,7 @@ For KHR_interactivity, the behavior engine of the [glTF-InteractivityGraph-Autho
 - [x] [KHR_node_visibility](https://github.com/KhronosGroup/glTF/pull/2410)
 - [x] [KHR_physics_rigid_bodies](https://github.com/eoineoineoin/glTF_Physics/blob/master/extensions/2.0/Khronos/KHR_physics_rigid_bodies/README.md)\
     Supported Engines:
-  - NVIDIA PhysX ([limitations](PhysicsEngines.md))
+  - NVIDIA PhysX ([limitations](https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/e7d11c9d02c747783915334ddb3927bc3891e24b/PhysicsEngines.md))
 - [x] [KHR_texture_basisu](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_texture_basisu)
 - [x] [KHR_texture_transform](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_texture_transform)
 - [x] [KHR_xmp_json_ld](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_xmp_json_ld)
@@ -89,7 +89,7 @@ glTF Sample Renderer is made to be integrated into web applications (see [glTF S
 
 The API consists of several components that in combination allow flexible configuration of the glTF viewer.
 
-More detailed information about the API is listed in the [api documentation](API.md).
+More detailed information about the API is listed in the [api documentation](https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/e7d11c9d02c747783915334ddb3927bc3891e24b/API.md).
 
 For manual morph-weight control, set `gltf.nodes[index].morphWeightOverrides` to
 an array of per-target values. Undefined entries retain the node/mesh's current
@@ -253,7 +253,7 @@ to install all dependencies. To test and view your changes on a canvas, it is re
 
 `npm run build` will build the npm package and put the bundled code into the `dist` directory.
 
-`npm run build_docs` will regenerate the [API documentation](API.md).
+`npm run build_docs` will regenerate the [API documentation](https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/e7d11c9d02c747783915334ddb3927bc3891e24b/API.md).
 
 ### Formatting
 
@@ -308,17 +308,17 @@ The exit code is `1` if any model fails or cannot be rendered.
 
 ### Assets
 
-[tests/regression/assets.lock.json](tests/regression/assets.lock.json) pins glTF-Sample-Assets and the environment map ([glTF-Sample-Environments](https://github.com/KhronosGroup/glTF-Sample-Environments)) to fixed commits, so updates to the assets never show up as renderer regressions. `models` lists the models to render; set it to `null` to render every model of the index. Only the `glTF` variant is used; models without it are reported as errors.
+[tests/regression/assets.lock.json](https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/e7d11c9d02c747783915334ddb3927bc3891e24b/tests/regression/assets.lock.json) pins glTF-Sample-Assets and the environment map ([glTF-Sample-Environments](https://github.com/KhronosGroup/glTF-Sample-Environments)) to fixed commits, so updates to the assets never show up as renderer regressions. `models` lists the models to render; set it to `null` to render every model of the index. Only the `glTF` variant is used; models without it are reported as errors.
 
 `npm run regression:update-pin` moves both pins to the latest commit of their branch. Render a new baseline afterwards.
 
 Assets are downloaded on first use and cached per commit.
 
-`localAssets` lists folders, relative to the lock file, whose `.gltf` and `.glb` files are rendered as well. They are named `<folder name>/<file name without extension>`, e.g. `gaussian-splatting-tests/Blending`. [tests/regression/test-assets](tests/regression/test-assets) holds small checked-in assets for features not covered by glTF-Sample-Assets, currently `KHR_gaussian_splatting`.
+`localAssets` lists folders, relative to the lock file, whose `.gltf` and `.glb` files are rendered as well. They are named `<folder name>/<file name without extension>`, e.g. `gaussian-splatting-tests/Blending`. [tests/regression/test-assets](https://github.com/KhronosGroup/glTF-Sample-Renderer/tree/e7d11c9d02c747783915334ddb3927bc3891e24b/tests/regression/test-assets) holds small checked-in assets for features not covered by glTF-Sample-Assets, currently `KHR_gaussian_splatting`.
 
 ### Rendering
 
-Each model is loaded into [tests/regression/page/index.html](tests/regression/page/index.html), a full-size canvas using the built `dist/` package. All models are rendered sequentially in a single browser page that is reloaded per model, so memory use does not grow with the number of models.
+Each model is loaded into [tests/regression/page/index.html](https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/e7d11c9d02c747783915334ddb3927bc3891e24b/tests/regression/page/index.html), a full-size canvas using the built `dist/` package. All models are rendered sequentially in a single browser page that is reloaded per model, so memory use does not grow with the number of models.
 
 The view matches the default of the glTF Sample Viewer: default scene, user camera fitted to the scene, Khronos PBR Neutral tone mapping and the Cannon Exterior environment. All animations that don't target the same properties are played and sampled every 250 ms over the longest animation, capped at 40 frames (10 s). Physics and `KHR_interactivity` graphs are not run. Before a frame is captured, rendering repeats until the Gaussian splat sort worker has finished (at most 10 s, otherwise the model is reported as an error).
 

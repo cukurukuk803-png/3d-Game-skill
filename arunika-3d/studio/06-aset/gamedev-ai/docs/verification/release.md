@@ -18,7 +18,7 @@
 
 ## 无缝摄影棚
 
-十个演示的深灰地面覆盖由交替明暗色块组成的半透明方格，远处逐渐融入背景。宽面棚灯与柔和投影交代主体体积；支持浮点渲染的桌面设备可看到近处的柔焦反射。陶罐使用象牙色釉面，UV 小窗实时显示笔迹。[预览场景对照](preview-studio.jpg)
+十个演示的深灰地面覆盖由交替明暗色块组成的半透明方格，远处逐渐融入背景。宽面棚灯与柔和投影交代主体体积；支持浮点渲染的桌面设备可看到近处的柔焦反射。陶罐使用象牙色釉面，UV 小窗实时显示笔迹。[预览场景对照](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/verification/preview-studio.jpg)
 
 - 在生产构建中对九个常规演示逐项检查拖动、缩放和复位。菲涅耳与画笔的分享链接能还原镜头，切换画笔模式后可从背面继续绘制。跳跃角色移动时环绕中心会跟随。
 - 九个常规演示支持「放大预览」。在桌面、390 × 844 竖屏和 844 × 390 横屏中检查了进入、收起、镜头和参数保留。
@@ -33,3 +33,5 @@
 重录时，用带 Pillow、Playwright 与 Chromium 的 Python 环境，并在 PATH 中提供 FFmpeg。保持生产预览运行，从另一个终端执行 `python tools/capture-atlas.py --base http://127.0.0.1:4173/GameDev-AI/ --jobs 1 noise-dissolve`。省略条目 ID 会扫描所有带 `entry.json` 的 Skill。新条目可直接用自己的 ID 录制：工具会读取第一个可演示的滑杆、选项或开关，按参数范围录制；需要特定操作的效果可补充录制动作。生成文件位于 `website/public/media/`，在下一次构建时随页面发布。
 
 水墨挥斩现已补录第十段 1080p 短片。桌面浏览器实测中英文提示词、浏览器存储禁用、速度 1.14 的往返分享、预设切换和连续复制。
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

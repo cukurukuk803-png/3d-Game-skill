@@ -115,3 +115,24 @@ check:tools membandingkan SHA-256 keluaran di memori dengan berkas terkirim. bui
 Rapier compat 0.18.2 mengekspor init() tanpa argumen. build-tools mengubah panggilan internal ke wasm-bindgen supaya byte WASM dikirim dalam objek module_or_path. Ia berhenti jika pola sumber berubah. Tinjau API rilis baru sebelum memperbarui patch. Peringatan tetap terlihat pada runtime.
 
 Manifest npm mencakup tool yang dibangun ulang di sini. Rujuk catalog/modules.json, catalog/dependencies.json, licenses/ dan metadata tiap folder sources/ untuk komponen lain. npm audit hanya memeriksa graph dependensi pada lockfile ini.
+
+## Teluk Bara dan aset kota
+
+Untuk game kota, berkendara atau aksi orang ketiga, buka [petunjuk Teluk Bara](../teluk-bara/README.md). Jalankan teluk-bara/Teluk-Bara.html atau buka teluk-bara/index.html lewat server lokal. Gunakan src/sim.mjs untuk kontrol kendaraan, misi, pengejaran dan uji logika. Di dalam teluk-bara/src/models.mjs ada contoh kloning rig, aksesori, animasi dan pemakaian GLB.
+
+Gunakan teluk-bara/Koleksi-3D.html untuk meninjau 22 aset Sketchfab lokal dan empat rig manusia. Cari dengan `node scripts/asset-scout.mjs local "sketchfab" --kind rig` atau `python3 scripts/kit.py assets sketchfab mobil`. File ada di teluk-bara/assets/models/. Sertakan [kredit model](../teluk-bara/assets/models/KREDIT.md) dan catat perubahan saat mengekspor. Paket dapat dipakai tanpa token.
+
+### Wajib cari dulu sebelum membuat aset produksi baru
+
+Untuk setiap kebutuhan baru, sebutkan kategori, fungsi, gaya, ukuran, format, izin redistribusi dan ID. Gunakan Asset Scout atau kit.py untuk memeriksa koleksi lokal dan ikuti urutan sumber di bawah. Jika perangkat offline, cari salinan berlisensi yang tersedia untuk sumber itu. Catat keterbatasan akses dengan jujur. Jangan mengaku sudah mencari secara daring jika pencarian belum berjalan. Aset pengguna dan materi proyek yang sudah ada dapat dipakai kembali sesuai haknya. Aturan ini berlaku sebelum membuat pengganti baru.
+
+| Kategori | Urutan pemeriksaan wajib | Jalan terakhir |
+|---|---|---|
+| Model 3D, prop, karakter | 1. `node scripts/asset-scout.mjs search "nama" --sources sketchfab --kind model` 2. Poly Haven 3. Kenney lalu Quaternius 4. Khronos untuk uji format | Geometri prosedural atau primitif hanya setelah semua tahap gagal. Wajib simpan alasan kegagalan tiap tahap dan alasan akhir dalam manifest proyek. |
+| VFX, api, asap, ledakan, partikel sihir | 1. Paket siap pakai dari Kenney, Mixkit, OpenGameArt 2. THREE.Points atau THREE.Sprite dengan tekstur yang diperoleh dari sumber tersebut | Shader atau partikel kustom sepenuhnya hanya jika kedua jalur gagal. |
+| SFX gameplay non-dialog, langkah, pukulan, antarmuka, pintu, ambience | 1. Freesound.org 2. Mixkit 3. OpenGameArt lalu Kenney Audio | Noise sintetis Web Audio hanya setelah pencarian gagal dan tercatat. |
+| Referensi visual dan mood board | Pinterest, Openverse, Wikimedia | Hanya untuk riset. Jangan masukkan gambar referensi ke tekstur, aset final, game atau ZIP distribusi. |
+
+- Ikuti [prosedur pencarian dan pencatatan](aset.md), [SFX](suara.md) dan [VFX](vfx.md). Mulai dengan `python3 scripts/sourcing.py ../proyek start ID model "kata pencarian"`. Untuk kategori lain ganti model dengan sfx, vfx atau reference. Ikuti sumber next sampai menemukan kandidat yang sah atau urutan habis.
+- Pencarian metadata belum memberi hak distribusi. Catat penolakan dengan reject untuk setiap sumber. select harus menyertakan pencipta, URL kanonis, lisensi dan perubahan aset produksi. fallback membutuhkan semua penolakan, alasan akhir, pencipta, jalur implementasi, lisensi dan perubahan. Gunakan omit bila kebutuhan dibatalkan. Jangan mengarang alasan atau hasil. Tanpa alat, berikan rencana pencarian kepada pengguna dan tandai pencarian belum dilakukan.
+- Simpan jurnal di data/asset-search.json dan berkas final di data/assets.json. Jalankan audit sebelum build. Untuk proyek engine lain gunakan skema jurnal yang sama di manifest proyek. Jangan menjadikan bentuk sementara, shader atau noise yang sudah ada di demo sebagai alasan melewati pencarian aset baru.

@@ -1,6 +1,6 @@
 # CI and releases
 
-Release mechanics, the checks `pnpm validate` runs, and CI. [AGENTS.md](../AGENTS.md) "Pull requests
+Release mechanics, the checks `pnpm validate` runs, and CI. [AGENTS.md](../AGENTS.upstream.md) "Pull requests
 and releases" states which commit types release and which files release-please owns.
 
 ## Releases
@@ -307,3 +307,5 @@ pointing at this repository, and hook steps read the index through them.
   - weekly, and on dispatch, every link.
   - `lychee.toml` lists the hosts and patterns it skips, each with its reason.
   - GitHub notifies a failed scheduled run only to whoever last changed its `cron` line.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

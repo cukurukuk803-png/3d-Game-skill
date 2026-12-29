@@ -51,7 +51,7 @@
 
 按钮和输入框沿用相同圆角，绿色只标记交互焦点。
 
-![1.00s · 构图参考](assets/reference-2.webp)
+[1.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-be0354b4-c4d9-4c81-bb67-ac16dc065184/source/assets/reference-2.webp)
 
 ## 一个按钮展开成对话面板
 
@@ -252,3 +252,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

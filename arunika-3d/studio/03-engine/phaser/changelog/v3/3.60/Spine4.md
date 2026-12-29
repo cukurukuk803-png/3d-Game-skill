@@ -4,7 +4,7 @@ Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 ## New Features - Spine 4 Support
 
-![Spine 4](images/spine4.png)
+[Spine 4](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/images/spine4.png)
 
 Thanks to a contribution from @justintien we now have a Spine 4 Plugin available.
 
@@ -24,3 +24,5 @@ We will maintain both the Spine 3 and 4 plugins for the forseeable future.
 Return to the [Change Log index](CHANGELOG-v3.60.md).
 
 📖 Read the [Phaser 3 API Docs](https://newdocs.phaser.io/) 💻 Browse 2000+ [Code Examples](https://labs.phaser.io) 🤝 Join the awesome [Phaser Discord](https://discord.gg/phaser)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

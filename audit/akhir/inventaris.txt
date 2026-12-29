@@ -1,0 +1,16 @@
+47 pin Counter({'n': 97979, 'belum ada': 89389, 'IMPOR': 80170, 'LOKAL': 15008, 'sama': 8590, 'DIBUANG': 2801, 'SKILL': 1169, 'public': 1167, 'edited': 452})
+indeks dan checksum bidang 24
+assets 111
+repos 64
+modules 57
+effects 17
+discovery 618
+studio 1167
+studio-sources 47
+isi unik 1105
+klip 777
+jenis aset Counter({'prop': 65, 'rig': 17, 'sfx': 12, 'pbr': 8, 'vfx': 6, 'hdri': 3})
+GLB Teluk Bara 22
+jumlah kode menurut 64 manifes 6398
+jumlah berkas dan byte 64 sumber cocok
+distribusi 80194 lokal terlacak 0

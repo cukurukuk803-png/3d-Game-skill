@@ -53,7 +53,7 @@
 
 使用浅暖底色、深色细字和低饱和紫蓝影像。标题可用衬线字体，导航用轻量无衬线；文字不跟随影像缩放。内部素材需覆盖最大窗口，放大过程中保持连续，避免露出边缘。
 
-![3.27s · 构图参考](assets/reference-3.webp)
+[3.27s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-71db3b43-bf59-43a1-b8ad-85354a44e78b/source/assets/reference-3.webp)
 
 ## 展开、停留、收回
 
@@ -190,3 +190,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

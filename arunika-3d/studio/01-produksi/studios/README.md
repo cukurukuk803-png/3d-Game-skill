@@ -466,7 +466,7 @@ You stay in control. The agents provide structure and expertise, not autonomy.
 That is how a terminal session started at the project root behaves out of the
 box. The `guided` and `autonomous` automation settings, and Claude Code's own
 auto mode, trade some of these prompts for speed; see
-[setup-requirements.md](.claude/docs/setup-requirements.md) for the routes into
+[setup-requirements.md](claude-host/docs/setup-requirements.md) for the routes into
 auto mode.
 
 ## Design Philosophy
@@ -525,3 +525,5 @@ Sponsorships help fund time spent maintaining skills, adding new agents, keeping
 ## License
 
 MIT License. See [LICENSE](LICENSE) for details.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

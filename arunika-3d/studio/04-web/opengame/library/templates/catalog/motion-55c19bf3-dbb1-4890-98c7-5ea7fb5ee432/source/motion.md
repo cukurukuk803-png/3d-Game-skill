@@ -49,7 +49,7 @@
 
 产品图、主标题和主题色贯穿全部成果。暖白界面作为容器，深青设计稿承担视觉重点；说明文字用衬线，编辑控件用清楚的无衬线。
 
-![17.00s · 构图参考](assets/reference-2.webp)
+[17.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-55c19bf3-dbb1-4890-98c7-5ea7fb5ee432/source/assets/reference-2.webp)
 
 ## 从资料走到第一份幻灯片
 
@@ -87,7 +87,7 @@
 
 进入文档时降低画面装饰，增加正文和数据图的篇幅。图表承接前面的产品内容，分享入口放在成果完整之后。
 
-![59.00s · 构图参考](assets/reference-5.webp)
+[59.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-55c19bf3-dbb1-4890-98c7-5ea7fb5ee432/source/assets/reference-5.webp)
 
 ## 整条片子的格式递进
 
@@ -269,3 +269,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

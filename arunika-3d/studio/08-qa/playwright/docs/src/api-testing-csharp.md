@@ -16,7 +16,7 @@ A few examples where it may come in handy:
 
 All of that could be achieved via [APIRequestContext] methods.
 
-The following examples rely on the MSTest, NUnit, xUnit or xUnit v3 [base classes](./test-runners.md) which create a Playwright and Page instance for each test.
+The following examples rely on the MSTest, NUnit, xUnit or xUnit v3 [base classes](test-runners-csharp.md) which create a Playwright and Page instance for each test.
 
 ## Writing API Test
 
@@ -1595,3 +1595,5 @@ var state = await requestContext.StorageStateAsync();
 // Create a new context with the saved storage state.
 var context = await Browser.NewContextAsync(new() { StorageState = state });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

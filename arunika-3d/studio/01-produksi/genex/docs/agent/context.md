@@ -36,6 +36,8 @@ discrepancies.
 
 ## For the developer
 
-[AGENTS.md](../../AGENTS.md) owns development rules and PR policy, the
+[AGENTS.md](../../AGENTS.upstream.md) owns development rules and PR policy, the
 [design workflow](design.md) visual conventions, [verification](verification.md#choose-the-verification-scope)
 the checks and the [field guide](../STUDIO-DEVELOPER-FIELD-GUIDE.md) running the app.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

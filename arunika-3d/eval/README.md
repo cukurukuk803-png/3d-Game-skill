@@ -30,3 +30,7 @@ Peringatan genre tak dikenal untuk prompt akuntansi dicetak ke stderr. Hasil JSO
 [35 brief](extended.json) mencakup lima per preset. [Run parsial Qwen2.5 7B Q4_K_S](extended-7b.json) memakai llama.cpp b13747 CPU dengan grammar tujuh label. Hanya enam pasangan pertama selesai sebelum batas sesi, lima racing dan satu RPG. Skor tanpa dan dengan rekomendasi masing-masing 6/6 dan 6/6. Sampel ini berat sebelah dan tidak mengukur kemampuan model produksi atau mutu game.
 
 Reproduksi dengan server llama.cpp lokal pada 127.0.0.1 port 19572 dan bobot bartowski/Qwen2.5-7B-Instruct-GGUF sesuai hash. Jalankan `python3 eval/local.py --model Qwen2.5-7B-Instruct-Q4_K_S` untuk seluruh set. Untuk model kecil tambahkan `--extended --enum` ke perintah paired.mjs di atas.
+
+## Uji router dan generator tanpa model
+
+Dari checkout, lihat audit/ROUTER.md untuk ekspektasi, hasil pertama dan regresi. Ada 150 prompt pengembangan, 30 pengukuran awal yang kemudian masuk regresi dan 30 kasus terakhir yang disisihkan. Uji ID mencakup semua jalur katalog, termasuk fixture. Uji browser memeriksa 12 preset lewat SwiftShader. Tidak ada pengukuran mutu artistik, editor eksternal, inferensi model atau performa GPU.

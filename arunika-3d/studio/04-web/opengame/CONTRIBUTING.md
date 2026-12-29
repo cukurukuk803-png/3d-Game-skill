@@ -55,11 +55,11 @@ Opening a PR starts the review cycle. The author is responsible for following up
 4. Fix failing required checks and merge conflicts. After a fix push, re-request review from reviewers who already reviewed the PR and have not reviewed the new commit, when your permissions allow; otherwise report that re-review is pending. A reply alone does not re-request review.
 5. Before reporting review follow-up complete, refresh the PR state and report remaining threads, CI, conflicts or pending re-review. Green CI alone does not mean the review is complete or authorize merging or publishing.
 
-Agents follow the same process through [Repository PR review follow-up](AGENTS.md#repository-pr-review-follow-up). Authors can use any suitable PR interface; installing a particular Skill is not required.
+Agents follow the same process through [Repository PR review follow-up](AGENTS.upstream.md#repository-pr-review-follow-up). Authors can use any suitable PR interface; installing a particular Skill is not required.
 
 ### Automatic follow-up with an Agent
 
-Ask your Agent to keep the review loop active while waiting for CI or comments. Claude Code can use `Monitor` when that tool is available in the session; other clients can use their monitor/wait tools or a lightweight session wait. The [Agent waiting guidance](AGENTS.md#automatic-waiting-during-pr-follow-up) covers state changes, CI aggregation and session lifetime.
+Ask your Agent to keep the review loop active while waiting for CI or comments. Claude Code can use `Monitor` when that tool is available in the session; other clients can use their monitor/wait tools or a lightweight session wait. The [Agent waiting guidance](AGENTS.upstream.md#automatic-waiting-during-pr-follow-up) covers state changes, CI aggregation and session lifetime.
 
 ```text
 Keep following PR_URL through CI and review in this session. Use an available
@@ -132,11 +132,11 @@ me the link. Do not merge or publish anything.
 Studio's **Submit a skill** button on the Skills page opens this section. It does not
 upload files or create a pull request by itself.
 
-Work from the repository root; read [AGENTS.md](AGENTS.md) and the [architecture](docs/product/architecture.md). Use the pinned CI Node version. Keep `package-lock.json` and `scripts/runtime-lock.json` in sync with any intentional dependency change.
+Work from the repository root; read [AGENTS.md](AGENTS.upstream.md) and the [architecture](docs/product/architecture.md). Use the pinned CI Node version. Keep `package-lock.json` and `scripts/runtime-lock.json` in sync with any intentional dependency change.
 
-Before opening a PR, follow the [local validation guidance](AGENTS.md#local-validation) and report the checks you actually ran. Studio unit tests use `npm run test:studio`. Model creation and visual acceptance require separate evidence. Do not overwrite real user data or host configuration to test an installer.
+Before opening a PR, follow the [local validation guidance](AGENTS.upstream.md#local-validation) and report the checks you actually ran. Studio unit tests use `npm run test:studio`. Model creation and visual acceptance require separate evidence. Do not overwrite real user data or host configuration to test an installer.
 
-Keep PRs focused and describe the user-visible behavior and actual validation. Discuss substantial changes in an existing issue, requirement or PR description; a separate issue is not required when the work is already defined. Review the entire product architecture for each change and update it only when needed, following the [shared guidance](AGENTS.md#product-architecture-review); documentation edits are not required in every PR. Preserve existing Git history and push follow-up commits during review; do not force-push a shared branch.
+Keep PRs focused and describe the user-visible behavior and actual validation. Discuss substantial changes in an existing issue, requirement or PR description; a separate issue is not required when the work is already defined. Review the entire product architecture for each change and update it only when needed, following the [shared guidance](AGENTS.upstream.md#product-architecture-review); documentation edits are not required in every PR. Preserve existing Git history and push follow-up commits during review; do not force-push a shared branch.
 
 For an agent contribution: read the entry and sources, make the requested change, update the affected guide and [change record](docs/product/changes.md), run the applicable checks, and report the exact result and remaining gaps. Do not treat successful installation, technical rendering and human content acceptance as interchangeable.
 
@@ -153,3 +153,5 @@ Contributions are licensed under the repository's [Apache-2.0 license](LICENSE);
 For template projects, commit the editable files under the catalog entry's `source/` directory and refresh the source manifest and project-file hashes. You do not need to upload project files or ZIPs to `r.open-design.ai`, obtain CMS credentials or supply new public download URLs. Local Studio/MCP read the registered checkout files; hosted NPM consumers receive them through automatic main-branch synchronization after merge. See [contributing editable project files](docs/template-repository.md#contribute-editable-project-files). Website CMS publication is a separate internal task.
 
 Keep embedded README previews directly readable. Large existing previews use public R2 URLs registered in `repository-media.json`; small artwork, template source and browser dependencies stay local. The ordinary Git checkout has a 128 MiB advisory target; exceeding the total reports a warning without blocking contributions or media cleanup. Full videos and optional template archives use Git LFS with downloads excluded by default. Follow [storage, scoped downloads and contribution checks](docs/repository-storage.md); run `npm run storage:check` after staging. Commit large contributed media with Git LFS and merge normally; automatic R2 publication and verified cleanup follow without contributor upload credentials.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

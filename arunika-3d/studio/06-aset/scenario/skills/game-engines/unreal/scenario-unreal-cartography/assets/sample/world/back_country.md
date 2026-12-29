@@ -1,7 +1,7 @@
 # The Back Country
 
 This draft is the second half of the two-region example. See the [map inputs](back_country/) and the
-[English picture](back_country_en.jpg). The player enters at Back Pass, where a terrace continues
+[English picture](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/skills/game-engines/unreal/scenario-unreal-cartography/assets/sample/world/back_country_en.jpg). The player enters at Back Pass, where a terrace continues
 east from the coast. The other three sides face the sea. The brief asks for 0.8 to 1.6 square
 kilometers at levels 6 to 12. The 4 m check measures 0.82.
 
@@ -22,3 +22,5 @@ The 378 m shared border has zero median difference between the two map samples a
 The frozen coast keeps its original land and height signatures. That proof covers preservation, not
 a walkable seam. A project must resolve the edge against the owning grid and verify every join
 before accepting playable terrain.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -42,9 +42,9 @@ early ideas belong in [GitHub Discussions](https://github.com/zenstory-ai/novel-
 
 All repository rules—self-contained skills, per-surface language boundaries,
 evidence-backed QA, zero unnecessary dependencies, and decision notes—live in
-[`AGENTS.md`](AGENTS.md). Read it before editing; this guide does not duplicate it.
+[`AGENTS.md`](AGENTS.upstream.md). Read it before editing; this guide does not duplicate it.
 
-仓库各项规范统一在 [`AGENTS.md`](AGENTS.md) 维护，修改前请先通读。
+仓库各项规范统一在 [`AGENTS.md`](AGENTS.upstream.md) 维护，修改前请先通读。
 
 ## Verification / 验证
 
@@ -85,3 +85,5 @@ restart behavior.
   duplicate one.
 
 请保持改动聚焦易读，写明改动原因、命令输出、证据路径、素材版权来源以及未验证范围。
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

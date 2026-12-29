@@ -14,8 +14,8 @@ The **Codex Originals** card uses a group portrait from [OpenAI's official campa
 
 | Local video | Source and context | Preview |
 | --- | --- | --- |
-| [rea-unboxing.mp4](rea-unboxing.mp4) | [rea-video unboxing report](https://github.com/JuneYaooo/rea-video/blob/main/docs/cases/unboxing/report_en.md): live-action product unboxing | Continuous excerpt from 1–6 seconds |
-| [rea-dual-role.mp4](rea-dual-role.mp4) | [rea-video mixed-production report](https://github.com/JuneYaooo/rea-video/blob/main/docs/cases/dual_role/report_en.md): AI characters, coded interface and screen recording | Continuous excerpt from 5–11 seconds |
+| [rea-unboxing.mp4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/brand-showcase/rea-unboxing.mp4) | [rea-video unboxing report](https://github.com/JuneYaooo/rea-video/blob/main/docs/cases/unboxing/report_en.md): live-action product unboxing | Continuous excerpt from 1–6 seconds |
+| [rea-dual-role.mp4](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/brand-showcase/rea-dual-role.mp4) | [rea-video mixed-production report](https://github.com/JuneYaooo/rea-video/blob/main/docs/cases/dual_role/report_en.md): AI characters, coded interface and screen recording | Continuous excerpt from 5–11 seconds |
 
 The MP4s are unchanged copies of the public case-study files in [rea-video](https://github.com/JuneYaooo/rea-video), retaining their existing sound and overlays. The repository is the case-study curator; it does not establish original ownership of every depicted clip. Original media rights remain with their respective owners, and the code repository's license is not a blanket license to reuse the depicted people, brands or footage.
 
@@ -28,3 +28,5 @@ See [manifest.json](manifest.json) for source URLs, download hashes, dimensions 
 - [MotionGit](https://motiongit.com/) / adunext: the existing [Presenter Tech package and attribution](../../../library/templates/presenter-tech/NOTICE.md).
 - [Hyperframes](https://github.com/heygen-com/hyperframes): the existing creator and brand reference catalog, plus OpenMotion's native engine foundations.
 - [Hypit](https://github.com/hypit-ai/hypit): inspiration for an agent-led cloning and variation workflow. No Hypit runtime or example media was imported by this documentation change.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

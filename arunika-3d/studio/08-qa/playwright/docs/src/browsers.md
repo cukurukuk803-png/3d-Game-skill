@@ -134,7 +134,7 @@ playwright install --with-deps chromium
 pwsh bin/Debug/netX/playwright.ps1 install --with-deps chromium
 ```
 
-See [system requirements](./intro.md#system-requirements) for officially supported operating systems.
+See [system requirements](intro-js.md#system-requirements) for officially supported operating systems.
 
 ## Update Playwright regularly
 * langs: js
@@ -148,7 +148,7 @@ npm install -D @playwright/test@latest
 # Install new browsers
 npx playwright install
 ```
-Check the [release notes](./release-notes.md) to see what the latest version is and what changes have been released.
+Check the [release notes](release-notes-js.md) to see what the latest version is and what changes have been released.
 
 ```bash
 # See what version of Playwright you have by running the following command
@@ -162,7 +162,7 @@ Playwright can run tests on Chromium, WebKit and Firefox browsers as well as bra
 ### Run tests on different browsers
 * langs: js
 
-Playwright can run your tests in multiple browsers and configurations by setting up **projects** in the config. You can also add [different options](./test-configuration) for each project.
+Playwright can run your tests in multiple browsers and configurations by setting up **projects** in the config. You can also add [different options](test-configuration-js.md) for each project.
 
 ```js
 import { defineConfig, devices } from '@playwright/test';
@@ -232,7 +232,7 @@ Running 1 test using 1 worker
 
 With the VS Code extension you can run your tests on different browsers by checking the checkbox next to the browser name in the Playwright sidebar. These names are defined in your Playwright config file under the projects section. The default config when installing Playwright gives you 3 projects, Chromium, Firefox and WebKit. The first project is selected by default.
 
-![Projects section in VS Code extension](./images/vscode-projects-section.png)
+[Projects section in VS Code extension](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/vscode-projects-section.png)
 
 To run tests on multiple projects(browsers), select each project by checking the checkboxes next to the project name.
 
@@ -954,7 +954,7 @@ pwsh bin/Debug/netX/playwright.ps1 install
 ### Skip the download of the driver packages
 * langs: csharp
 
-With your own Node.js, Playwright does not need the per-platform driver packages. [Learn more](./library.md#download-fewer-driver-packages) about skipping them.
+With your own Node.js, Playwright does not need the per-platform driver packages. [Learn more](library-js.md#download-fewer-driver-packages) about skipping them.
 
 ## Managing browser binaries
 
@@ -1227,3 +1227,5 @@ playwright uninstall --all
 ```bash csharp
 pwsh bin/Debug/netX/playwright.ps1 uninstall --all
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

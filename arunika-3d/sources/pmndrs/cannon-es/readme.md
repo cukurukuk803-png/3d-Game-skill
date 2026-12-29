@@ -44,11 +44,11 @@ import * as CANNON from 'cannon-es'
 
 ## [Documentation](https://pmndrs.github.io/cannon-es/docs/)
 
-[![](screenshots/docs.png)](https://pmndrs.github.io/cannon-es/docs/)
+[[Media hulu](https://github.com/pmndrs/cannon-es/blob/dd971c4a604acdbb211955382e7a80de1f31edfb/screenshots/docs.png)](https://pmndrs.github.io/cannon-es/docs/)
 
 ## [Examples](https://pmndrs.github.io/cannon-es/)
 
-[![](screenshots/examples.png)](https://pmndrs.github.io/cannon-es/)
+[[Media hulu](https://github.com/pmndrs/cannon-es/blob/dd971c4a604acdbb211955382e7a80de1f31edfb/screenshots/examples.png)](https://pmndrs.github.io/cannon-es/)
 
 #### TO DO:
 

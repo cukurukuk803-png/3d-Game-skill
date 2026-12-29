@@ -6,7 +6,7 @@ disable-model-invocation: false
 
 # PR flow
 
-The rules this procedure carries out live in [`AGENTS.md`](../../../AGENTS.md)
+The rules this procedure carries out live in [`AGENTS.md`](../../../AGENTS.upstream.md)
 (**Contributing**, **Issue-driven work style**, **Responding to code reviews**,
 **Waiting on long-running work**). Board mechanics, including every board ID,
 are in `/board-ops`; creating a missing issue is `/issue-create`. This file names
@@ -551,3 +551,5 @@ git branch -D v2/<type>/<N>-<slug>
 
 `git worktree remove` refuses a worktree with uncommitted or untracked changes;
 read what is there before reaching for `--force`.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

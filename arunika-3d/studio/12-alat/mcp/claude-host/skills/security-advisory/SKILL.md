@@ -58,7 +58,7 @@ lines are affected" is never a question here.
 ### 1. Board it as a draft card
 
 An advisory gets a **draft card**, the one exception to
-[`AGENTS.md`](../../../AGENTS.md#issue-driven-work-style)'s "every board item is
+[`AGENTS.md`](../../../AGENTS.upstream.md#issue-driven-work-style)'s "every board item is
 a real GitHub issue".
 
 - **Title:** the bare id, `[GHSA-xxxx-yyyy-zzzz]`, and **no summary until the
@@ -712,3 +712,5 @@ shipped:
 | Credits | `credits_detailed` on the advisory; a private report carries the reporter's credit (`type` `reporter`, `state` `pending` or `accepted`) from submission |
 | Board writes | Not automatable from Actions: `GITHUB_TOKEN` cannot hold `organization projects: write` |
 | SDK routing | Both SDK repos have private vulnerability reporting enabled; use their advisory forms |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -150,10 +150,10 @@ Close your eyes and feel the sound
 使用 [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder) 在线获取 BPM 和调式标注：
 
 1. 打开网页后点击 **Browse my files**，选择待处理的音频文件（一次处理过多可能会卡住，建议分批处理后合并 CSV）。处理在本地完成，不会上传至服务器。
-   ![key-bpm-finder-0.jpg](../pics/key-bpm-finder-0.jpg)
+   [key-bpm-finder-0.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-0.jpg)
 
 2. 处理完成后，点击 **Export CSV** 下载 CSV 文件。
-   ![key-bpm-finder-1.jpg](../pics/key-bpm-finder-1.jpg)
+   [key-bpm-finder-1.jpg](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/key-bpm-finder-1.jpg)
 
 3. CSV 文件内容示例：
 
@@ -190,10 +190,10 @@ Close your eyes and feel the sound
 ### 步骤 1：加载模型
 
 - **需要使用 LM 生成 caption 的情况：** 在初始化时勾选想要使用的 LM 模型（acestep-5Hz-lm-0.6B / 1.7B / 4B）。
-  ![](../pics/00_select_model_to_load.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load.jpg)
 
 - **不需要使用 LM 的情况：** 不要勾选 LM 模型。
-  ![](../pics/00_select_model_to_load_1.jpg)
+  [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/00_select_model_to_load_1.jpg)
 
 ### 步骤 2：加载数据
 
@@ -209,7 +209,7 @@ Close your eyes and feel the sound
 | `{文件名}.json` | 标注元数据（caption / bpm / keyscale / timesignature / language） |
 | `*.csv` | 批量 BPM / Key 标注（由 Key-BPM-Finder 导出） |
 
-![](../pics/01_load_dataset_path.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/01_load_dataset_path.jpg)
 
 ### 步骤 3：预览并调整数据集
 
@@ -222,7 +222,7 @@ Close your eyes and feel the sound
 - 输入 **Custom Trigger Tag**（当前效果尚不明显，只要不选 `Replace Caption` 即可）
 - **Genre Ratio** 表示使用 genre 替代 caption 的比例。由于当前 LM 生成的 genre 描述能力远不及 caption，建议保持为 0
 
-![](../pics/02_preview_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/02_preview_dataset.jpg)
 
 ### 步骤 4：Auto Label Data
 
@@ -230,19 +230,19 @@ Close your eyes and feel the sound
 - 如果数据缺少 caption，可通过 LM 推理生成
 - 如果缺少 BPM / Key 等数值，请先使用 [Key-BPM-Finder](https://vocalremover.org/key-bpm-finder) 获取，直接由 LM 生成会产生幻觉
 
-![](../pics/03_label_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/03_label_data.jpg)
 
 ### 步骤 5：预览并编辑数据
 
 如有需要，可以逐条检查并修改数据。**每条数据修改后请记得点击保存。**
 
-![](../pics/04_edit_data.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/04_edit_data.jpg)
 
 ### 步骤 6：保存数据集
 
 输入保存路径，将数据集保存为 JSON 文件。
 
-![](../pics/05_save_dataset.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/05_save_dataset.jpg)
 
 ### 步骤 7：预处理生成 Tensor 文件
 
@@ -250,7 +250,7 @@ Close your eyes and feel the sound
 
 输入 Tensor 文件的保存路径，点击开始预处理，等待生成完成。
 
-![](../pics/06_preprocess_tensor.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/06_preprocess_tensor.jpg)
 
 ---
 
@@ -275,7 +275,7 @@ Close your eyes and feel the sound
 
 3. 点击 **Start Training**，等待训练完成。
 
-![](../pics/07_train.jpg)
+[Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/07_train.jpg)
 
 ---
 
@@ -283,7 +283,7 @@ Close your eyes and feel the sound
 
 1. 训练完成后**重启 Gradio**，重新加载模型（不要勾选 LM 模型）。
 2. 模型初始化完成后，加载训练好的 LoRA 权重。
-   ![](../pics/08_load_lora.jpg)
+   [Media hulu](https://github.com/ACE-Music/ACE-Step-1.5/blob/2e59c9d00d62c86ddb3d3b779203a20663f001f7/docs/pics/08_load_lora.jpg)
 3. 开始合成音乐。
 
 恭喜！您已完成 LoRA 训练的全部流程。
@@ -308,3 +308,5 @@ Close your eyes and feel the sound
 | [The Settings Wizard](../sidestep/The%20Settings%20Wizard.md) | 完整的向导设置参考 |
 | [Model Management](../sidestep/Model%20Management.md) | 检查点结构和微调模型支持 |
 | [Windows Notes](../sidestep/Windows%20Notes.md) | Windows 特定的设置和注意事项 |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

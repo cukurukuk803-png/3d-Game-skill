@@ -5,7 +5,7 @@ title: "Pytest Plugin Reference"
 
 ## Introduction
 
-Playwright provides a [Pytest](https://docs.pytest.org/en/stable/) plugin to write end-to-end tests. To get started with it, refer to the [getting started guide](./intro.md).
+Playwright provides a [Pytest](https://docs.pytest.org/en/stable/) plugin to write end-to-end tests. To get started with it, refer to the [getting started guide](intro-python.md).
 
 ## Usage
 
@@ -53,15 +53,15 @@ def test_my_app_is_working(fixture_name):
 
 **Function scope**: These fixtures are created when requested in a test function and destroyed when the test ends.
 
-- `context`: New [browser context](./browser-contexts) for a test.
-- `page`: New [browser page](./pages) for a test.
-- `new_context`: Allows creating different [browser contexts](./browser-contexts) for a test. Useful for multi-user scenarios. Accepts the same parameters as [`method: Browser.newContext`].
+- `context`: New [browser context](browser-contexts.md) for a test.
+- `page`: New [browser page](pages.md) for a test.
+- `new_context`: Allows creating different [browser contexts](browser-contexts.md) for a test. Useful for multi-user scenarios. Accepts the same parameters as [`method: Browser.newContext`].
 
 **Session scope**: These fixtures are created when requested in a test function and destroyed when all tests end.
 
-- `playwright`: [Playwright](./api/class-playwright) instance.
-- `browser_type`: [BrowserType](./api/class-browsertype) instance of the current browser.
-- `browser`: [Browser](./api/class-browser) instance launched by Playwright.
+- `playwright`: [Playwright](api/class-playwright.md) instance.
+- `browser_type`: [BrowserType](api/class-browsertype.md) instance of the current browser.
+- `browser`: [Browser](api/class-browser.md) instance launched by Playwright.
 - `browser_name`: Browser name as string.
 - `browser_channel`: Browser channel as string.
 - `is_chromium`, `is_webkit`, `is_firefox`: Booleans for the respective browser types.
@@ -96,7 +96,7 @@ pytest --numprocesses auto
 
 Depending on the hardware and nature of your tests, you can set `numprocesses` to be anywhere from `2` to the number of CPUs on the machine. If set too high, you may notice unexpected behavior.
 
-See [Running Tests](./running-tests.md) for general information on `pytest` options.
+See [Running Tests](running-tests-python.md) for general information on `pytest` options.
 
 ## Examples
 
@@ -114,7 +114,7 @@ If you're using VSCode with Pylance, these types can be inferred by enabling the
 
 ### Using multiple contexts
 
-In order to simulate multiple users, you can create multiple [`BrowserContext`](./browser-contexts) instances.
+In order to simulate multiple users, you can create multiple [`BrowserContext`](browser-contexts.md) instances.
 
 ```py title="test_my_application.py"
 from playwright.sync_api import Page, BrowserContext
@@ -296,3 +296,5 @@ async def test_foo(page: Page):
     await page.goto("https://github.com")
     # ...
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

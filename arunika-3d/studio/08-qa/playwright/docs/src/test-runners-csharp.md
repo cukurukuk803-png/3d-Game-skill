@@ -43,7 +43,7 @@ Playwright provides base classes to write tests with xUnit v3 via the [`Microsof
 </TabItem>
 </Tabs>
 
-Check out the [installation guide](./intro.md) to get started.
+Check out the [installation guide](intro-csharp.md) to get started.
 
 ## Running tests in Parallel
 
@@ -662,3 +662,5 @@ There are a few base classes available to you in `Microsoft.Playwright.Xunit.v3`
 |ContextTest   |Each test will get a fresh copy of a [BrowserContext]. You can create as many pages in this context as you'd like. Using this test is the easiest way to test multi-page scenarios where you need more than one tab.<br></br><br></br>Note: You can override the `ContextOptions` method in each test file to control context options, the ones typically passed into the [`method: Browser.newContext`] method. That way you can specify all kinds of emulation options for your test file individually.|
 |BrowserTest   |Each test will get a browser and can create as many contexts as it likes. Each test is responsible for cleaning up all the contexts it created.|
 |PlaywrightTest|This gives each test a Playwright object so that the test could start and stop as many browsers as it likes.|
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

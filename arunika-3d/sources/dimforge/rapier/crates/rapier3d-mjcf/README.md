@@ -216,6 +216,6 @@ behavior of `rapier3d-urdf`.
   features, on Discord!
 
 Please make sure to familiarize yourself with our
-[Code of Conduct](../../CODE_OF_CONDUCT.md) and our
-[Contribution Guidelines](../../CONTRIBUTING.md) before contributing or
+[Code of Conduct](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/CODE_OF_CONDUCT.md) and our
+[Contribution Guidelines](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/CONTRIBUTING.md) before contributing or
 participating in discussions with the community.

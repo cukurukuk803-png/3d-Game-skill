@@ -19,7 +19,7 @@ THE SOFTWARE.
 
 ## Super Resolution (FSR)
 
-![Screenshot](screenshot.png)
+[Screenshot](https://github.com/GPUOpen-Effects/FidelityFX-FSR/blob/a21ffb8f6c13233ba336352bdff293894c706575/screenshot.png)
 
 AMD FidelityFX Super Resolution (FSR) is an open source, high-quality solution for producing high resolution frames from lower resolution inputs.
 

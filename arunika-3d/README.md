@@ -128,7 +128,7 @@ node --test tests/systems.mjs tests/runtime.mjs teluk-bara/tests/*.mjs
 python3 -B tests/generator.py
 ```
 
-SHA256SUMS memeriksa keadaan saat paket dibuat. Setelah mengedit file, perbedaan checksum di salinan kerja memang diharapkan. Simpan arsip asli. Jika platform memiliki batas ukuran unggahan atau jumlah berkas, ekstrak lewat workspace. Alternatifnya berikan SKILL.md, references/ dan file yang dibutuhkan saja. Skill ini tidak mengubah izin sandbox.
+Jalankan `python3 -B scripts/kit.py check` dari folder ini. SHA256SUMS memeriksa inti dan manifest tiap bidang. Masing-masing studio/<bagian>/SHA256SUMS menggunakan jalur relatif terhadap folder skill. Bagian opsional yang absen muncul di optionalPartsAbsent. Setelah mengedit file, perbedaan checksum di salinan kerja memang diharapkan. Simpan arsip asli. Jika platform memiliki batas ukuran unggahan atau jumlah berkas, ekstrak lewat workspace. Alternatifnya berikan SKILL.md, references/ dan file yang dibutuhkan saja. Skill ini tidak mengubah izin sandbox.
 
 
 ### Tes browser dan CI
@@ -142,7 +142,7 @@ python3 -B tests/browser.py
 python3 -B tests/teluk.py
 ~~~
 
-Semua preset dijalankan di browser sampai HUD muncul. Skenario blank menguji menang, kalah, perubahan tombol, simpan, muat, konfirmasi ulang, sentuhan dan kehilangan WebGL. Tes simulasi Node memakai input serta penempatan terkontrol untuk memeriksa hasil akhir tiap preset. Tes Teluk Bara mencakup gerak mobil, jeda, pemuatan ulang, suara dan pemulihan WebGL. Browser perangkat lunak tidak mengukur performa GPU atau menggantikan uji perangkat fisik.
+Pada checkout, audit/test_browser.py menguji plan, new dan build untuk seluruh preset serta menang, kalah, ulang, sentuh dan resize dengan Chromium SwiftShader. Skenario blank menguji menang, kalah, perubahan tombol, simpan, muat, konfirmasi ulang, sentuhan dan kehilangan WebGL. Tes simulasi Node memakai input serta penempatan terkontrol untuk memeriksa hasil akhir tiap preset. Tes Teluk Bara mencakup gerak mobil, jeda, pemuatan ulang, suara dan pemulihan WebGL. Browser perangkat lunak tidak mengukur performa GPU atau menggantikan uji perangkat fisik.
 
 [Definisi GitHub Actions](ci/arunika.yml) dipasang di .github/workflows/arunika.yml pada root repo untuk menjalankan rangkaian ini. Tes arsip memerlukan checkout Git lengkap dengan Skill.zip dan 12 ZIP di paket/. Pengujian model bahasa bersifat opsional dan terpisah dari CI.
 

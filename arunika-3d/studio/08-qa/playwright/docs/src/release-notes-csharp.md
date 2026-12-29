@@ -62,7 +62,7 @@ MP4 recording is Chromium-only. Use `.webm` for VP9 recording in any browser. Th
 #### Test runner integration
 
 - The NUnit, MSTest, xUnit and xUnit v3 base classes now read `PLAYWRIGHT_BROWSER` to select `chromium`, `firefox` or `webkit`. It takes precedence over `BROWSER` and the `BrowserName` run setting. `BROWSER` still works when it names a supported browser; other values are now ignored.
-- The [test runner base classes](./test-runners.md) now honor each test class's launch and connect options when reusing browsers. Override `LaunchOptionsAsync` to give a class its own launch options. New `MaxBrowsersPerWorker` run setting controls how many browsers with different options each worker keeps; it defaults to `1`.
+- The [test runner base classes](test-runners-csharp.md) now honor each test class's launch and connect options when reusing browsers. Override `LaunchOptionsAsync` to give a class its own launch options. New `MaxBrowsersPerWorker` run setting controls how many browsers with different options each worker keeps; it defaults to `1`.
 
 ### Breaking Changes ⚠️
 
@@ -109,7 +109,7 @@ Console.WriteLine(normalized.ToString());
 
 - New option [`option: CDPSession.send.timeout`] in [`method: CDPSession.send`].
 - New [PlaywrightAssertionException] is thrown when a Playwright assertion is not met. It extends [PlaywrightException], so `catch (PlaywrightException)` blocks catch it as well.
-- New `ActionTimeout` and `NavigationTimeout` run settings set the default timeouts of every context that the NUnit, MSTest, xUnit and xUnit v3 base classes create. Set them in the [`.runsettings` file](./test-runners.md#using-the-runsettings-file) or on the command line:
+- New `ActionTimeout` and `NavigationTimeout` run settings set the default timeouts of every context that the NUnit, MSTest, xUnit and xUnit v3 base classes create. Set them in the [`.runsettings` file](test-runners-csharp.md#using-the-runsettings-file) or on the command line:
 
   ```xml
   <RunSettings>
@@ -733,7 +733,7 @@ Playwright now runs on [Chrome for Testing](https://googlechromelabs.github.io/c
 
 We're expecting no functional changes to come from this switch. The biggest change is the new icon and title in your toolbar.
 
-![new and old logo](./images/cft-logo-change.png)
+[new and old logo](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/cft-logo-change.png)
 
 If you still see an unexpected behaviour change, please [file an issue](https://github.com/microsoft/playwright/issues/new).
 
@@ -948,7 +948,7 @@ This version was also tested against the following stable channels:
 
 ### Support for Xunit
 
-* Support for xUnit 2.8+ via [Microsoft.Playwright.Xunit](https://www.nuget.org/packages/Microsoft.Playwright.Xunit). Follow our [Getting Started](./intro.md) guide to learn more.
+* Support for xUnit 2.8+ via [Microsoft.Playwright.Xunit](https://www.nuget.org/packages/Microsoft.Playwright.Xunit). Follow our [Getting Started](intro-csharp.md) guide to learn more.
 
 ### Miscellaneous
 
@@ -995,9 +995,9 @@ await Expect(page.Locator("body")).ToMatchAriaSnapshotAsync(@"
 ");
 ```
 
-You can generate this assertion with [Test Generator](./codegen) or by calling [`method: Locator.ariaSnapshot`].
+You can generate this assertion with [Test Generator](codegen.md) or by calling [`method: Locator.ariaSnapshot`].
 
-Learn more in the [aria snapshots guide](./aria-snapshots).
+Learn more in the [aria snapshots guide](aria-snapshots.md).
 
 ### Tracing groups
 
@@ -1284,7 +1284,7 @@ await Page.RemoveLocatorHandlerAsync(locator);
 
 **Miscellaneous options**
 
-- New method [`method: FormData.append`] allows to specify repeating fields with the same name in [`Multipart`](./api/class-apirequestcontext#api-request-context-fetch-option-multipart) option in `APIRequestContext.FetchAsync()`:
+- New method [`method: FormData.append`] allows to specify repeating fields with the same name in [`Multipart`](api/class-apirequestcontext.md#api-request-context-fetch-option-multipart) option in `APIRequestContext.FetchAsync()`:
   ```csharp
   var formData = Context.APIRequest.CreateFormData();
   formData.Append("file", new FilePayload()
@@ -1302,7 +1302,7 @@ await Page.RemoveLocatorHandlerAsync(locator);
   var response = await Context.APIRequest.PostAsync("https://example.com/uploadFiles", new() { Multipart = formData });
   ```
 
-- [`method: PageAssertions.toHaveURL`] now supports `IgnoreCase` [option](./api/class-pageassertions#page-assertions-to-have-url-option-ignore-case).
+- [`method: PageAssertions.toHaveURL`] now supports `IgnoreCase` [option](api/class-pageassertions.md#page-assertions-to-have-url-option-ignore-case).
 
 ### Browser Versions
 
@@ -1905,7 +1905,7 @@ This version was also tested against the following stable channels:
 
 ### New .runsettings file support
 
-`Microsoft.Playwright.NUnit` and `Microsoft.Playwright.MSTest` will now consider the `.runsettings` file and passed settings via the CLI when running end-to-end tests. See in the [documentation](./test-runners) for a full list of supported settings.
+`Microsoft.Playwright.NUnit` and `Microsoft.Playwright.MSTest` will now consider the `.runsettings` file and passed settings via the CLI when running end-to-end tests. See in the [documentation](test-runners-csharp.md) for a full list of supported settings.
 
 The following does now work:
 
@@ -1969,13 +1969,13 @@ Linux support looks like this:
 
 ### New introduction docs
 
-We rewrote our Getting Started docs to be more end-to-end testing focused. Check them out on [playwright.dev](./intro).
+We rewrote our Getting Started docs to be more end-to-end testing focused. Check them out on [playwright.dev](intro-csharp.md).
 
 ## Version 1.23
 
 ### API Testing
 
-Playwright for .NET 1.23 introduces new [API Testing](./api/class-apirequestcontext) that lets you send requests to the server directly from .NET!
+Playwright for .NET 1.23 introduces new [API Testing](api/class-apirequestcontext.md) that lets you send requests to the server directly from .NET!
 Now you can:
 
 - test your server API
@@ -1995,7 +1995,7 @@ Console.WriteLine(await response.TextAsync());
 Console.WriteLine((await response.JsonAsync())?.GetProperty("foo").GetString());
 ```
 
-Read more about it in our [API testing guide](./api-testing).
+Read more about it in our [API testing guide](api-testing-csharp.md).
 
 ### Network Replay
 
@@ -2125,7 +2125,7 @@ Note that the new methods [`method: Page.routeFromHAR`] and [`method: BrowserCon
   Read more in [our documentation](./locators.md#locate-by-role).
 - New `scale` option in [`method: Page.screenshot`] for smaller sized screenshots.
 - New `caret` option in [`method: Page.screenshot`] to control text caret. Defaults to `"hide"`.
-- We now ship a designated .NET docker image `mcr.microsoft.com/playwright/dotnet`. Read more in [our documentation](./docker).
+- We now ship a designated .NET docker image `mcr.microsoft.com/playwright/dotnet`. Read more in [our documentation](docker.md).
 
 ### Behavior Changes
 
@@ -2147,7 +2147,7 @@ This version was also tested against the following stable channels:
 
 ### Web-First Assertions
 
-Playwright for .NET 1.20 introduces [Web-First Assertions](./test-assertions).
+Playwright for .NET 1.20 introduces [Web-First Assertions](test-assertions-csharp-java-python.md).
 
 Consider the following example:
 
@@ -2174,7 +2174,7 @@ fetched Node has the `"Submitted"` text. It will be re-fetching the node and
 checking it over and over, until the condition is met or until the timeout is
 reached. You can pass this timeout as an option.
 
-Read more in [our documentation](./test-assertions).
+Read more in [our documentation](test-assertions-csharp-java-python.md).
 
 ### Other Updates
 
@@ -2208,7 +2208,7 @@ This version was also tested against the following stable channels:
   await Page.Locator("article", new() { Has = Page.Locator(".highlight") }).ClickAsync();
   ```
 
-  Read more in [locator documentation](./api/class-locator#locator-locator)
+  Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 - New [`method: Locator.page`]
 - [`method: Page.screenshot`] and [`method: Locator.screenshot`] now automatically hide blinking caret
@@ -2236,13 +2236,13 @@ This version was also tested against the following stable channels:
     await Page.Locator("li", new() { HasTextString = "My Item" })
               .Locator("button").click();
     ```
-    Read more in [locator documentation](./api/class-locator#locator-locator)
+    Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 
 ### New APIs & changes
 
-- [`AcceptDownloads`](./api/class-browser#browser-new-context-option-accept-downloads) option now defaults to `true`.
-- [`Sources`](./api/class-tracing#tracing-start-option-sources) option to embed sources into traces.
+- [`AcceptDownloads`](api/class-browser.md#browser-new-context-option-accept-downloads) option now defaults to `true`.
+- [`Sources`](api/class-tracing.md#tracing-start-option-sources) option to embed sources into traces.
 
 ### Browser Versions
 
@@ -2261,7 +2261,7 @@ This version was also tested against the following stable channels:
 
 ### Frame Locators
 
-Playwright 1.17 introduces [frame locators](./api/class-framelocator) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
+Playwright 1.17 introduces [frame locators](api/class-framelocator.md) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
 
 <img src="https://user-images.githubusercontent.com/746130/142082759-2170db38-370d-43ec-8d41-5f9941f57d83.png" alt="Graphics" width="600" height="237" />
 
@@ -2272,7 +2272,7 @@ var locator = page.FrameLocator("#my-frame").Locator("text=Submit");
 await locator.ClickAsync();
 ```
 
-Read more at [our documentation](./api/class-framelocator).
+Read more at [our documentation](api/class-framelocator.md).
 
 ### Trace Viewer Update
 
@@ -2305,8 +2305,8 @@ Playwright Trace Viewer is now **available online** at https://trace.playwright.
 
 ### New APIs
 
-- Tracing now supports a [`'title'`](./api/class-tracing#tracing-start-option-title) option
-- Page navigations support a new [`'commit'`](./api/class-page#page-goto) waiting option
+- Tracing now supports a [`'title'`](api/class-tracing.md#tracing-start-option-title) option
+- Page navigations support a new [`'commit'`](api/class-page.md#page-goto) waiting option
 
 ## Version 1.16
 
@@ -2329,7 +2329,7 @@ Read more about [`method: Locator.waitFor`].
 - run trace viewer with `pwsh bin/Debug/netX/playwright.ps1 show-trace` and drop trace files to the trace viewer PWA
 - better visual attribution of action targets
 
-Read more about [Trace Viewer](./trace-viewer).
+Read more about [Trace Viewer](trace-viewer.md).
 
 ### Browser Versions
 
@@ -2396,11 +2396,11 @@ Set `setStrict(true)` in your action calls to opt in.
 await page.Locator("button", new() { Strict = true });
 ```
 
-#### 📍 New [**Locators API**](./api/class-locator)
+#### 📍 New [**Locators API**](api/class-locator.md)
 
 Locator represents a view to the element(s) on the page. It captures the logic sufficient to retrieve the element at any given moment.
 
-The difference between the [Locator](./api/class-locator) and [ElementHandle](./api/class-elementhandle) is that the latter points to a particular element, while [Locator](./api/class-locator) captures the logic of how to retrieve that element.
+The difference between the [Locator](api/class-locator.md) and [ElementHandle](api/class-elementhandle.md) is that the latter points to a particular element, while [Locator](api/class-locator.md) captures the logic of how to retrieve that element.
 
 Also, locators are **"strict" by default**!
 
@@ -2409,7 +2409,7 @@ var locator = page.Locator("button");
 await locator.ClickAsync();
 ```
 
-Learn more in the [documentation](./api/class-locator).
+Learn more in the [documentation](api/class-locator.md).
 
 #### 🧩 Experimental [**React**](./other-locators.md) and [**Vue**](./other-locators.md) selector engines
 
@@ -2457,7 +2457,7 @@ await button.ClickAsync("button >> visible=true");
 
 #### New and Overhauled Guides
 
-- [Intro](./intro.md)
+- [Intro](intro-csharp.md)
 - [Authentication](./auth.md)
 
 #### Browser Versions
@@ -2494,4 +2494,4 @@ This version of Playwright was also tested against the following stable channels
 - Google Chrome 91
 - Microsoft Edge 91
 
-
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

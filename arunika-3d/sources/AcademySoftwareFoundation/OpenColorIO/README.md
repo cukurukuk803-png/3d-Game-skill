@@ -65,7 +65,7 @@ OpenColorIO Project Governance
 ------------------------------
 
 OpenColorIO is governed by the Academy Software Foundation (ASWF). See 
-[GOVERNANCE.md](GOVERNANCE.md) for detailed information about how the project 
+[GOVERNANCE.md](https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/3bbdb9a5771cd6003a5fc0224a8c4564351b93db/GOVERNANCE.md) for detailed information about how the project 
 operates.
 
 Web Resources
@@ -129,7 +129,7 @@ DNEG, and many individuals. See
 [Contributors](https://github.com/AcademySoftwareFoundation/OpenColorIO/graphs/contributors)
 for a complete list.
 
-See [THIRD-PARTY.md](THIRD-PARTY.md) for license information
+See [THIRD-PARTY.md](https://github.com/AcademySoftwareFoundation/OpenColorIO/blob/3bbdb9a5771cd6003a5fc0224a8c4564351b93db/THIRD-PARTY.md) for license information
 about portions of OpenColorIO that have been imported from other projects.
 
 ---

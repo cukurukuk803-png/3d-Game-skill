@@ -368,5 +368,7 @@ Playwright MCP is not a security boundary. Options such as `--allowed-origins`, 
 
 -   [Explore the full Playwright MCP documentation](https://playwright.dev/mcp/introduction)
 -   [Use `playwright-cli` with coding agents](./getting-started-cli.md)
--   [Write tests using web-first assertions, page fixtures, and locators](./writing-tests.md)
+-   [Write tests using web-first assertions, page fixtures, and locators](writing-tests-js.md)
 -   [Learn more about the Trace Viewer](./trace-viewer.md)
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

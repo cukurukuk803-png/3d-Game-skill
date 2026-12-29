@@ -51,7 +51,7 @@
 
 深色背景与渐变柔光形成统一舞台，工具保持各自的品牌色。产品标题用无衬线粗体，输入、选项与界面数据用常规字重。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-bc7b69f5-1816-4961-9501-754feba2e5b2/source/assets/reference-1.webp)
 
 ## 每种工具，给一种对应成果
 
@@ -262,3 +262,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

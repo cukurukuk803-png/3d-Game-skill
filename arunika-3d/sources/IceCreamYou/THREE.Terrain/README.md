@@ -223,9 +223,9 @@ dependency. It covers seeded terrain construction, normalization callbacks,
 analysis, blended materials, instanced grass, and browser-only heightmap
 conversion.
 
-There is also a [statistics simulation](statistics/) that compares procedural
+There is also a [statistics simulation](https://github.com/IceCreamYou/THREE.Terrain/tree/cea97f08bd2bd259966d831a24bf52395d345f01/statistics) that compares procedural
 generation methods. Run it with `npm start` and open `/statistics/`, or see
-[statistics/README.md](statistics/README.md).
+[statistics/README.md](https://github.com/IceCreamYou/THREE.Terrain/blob/cea97f08bd2bd259966d831a24bf52395d345f01/statistics/README.md).
 
 ### Static hosting (GitHub Pages)
 

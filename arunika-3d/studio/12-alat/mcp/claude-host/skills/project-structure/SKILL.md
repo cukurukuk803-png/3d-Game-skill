@@ -7,7 +7,7 @@ disable-model-invocation: false
 # Project structure
 
 The top-level tree, with each server's package name and registry, is in
-[`AGENTS.md`](../../../AGENTS.md) under **Project structure**. This skill is the
+[`AGENTS.md`](../../../AGENTS.upstream.md) under **Project structure**. This skill is the
 level below it: what is inside each server, and where a new file goes. Test
 placement and harnesses are `/testing`; building and running a server is
 `/local-dev`.
@@ -120,3 +120,5 @@ When a file or directory is added, removed, renamed or given a different
 purpose, every entry that describes it changes in the same PR (`AGENTS.md`,
 **Maintenance rules**): the root `README.md`, the server's own `README.md`,
 the tree in `AGENTS.md`, and for `everything`, `docs/structure.md`.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

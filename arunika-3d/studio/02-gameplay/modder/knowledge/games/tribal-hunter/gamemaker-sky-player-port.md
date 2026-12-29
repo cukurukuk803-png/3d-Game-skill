@@ -70,9 +70,9 @@ content.
   the project's backup found a **4,620,440-byte CODE chunk**. The donor was also
   checked for nonempty VM code; don't infer VM support from the engine name alone.
 
-[Installed Steam build evidence](media/installed-build.png),
-[public branch evidence](media/public-branch.png),
-[1.0.2.4 announcement evidence](media/version-news.png).
+[Installed Steam build evidence](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/knowledge/games/tribal-hunter/media/installed-build.png),
+[public branch evidence](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/knowledge/games/tribal-hunter/media/public-branch.png),
+[1.0.2.4 announcement evidence](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/knowledge/games/tribal-hunter/media/version-news.png).
 These are user-provided Steam screenshots, not independently fetched manifests.
 
 The local host executable SHA-256 captured during this write-up was
@@ -917,7 +917,7 @@ frames by revision 33), and a defeat WAV. Who made them isn't recorded here.
   archive/scenario validation and this field note.
 
 The early contribution history and model identification above are supplied by
-the human, supported by the [local Qwen model information screenshot](media/qwen-model-info.png).
+the human, supported by the [local Qwen model information screenshot](https://github.com/rehan-remade/universal-modder/blob/a34eae75732d7fd5e7810abde188063e72829525/knowledge/games/tribal-hunter/media/qwen-model-info.png).
 The Qwen/Astra/Sol division of work was clarified by the human on 2026-10-20.
 GPT Astra and GPT Sol are credited under the names supplied; no more specific
 model versions are asserted.
@@ -964,3 +964,5 @@ were the [game's Steam page](https://store.steampowered.com/app/1379870/Tribal_H
 [0.9.2.0 release](https://github.com/UnderminersTeam/UndertaleModTool/releases/tag/0.9.2.0).
 These establish project identity and tool provenance, not an independent replay
 of this mod.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

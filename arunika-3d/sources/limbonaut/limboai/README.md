@@ -26,13 +26,13 @@ If you enjoy using LimboAI, please **consider supporting** my efforts with a don
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Y8Y2TCNH0)
 
-![Textured screenshot](doc/images/behavior-tree-editor-debugger.png)
+[Textured screenshot](https://github.com/limbonaut/limboai/blob/fb3ff803e97c0f0fd49f57c9b7ffb1f949f2c048/doc/images/behavior-tree-editor-debugger.png)
 
 Behavior Trees are powerful hierarchical structures used to model and control the behavior of agents in a game (e.g., characters, enemies). They are designed to make it easier to create rich and highly modular behaviors for your games. To learn more about behavior trees, check out [Introduction to Behavior Trees](https://limboai.readthedocs.io/en/stable/behavior-trees/introduction.html) and our demo project, which includes a tutorial.
 
 ## Demonstration
 
-![Charger from Demo](doc/images/demo_charger.gif)
+[Charger from Demo](https://github.com/limbonaut/limboai/blob/fb3ff803e97c0f0fd49f57c9b7ffb1f949f2c048/doc/images/demo_charger.gif)
 
 > [!NOTE]
 > **Demo project** lives in the `demo` folder, and is available separately in [**Releases**](https://github.com/limbonaut/limboai/releases).

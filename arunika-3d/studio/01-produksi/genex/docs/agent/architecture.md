@@ -472,7 +472,7 @@ checkpoints are specified in [local models](../local-models.md) and
 ## Harness runtime
 
 The harness is TypeScript run by type stripping, dependency-free, with `.ts` import specifiers; see
-the [harness runtime guide](../harness-runtime.md) and [src notes](../../src/AGENTS.md#harness-seed).
+the [harness runtime guide](../harness-runtime.md) and [src notes](../../src/AGENTS.upstream.md#harness-seed).
 The Loop (`loop/director.ts`, its parts in `loop/director/` and `loop/director/open/`) shares
 primitives from `loop/git.ts`,
 `health-check.ts`, `config.ts` and `outcomes.ts`, and its workers are
@@ -1105,7 +1105,7 @@ managed local runtime; core has no Blender tool of its own.
   library-validation exemption, so third-party native addons do not load); the `APPLE_API_*` key
   notarizes. A signed build refuses a `local.` bundle id. Windows makes a per-user Squirrel
   `Genex-Setup.exe`, signed in releases by
-  [SignPath](../../.github/actions/windows-signpath/action.yml) (locally by `WINDOWS_SIGN_*`); Squirrel's `--squirrel-*` launches only create or remove the
+  [SignPath](../../github-host/actions/windows-signpath/action.yml) (locally by `WINDOWS_SIGN_*`); Squirrel's `--squirrel-*` launches only create or remove the
   shortcuts and exit ([`src/main/windows-install.ts`](../../src/main/windows-install.ts)). Fuses (`FusesPlugin`) keep run-as-node and
   file:// privileges, turn off `NODE_OPTIONS` and `--inspect`, and require the integrity-checked
   `app.asar`. [`src/main/auto-update.ts`](../../src/main/auto-update.ts) wires `update-electron-app`
@@ -1133,3 +1133,4 @@ Scope and commands are in [verification](verification.md). Suites that hold the 
 | Harness loop incidents | `harness-incidents.test.ts` (`npm run verify:harness`) |
 | Boundaries and import cycles | `npm run verify:architecture` |
 
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

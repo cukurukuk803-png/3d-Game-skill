@@ -60,7 +60,7 @@ Suite this test case belongs to.
 * since: v1.10
 - type: <[int]>
 
-Contains the repeat index when running in "repeat each" mode. This mode is enabled by passing `--repeat-each` to the [command line](../test-cli.md).
+Contains the repeat index when running in "repeat each" mode. This mode is enabled by passing `--repeat-each` to the [command line](../test-cli-js.md).
 
 ## property: TestCase.results
 * since: v1.10
@@ -74,7 +74,7 @@ Results for each run of this test.
 
 The maximum number of retries given to this test in the configuration. With conditional retries, this is updated after each failed attempt to the number of retries that applies to that failure.
 
-Learn more about [test retries](../test-retries.md#retries).
+Learn more about [test retries](../test-retries-js.md#retries).
 
 ## property: TestCase.tags
 * since: v1.42
@@ -82,7 +82,7 @@ Learn more about [test retries](../test-retries.md#retries).
 
 The list of tags defined on the test or suite via [`method: Test.(call)`] or [`method: Test.describe`], as well as `@`-tokens extracted from test and suite titles.
 
-Learn more about [test tags](../test-annotations.md#tag-tests).
+Learn more about [test tags](../test-annotations-js.md#tag-tests).
 
 ## property: TestCase.timeout
 * since: v1.10
@@ -107,3 +107,5 @@ Returns a list of titles from the root down to this test.
 - returns: "TestCaseType" <"test">
 
 Returns "test". Useful for detecting test cases in [`method: Suite.entries`].
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

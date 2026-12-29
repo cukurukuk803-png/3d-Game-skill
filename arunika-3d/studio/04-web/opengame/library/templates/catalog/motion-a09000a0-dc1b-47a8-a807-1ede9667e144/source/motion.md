@@ -49,7 +49,7 @@
 
 先建立主设计帧，再通过侧栏输入带来源的需求。画布、输入和引用可以轮流放大，但设计标题与关键轮廓持续可辨，避免切换成另一份作品。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-a09000a0-dc1b-47a8-a807-1ede9667e144/source/assets/reference-1.webp)
 
 ## 来源先于修改出现
 
@@ -249,3 +249,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

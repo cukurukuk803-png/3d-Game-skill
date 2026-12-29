@@ -101,7 +101,7 @@ Here are the most popular Playwright actions. For the complete list, check the [
 
 ## Assertions
 
-Playwright includes [test assertions](./test-assertions.md) in the form of `expect` function. To make an assertion, call `expect(value)` and choose a matcher that reflects the expectation.
+Playwright includes [test assertions](test-assertions-js.md) in the form of `expect` function. To make an assertion, call `expect(value)` and choose a matcher that reflects the expectation.
 
 Playwright includes async matchers that wait until the expected condition is met. Using these matchers makes tests non-flaky and resilient. For example, this code waits until the page gets the title containing "Playwright":
 
@@ -109,7 +109,7 @@ Playwright includes async matchers that wait until the expected condition is met
 await expect(page).toHaveTitle(/Playwright/);
 ```
 
-Here are the most popular async assertions. For the complete list, see [assertions guide](./test-assertions.md):
+Here are the most popular async assertions. For the complete list, see [assertions guide](test-assertions-js.md):
 
 | Assertion | Description |
 | :- | :- |
@@ -133,7 +133,7 @@ expect(success).toBeTruthy();
 
 ### Test Isolation
 
-Playwright Test is based on the concept of [test fixtures](./test-fixtures.md) such as the [built in page fixture](./test-fixtures#built-in-fixtures), which is passed into your test. Pages are [isolated between tests due to the Browser Context](./browser-contexts), which is equivalent to a brand new browser profile. Every test gets a fresh environment, even when multiple tests run in a single browser.
+Playwright Test is based on the concept of [test fixtures](test-fixtures-js.md) such as the [built in page fixture](test-fixtures-js.md#built-in-fixtures), which is passed into your test. Pages are [isolated between tests due to the Browser Context](browser-contexts.md), which is equivalent to a brand new browser profile. Every test gets a fresh environment, even when multiple tests run in a single browser.
 
 ```js title="tests/example.spec.ts"
 import { test } from '@playwright/test';
@@ -149,7 +149,7 @@ test('another test', async ({ page }) => {
 
 ### Using Test Hooks
 
-You can use various [test hooks](./api/class-test.md) such as `test.describe` to declare a group of tests and `test.beforeEach` and `test.afterEach` which are executed before/after each test. Other hooks include the `test.beforeAll` and `test.afterAll` which are executed once per worker before/after all tests.
+You can use various [test hooks](test-api/class-test.md) such as `test.describe` to declare a group of tests and `test.beforeEach` and `test.afterEach` which are executed before/after each test. Other hooks include the `test.beforeAll` and `test.afterAll` which are executed once per worker before/after all tests.
 
 ```js title="tests/example.spec.ts"
 import { test, expect } from '@playwright/test';
@@ -169,9 +169,10 @@ test.describe('navigation', () => {
 
 ## What's Next
 
-- [Run single test, multiple tests, headed mode](./running-tests.md)
+- [Run single test, multiple tests, headed mode](running-tests-js.md)
 - [Generate tests with Codegen](./codegen-intro.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
-- [Explore UI Mode](./test-ui-mode.md)
+- [See a trace of your tests](trace-viewer-intro-js.md)
+- [Explore UI Mode](test-ui-mode-js.md)
 - [Run tests on CI with GitHub Actions](./ci-intro.md)
 
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

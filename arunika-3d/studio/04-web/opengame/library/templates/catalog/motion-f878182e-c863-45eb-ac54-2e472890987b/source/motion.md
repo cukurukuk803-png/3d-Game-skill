@@ -49,7 +49,7 @@
 
 品牌位于中心，彩色指针与短气泡从周边进入。多人回应可以交错，但不覆盖主标题；黑底、浅色字和绿紫橙参与者标记形成清楚分工。品牌与活动名使用中粗无衬线，气泡使用较小常规字重。
 
-![0.00s · 构图参考](assets/reference-1.webp)
+[0.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-f878182e-c863-45eb-ac54-2e472890987b/source/assets/reference-1.webp)
 
 ## 回应聚成活动预告
 
@@ -202,3 +202,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

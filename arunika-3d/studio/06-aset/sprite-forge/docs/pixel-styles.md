@@ -263,7 +263,7 @@ For hibit effects we recommend **[pixelfx](https://github.com/patch-gg/pixelfx)*
   </tr>
 </table>
 
-Full 50 s of autopilot play, same seed: [with pixelfx FX (MP4)](../src/hibit/pip-star-grove-pixelfx.mp4) · [with image-route FX (MP4)](../src/hibit/pip-star-grove-imagegen.mp4).
+Full 50 s of autopilot play, same seed: [with pixelfx FX (MP4)](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/hibit/pip-star-grove-pixelfx.mp4) · [with image-route FX (MP4)](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/hibit/pip-star-grove-imagegen.mp4).
 
 | Measured on the live run (2026-11-06) | |
 |---|---:|
@@ -285,3 +285,5 @@ What's new:
   <br />
   <em>Forge Bot: the earlier bold pixel finish, then hibit with the outline from the image (auto), the palette's shades (selective) and a fixed studio orange.</em>
 </p>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

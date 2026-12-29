@@ -71,17 +71,17 @@ We load the following textures:
 
 `uv-grid-diag.png` (1024x1024):
 
-![A 16x16 grid of cells, changing color diagonally, cycling numbers 0-1A-F](uv-grid-diag.png)
+[A 16x16 grid of cells, changing color diagonally, cycling numbers 0-1A-F](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/uv-grid-diag.png)
 
 `splat1.png` (665x584):
 
-![A splatter with transparency that can be used as a mask](splat1.png)
+[A splatter with transparency that can be used as a mask](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/splat1.png)
 
 Note that these textures are not the same size. In particular, the UV grid has been scaled down so it will fit in the game, and then moved slightly off-screen.
 
 The game renders like this:
 
-![The final output of the game](game-final.png)
+[The final output of the game](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/game-final.png)
 
 Let's explore how we get there.
 
@@ -89,7 +89,7 @@ Let's explore how we get there.
 
 If we weren't using a mask, we'd just draw everything onto the screen in its final position. The textures you see above are transformed and drawn to the game canvas, like this:
 
-![Game without mask](game-regular.png)
+[Game without mask](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/game-regular.png)
 
 ### Internal Space
 
@@ -97,13 +97,13 @@ When we draw filters, such as a mask, we have to use a different canvas called a
 
 Before we get to the masked object, we have already taken several draw steps, including clearing the main canvas, drawing a background color, and drawing the gradient and `maskSprite`. The main game canvas is 1280x720.
 
-![Step 1: Background](step-001-background.png)
+[Step 1: Background](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/step-001-background.png)
 
 As we start drawing the masked sprite, we 'untransform' it. This removes all scale, rotation, and position, and effectively restores it to its original state. Note that we **center** the sprite at this time! Regardless of origin, we make it all appear inside the framebuffer. This is the 'internal space' where internal filters operate.
 
 It looks just like the original texture, and is 1024x1024, even though the object itself is scaled down:
 
-![Step 2: Internal Base](step-002-internal-base.png)
+[Step 2: Internal Base](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/step-002-internal-base.png)
 
 > This does look exactly like the original, but I took it from a screenshot.
 
@@ -119,7 +119,7 @@ Well, we take the result of the last step, and just apply the texture as a mask.
 
 The GL rendering system doesn't care. It treats texture coordinates as 0-1, whatever the source texture. It _stretches_ the texture to match. The result:
 
-![Step 3A: Texture Mask](step-003A-texture-mask.png)
+[Step 3A: Texture Mask](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/step-003A-texture-mask.png)
 
 See how the smaller mask texture has been stretched to fit the larger internal space.
 
@@ -133,7 +133,7 @@ To do this, we draw the game objects through a dedicated camera owned by the mas
 
 Here, the result is simple: we draw the sprite with whatever transforms we originally gave it. In this case, it's at 0,0, with origin 0,0 and scale 2. The result:
 
-![Step 3: Game Object Mask](step-003-game-object-mask.png)
+[Step 3: Game Object Mask](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/step-003-game-object-mask.png)
 
 Note that the object doesn't perfectly fit in the internal space any more. It is no longer stretched.
 
@@ -141,13 +141,13 @@ Note that the object doesn't perfectly fit in the internal space any more. It is
 
 With the mask texture ready, we now return to the same flow as simple textures: we apply the framebuffer as a mask. The result is drawn to a new framebuffer (we're on our third temporary framebuffer, but don't worry, they get recycled).
 
-![Step 4: Game Object Mask applied](step-004-mask-applied.png)
+[Step 4: Game Object Mask applied](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/step-004-mask-applied.png)
 
 Note how everything stays the same: the mask texture is still going out of bounds, and the base texture hasn't changed size or position.
 
 Finally, we take the masked object's original transform, and use it with the texture from this framebuffer. _Now_ we change size and position, transforming the texture into its final position in the game world.
 
-![Step 5: Masked object transformed into the game world](game-final.png)
+[Step 5: Masked object transformed into the game world](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/game-final.png)
 
 And we're done!
 
@@ -159,7 +159,7 @@ And we're done!
 
 Note that the mask object has a particular transform. It is at 0,0, its scale is 2, and its origin is 0,0. What happens if we don't apply any of these transforms, and leave it at 0,0?
 
-![Game with no mask object transforms](game-no-transform.png)
+[Game with no mask object transforms](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/game-no-transform.png)
 
 Well, that doesn't look the same at all. What happened?
 
@@ -167,7 +167,7 @@ You can see some clues in the background. The mask object is no longer fully pos
 
 The same is true for the mask framebuffer. The game object is drawn over the corner, and most of it is out of view.
 
-![Step 3B: Untransformed mask object](step-003B-untransformed-mask.png)
+[Step 3B: Untransformed mask object](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/step-003B-untransformed-mask.png)
 
 > That's not a small image; it's still 1024x1024. Most of it is just empty.
 
@@ -187,14 +187,16 @@ External space doesn't use the target's transforms. It stays where it is, and us
 
 If we draw a simple texture mask, the texture is stretched to the size of the whole screen. It ignores the transform of the target sprite. This could be good for cases like mirrors and screens, where the mask is not part of the objects. (Here I've transformed the mask object to display the way the texture is stretched; that transform is not used for the mask.)
 
-![Game with external texture mask](game-external-texture.png)
+[Game with external texture mask](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/game-external-texture.png)
 
 If we draw a game object mask, it is not transformed. Here, although the mask target is scaled and transformed, it still uses the current position of the mask object on the screen. (In this case, transforming the mask object _does_ make a difference!)
 
-![Game with external game object mask](game-external-game-object.png)
+[Game with external game object mask](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/Phaser%204%20Internal%20Space%20Guide/game-external-game-object.png)
 
 Note that some objects _must_ use external space for all their filters. (They still have an internal filters object; it just uses external coordinates.) This is because they don't have the information necessary to determine the size of the internal space. Sometimes this is because the object contains many smaller objects moving about unpredictably; sometimes it's because there's a complicated geometry around the edge.
 
 ## Conclusion
 
 We've looked at the process of rendering a mask filter step by step. Hopefully, this illustrates what's going on, and shows you some common pitfalls to avoid when authoring your own masks. Nested transform coordinates can be complicated, so I like to just ignore them. Do your work in the 0-1 space, easy.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

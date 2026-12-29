@@ -13,7 +13,7 @@ the procedure for all of it: classify first, answer the classes that do not
 belong here with a canned response, sweep the rest onto the board unapproved,
 and check the board afterwards.
 
-The **rules** it carries out are in [`AGENTS.md`](../../../AGENTS.md), under
+The **rules** it carries out are in [`AGENTS.md`](../../../AGENTS.upstream.md), under
 **Contributing** and **Issue-driven work style**. The board's IDs, and the
 recipes that add, move and delete cards, are in `board-ops`, and only there:
 **load `board-ops` before the first board write.** Labels for an issue you file
@@ -714,3 +714,5 @@ What the queries account for:
 rule are not defects to backfill in bulk: the audit exists to stop new drift,
 and rewriting settled history destroys the record of when a rule started being
 enforced.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

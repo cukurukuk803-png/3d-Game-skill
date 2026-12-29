@@ -20,7 +20,7 @@ Use a clean disposable test project. Never point a runner at a user’s game.
    This runs `test_run` against real Godot. Require zero failures. Restart after
    changing [preloaded dependencies](testing.md#test-run-freshness-after-dependency-edits).
 3. Exercise changed behavior in the editor. Check readiness, responses, logs,
-   visible changes and undo. Inspect the diff for [accidental saves](../AGENTS.md#live-smoke-scene-hygiene).
+   visible changes and undo. Inspect the diff for [accidental saves](../AGENTS.upstream.md#live-smoke-scene-hygiene).
 4. Run the additional checks below when applicable. Commit only after they pass.
 
 | Change | Additional verification |
@@ -29,7 +29,7 @@ Use a clean disposable test project. Never point a runner at a user’s game.
 | Dispatcher, transport, readiness, routing or reload | [Storm tests](#storm-tests) on a disposable project |
 | Release | [Release gates](releasing.md) on every supported desktop OS |
 
-[CI](../.github/workflows/ci.yml) defines the exact interpreter and OS combinations.
+[CI](../github-host/workflows/ci.yml) defines the exact interpreter and OS combinations.
 It runs all supported Python versions on Linux, both endpoints on Windows and
 the newest on macOS. Read the workflow for the conflict and reload steps.
 [Documentation checks](../tests/unit/test_documentation.py) also run on Markdown-only pull requests.
@@ -85,7 +85,7 @@ editor you started.
 ## Verify lifecycle and updates throughout implementation
 
 Use only isolated projects and separate settings, client configs and capability
-directories. Keep caches outside the project. Follow the [worktree rules](../AGENTS.md#worktrees).
+directories. Keep caches outside the project. Follow the [worktree rules](../AGENTS.upstream.md#worktrees).
 Inspect a clean visible editor before and after each meaningful change. Load
 real handlers first. Keep deliberate failure tests in a separate editor.
 
@@ -279,3 +279,5 @@ Steam or Flatpak runtime, including host clients, private credential access,
 config path resolution and refusals when grants are missing. The
 [Linux reproduction notes](https://github.com/hi-godot/godot-ai/blob/91231285bbfdfd9a882288fdfa1b322f45352130/docs/verification.md#L99-L166)
 record the exact sandbox setup and limits of those observations.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

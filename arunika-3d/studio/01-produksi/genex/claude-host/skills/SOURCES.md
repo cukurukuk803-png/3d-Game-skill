@@ -35,5 +35,7 @@ are unchanged; the other skills retain default automatic discovery.
 
 Repository scope, routing, accessibility baseline and overrides for generic recipes live in
 [the design workflow](../../docs/agent/design.md), with foundations in
-[AGENTS.md](../../AGENTS.md#design-foundations). Cross-references to other upstream skills
+[AGENTS.md](../../AGENTS.upstream.md#design-foundations). Cross-references to other upstream skills
 do not imply they are installed.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -76,7 +76,7 @@ setup('authenticate', async ({ page }) => {
 });
 ```
 
-Create a new `setup` project in the config and declare it as a [dependency](./test-projects.md#dependencies) for all your testing projects. This project will always run and authenticate before all the tests. All testing projects should use the authenticated state as `storageState`.
+Create a new `setup` project in the config and declare it as a [dependency](test-projects-js.md#dependencies) for all your testing projects. This project will always run and authenticate before all the tests. All testing projects should use the authenticated state as `storageState`.
 
 ```js title="playwright.config.ts"
 import { defineConfig, devices } from '@playwright/test';
@@ -130,7 +130,7 @@ Note that you need to delete the stored state when it expires. If you don't need
 
 UI mode will not run the `setup` project by default to improve testing speed. We recommend to authenticate by manually running the `auth.setup.ts` from time to time, whenever existing authentication expires.
 
-First [enable the `setup` project in the filters](./test-ui-mode#filtering-tests), then click the triangle button next to `auth.setup.ts` file, and then disable the `setup` project in the filters again.
+First [enable the `setup` project in the filters](test-ui-mode-js.md#filtering-tests), then click the triangle button next to `auth.setup.ts` file, and then disable the `setup` project in the filters again.
 
 
 ## Moderate: one account per parallel worker
@@ -146,9 +146,9 @@ This is the **recommended** approach for tests that **modify server-side state**
 
 **Details**
 
-We will authenticate once per [worker process](./test-parallel.md#worker-processes), each with a unique account.
+We will authenticate once per [worker process](test-parallel-js.md#worker-processes), each with a unique account.
 
-Create `playwright/fixtures.ts` file that will [override `storageState` fixture](./test-fixtures.md#overriding-fixtures) to authenticate once per worker. Use [`property: TestInfo.parallelIndex`] to differentiate between workers.
+Create `playwright/fixtures.ts` file that will [override `storageState` fixture](test-fixtures-js.md#overriding-fixtures) to authenticate once per worker. Use [`property: TestInfo.parallelIndex`] to differentiate between workers.
 
 ```js title="playwright/fixtures.ts"
 import { test as baseTest, expect } from '@playwright/test';
@@ -518,7 +518,7 @@ test('admin and user', async ({ browser }) => {
 
 You can introduce fixtures that will provide a page authenticated as each role.
 
-Below is an example that [creates fixtures](./test-fixtures.md#creating-a-fixture) for two [Page Object Models](./pom.md) - admin POM and user POM. It assumes `adminStorageState.json` and `userStorageState.json` files were created in the global setup.
+Below is an example that [creates fixtures](test-fixtures-js.md#creating-a-fixture) for two [Page Object Models](./pom.md) - admin POM and user POM. It assumes `adminStorageState.json` and `userStorageState.json` files were created in the global setup.
 
 ```js title="playwright/fixtures.ts"
 import { test as base, type Page, type Locator } from '@playwright/test';
@@ -698,3 +698,5 @@ test('not signed in test', async ({ page }) => {
   // ...
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

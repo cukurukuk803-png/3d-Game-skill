@@ -242,13 +242,13 @@ learn more about them.
 
 ## Assertions
   
-Playwright provides an async function called [Expect](./test-assertions) to assert and wait until the expected condition is met.
+Playwright provides an async function called [Expect](test-assertions-csharp-java-python.md) to assert and wait until the expected condition is met.
 
 ```csharp
 await Expect(Page).ToHaveTitleAsync(new Regex("Playwright"));
 ``` 
   
-Here is the list of the most popular async assertions. Note that there are [many more](./test-assertions.md) to get familiar with:
+Here is the list of the most popular async assertions. Note that there are [many more](test-assertions-csharp-java-python.md) to get familiar with:
 
 | Assertion | Description |
 | :- | :- |
@@ -504,8 +504,10 @@ public class UnitTest1: PageTest
 
 ## What's Next
 
-- [Run single test, multiple tests, headed mode](./running-tests.md)
+- [Run single test, multiple tests, headed mode](running-tests-csharp.md)
 - [Generate tests with Codegen](./codegen-intro.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-csharp.md)
 - [Run tests on CI](./ci-intro.md)
-- [Learn more about the MSTest, NUnit, xUnit, or xUnit v3 base classes](./test-runners.md)
+- [Learn more about the MSTest, NUnit, xUnit, or xUnit v3 base classes](test-runners-csharp.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

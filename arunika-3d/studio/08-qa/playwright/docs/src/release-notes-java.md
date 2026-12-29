@@ -100,7 +100,7 @@ System.out.println(normalized.toString());
 
 ### Announcements
 
-- Playwright for Java now bundles Node.js 26 instead of Node.js 24. On Linux, Node.js 26 requires `libatomic.so.1`. Minimal container images may need [`libatomic1` installed](./intro.md#linux-system-dependency) before running Playwright, including the CLI's `install --with-deps` command.
+- Playwright for Java now bundles Node.js 26 instead of Node.js 24. On Linux, Node.js 26 requires `libatomic.so.1`. Minimal container images may need [`libatomic1` installed](intro-java.md#linux-system-dependency) before running Playwright, including the CLI's `install --with-deps` command.
 
 ### Browser Versions
 
@@ -683,7 +683,7 @@ Playwright now runs on [Chrome for Testing](https://googlechromelabs.github.io/c
 
 We're expecting no functional changes to come from this switch. The biggest change is the new icon and title in your toolbar.
 
-![new and old logo](./images/cft-logo-change.png)
+[new and old logo](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/cft-logo-change.png)
 
 If you still see an unexpected behaviour change, please [file an issue](https://github.com/microsoft/playwright/issues/new).
 
@@ -936,9 +936,9 @@ assertThat(page.locator("body")).matchesAriaSnapshot("""
 """);
 ```
 
-You can generate this assertion with [Test Generator](./codegen) or by calling [`method: Locator.ariaSnapshot`].
+You can generate this assertion with [Test Generator](codegen.md) or by calling [`method: Locator.ariaSnapshot`].
 
-Learn more in the [aria snapshots guide](./aria-snapshots).
+Learn more in the [aria snapshots guide](aria-snapshots.md).
 
 ### Tracing groups
 
@@ -1205,7 +1205,7 @@ page.removeLocatorHandler(locator);
 
 **Miscellaneous options**
 
-- New method [`method: FormData.append`] allows to specify repeating fields with the same name in [`setMultipart`](./api/class-requestoptions#request-options-set-multipart) option in `RequestOptions`:
+- New method [`method: FormData.append`] allows to specify repeating fields with the same name in [`setMultipart`](api/class-requestoptions.md#request-options-set-multipart) option in `RequestOptions`:
   ```java
   FormData formData = FormData.create();
   formData.append("file", new FilePayload("f1.js", "text/javascript",
@@ -1215,7 +1215,7 @@ page.removeLocatorHandler(locator);
   APIResponse response = context.request().post("https://example.com/uploadFile", RequestOptions.create().setMultipart(formData));
   ```
 
-- `expect(page).toHaveURL(url)` now supports `setIgnoreCase` [option](./api/class-pageassertions#page-assertions-to-have-url-option-ignore-case).
+- `expect(page).toHaveURL(url)` now supports `setIgnoreCase` [option](api/class-pageassertions.md#page-assertions-to-have-url-option-ignore-case).
 
 ### Browser Versions
 
@@ -1276,7 +1276,7 @@ This version was also tested against the following stable channels:
 
 ### Experimental JUnit integration
 
-Add new [`@UsePlaywright`](./junit.md) annotation to your test classes to start using Playwright
+Add new [`@UsePlaywright`](junit-java.md) annotation to your test classes to start using Playwright
 fixtures for [Page], [BrowserContext], [Browser], [APIRequestContext] and [Playwright] in the
 test methods.
 
@@ -1354,7 +1354,7 @@ public class MyTest {
 }
 ```
 
-Learn more about the fixtures in our [JUnit guide](./junit.md).
+Learn more about the fixtures in our [JUnit guide](junit-java.md).
 
 ### New Locator Handler
 
@@ -1912,7 +1912,7 @@ This version was also tested against the following stable channels:
 
 ### New APIs & changes
 
-- Default assertions timeout now can be changed with [`setDefaultAssertionTimeout`](./api/class-playwrightassertions#playwright-assertions-set-default-assertion-timeout).
+- Default assertions timeout now can be changed with [`setDefaultAssertionTimeout`](api/class-playwrightassertions.md#playwright-assertions-set-default-assertion-timeout).
 
 ### Announcements
 
@@ -2101,7 +2101,7 @@ This version was also tested against the following stable channels:
 - New options for methods [`method: Page.screenshot`], [`method: Locator.screenshot`] and [`method: ElementHandle.screenshot`]:
   * Option `ScreenshotAnimations.DISABLED` rewinds all CSS animations and transitions to a consistent state
   * Option `mask: Locator[]` masks given elements, overlaying them with pink `#FF00FF` boxes.
-- [Trace Viewer](./trace-viewer) now shows [API testing requests](./api-testing).
+- [Trace Viewer](trace-viewer.md) now shows [API testing requests](api-testing-java.md).
 - [`method: Locator.highlight`] visually reveals element(s) for easier debugging.
 
 ### Announcements
@@ -2130,7 +2130,7 @@ This version was also tested against the following stable channels:
   page.locator("article", new Page.LocatorOptions().setHas(page.locator(".highlight"))).click();
   ```
 
-  Read more in [locator documentation](./api/class-locator#locator-locator)
+  Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 - New [`method: Locator.page`]
 - [`method: Page.screenshot`] and [`method: Locator.screenshot`] now automatically hide blinking caret
@@ -2151,7 +2151,7 @@ This version was also tested against the following stable channels:
 
 ### API Testing
 
-Playwright for Java 1.18 introduces new [API Testing](./api/class-apirequestcontext) that lets you send requests to the server directly from Java!
+Playwright for Java 1.18 introduces new [API Testing](api/class-apirequestcontext.md) that lets you send requests to the server directly from Java!
 Now you can:
 
 - test your server API
@@ -2165,11 +2165,11 @@ To do a request on behalf of Playwright's Page, use **new [`property: Page.reque
 APIResponse res = page.request().get("http://example.com/foo.json");
 ```
 
-Read more about it in our [API testing guide](./api-testing).
+Read more about it in our [API testing guide](api-testing-java.md).
 
 ### Web-First Assertions
 
-Playwright for Java 1.18 introduces [Web-First Assertions](./test-assertions).
+Playwright for Java 1.18 introduces [Web-First Assertions](test-assertions-csharp-java-python.md).
 
 Consider the following example:
 
@@ -2191,7 +2191,7 @@ fetched Node has the `"Submitted"` text. It will be re-fetching the node and
 checking it over and over, until the condition is met or until the timeout is
 reached. You can pass this timeout as an option.
 
-Read more in [our documentation](./test-assertions).
+Read more in [our documentation](test-assertions-csharp-java-python.md).
 
 ### Locator Improvements
 
@@ -2201,18 +2201,18 @@ Read more in [our documentation](./test-assertions).
     page.locator("li", new Page.LocatorOptions().setHasText("my item"))
         .locator("button").click();
     ```
-    Read more in [locator documentation](./api/class-locator#locator-locator)
+    Read more in [locator documentation](api/class-locator.md#locator-locator)
 
 ### Tracing Improvements
 
 [Tracing](./api/class-tracing.md) now can embed Java sources to recorded
-traces, using new [`setSources`](./api/class-tracing#tracing-start-option-sources) option.
+traces, using new [`setSources`](api/class-tracing.md#tracing-start-option-sources) option.
 
 <img src="https://user-images.githubusercontent.com/746130/150180856-40a7df71-370c-4597-8665-40c77a5e06ad.png" alt="tracing-java-sources" width="1517" height="856" />
 
 ### New APIs & changes
 
-- [`acceptDownloads`](./api/class-browser#browser-new-context-option-accept-downloads) option now defaults to `true`.
+- [`acceptDownloads`](api/class-browser.md#browser-new-context-option-accept-downloads) option now defaults to `true`.
 
 
 
@@ -2233,7 +2233,7 @@ This version was also tested against the following stable channels:
 
 ### Frame Locators
 
-Playwright 1.17 introduces [frame locators](./api/class-framelocator) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
+Playwright 1.17 introduces [frame locators](api/class-framelocator.md) - a locator to the iframe on the page. Frame locators capture the logic sufficient to retrieve the `iframe` and then locate elements in that iframe. Frame locators are strict by default, will wait for `iframe` to appear and can be used in Web-First assertions.
 
 <img src="https://user-images.githubusercontent.com/746130/142082759-2170db38-370d-43ec-8d41-5f9941f57d83.png" alt="Graphics" width="600" height="237" />
 
@@ -2244,7 +2244,7 @@ Locator locator = page.frameLocator("#my-frame").locator("text=Submit");
 locator.click();
 ```
 
-Read more at [our documentation](./api/class-framelocator).
+Read more at [our documentation](api/class-framelocator.md).
 
 ### Trace Viewer Update
 
@@ -2277,8 +2277,8 @@ Playwright Trace Viewer is now **available online** at https://trace.playwright.
 
 ### New APIs
 
-- Tracing now supports a [`'title'`](./api/class-tracing#tracing-start-option-title) option
-- Page navigations support a new [`'commit'`](./api/class-page#page-goto) waiting option
+- Tracing now supports a [`'title'`](api/class-tracing.md#tracing-start-option-title) option
+- Page navigations support a new [`'commit'`](api/class-page.md#page-goto) waiting option
 
 ## Version 1.16
 
@@ -2301,7 +2301,7 @@ Read more about [`method: Locator.waitFor`].
 - run trace viewer with `mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="show-trace"` and drop trace files to the trace viewer PWA
 - better visual attribution of action targets
 
-Read more about [Trace Viewer](./trace-viewer).
+Read more about [Trace Viewer](trace-viewer.md).
 
 ### Browser Versions
 
@@ -2364,11 +2364,11 @@ Set `setStrict(true)` in your action calls to opt in.
 page.click("button", new Page.ClickOptions().setStrict(true));
 ```
 
-#### 📍 New [**Locators API**](./api/class-locator)
+#### 📍 New [**Locators API**](api/class-locator.md)
 
 Locator represents a view to the element(s) on the page. It captures the logic sufficient to retrieve the element at any given moment.
 
-The difference between the [Locator](./api/class-locator) and [ElementHandle](./api/class-elementhandle) is that the latter points to a particular element, while [Locator](./api/class-locator) captures the logic of how to retrieve that element.
+The difference between the [Locator](api/class-locator.md) and [ElementHandle](api/class-elementhandle.md) is that the latter points to a particular element, while [Locator](api/class-locator.md) captures the logic of how to retrieve that element.
 
 Also, locators are **"strict" by default**!
 
@@ -2377,7 +2377,7 @@ Locator locator = page.locator("button");
 locator.click();
 ```
 
-Learn more in the [documentation](./api/class-locator).
+Learn more in the [documentation](api/class-locator.md).
 
 #### 🧩 Experimental [**React**](./other-locators.md) and [**Vue**](./other-locators.md) selector engines
 
@@ -2425,7 +2425,7 @@ button.click("button >> visible=true");
 
 #### New and Overhauled Guides
 
-- [Intro](./intro.md)
+- [Intro](intro-java.md)
 - [Authentication](./auth.md)
 
 #### Browser Versions
@@ -2537,7 +2537,7 @@ This version of Playwright was also tested against the following stable channels
 ## Version 1.10
 
 - [Playwright for Java v1.10](https://github.com/microsoft/playwright-java) is **now stable**!
-- Run Playwright against **Google Chrome** and **Microsoft Edge** stable channels with the [new channels API](./browsers).
+- Run Playwright against **Google Chrome** and **Microsoft Edge** stable channels with the [new channels API](browsers.md).
 - Chromium screenshots are **fast** on Mac & Windows.
 
 #### Bundled Browser Versions
@@ -2553,7 +2553,7 @@ This version of Playwright was also tested against the following stable channels
 
 #### New APIs
 
-- [`method: BrowserType.launch`] now accepts the new `'channel'` option. Read more in [our documentation](./browsers).
+- [`method: BrowserType.launch`] now accepts the new `'channel'` option. Read more in [our documentation](browsers.md).
 
 
 ## Version 1.9
@@ -2590,7 +2590,7 @@ This version of Playwright was also tested against the following stable channels
   mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="--help"
   ```
 - [`method: Page.selectOption`] now waits for the options to be present.
-- New methods to [assert element state](./actionability#assertions) like [`method: Page.isEditable`].
+- New methods to [assert element state](actionability.md#assertions) like [`method: Page.isEditable`].
 
 #### New APIs
 
@@ -2632,3 +2632,5 @@ This version of Playwright was also tested against the following stable channels
 - Chromium 89.0.4344.0
 - Mozilla Firefox 84.0b9
 - WebKit 14.1
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

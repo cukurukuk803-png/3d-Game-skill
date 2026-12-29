@@ -53,7 +53,7 @@ npx vitest run tests/unit/<file>.test.ts   # one file
 
 The catalog checks compare the TypeScript records with the generated JSON and decoded native shards. They also check the action reference's public pairs, example inputs and outputs, and member-specific requirements. They do not execute the examples in an editor.
 
-The source contracts in `tests/unit/plugin/` check the plugin without compiling Unreal. They cover include paths, the 250-pure-line limit for handwritten plugin sources and the 25-file limit per folder under the core module's `Private/`. See the [contract guide](../tests/unit/plugin/AGENTS.md) for exact scope.
+The source contracts in `tests/unit/plugin/` check the plugin without compiling Unreal. They cover include paths, the 250-pure-line limit for handwritten plugin sources and the 25-file limit per folder under the core module's `Private/`. See the [contract guide](../tests/unit/plugin/AGENTS.upstream.md) for exact scope.
 
 ## Native tests
 
@@ -68,3 +68,5 @@ UnrealEditor-Cmd "/path/to/Scratch.uproject" -ExecCmds="Automation RunTests Engi
 Many of them change what the whole editor shares: the open level, the undo history, files under `Saved/`. Those fail at once without the last flag, so they never run in an editor somebody works in. There, `system_control` `run_build` with `kind: tests` and a `filter` runs your project's tests and leaves EngineWire's own out.
 
 A plugin used from a clone needs the OR-Tools CP-SAT libraries fetched once (`npm run ortools:fetch`), or calls that use the layout engine's solver answer that OR-Tools is not installed.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

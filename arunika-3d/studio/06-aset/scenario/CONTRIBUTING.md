@@ -1,7 +1,7 @@
 # Contributing
 
 Thanks for helping improve the Scenario Agent Skills. This guide covers the mechanics of a good
-contribution; [AGENTS.md](AGENTS.md) is the full authoring contract and wins wherever the two
+contribution; [AGENTS.md](AGENTS.upstream.md) is the full authoring contract and wins wherever the two
 overlap.
 
 ## Before you start
@@ -85,7 +85,7 @@ frontmatter extensions are excluded from strict spec validation.
 
 ### Skill content
 
-Read [AGENTS.md](AGENTS.md) before writing. It defines the frontmatter contract, the description
+Read [AGENTS.md](AGENTS.upstream.md) before writing. It defines the frontmatter contract, the description
 format ("Use when..."), the 1000-word body target, the MCP-first rule, and the house style: no em
 dashes, no marketing language, and `recommend` preferred to a named model, unless the skill targets
 that model. The `skill-creator` dev skill vendored in `.claude/skills/` helps with drafting; where
@@ -140,3 +140,5 @@ reviews the complete diff before the PR is submitted, and the PR says so.
 
 Participation is governed by the [code of conduct](CODE_OF_CONDUCT.md). Contributions are licensed
 under the [MIT License](LICENSE), the same license every skill carries in its frontmatter.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

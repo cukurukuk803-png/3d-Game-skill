@@ -199,12 +199,12 @@ public class HomepageTests {
 
 ## Using a test fixture for common axe configuration
 
-A [`TestFixtures` class](./test-runners#running-tests-in-parallel) is a good way to share common `AxeBuilder` configuration across many tests. Some scenarios where this might be useful include:
+A [`TestFixtures` class](test-runners-java.md#running-tests-in-parallel) is a good way to share common `AxeBuilder` configuration across many tests. Some scenarios where this might be useful include:
 * Using a common set of rules among all of your tests
 * Suppressing a known violation in a common element which appears in many different pages
 * Attaching standalone accessibility reports consistently for many scans
 
-The following example demonstrates extending the `TestFixtures` class from the [Test Runners example](./test-runners#running-tests-in-parallel) with a new fixture that contains some common `AxeBuilder` configuration.
+The following example demonstrates extending the `TestFixtures` class from the [Test Runners example](test-runners-java.md#running-tests-in-parallel) with a new fixture that contains some common `AxeBuilder` configuration.
 
 ### Creating a fixture
 
@@ -241,4 +241,6 @@ public class HomepageTests extends AxeTestFixtures {
 }
 ```
 
-See experimental [JUnit integration](./junit.md) to automatically initialize Playwright objects and more.
+See experimental [JUnit integration](junit-java.md) to automatically initialize Playwright objects and more.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -1,6 +1,6 @@
 # OpenGame Repository Performance Profile
 
-This profile maps `web-perf-review` to the OpenGame repository layout and validation boundaries. Always follow the root [AGENTS.md](../../../../AGENTS.md) alongside this profile.
+This profile maps `web-perf-review` to the OpenGame repository layout and validation boundaries. Always follow the root [AGENTS.md](../../../../AGENTS.upstream.md) alongside this profile.
 
 ## 1. Build and Local Measurement Entry Points
 
@@ -35,3 +35,5 @@ Reuse these instead of inventing duplicate checks:
   - `npm run build:studio`
   - `npx vitest run --config studio/vitest.config.ts <affected tests>`
 - **Language rule:** All code comments, test descriptions, commit messages, PR titles/bodies, and `.agents/skills/` files in OpenGame must be in English.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

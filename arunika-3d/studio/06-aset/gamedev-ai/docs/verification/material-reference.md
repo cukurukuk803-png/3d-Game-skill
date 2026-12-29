@@ -2,7 +2,7 @@
 
 2026-12-07。Unity 2021.3.11f1 使用源工程快照 `ee6f5960` 的原始 Shader，Three.js 0.187.0 使用发布包的材质工厂。为隔离着色差异，本次从 Web 导出网格的顶点、三角形、法线、UV，以及实际程序生成的噪声和陶土 MatCap 的 RGBA 字节。Unity 和 Web 共用这些输入。公开试玩页有各自的美术模型与灯光。
 
-![同网格、同纹理的 Unity 与 Three.js 对照图](material-reference.jpg)
+[同网格、同纹理的 Unity 与 Three.js 对照图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/verification/material-reference.jpg)
 
 ## 首批三项的实测结果
 
@@ -37,3 +37,5 @@
 | 流向贴图 | 原作调用 `FlowMapNode`，Web 重建 RG 方向解码、半周期双采样和三角权重融合。方向图、泡沫图案和速度标度针对网页重新制作。[原 Shader](<https://github.com/csdjk/LearnUnityShader/blob/ee6f596035a68b5bb50ee94b53856f7a160e6100/Assets/Scenes/OtherShader/FlowMap/FlowMap.shader>) |
 | 三向投影 | 保留世界空间三个投影及归一化法线权重，Web 为各轴加入镜向处理，使用自制矿石和可平铺纹理。[原 Shader](<https://github.com/csdjk/LearnUnityShader/blob/ee6f596035a68b5bb50ee94b53856f7a160e6100/Assets/Scenes/TriplanarMapping/TriplanarMapping.shader>) |
 | 薄膜干涉 | 此 Unity 文件启用了色带路径，并保留波长反射计算示例。Web 提供独立的美术色带以及无吸收空气–薄膜–空气层的三波长近似，计算两种偏振的平均反射。球面以不透明摄影棚样片展示。[源文件中的两条路径](<https://github.com/csdjk/LearnUnityShader/blob/ee6f596035a68b5bb50ee94b53856f7a160e6100/Assets/Scenes/FilmInterference/2.ThinFilm/SimpleFilmInterference.shader>) |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

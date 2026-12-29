@@ -1,6 +1,6 @@
 # Listing and install commands
 
-How skills.sh, the installer picker, and the install commands work. [AGENTS.md](../AGENTS.md)
+How skills.sh, the installer picker, and the install commands work. [AGENTS.md](../AGENTS.upstream.md)
 "Adding a skill" holds the checklist; this file holds the mechanics.
 
 - `pnpm groupings` proves `skills.sh.json` valid, not that skills.sh has applied it.
@@ -72,3 +72,5 @@ the README's Install section. What it needs, checked on claude.ai on 2026-12-27:
 
 Releases attach no plugin ZIPs: an uploaded ZIP changes only when someone uploads a new one, while a
 marketplace can sync.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

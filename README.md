@@ -2,9 +2,11 @@
 
 Skill berbahasa Indonesia untuk membuat game 3D di sandbox. 12 preset Three.js punya aturan main, cara menang dan kondisi kalah masing-masing. Paket mencakup kode, aset, rig, generator, tes dan game HTML offline. [Catatan rilis](arunika-3d/CHANGELOG.md) · [Panduan tambah mekanik](arunika-3d/workflows/new-mechanic.md) · [Evaluasi pemilihan preset](arunika-3d/eval/README.md)
 
-**[Unduh Skill.zip](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
+**[Unduh Skill.zip](Skill.zip)** · [Panduan](arunika-3d/README.md) · [Cakupan 20 sistem](arunika-3d/TASKS.md) · [Arsitektur](arunika-3d/ARCHITECTURE.md)
 
 ![Penjaga Pijar, contoh RPG dengan tiga lentera dan mercusuar](examples/Penjaga-Pijar.png)
+
+[Progres audit](audit/PROGRES.md) · [Temuan](audit/TEMUAN.md) · [47 sumber dan lisensi](audit/SUMBER.md) · [Uji router](audit/ROUTER.md)
 
 ## Studio lintas engine
 
@@ -82,4 +84,4 @@ python3 -B tests/archive.py
 
 [Tes browser dan CI](arunika-3d/README.md#tes-browser-dan-ci) · [Lisensi MIT untuk kode orisinal](LICENSE) · [Lisensi komponen pihak ketiga](arunika-3d/KREDIT.md)
 
-SHA-256 untuk `Skill.zip` 3.1.0 adalah `474e84646bf5bd0ec8da851c7d842a5cfcf6a847cff8c7275dd9a55ac56e5055`.
+SHA-256 untuk `Skill.zip` 3.1.0 adalah `fabf456a75c0ee014ea060b6b475b6a5ad79d1d672a0f256ab07fdf329075a1c`.

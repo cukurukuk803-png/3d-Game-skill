@@ -138,7 +138,7 @@ See the example for the complete code: https://github.com/pixiv/three-vrm/blob/r
 
 ## Contributing
 
-See: [CONTRIBUTING.md](CONTRIBUTING.md)
+See: [CONTRIBUTING.md](https://github.com/pixiv/three-vrm/blob/d381848d37a6342b9e4b0c1dc94a91e0d0b95648/CONTRIBUTING.md)
 
 ## LICENSE
 

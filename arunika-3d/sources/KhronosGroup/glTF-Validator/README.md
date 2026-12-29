@@ -56,7 +56,7 @@ NuGet package [Third-party contribution]: https://www.nuget.org/packages/GltfVal
   - KHR_node_selectability
   - KHR_node_visibility
   - KHR_texture_transform
-- [Full list of detectable issues](ISSUES.md).
+- [Full list of detectable issues](https://github.com/KhronosGroup/glTF-Validator/blob/40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200/ISSUES.md).
 
 ## Usage
 
@@ -157,7 +157,7 @@ To publish an npm package, follow these steps after installation:
 
 ### Validation Issues List
 
-To generate [ISSUES.md](ISSUES.md), follow these steps after installation:
+To generate [ISSUES.md](https://github.com/KhronosGroup/glTF-Validator/blob/40a561dad1bfaee4f1adbcb3d0fb0718fdf6b200/ISSUES.md), follow these steps after installation:
 
 1. Run `dart run grinder issues`.
 2. `ISSUES.md` file will be written to the repo root.

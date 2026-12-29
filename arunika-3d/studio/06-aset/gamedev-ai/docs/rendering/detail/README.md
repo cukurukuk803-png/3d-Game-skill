@@ -52,13 +52,13 @@ flowchart LR
 | [反射、水面、草地、毛发和两项 Unity 效果，96 个观测点](motion/motion.json) | 99.905359% | 99.742706% | 99.755469% |
 | [项目展台实验，6 例 × 3 角度 × 2 条对照](lab/scores.json) | 99.78259% | 99.35640% | 99.58554% |
 
-[依赖审计](../dependencies.json)覆盖 405 个源码模块、204 个预览键。隐藏的 `skills:prismatic-black-hole` 验证原有重定向，203 个可绘制案例中 168 个最大通道误差为零，178 个整图分数舍入到六位小数后为 100%。全馆检查每例一个固定画面，完整时间序列仅覆盖表中注明的案例。第一阶段[关闭 HDR 的简化粒子](../results/particles-960-direct-diff-C.png)中央只有 97.11843%，这条组合未启用。
+[依赖审计](../dependencies.json)覆盖 405 个源码模块、204 个预览键。隐藏的 `skills:prismatic-black-hole` 验证原有重定向，203 个可绘制案例中 168 个最大通道误差为零，178 个整图分数舍入到六位小数后为 100%。全馆检查每例一个固定画面，完整时间序列仅覆盖表中注明的案例。第一阶段[关闭 HDR 的简化粒子](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/results/particles-960-direct-diff-C.png)中央只有 97.11843%，这条组合未启用。
 
 ### 局部复核
 
-- [金色样球](shared-shadow/routes/gold-C.png)与[放大差分](shared-shadow/routes/gold-C-diff.png)在轮廓上沿、亮条及镜面边缘有细小差异。[Quinn](shared-shadow/routes/quinn-C.png)保留原地面与倒影。另测蓝色、象牙色、立方体、斜视、粗糙度两端和调色。共享阴影前的[原始分数](routes/scores.json)单独保存。
-- [粒子](particles/C/48-after.png)与[差分](particles/C/48-diff.png)的局部差异集中在发光边缘及人物轮廓。保留原捕获镜头的近景裁切。覆盖 400、4,200 和 8,000 粒子、拖尾开关、网格显隐、扩散、生命周期、速度与暂停。[黑洞稳定期](rainbow/gallery-70-after.png)和[爆发期](rainbow/gallery-175-after.png)沿用原构图和地面间距。
-- [SSR 默认帧](review/diff-urp-d266159a58a21cd47bc749136d9ecc91.png)只有 3 个像素差值超过 12。[SSPR 低画质原始覆盖图](motion/sspr-diff.png)在接收面边缘有离散差异，局部最差 99.742706%。这个数值不能解读为逐像素一致。另检查恢复合成视图、点击水面、草地前进与右拖转向。
+- [金色样球](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/shared-shadow/routes/gold-C.png)与[放大差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/shared-shadow/routes/gold-C-diff.png)在轮廓上沿、亮条及镜面边缘有细小差异。[Quinn](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/shared-shadow/routes/quinn-C.png)保留原地面与倒影。另测蓝色、象牙色、立方体、斜视、粗糙度两端和调色。共享阴影前的[原始分数](routes/scores.json)单独保存。
+- [粒子](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/particles/C/48-after.png)与[差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/particles/C/48-diff.png)的局部差异集中在发光边缘及人物轮廓。保留原捕获镜头的近景裁切。覆盖 400、4,200 和 8,000 粒子、拖尾开关、网格显隐、扩散、生命周期、速度与暂停。[黑洞稳定期](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/rainbow/gallery-70-after.png)和[爆发期](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/rainbow/gallery-175-after.png)沿用原构图和地面间距。
+- [SSR 默认帧](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/review/diff-urp-d266159a58a21cd47bc749136d9ecc91.png)只有 3 个像素差值超过 12。[SSPR 低画质原始覆盖图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/motion/sspr-diff.png)在接收面边缘有离散差异，局部最差 99.742706%。这个数值不能解读为逐像素一致。另检查恢复合成视图、点击水面、草地前进与右拖转向。
 
 ## 工作量与帧时间
 
@@ -82,9 +82,9 @@ flowchart LR
 
 ## 验收、限制和回滚
 
-- [正式页交互](interaction/checks.json)在 1440 × 900 测试参数、撤销、重置、刷新、模型快切和调整尺寸，PBR 每个现代后端连续切换 30 次预设，各例每条路径切换 6 次模型，维持同一画布。[PBR 性能面板](interaction/pbr-C.png) · [粒子性能面板](interaction/particles-B.png)。[恢复结果](recovery/recovery.json)另测旧黑洞链接、编辑后恢复及原型每后端 100 次切换。WebGL 使用浏览器扩展触发上下文丢失，WebGPU 只注入丢失通知，没有重置物理显卡。320 × 568、375 × 667、390 × 844 为触控和减少动态效果模拟，见[窄屏](interaction/touch-320.png)。未验证真实手机、跨厂商驱动、持续功耗或长时间运行。
+- [正式页交互](interaction/checks.json)在 1440 × 900 测试参数、撤销、重置、刷新、模型快切和调整尺寸，PBR 每个现代后端连续切换 30 次预设，各例每条路径切换 6 次模型，维持同一画布。[PBR 性能面板](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/interaction/pbr-C.png) · [粒子性能面板](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/interaction/particles-B.png)。[恢复结果](recovery/recovery.json)另测旧黑洞链接、编辑后恢复及原型每后端 100 次切换。WebGL 使用浏览器扩展触发上下文丢失，WebGPU 只注入丢失通知，没有重置物理显卡。320 × 568、375 × 667、390 × 844 为触控和减少动态效果模拟，见[窄屏](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/interaction/touch-320.png)。未验证真实手机、跨厂商驱动、持续功耗或长时间运行。
 - 构建、134 项 Node 与 2 项 Python 单元检查、目录、Unity、社区、576 条双语说明和 28 个 ZIP 提示词通过。另测 SSR、SSPR、连续转动、漫游、预览租约和性能面板。常规 [ZIP 检查](../../../tools/verify-reproduction.py)覆盖 10 个实际下载、旧格式、本地材质贴图和参考图，检查文件、状态及部分截图。使用本机依赖在独立目录运行。
-- [试用路径导出](replay/scores.json)在 Edge 1280 × 840、DPR 1 下分别从 B/C 下载两例，隔离站点请求后用 A 重放。验证参数、模型、材质、灯光换算及清单。主光和补光倍率由原展台展开成完整灯组。1204 × 673 的画布区域截图包括悬浮控件，最低整图 RGB 相似度 99.908365%，中央 99.875829%。[粒子差分](replay/particles-C-diff.png)右上角还有诊断工具显示差异。独立交付和复制提示词不锁定当前设备。
+- [试用路径导出](replay/scores.json)在 Edge 1280 × 840、DPR 1 下分别从 B/C 下载两例，隔离站点请求后用 A 重放。验证参数、模型、材质、灯光换算及清单。主光和补光倍率由原展台展开成完整灯组。1204 × 673 的画布区域截图包括悬浮控件，最低整图 RGB 相似度 99.908365%，中央 99.875829%。[粒子差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/detail/replay/particles-C-diff.png)右上角还有诊断工具显示差异。独立交付和复制提示词不锁定当前设备。
 - **回滚**。个人链接删除 `pipeline` 即可。按案例从 [detail-route.ts](../../../website/rendering/detail-route.ts) 撤下许可即可停用两条试用路径，保留参数键、预设和链接解析。A 的草地、毛发、水面、反射、Unity 和黑洞优化可按模块分别回退，在同一基线上复跑对应运动和全馆检查。共享展台改动前先冻结现有构建。新增试用必须核实真实后端、固定画面与局部差分、动画和参数范围、旧链接与源码交付。任一项未通过时保留该案例原有默认值。
 
 ## 复跑
@@ -119,3 +119,5 @@ foreach ($route in 'B','C') {
   python tools/studio-benchmark.py candidate $new --case studio --case particles --route $route --out $out
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

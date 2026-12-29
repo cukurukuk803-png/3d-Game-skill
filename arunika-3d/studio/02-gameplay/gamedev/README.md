@@ -156,7 +156,7 @@ engine’s movement tools to adjust the landing without changing the way up.
 > You pick the engine, art style and music. Play it, tune the steering until I can
 > catch a slide, then give me a build I can open.
 
-![Downhill racing game mockup. A yellow hatchback enters a left turn at 108 km/h. The map shows the next hairpins.](docs/assets/game-loop-concept.jpg)
+[Downhill racing game mockup. A yellow hatchback enters a left turn at 108 km/h. The map shows the next hairpins.](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/docs/assets/game-loop-concept.jpg)
 
 *Gameplay mockup · Checkpoint 3 of 6. You’re 0.42 seconds ahead of your best run.*
 
@@ -497,3 +497,5 @@ was created and is maintained by [Abhishek Barali](https://github.com/AbhishekBa
 ## License
 
 [Apache-2.0](LICENSE). See [`NOTICE`](NOTICE) for attribution and trademark notes.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

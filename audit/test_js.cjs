@@ -4,7 +4,7 @@ const files = JSON.parse(fs.readFileSync(0,"utf8"))
 for (const file of files) {
  const src = fs.readFileSync(file,"utf8")
  const issues = []
- if (/\.[cm]?js$/.test(file)) {
+ if (/\.[cm]?js$/.test(file) && !file.includes("/unity-mcp/website/src/")) {
    try { new vm.SourceTextModule(src,{identifier:file}) }
    catch (e) {
      try { new vm.Script(src,{filename:"source"}) }
@@ -14,7 +14,7 @@ for (const file of files) {
      }
    }
  } else {
-   const tree = ts.createSourceFile(file,src,ts.ScriptTarget.Latest,false)
+   const tree = ts.createSourceFile(file,src,ts.ScriptTarget.Latest,false, file.endsWith(".js") ? ts.ScriptKind.JSX : undefined)
    for (const d of tree.parseDiagnostics)
      issues.push([tree.getLineAndCharacterOfPosition(d.start).line+1,"TS"+d.code])
  }

@@ -978,7 +978,7 @@ Get the browser context that the page belongs to.
 Only available for Chromium atm.
 :::
 
-Browser-specific Coverage implementation. See [Coverage](./class-coverage) for more details.
+Browser-specific Coverage implementation. See [Coverage](class-coverage.md) for more details.
 
 ## async method: Page.dblclick
 * since: v1.8
@@ -6128,3 +6128,5 @@ Will throw an error if the page is closed before the `event` is fired.
 ### option: Page.waitForEvent2.timeout = %%-wait-for-event-timeout-%%
 * since: v1.8
 ### option: Page.waitForEvent2.signal = %%-wait-for-event-signal-%%
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

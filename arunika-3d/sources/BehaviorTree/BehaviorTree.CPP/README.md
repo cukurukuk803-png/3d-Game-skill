@@ -45,7 +45,7 @@ Editing a BehaviorTree is as simple as editing an XML file in your favorite text
 If you are looking for a fancier graphical user interface (and I know you do) check
 [Groot2](https://www.behaviortree.dev/groot) out.
 
-![Groot screenshot](docs/groot-screenshot.png)
+[Groot screenshot](https://github.com/BehaviorTree/BehaviorTree.CPP/blob/4a4d1ca18c2fba690e950ec2ef0a883c49162346/docs/groot-screenshot.png)
 
 # How to compile
 

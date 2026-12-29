@@ -262,4 +262,6 @@ Check out our detailed guide on [Trace Viewer](/trace-viewer.md) to learn more a
 ## What's next
 
 - [Run tests on CI with GitHub Actions](/ci-intro.md)
-- [Learn more about the MSTest, NUnit, xUnit, and xUnit v3 base classes](./test-runners.md)
+- [Learn more about the MSTest, NUnit, xUnit, and xUnit v3 base classes](test-runners-csharp.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

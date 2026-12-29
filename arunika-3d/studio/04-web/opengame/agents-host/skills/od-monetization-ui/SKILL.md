@@ -5,7 +5,7 @@ description: Design, reuse, extend, or review Cloud Studio monetization touchpoi
 
 # Cloud Monetization Touchpoints (`od-monetization-ui`)
 
-Use this repository-local contributor Skill whenever a change introduces, modifies, removes, or re-skins a commercialization touchpoint in Studio (`studio/src/` and `packages/game/src/`). Read the repository [AGENTS.md](../../../AGENTS.md) and follow its development, design-system, i18n, and PR rules.
+Use this repository-local contributor Skill whenever a change introduces, modifies, removes, or re-skins a commercialization touchpoint in Studio (`studio/src/` and `packages/game/src/`). Read the repository [AGENTS.md](../../../AGENTS.upstream.md) and follow its development, design-system, i18n, and PR rules.
 
 **Core principle — Lock the skeleton, read the live skin:**
 - **Canonical merged baseline**: Final Super Agent & Studio unification (`#1876` & `#1981` merged on `cloud/opendesign`), global touchpoint consolidation & retirement (`#1936` merged on `main`), Wave 2 non-blocking touchpoints (`#1994` merged on `main`), and MCP recovery / subscription fallback restoration (`#2014` merged on `main`). Ignore pre-consolidation patterns from earlier intermediate PRs.
@@ -109,3 +109,5 @@ Run the applicable checks before opening or updating a PR:
 5. OpenDesign 2.0 static tracking validator (`scripts/check-tracking-v2.ts`, enforced automatically by `npm run check`)
 6. Visual verification in **Dark** and **Paper Light** themes across affected account states (`Guest`, `Free`, `Pro`, `Max`, `Ultra`, `Team non-Owner`)
 7. **Keep the catalog fresh**: If your PR adds, moves, or retires a touchpoint slot, update [references/touchpoint-catalog.md](references/touchpoint-catalog.md) in the same PR.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

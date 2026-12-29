@@ -36,3 +36,9 @@ Versi 6a9a4973 mendapat 27 benar dan 3 kosong dari 30. Hasil sebelum perbaikan 2
 ## 08 • Pembekuan kedua
 
 Perluasan kosakata untuk simulasi, simpan dan bermain bersama. Tes pengembangan tetap 150/150 dan regresi gelombang pertama menjadi 30/30. Angka ini mencakup kasus yang dipakai untuk memperbaiki router. Selanjutnya jalankan buta.tsv tanpa mengubah aturan berdasarkan hasilnya.
+
+## 09 • Tautan, isi sumber, dokumentasi dan pembuatan ZIP
+
+- Distribusi akhir 80.170 file hulu, 15.008 lokal, 2.801 dilewati. Tambahan 13 berkas setelah menyamarkan literal. 72 lokasi keseluruhan di REDAKSI.csv dan nol kecocokan ulang dengan aturan yang sama. Seluruh 97.979 entri direkonsiliasi di FILE-HULU.csv.
+- 879 tujuan lokal dan 853 tujuan di pohon Git dipetakan, 143 kandidat tersisa. Teluk Bara dan aturan pencarian produksi pindah ke references/aset.md. Ringkasan router di ROUTER.md. 30/30 tepat pada uji independen baru. 12 hasil generator diuji ulang di browser software.
+- ZIP dibangun ulang dari Git dengan checksum 12 bidang. Tes paket membandingkan tiap byte dan hash. Uji pemasangan parsial mengenali paket 02 dan 06, lalu 06 saja, lalu tanpa kekurangan untuk rute quest Godot. Berikutnya ekstraksi penuh, pengulangan statis, ledger dan konsolidasi temuan.

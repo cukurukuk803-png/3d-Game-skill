@@ -13,7 +13,7 @@ The package name `@opendesignai/game` follows the host's product package convent
 
 ## Local development
 
-Use the Node version pinned in CI. Configure [registry access for the Studio dependencies](opengame-setup.md) and install both lockfiles from the repository root. The Game source build uses the root installation for Studio imports and the shared Tailwind Vite plugin. [CI configuration](../.github/workflows/ci.yml)
+Use the Node version pinned in CI. Configure [registry access for the Studio dependencies](opengame-setup.md) and install both lockfiles from the repository root. The Game source build uses the root installation for Studio imports and the shared Tailwind Vite plugin. [CI configuration](../github-host/workflows/ci.yml)
 
 ~~~sh
 sh scripts/cloud-npm-ci.sh --include=optional
@@ -147,3 +147,5 @@ Remix stores sessions in `sessionStorage` and copies and AI themes in `localStor
 Super Agent stores the launch host cache and viewed presentation receipts in `sessionStorage`. [Launch host cache](../studio/src/super-agent/launchHost.ts) · [Viewed presentation receipts](../studio/src/super-agent/SuperAgentWorkspace.tsx)
 
 Super Agent uses `__opengame_publish_bg__:` as the title prefix for background publish chats. [Publish chat title](../studio/src/super-agent/gamePublish/gamePublishStore.ts) · [Title detection](../studio/src/super-agent/superAgentClient.ts)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

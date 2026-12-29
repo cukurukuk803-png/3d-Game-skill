@@ -55,7 +55,7 @@
 
 浅色课程页、深色展示页与摄影页可以形成不同设计方向；每套内部的背景、强调色和标题层级要一致。
 
-![9.00s · 构图参考](assets/reference-3.webp)
+[9.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-4f6f4723-0010-4efd-b13d-d2dabf899e88/source/assets/reference-3.webp)
 
 ## 翻页、推近和合集各有用途
 
@@ -236,3 +236,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

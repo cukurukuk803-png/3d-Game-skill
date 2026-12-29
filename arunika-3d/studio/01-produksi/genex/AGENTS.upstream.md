@@ -19,8 +19,8 @@ and fix the owning doc.
 Read the [product overview](docs/agent/context.md), then only the relevant page in
 `docs/product/`. Run `npm run review:context -- --area <id>` for the docs and checks of an
 area. Use the [glossary](docs/agent/glossary.md) for house terms and the
-[recipes](docs/agent/recipes.md) for common changes; [src](src/AGENTS.md) and
-[tests](tests/AGENTS.md) have folder notes. Engineering skills in `.agents/skills/` (mirrored byte for byte in
+[recipes](docs/agent/recipes.md) for common changes; [src](src/AGENTS.upstream.md) and
+[tests](tests/AGENTS.upstream.md) have folder notes. Engineering skills in `.agents/skills/` (mirrored byte for byte in
 `.claude/skills/`): `add-ipc-channel`, `add-event-type`, `add-plugin-tool`, `run-area-tests`,
 `verify-ui-via-dev-control`, `harness-incident-fix`. Do not read the whole documentation set or
 historical task records at startup.
@@ -202,3 +202,5 @@ incidental verification step.
   verify or to merge authorizes only that step, not the others and not workspace cleanup.
 - Don't reference local-only documents (knowledge-map `localOnly`) from tracked files.
 - Don't overwrite normal games, profiles, credentials or harness edits.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

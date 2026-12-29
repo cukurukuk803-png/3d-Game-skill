@@ -49,7 +49,7 @@
 
 从应用场景进入复制设计，用过渡把熟悉的设计帧带到节点画布。源节点保留设计缩略图或名称，避免观众以为它变成了另一份素材。
 
-![3.00s · 构图参考](assets/reference-2.webp)
+[3.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-4d2c0503-a324-49e7-924d-0eae443f54d7/source/assets/reference-2.webp)
 
 ## 输入与输出朝向明确
 
@@ -225,3 +225,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

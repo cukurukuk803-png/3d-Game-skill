@@ -10,7 +10,7 @@
 
 Create stunning real-time VFX for games, interactive experiences, and web applications with an intuitive API and powerful visual editor.
 
-![landing image](./landing.png)
+[landing image](https://github.com/Alchemist0823/three.quarks/blob/9d0445c5949c7da570f412ad7007efecd0357886/landing.png)
 
 ## 🎮 Try the Demo
 
@@ -319,3 +319,5 @@ MIT
 [npmtrends-url]: https://www.npmtrends.com/three.quarks
 [discord]: https://img.shields.io/discord/1042342883056963664
 [discord-url]: https://discord.gg/5Tv3kJCrQZ
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

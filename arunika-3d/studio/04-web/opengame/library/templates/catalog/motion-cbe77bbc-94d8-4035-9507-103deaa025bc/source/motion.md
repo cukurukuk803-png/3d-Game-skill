@@ -67,7 +67,7 @@
 
 外围波形可以出画，中央阅读区保持完整。
 
-![2.28s · 构图参考](assets/reference-2.webp)
+[2.28s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-cbe77bbc-94d8-4035-9507-103deaa025bc/source/assets/reference-2.webp)
 
 ## 把循环用于不同画幅
 
@@ -196,3 +196,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -2,7 +2,7 @@
 * since: v1.10
 * langs: js
 
-Playwright Test provides many options to configure how your tests are collected and executed, for example `timeout` or `testDir`. These options are described in the [TestConfig] object in the [configuration file](../test-configuration.md). This type describes format of the configuration file, to access resolved configuration parameters at run time use [FullConfig].
+Playwright Test provides many options to configure how your tests are collected and executed, for example `timeout` or `testDir`. These options are described in the [TestConfig] object in the [configuration file](../test-configuration-js.md). This type describes format of the configuration file, to access resolved configuration parameters at run time use [FullConfig].
 
 Playwright Test supports running multiple test projects at the same time. Project-specific options should be put to [`property: TestConfig.projects`], but top-level [TestConfig] can also define base options shared between all projects.
 
@@ -89,11 +89,11 @@ The structure of the git commit metadata is subject to change.
     - `maxDiffPixels` ?<[int]> An acceptable amount of pixels that could be different, unset by default. Note that `threshold` defines which pixels are considered different.
     - `maxDiffPixelRatio` ?<[float]> An acceptable ratio of pixels that are different to the total amount of pixels, between `0` and `1` , unset by default. Note that `threshold` defines which pixels are considered different.
     - `threshold` ?<[float]> An acceptable perceived color difference between the same pixel in compared images, ranging from `0` (strict) and `1` (lax). `"pixelmatch"` comparator computes color difference in [YIQ color space](https://en.wikipedia.org/wiki/YIQ) and defaults `threshold` value to `0.2`.
-  - `toPass` ?<[Object]> Configuration for the [expect(value).toPass()](../test-assertions.md#expecttopass) method.
+  - `toPass` ?<[Object]> Configuration for the [expect(value).toPass()](../test-assertions-js.md#expecttopass) method.
     - `intervals` ?<[Array]<[int]>> Probe intervals for toPass method in milliseconds.
     - `timeout` ?<[int]> Timeout for toPass method in milliseconds.
 
-Configuration for the `expect` assertion library. Learn more about [various timeouts](../test-timeouts.md).
+Configuration for the `expect` assertion library. Learn more about [various timeouts](../test-timeouts-js.md).
 
 **Usage**
 
@@ -116,7 +116,7 @@ export default defineConfig({
 
 Whether to exit with an error if any tests are marked as flaky. Useful on CI.
 
-Also available in the [command line](../test-cli.md) with the `--fail-on-flaky-tests` option.
+Also available in the [command line](../test-cli-js.md) with the `--fail-on-flaky-tests` option.
 
 **Usage**
 
@@ -169,7 +169,7 @@ export default defineConfig({
 
 Path to the global setup file. This file will be required and run before all the tests. It must export a single function that takes a [FullConfig] argument. Pass an array of paths to specify multiple global setup files.
 
-Learn more about [global setup and teardown](../test-global-setup-teardown.md).
+Learn more about [global setup and teardown](../test-global-setup-teardown-js.md).
 
 **Usage**
 
@@ -187,7 +187,7 @@ export default defineConfig({
 
 Path to the global teardown file. This file will be required and run after all the tests. It must export a single function. See also [`property: TestConfig.globalSetup`]. Pass an array of paths to specify multiple global teardown files.
 
-Learn more about [global setup and teardown](../test-global-setup-teardown.md).
+Learn more about [global setup and teardown](../test-global-setup-teardown-js.md).
 
 **Usage**
 
@@ -203,7 +203,7 @@ export default defineConfig({
 * since: v1.10
 - type: ?<[int]>
 
-Maximum time in milliseconds the whole test suite can run. Zero timeout (default) disables this behavior. Useful on CI to prevent broken setup from running too long and wasting resources. Learn more about [various timeouts](../test-timeouts.md).
+Maximum time in milliseconds the whole test suite can run. Zero timeout (default) disables this behavior. Useful on CI to prevent broken setup from running too long and wasting resources. Learn more about [various timeouts](../test-timeouts-js.md).
 
 **Usage**
 
@@ -219,9 +219,9 @@ export default defineConfig({
 * since: v1.10
 - type: ?<[RegExp]|[Array]<[RegExp]>>
 
-Filter to only run tests with a title matching one of the patterns. For example, passing `grep: /cart/` should only run tests with "cart" in the title. Also available in the [command line](../test-cli.md) with the `-g` option. The regular expression will be tested against the string that consists of the project name, the test file name, the `test.describe` name (if any), the test name and the test tags divided by spaces, e.g. `chromium my-test.spec.ts my-suite my-test`.
+Filter to only run tests with a title matching one of the patterns. For example, passing `grep: /cart/` should only run tests with "cart" in the title. Also available in the [command line](../test-cli-js.md) with the `-g` option. The regular expression will be tested against the string that consists of the project name, the test file name, the `test.describe` name (if any), the test name and the test tags divided by spaces, e.g. `chromium my-test.spec.ts my-suite my-test`.
 
-`grep` option is also useful for [tagging tests](../test-annotations.md#tag-tests).
+`grep` option is also useful for [tagging tests](../test-annotations-js.md#tag-tests).
 
 **Usage**
 
@@ -237,9 +237,9 @@ export default defineConfig({
 * since: v1.10
 - type: ?<[RegExp]|[Array]<[RegExp]>>
 
-Filter to only run tests with a title **not** matching one of the patterns. This is the opposite of [`property: TestConfig.grep`]. Also available in the [command line](../test-cli.md) with the `--grep-invert` option.
+Filter to only run tests with a title **not** matching one of the patterns. This is the opposite of [`property: TestConfig.grep`]. Also available in the [command line](../test-cli-js.md) with the `--grep-invert` option.
 
-`grepInvert` option is also useful for [tagging tests](../test-annotations.md#tag-tests).
+`grepInvert` option is also useful for [tagging tests](../test-annotations-js.md#tag-tests).
 
 **Usage**
 
@@ -273,7 +273,7 @@ export default defineConfig({
 
 The maximum number of test failures for the whole test suite run. After reaching this number, testing will stop and exit with an error. Setting to zero (default) disables this behavior.
 
-Also available in the [command line](../test-cli.md) with the `--max-failures` and `-x` options.
+Also available in the [command line](../test-cli-js.md) with the `--max-failures` and `-x` options.
 
 **Usage**
 
@@ -460,7 +460,7 @@ The list of reporters to use. Each reporter can be:
 
 You can pass options to the reporter in a tuple like `['json', { outputFile: './report.json' }]`. If the property is not specified, Playwright uses the `'dot'` reporter when the CI environment variable is set, and the `'list'` reporter otherwise.
 
-Learn more in the [reporters guide](../test-reporters.md).
+Learn more in the [reporters guide](../test-reporters-js.md).
 
 **Usage**
 
@@ -506,7 +506,7 @@ Whether to skip entries from `.gitignore` when searching for test files. By defa
   - `count` <[int]> The maximum number of retries given to a failed test when this entry applies.
   - `condition` ?<[RegExp]> Regular expression matched against the error messages of the failed attempt. An entry without a condition always applies.
 
-The maximum number of retry attempts given to failed tests. By default failing tests are not retried. Learn more about [test retries](../test-retries.md#retries).
+The maximum number of retry attempts given to failed tests. By default failing tests are not retried. Learn more about [test retries](../test-retries-js.md#retries).
 
 When set to a list, the number of retries depends on the error. After each failed attempt, Playwright takes the largest `count` among the entries that apply, and retries the test when it has run fewer times than that. The latest failed attempt decides: a test that first fails with a matching error and then with a different one only gets the retries of the latter. Worker crashes and timeouts are matched by their error message like any other failure.
 
@@ -542,7 +542,7 @@ Controls when failed tests are retried. Defaults to `'immediate'`.
 * `'deferred'` - Retries are queued after tests that have not yet run. They can run in parallel with other tests and retries, up to the configured number of [`property: TestConfig.workers`].
 * `'isolated'` - Retries are run at the end, after all other tests have finished, one by one in a single worker. This minimizes the interference between retried tests and the rest of the suite, at the expense of the total run time.
 
-Learn more about [test retries](../test-retries.md#retry-strategy).
+Learn more about [test retries](../test-retries-js.md#retry-strategy).
 
 **Usage**
 
@@ -563,7 +563,7 @@ export default defineConfig({
 
 Shard tests and execute only the selected shard. Specify in the one-based form like `{ total: 5, current: 2 }`.
 
-Learn more about [parallelism and sharding](../test-parallel.md) with Playwright Test.
+Learn more about [parallelism and sharding](../test-parallel-js.md) with Playwright Test.
 
 **Usage**
 
@@ -580,9 +580,9 @@ export default defineConfig({
 * since: v1.57
 - type: ?<[string]|[Array]<[string]>>
 
-Tag or tags prepended to each test in the report. Useful for tagging your test run to differentiate between [CI environments](../test-sharding.md#merging-reports-from-multiple-environments).
+Tag or tags prepended to each test in the report. Useful for tagging your test run to differentiate between [CI environments](../test-sharding-js.md#merging-reports-from-multiple-environments).
 
-Note that each tag must start with `@` symbol. Learn more about [tagging](../test-annotations.md#tag-tests).
+Note that each tag must start with `@` symbol. Learn more about [tagging](../test-annotations-js.md#tag-tests).
 
 **Usage**
 
@@ -653,7 +653,7 @@ export default defineConfig({
 
 Timeout for each test in milliseconds. Defaults to 30 seconds.
 
-This is a base timeout for all tests. In addition, each test can configure its own timeout with [`method: Test.setTimeout`]. Learn more about [various timeouts](../test-timeouts.md).
+This is a base timeout for all tests. In addition, each test can configure its own timeout with [`method: Test.setTimeout`]. Learn more about [various timeouts](../test-timeouts-js.md).
 
 **Usage**
 
@@ -692,7 +692,7 @@ Whether to update expected snapshots with the actual results produced by the tes
 * `'none'` - No snapshots are updated.
 * `'default'` - Missing snapshots are created, but the tests that create them fail, so that the run does not silently pass in CI. This is the default.
 
-Learn more about [snapshots](../test-snapshots.md).
+Learn more about [snapshots](../test-snapshots-js.md).
 
 **Usage**
 
@@ -717,7 +717,7 @@ Defines how to update snapshots in the source code.
 * since: v1.10
 - type: ?<[TestOptions]>
 
-Global options for all tests, for example [`property: TestOptions.browserName`]. Learn more about [configuration](../test-configuration.md) and see [available options][TestOptions].
+Global options for all tests, for example [`property: TestOptions.browserName`]. Learn more about [configuration](../test-configuration-js.md) and see [available options][TestOptions].
 
 **Usage**
 
@@ -857,7 +857,7 @@ The maximum number of concurrent worker processes to use for parallelizing tests
 
 Playwright Test uses worker processes to run tests. There is always at least one worker process, but more can be used to speed up test execution.
 
-Defaults to half of the number of logical CPU cores. Learn more about [parallelism and sharding](../test-parallel.md) with Playwright Test.
+Defaults to half of the number of logical CPU cores. Learn more about [parallelism and sharding](../test-parallel-js.md) with Playwright Test.
 
 **Usage**
 
@@ -868,3 +868,5 @@ export default defineConfig({
   workers: 3,
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

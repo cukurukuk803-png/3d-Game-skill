@@ -1,7 +1,7 @@
 # dat.GUI
 A lightweight graphical user interface for changing variables in JavaScript.
 
-Get started with dat.GUI by reading the [API documentation](API.md).
+Get started with dat.GUI by reading the [API documentation](https://github.com/dataarts/dat.gui/blob/19c4725d03456ce5049e7131907fc0470326d5ae/API.md).
 
 
 

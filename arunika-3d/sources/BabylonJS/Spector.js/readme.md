@@ -33,10 +33,10 @@ This can be used either as a *browser extension* or directly from your page with
   * [Worker OffscreenCanvas](#worker-offscreencanvas-manual-api--recommended)
   * [Auto-injection](#auto-injection-best-effort)
 * [MCP Server](#mcp-server)
-* [Available APIs](documentation/apis.md)
-* [Build Locally](documentation/build.md)
-* [Contribute](documentation/contribute.md)
-* [ChangeLog](documentation/changeLogs.md)
+* [Available APIs](https://github.com/BabylonJS/Spector.js/blob/0e8d1fc6d127ed03c1dcc457858682e7de5115d7/documentation/apis.md)
+* [Build Locally](https://github.com/BabylonJS/Spector.js/blob/0e8d1fc6d127ed03c1dcc457858682e7de5115d7/documentation/build.md)
+* [Contribute](https://github.com/BabylonJS/Spector.js/blob/0e8d1fc6d127ed03c1dcc457858682e7de5115d7/documentation/contribute.md)
+* [ChangeLog](https://github.com/BabylonJS/Spector.js/blob/0e8d1fc6d127ed03c1dcc457858682e7de5115d7/documentation/changeLogs.md)
 * [Learn WebGl](#learn-about-webgl)
 
 ## Why
@@ -300,7 +300,7 @@ Then add to your MCP client config:
 }
 ```
 
-See the full documentation in [mcp/README.md](mcp/README.md).
+See the full documentation in [mcp/README.md](https://github.com/BabylonJS/Spector.js/blob/0e8d1fc6d127ed03c1dcc457858682e7de5115d7/mcp/README.md).
 
 ## Learn About WebGL
 ###### [Back to top](#table-of-content)

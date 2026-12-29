@@ -4,7 +4,7 @@
 
 ## Reference and creative intent
 
-[6 essential skills to transform your career — @careerwithriya](https://www.instagram.com/reel/Ddd57MBszhc/) is an existing OpenMotion catalog reference, `hf-reference-aroll-careerwithriya`. Its [upstream remix](../../assets/careerwithriya-result.mp4) changes the presenter and subject while retaining numbered statements and supporting visual cards. The README compares excerpts of those two published videos, not an output of this recipe.
+[6 essential skills to transform your career — @careerwithriya](https://www.instagram.com/reel/Ddd57MBszhc/) is an existing OpenMotion catalog reference, `hf-reference-aroll-careerwithriya`. Its [upstream remix](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/careerwithriya-result.mp4) changes the presenter and subject while retaining numbered statements and supporting visual cards. The README compares excerpts of those two published videos, not an output of this recipe.
 
 Make each idea easy to remember: presenter establishes the point, a large keyword names it, then a card or screen excerpt supports it. Return to the person between ideas so the film feels spoken rather than like a slideshow.
 
@@ -32,3 +32,5 @@ Required for a presenter adaptation: the creator's recording; the target topic, 
 ## Review and community handoff
 
 Check each title against the actual sentence, the continuity of every audio cut, the full face safe area, and the reading time of each example. Compare the hook, first point, evidence card and closing beat separately; do not claim identical timecodes when the new speech is longer. Package the approved result with an edit map and actual before/after media, preserving source attribution and asset permissions.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

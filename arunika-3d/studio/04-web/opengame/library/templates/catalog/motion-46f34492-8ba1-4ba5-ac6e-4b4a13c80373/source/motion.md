@@ -69,7 +69,7 @@
 
 材质特写可铺满画面；作品卡片保留完整边缘；输入与批注尺寸更小，但必须落在清晰的前景层。
 
-![10.01s · 构图参考](assets/reference-2.webp)
+[10.01s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-46f34492-8ba1-4ba5-ac6e-4b4a13c80373/source/assets/reference-2.webp)
 
 ## 方向选择必须带来不同设计
 
@@ -267,3 +267,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

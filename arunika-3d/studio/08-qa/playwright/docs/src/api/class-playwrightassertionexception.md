@@ -3,7 +3,7 @@
 * langs: csharp
 * extends: [PlaywrightException]
 
-PlaywrightAssertionException is thrown when an [assertion](../test-assertions.md) is not met, e.g. [`method: LocatorAssertions.toBeVisible`] times out
+PlaywrightAssertionException is thrown when an [assertion](../test-assertions-js.md) is not met, e.g. [`method: LocatorAssertions.toBeVisible`] times out
 waiting for the element. It inherits from
 [PlaywrightException], so `catch (PlaywrightException)` blocks catch it as well.
 
@@ -17,3 +17,5 @@ catch (PlaywrightAssertionException e)
     Console.WriteLine($"Assertion failed: {e.Message}");
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

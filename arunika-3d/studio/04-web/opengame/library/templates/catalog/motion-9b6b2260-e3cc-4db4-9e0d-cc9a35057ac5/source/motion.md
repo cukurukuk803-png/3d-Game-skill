@@ -65,7 +65,7 @@
 
 素材窗口保持同一位置与圆角，内部文字快速切换。随后放大单个字母，让边缘超出画布，再收回完整字母表。
 
-![9.00s · 构图参考](assets/reference-4.webp)
+[9.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-9b6b2260-e3cc-4db4-9e0d-cc9a35057ac5/source/assets/reference-4.webp)
 
 ## 用应用色卡验证同一种字
 
@@ -251,3 +251,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

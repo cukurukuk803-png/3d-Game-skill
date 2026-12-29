@@ -46,22 +46,22 @@ With the test generator you can record:
 ######
 * langs: js
 
-![Recording a test](./images/getting-started/record-test-js.png)
+[Recording a test](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/record-test-js.png)
 
 ######
 * langs: java
 
-![recording a test](./images/getting-started/record-test-java.png)
+[recording a test](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/record-test-java.png)
 
 ######
 * langs: python
 
-![recording a test](./images/getting-started/record-test-python.png)
+[recording a test](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/record-test-python.png)
 
 ######
 * langs: csharp
 
-![recording a test](./images/getting-started/record-test-csharp.png)
+[recording a test](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/record-test-csharp.png)
 
 ######
 * langs: js, java, python, csharp
@@ -85,22 +85,22 @@ You can generate [locators](/locators.md) with the test generator.
 ######
 * langs: js
 
-![picking a locator](./images/getting-started/pick-locator-js.png)
+[picking a locator](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/pick-locator-js.png)
 
 ######
 * langs: java
 
-![picking a locator](./images/getting-started/pick-locator-java.png)
+[picking a locator](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/pick-locator-java.png)
 
 ######
 * langs: python
 
-![picking a locator](./images/getting-started/pick-locator-python.png)
+[picking a locator](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/pick-locator-python.png)
 
 ######
 * langs: csharp
 
-![picking a locator](./images/getting-started/pick-locator-csharp.png)
+[picking a locator](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/pick-locator-csharp.png)
 
 ### Emulation
 
@@ -108,4 +108,6 @@ You can generate tests using emulation for specific viewports, devices, color sc
 
 ## What's Next
 
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-js.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

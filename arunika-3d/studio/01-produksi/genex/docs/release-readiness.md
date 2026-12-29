@@ -50,7 +50,7 @@ but no acceptance, **Done** is in place.
 - Public hosting, repository visibility, source publication and release promotion require
   their own authorized scope. Curated catalog preparation alone is not publication.
 - Keep unresolved checks visible in the relevant PR. Put raw identities/logs locally or in
-  selected CI artifacts, following [PR guidance](../AGENTS.md#documentation-and-prs).
+  selected CI artifacts, following [PR guidance](../AGENTS.upstream.md#documentation-and-prs).
 
 ## Product decisions retained
 
@@ -84,3 +84,5 @@ Sandbox preparation regressions inject transient lookup failures, inaccessible b
 Stop during preparation. The real sandbox suite retains read/write/network denial assertions.
 A missing health verdict includes the director tool trace, so failed integration cannot be
 misdiagnosed from the final pass list alone.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

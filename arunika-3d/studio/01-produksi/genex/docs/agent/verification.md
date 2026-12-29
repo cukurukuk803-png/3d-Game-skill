@@ -96,7 +96,7 @@ mandatory baseline files with affected L1 files and removes duplicates. Regular 
 six jobs; mandatory seed-upgrade cases use three separate jobs. Selected harness coverage uses
 up to six jobs: ordinary root groups stay whole, and the large incident group is divided into
 complete direct test subtrees. Every assigned group/case runs exactly once. Jobs retain the Linux
-sandbox and child-process cleanup checks ([tests](../../tests/AGENTS.md#runner)). `gate` requires
+sandbox and child-process cleanup checks ([tests](../../tests/AGENTS.upstream.md#runner)). `gate` requires
 successful planning, static checks, unit and seed jobs; only an explicitly unselected harness may skip.
 Changes to the exact shared runner/toolchain inputs listed in `ci-test-plan.mjs` select the
 entire fast inventory and harness, including deletion/rename of those inputs.
@@ -186,3 +186,5 @@ See [the owning reference](../STUDIO-DEVELOPER-FIELD-GUIDE.md#appearance-checks)
 ### Acceptance follow-up regressions
 
 See [the owning reference](../STUDIO-DEVELOPER-FIELD-GUIDE.md#acceptance-follow-up-regressions) when this behavior is in scope.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

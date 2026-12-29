@@ -12,7 +12,7 @@
 ## Code style
 
 The repo-wide TypeScript, naming and MCP rules are in the root
-[`AGENTS.md`](../../AGENTS.md), which is loaded in every session. This file holds
+[`AGENTS.md`](../../AGENTS.upstream.md), which is loaded in every session. This file holds
 only what is specific to this server, and is loaded when a file in this
 directory is read. Beyond the root rules:
 
@@ -45,3 +45,5 @@ The server factory is `src/everything/server/index.ts` and registers all feature
 - Wire your new module into the central index (e.g., update `tools/index.ts`, `resources/index.ts`, or `prompts/index.ts`).
 - Ensure schemas (for tools) are accurate JSON Schema and include helpful descriptions and examples.
 - Keep the docs in `src/everything/docs/` up to date if you add or modify noteworthy features.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

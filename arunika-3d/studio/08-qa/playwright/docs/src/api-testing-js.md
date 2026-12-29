@@ -132,7 +132,7 @@ test.afterAll(async ({ request }) => {
 
 ## Using request context
 
-Behind the scenes, [`request` fixture](./api/class-fixtures#fixtures-request) will actually call [`method: APIRequest.newContext`]. You can always do that manually if you'd like more control. Below is a standalone script that does the same as `beforeAll` and `afterAll` from above.
+Behind the scenes, [`request` fixture](test-api/class-fixtures.md#fixtures-request) will actually call [`method: APIRequest.newContext`]. You can always do that manually if you'd like more control. Below is a standalone script that does the same as `beforeAll` and `afterAll` from above.
 
 ```js
 import { request } from '@playwright/test';
@@ -382,3 +382,5 @@ test('global context request has isolated cookie storage', async ({
   await request.dispose();
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

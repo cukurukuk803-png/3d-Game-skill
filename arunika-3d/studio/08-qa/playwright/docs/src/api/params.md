@@ -398,7 +398,7 @@ When using [`method: Page.goto`], [`method: Page.route`], [`method: Page.waitFor
   - `height` <[int]> page height in pixels.
 
 Emulates consistent viewport for each page. Defaults to an 1280x720 viewport.
-Use `null` to disable the consistent viewport emulation. Learn more about [viewport emulation](../emulation#viewport).
+Use `null` to disable the consistent viewport emulation. Learn more about [viewport emulation](../emulation.md#viewport).
 
 :::note
 The `null` value opts out from the default presets, makes viewport depend on the
@@ -2162,3 +2162,5 @@ In this config:
   - `responseEnd` <[float]> Time immediately after the client receives the last byte of the resource or immediately
     before the transport connection is closed, whichever comes first. The value is given in milliseconds relative to
     `startTime`, -1 if not available.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

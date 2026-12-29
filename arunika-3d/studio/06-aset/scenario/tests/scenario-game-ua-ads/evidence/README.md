@@ -7,11 +7,11 @@ native-resolution crop sheets.
 
 ## Explainer film
 
-[![The explainer film, the right model for each job](videos/scenario-game-ua-ads-explainer.gif)](videos/scenario-game-ua-ads-explainer.mp4)
+[[The explainer film, the right model for each job](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-game-ua-ads/evidence/videos/scenario-game-ua-ads-explainer.gif)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-game-ua-ads/evidence/videos/scenario-game-ua-ads-explainer.mp4)
 
 How one of these ads gets made, on the Gold Rush Rescue example, from its real production files.
 3:14, 1280x720, with narration and subtitles. Poster:
-[scenario-game-ua-ads-explainer_poster.jpg](videos/scenario-game-ua-ads-explainer_poster.jpg).
+[scenario-game-ua-ads-explainer_poster.jpg](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-game-ua-ads/evidence/videos/scenario-game-ua-ads-explainer_poster.jpg).
 
 - **Opening:** the eleven ads, and the test every beat must pass: "I really want to try this game".
 - **The brief:** the concept, game name, placement, length, and the game's own material.
@@ -27,3 +27,5 @@ How one of these ads gets made, on the Gold Rush Rescue example, from its real p
 
 Every frame comes from the example ads and their production files; nothing was generated for the
 film. No team, project, or asset identifiers appear in it.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -49,7 +49,7 @@
 
 设备标题后进入本地选择与任务输入。浅暖画布中保持设备或本地标记，主张使用衬线字，界面字段用无衬线；青绿用于执行焦点，灰色工具节点作为辅助。
 
-![17.00s · 构图参考](assets/reference-2.webp)
+[17.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-5f7ad673-4895-4464-86d2-d08d875281b6/source/assets/reference-2.webp)
 
 ## 本地工具围绕设备排布
 
@@ -285,3 +285,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -4,7 +4,7 @@
 
 This library provides an efficient implementation for the instant bidirectional conversion between Meshes and O-Voxels, along with tools for sparse voxel compression, serialization, and rendering.
 
-![Overview](assets/overview.webp)
+[Overview](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/o-voxel/assets/overview.webp)
 
 ## Key Features
 
@@ -172,3 +172,5 @@ Utilities for spatial hashing and ordering.
 
 ### `o_voxel.postprocess`
 *   `to_glb`: A comprehensive pipeline for mesh cleaning, remeshing, UV unwrapping, and texture baking.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

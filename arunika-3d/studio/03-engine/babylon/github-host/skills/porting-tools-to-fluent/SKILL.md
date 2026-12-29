@@ -249,7 +249,7 @@ const useStyles = makeStyles({
 
 ## 5. Icons
 
-Replace all FontAwesome icons with `@fluentui/react-icons`. For general icon conventions (unsized variants, `fontSize` sizing), see [fluent.instructions.md](fluent.instructions.md).
+Replace all FontAwesome icons with `@fluentui/react-icons`. For general icon conventions (unsized variants, `fontSize` sizing), see [fluent.instructions.md](../../instructions/fluent.instructions.md).
 
 Common FontAwesome → Fluent mappings:
 
@@ -304,7 +304,7 @@ The default viewBox is `0 0 20 20`. If your SVG source has a different viewBox, 
 
 ## 6. Styling Migration (SCSS → makeStyles)
 
-For general `makeStyles`, spacing tokens, and inline style rules, see [fluent.instructions.md](fluent.instructions.md). This section covers migration-specific steps.
+For general `makeStyles`, spacing tokens, and inline style rules, see [fluent.instructions.md](../../instructions/fluent.instructions.md). This section covers migration-specific steps.
 
 ### Rules
 
@@ -581,3 +581,5 @@ Use `Dialog` from `shared-ui-components/fluent/primitives/dialog` (open + title 
 ### Keep `GraphCanvasComponent` out of scope
 
 The shared `shared-ui-components/nodeGraphSystem/` graph canvas is consumed by every node-graph editor and still ships SCSS. Don't try to port it during a tool-level Fluent migration — only port the surrounding shell, panes, dialogs, and property panels.
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

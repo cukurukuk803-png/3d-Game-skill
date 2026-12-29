@@ -1,4 +1,4 @@
-![](assets/teaser.webp)
+[Media hulu](https://github.com/microsoft/TRELLIS.2/blob/75fbf0183001ed9876c8dbb35de6b68552ee08bd/assets/teaser.webp)
 
 # Native and Compact Structured Latents for 3D Generation
 
@@ -332,3 +332,5 @@ If you find this model useful for your research, please cite our work:
     year={2025}
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

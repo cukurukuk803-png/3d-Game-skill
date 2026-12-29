@@ -4,7 +4,7 @@ The test every new or changed skill passes before merging. `/skills:validate <na
 
 ## When to run it
 
-This is the one home of these criteria: [AGENTS.md](../AGENTS.md) "Validation and testing" and
+This is the one home of these criteria: [AGENTS.md](../AGENTS.upstream.md) "Validation and testing" and
 `/skills:pr-handle` point here.
 
 Run it for each skill a PR changes when any of these hold:
@@ -28,7 +28,7 @@ A skipped test is still recorded: the PR template's "not applicable" line names 
 
 Choose live execution or `--plan-only` before setup. A plan needs no live project, application or
 tester connection. Share full mechanical checks across a batch on the same unchanged tree. Keep each
-tester independent. Follow the [validation command](../.agents/skills/skills-validate/SKILL.md) for
+tester independent. Follow the [validation command](../agents-host/skills/skills-validate/SKILL.md) for
 isolation and fork quarantine.
 
 1. Pick a realistic task that forces the skill's non-obvious facts (upload flow, job-wait re-calls,
@@ -81,3 +81,5 @@ isolation and fork quarantine.
   results afterwards.
 - Stop hunting a mechanism after roughly two inconclusive controlled runs: ship the rule that holds
   regardless and record the open question.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

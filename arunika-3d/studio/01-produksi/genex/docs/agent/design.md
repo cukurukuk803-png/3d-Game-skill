@@ -48,14 +48,14 @@ in-app harness or change machine-wide agent settings.
 
 | Task or changed concern | Read | Use it for |
 | --- | --- | --- |
-| UI polish, controls, surfaces, icons, motion | [better-ui](../../.agents/skills/better-ui/SKILL.md) | Consistent details and interaction feedback |
-| Screen/panel composition, hierarchy, spacing, density, resizing | [better-layout](../../.agents/skills/better-layout/SKILL.md) | Grouping, alignment and progressive disclosure |
-| Palette, themes, semantic color or contrast | [better-colors](../../.agents/skills/better-colors/SKILL.md) | Role-based color and measured contrast |
-| Type hierarchy, text sizing, wrapping or truncation | [better-typography](../../.agents/skills/better-typography/SKILL.md) | Readability with real content |
-| Labels, buttons, hints, empty states, errors or other product copy | [better-writing](../../.agents/skills/better-writing/SKILL.md) | Short, consistent, actionable language |
-| Illustrations, loading/empty/being-made drawings, icons with depth | [wire-art](../../.agents/skills/wire-art/SKILL.md) | Genex's wireframe art language and how to explore it |
-| User requests alternative designs for a component | [variant](../../.agents/skills/variant/SKILL.md) | Distinct options along one design axis, with tradeoffs |
-| User requests a component stress-test page | [break](../../.agents/skills/break/SKILL.md) | Real component states and content extremes in a visual report |
+| UI polish, controls, surfaces, icons, motion | [better-ui](../../agents-host/skills/better-ui/SKILL.md) | Consistent details and interaction feedback |
+| Screen/panel composition, hierarchy, spacing, density, resizing | [better-layout](../../agents-host/skills/better-layout/SKILL.md) | Grouping, alignment and progressive disclosure |
+| Palette, themes, semantic color or contrast | [better-colors](../../agents-host/skills/better-colors/SKILL.md) | Role-based color and measured contrast |
+| Type hierarchy, text sizing, wrapping or truncation | [better-typography](../../agents-host/skills/better-typography/SKILL.md) | Readability with real content |
+| Labels, buttons, hints, empty states, errors or other product copy | [better-writing](../../agents-host/skills/better-writing/SKILL.md) | Short, consistent, actionable language |
+| Illustrations, loading/empty/being-made drawings, icons with depth | [wire-art](../../agents-host/skills/wire-art/SKILL.md) | Genex's wireframe art language and how to explore it |
+| User requests alternative designs for a component | [variant](../../agents-host/skills/variant/SKILL.md) | Distinct options along one design axis, with tradeoffs |
+| User requests a component stress-test page | [break](../../agents-host/skills/break/SKILL.md) | Real component states and content extremes in a visual report |
 
 For a broad redesign, start with layout and UI, adding writing, typography and colors when
 those concerns change. A copy edit needs writing; a clipped title needs typography and possibly
@@ -116,7 +116,7 @@ usable. Fix a demonstrated problem within scope and record deliberate system cha
 ## Maintain the skill set
 
 The seven requested skills, including their local references, are pinned to one upstream
-commit. [Sources and local adaptations](../../.agents/skills/SOURCES.md) record provenance
+commit. [Sources and local adaptations](../../agents-host/skills/SOURCES.md) record provenance
 and the retained license. The repeated typography URL represents one installation.
 
 Upgrade deliberately: inspect the upstream diff and references, use the skill installer into
@@ -153,3 +153,5 @@ See [the maintained design specification](../../design/genex/README.md#embedded-
 ## Appearance and color roles
 
 See [the maintained design specification](../../design/genex/README.md#appearance-and-color-roles) for this surface.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -150,7 +150,7 @@ warnings); the UI clears its per-render timing measures each minute there. `npm 
 
 Credential storage belongs to the host/provider. Never copy it into notes, games, prompts or
 reports. Git SHA alone does not identify installed harness self-edits or provider/plugin versions.
-[AGENTS.md](../AGENTS.md#documentation-and-prs) owns handbook updates, size limits and optional scratch notes.
+[AGENTS.md](../AGENTS.upstream.md#documentation-and-prs) owns handbook updates, size limits and optional scratch notes.
 
 ## Find code and checks
 
@@ -451,7 +451,7 @@ Requests are JSON files to avoid shell quoting:
 Send with `npm run studio:dev -- ui --profile ag-933 --request /tmp/request.json`.
 `ui` and `diagnostics` take exactly one of `--request FILE`, `--request -` (stdin) or `--json '<op>'`;
 `snapshot --profile P [--scope SEL] [--limit N]`, `logs --profile P [--surface S] [--cursor N] [--limit N]`
-and `runs --profile P` are shortcuts. The [verify-ui-via-dev-control skill](../.agents/skills/verify-ui-via-dev-control/SKILL.md)
+and `runs --profile P` are shortcuts. The [verify-ui-via-dev-control skill](../agents-host/skills/verify-ui-via-dev-control/SKILL.md)
 walks the full loop.
 The request union/runtime validator is src/main/dev/protocol.ts. Operations are status,
 snapshot (desktop or `play-bar`, scope/limit; its `play` part counts Play's cards, the covers on
@@ -626,3 +626,5 @@ profile, records runtime identity and never offers asset tools. Native CLIs use 
 sign-in, so fixture encryption does not imply isolation from their account credentials. The
 report separates telemetry from threshold control; it does not prove Claude custom compaction
 or replace the first-response/download UI acceptance.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

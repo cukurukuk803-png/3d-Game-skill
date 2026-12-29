@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. This page is the human on-ramp; [AGENTS.md](AGENTS.md) holds the same rules
+Thanks for helping. This page is the human on-ramp; [AGENTS.md](AGENTS.upstream.md) holds the same rules
 in the form coding agents read, and the two must agree. Report security problems privately
 ([SECURITY.md](SECURITY.md)), never in a public issue. Everyone taking part follows the
 [code of conduct](CODE_OF_CONDUCT.md).
@@ -46,7 +46,7 @@ Read the [product overview](docs/agent/context.md), then only the page for the p
 changing. `npm run review:context -- --files <paths>` lists the owning area, its docs and the
 tests a change can affect. [Recipes](docs/agent/recipes.md) give the steps for common changes
 (an IPC channel, an event type, a plugin tool, a provider). Folder notes are in
-[src/AGENTS.md](src/AGENTS.md) and [tests/AGENTS.md](tests/AGENTS.md).
+[src/AGENTS.md](src/AGENTS.upstream.md) and [tests/AGENTS.md](tests/AGENTS.upstream.md).
 
 ## Test first
 
@@ -93,7 +93,7 @@ Forks run with a read-only token and no secrets. No CI job signs in to a provide
 
 ## Pull requests
 
-Fill in the [pull request template](.github/pull_request_template.md): what and why, which layers
+Fill in the [pull request template](github-host/pull_request_template.md): what and why, which layers
 ran (a focused pass is not a full run), red-first evidence for fixes, flipped assertions, and the
 docs you updated or why they are still accurate. Docs describe the current app: replace outdated
 statements in the same pull request instead of appending history. Keep one change per pull
@@ -121,3 +121,5 @@ Not decided yet. The owner will choose one of:
 The project uses [MIT](LICENSE), copyright `genex.games`. Contributions must be yours to
 submit under MIT; retain upstream notices and identify copied sources. Formal DCO or CLA
 automation remains an owner decision. See [release readiness](docs/release-readiness.md#distribution-and-open-source).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

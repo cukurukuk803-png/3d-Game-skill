@@ -37,7 +37,7 @@ See getting-started instructions for Infinigen-V2 in our [hosted documentation](
   <img src="docs/images/infinigen_articulated.gif" width="80%" />
 </p>
 
-See Installation and Exporting-to-Simulators instructions on our [articulated-stable](https://github.com/princeton-vl/infinigen/blob/articulated-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/articulated-initial/README.md) or [latest](docs/simulation/ExportingToSimulators.md)
+See Installation and Exporting-to-Simulators instructions on our [articulated-stable](https://github.com/princeton-vl/infinigen/blob/articulated-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/articulated-initial/README.md) or [latest](docs/source/ExportingToSimulators.md)
 
 ### Hello Room: Getting Started with Infinigen Indoors
 
@@ -48,7 +48,7 @@ See Installation and Exporting-to-Simulators instructions on our [articulated-st
   <img src="docs/images/hello_room/dining_obj.png" width="19.5%" />
 </p>
 
-See Installation and Hello-Room instructions on our [indoors-stable](https://github.com/princeton-vl/infinigen/blob/indoors-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/indoors-initial/README.md) or [latest](docs/HelloRoom.md)
+See Installation and Hello-Room instructions on our [indoors-stable](https://github.com/princeton-vl/infinigen/blob/indoors-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/indoors-initial/README.md) or [latest](docs/source/HelloRoom.md)
 
 ### Hello World: Getting Started with Infinigen Nature
 
@@ -59,7 +59,7 @@ See Installation and Hello-Room instructions on our [indoors-stable](https://git
   <img src="docs/images/hello_world/InstanceSegmentation_0001_00_00.png" width="19.5%" />
 </p>
 
-See Installation and Hello-World instructions on our [nature-stable](https://github.com/princeton-vl/infinigen/blob/nature-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/nature-initial/README.md) or [latest](docs/HelloWorld.md)
+See Installation and Hello-World instructions on our [nature-stable](https://github.com/princeton-vl/infinigen/blob/nature-stable/README.md) version, or on [initial release](https://github.com/princeton-vl/infinigen/blob/nature-initial/README.md) or [latest](docs/source/HelloWorld.md)
 
 ## Papers
 
@@ -195,19 +195,19 @@ Conference on Computer Vision and Pattern Recognition (CVPR) 2023
 
 ## Documentation
 
-- [Installation Guide](docs/Installation.md)
-- ["Hello World": Generate your first Infinigen-Nature scene](docs/HelloWorld.md)
-- ["Hello Room": Generate your first Infinigen-Indoors scene](docs/HelloRoom.md)
-- [Configuring Infinigen](docs/ConfiguringInfinigen.md)
-- [Configuring Cameras](docs/ConfiguringCameras.md)
-- [Downloading pre-generated data](docs/PreGeneratedData.md)
-- [Generating individual assets](docs/GeneratingIndividualAssets.md)
-- [Exporting to external fileformats (OBJ, OpenUSD, etc)](docs/ExportingToExternalFileFormats.md)
-- [Add external assets to indoor scenes](docs/StaticAssets.md)
-- [Extended ground-truth](docs/GroundTruthAnnotations.md)
-- [Implementing new materials & assets](docs/ImplementingAssets.md)
-- [Generating fluid simulations](docs/GeneratingFluidSimulations.md)
-- [Exporting to physics simulation](docs/ExportingToSimulators.md)
+- [Installation Guide](docs/source/Installation.md)
+- ["Hello World": Generate your first Infinigen-Nature scene](docs/source/HelloWorld.md)
+- ["Hello Room": Generate your first Infinigen-Indoors scene](docs/source/HelloRoom.md)
+- [Configuring Infinigen](docs/source/ConfiguringInfinigen.md)
+- [Configuring Cameras](docs/source/ConfiguringCameras.md)
+- [Downloading pre-generated data](docs/source/PreGeneratedData.md)
+- [Generating individual assets](docs/source/GeneratingIndividualAssets.md)
+- [Exporting to external fileformats (OBJ, OpenUSD, etc)](docs/source/ExportingToExternalFileFormats.md)
+- [Add external assets to indoor scenes](docs/source/StaticAssets.md)
+- [Extended ground-truth](docs/source/GroundTruthAnnotations.md)
+- [Implementing new materials & assets](docs/source/ImplementingAssets.md)
+- [Generating fluid simulations](docs/source/GeneratingFluidSimulations.md)
+- [Exporting to physics simulation](docs/source/ExportingToSimulators.md)
 
 Please see our [project roadmap](https://infinigen.org/roadmap) and follow us at [https://twitter.com/PrincetonVL](https://twitter.com/PrincetonVL) for updates. 
 
@@ -262,3 +262,5 @@ We learned tremendously from online tutorials of
 These tutorials provided procedural generators for our early experimentation and served as inspiration for our own implementations in the official release of Infinigen. They are acknowledged in file header comments where applicable. 
 
 Infinigen has evolved significantly since the version described in our CVPR paper. It now features some procedural code obtained from the internet under CC-0 licenses, which are marked with code comments where applicable - no such code was present in the system for the CVPR version.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

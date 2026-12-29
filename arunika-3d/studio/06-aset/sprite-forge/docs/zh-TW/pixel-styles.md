@@ -263,7 +263,7 @@ hibit 特效我們推薦 Patch 製作的 **[pixelfx](https://github.com/patch-gg
   </tr>
 </table>
 
-自動駕駛完整遊玩 50 秒，同一個 seed：[pixelfx 特效版（MP4）](../../src/hibit/pip-star-grove-pixelfx.mp4) · [生圖特效版（MP4）](../../src/hibit/pip-star-grove-imagegen.mp4)。
+自動駕駛完整遊玩 50 秒，同一個 seed：[pixelfx 特效版（MP4）](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/hibit/pip-star-grove-pixelfx.mp4) · [生圖特效版（MP4）](https://github.com/0x0funky/agent-sprite-forge/blob/76e432ef1901038731ef4404508fe63ab9468342/src/hibit/pip-star-grove-imagegen.mp4)。
 
 | 實測（2026-11-06） | |
 |---|---:|
@@ -285,3 +285,5 @@ hibit 特效我們推薦 Patch 製作的 **[pixelfx](https://github.com/patch-gg
   <br />
   <em>Forge Bot：先前的粗線像素後製，接著是 hibit 的描邊取自圖片（auto）、取自調色盤暗色（selective），以及固定的工作室橘色。</em>
 </p>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

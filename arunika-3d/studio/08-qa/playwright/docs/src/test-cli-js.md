@@ -9,7 +9,7 @@ Playwright provides a powerful command line interface for running tests, generat
 
 ### Run Tests
 
-Run your Playwright tests. [Read more about running tests](./running-tests.md).
+Run your Playwright tests. [Read more about running tests](running-tests-js.md).
 
 #### Syntax
 
@@ -45,7 +45,7 @@ npx playwright test --project=chromium
 npx playwright test --help
 ```
 
-**Disable [parallelization](./test-parallel.md)**
+**Disable [parallelization](test-parallel-js.md)**
 
 ```bash
 npx playwright test --workers=1
@@ -57,7 +57,7 @@ npx playwright test --workers=1
 npx playwright test --debug
 ```
 
-**Run tests in interactive [UI mode](./test-ui-mode.md)**
+**Run tests in interactive [UI mode](test-ui-mode-js.md)**
 
 ```bash
 npx playwright test --ui
@@ -104,9 +104,9 @@ npx playwright test --ui
 | `--repeat-each <N>` | Run each test `N` times (default: 1). |
 | `--reporter <reporter>` | Reporter to use, comma-separated, can be "dot", "line", "list", "failures", or others (default: "list" locally and "dot" on CI). You can also pass a path to a custom reporter file. |
 | `--retries <retries>` | Maximum retry count for flaky tests, zero for no retries (default: no retries). |
-| `--run-agents <mode>` | Run agents to generate the code for `page.perform`. Possible values are "missing", "all" and "none" (default: "none"). See [test-agents](./test-agents.md). |
+| `--run-agents <mode>` | Run agents to generate the code for `page.perform`. Possible values are "missing", "all" and "none" (default: "none"). See [test-agents](test-agents-js.md). |
 | `--shard <shard>` | Shard tests and execute only the selected shard, specified in the form "current/all", 1-based, e.g., "3/5". |
-| `--shuffle [seed]` | Schedule tests in a random order: test files are shuffled, and so are individual tests in [parallel mode](./test-parallel.md). Tests that must run together, for example in a serial suite, keep their order. Each project is shuffled separately. The seed is printed at the start of the run, pass it to reproduce the same order. |
+| `--shuffle [seed]` | Schedule tests in a random order: test files are shuffled, and so are individual tests in [parallel mode](test-parallel-js.md). Tests that must run together, for example in a serial suite, keep their order. Each project is shuffled separately. The seed is printed at the start of the run, pass it to reproduce the same order. |
 | `--test-list <file>` | Path to a file containing a list of tests to run. See [test list](#test-list) for details. |
 | `--test-list-invert <file>` | Path to a file containing a list of tests to skip. See [test list](#test-list) for details.  |
 | `--timeout <timeout>` | Specify test timeout threshold in milliseconds, zero for unlimited (default: 30 seconds). |
@@ -157,7 +157,7 @@ example.spec.ts:42:42 › example test
 
 ### Show Report
 
-Display HTML report from previous test run. [Read more about the HTML reporter](./test-reporters#html-reporter).
+Display HTML report from previous test run. [Read more about the HTML reporter](test-reporters-js.md#html-reporter).
 
 #### Syntax
 
@@ -303,7 +303,7 @@ When you pass `--port`, other users on your machine can open the trace on that p
 
 ### Merge Reports
 
-Read [blob](./test-reporters#blob-reporter) reports and combine them. [Read more about merge-reports](./test-sharding.md).
+Read [blob](test-reporters-js.md#blob-reporter) reports and combine them. [Read more about merge-reports](test-sharding-js.md).
 
 #### Syntax
 
@@ -340,3 +340,5 @@ Playwright keeps transpiled test files in the system temporary directory. To kee
 ```bash
 PLAYWRIGHT_TRANSFORM_CACHE_DIR=~/.cache/playwright-transform npx playwright test
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

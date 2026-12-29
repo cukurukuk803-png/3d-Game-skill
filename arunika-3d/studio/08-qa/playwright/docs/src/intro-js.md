@@ -67,7 +67,7 @@ You can re-run the command later; it does not overwrite existing tests.
 
 ### Using the VS Code Extension
 
-You can also create and run tests with the [VS Code Extension](./getting-started-vscode.md).
+You can also create and run tests with the [VS Code Extension](getting-started-vscode-js.md).
 
 ## What's Installed
 
@@ -81,13 +81,13 @@ tests/
   example.spec.ts            # Minimal example test
 ```
 
-The [playwright.config](./test-configuration.md) centralizes configuration: target browsers, timeouts, retries, projects, reporters and more. In existing projects dependencies are added to your current `package.json`.
+The [playwright.config](test-configuration-js.md) centralizes configuration: target browsers, timeouts, retries, projects, reporters and more. In existing projects dependencies are added to your current `package.json`.
 
 `tests/` contains a minimal starter test.
 
 ## Running the Example Test
 
-By default tests run headless in parallel across Chromium, Firefox and WebKit (configurable in [playwright.config](./test-configuration.md)). Output and aggregated results display in the terminal.
+By default tests run headless in parallel across Chromium, Firefox and WebKit (configurable in [playwright.config](test-configuration-js.md)). Output and aggregated results display in the terminal.
 
 <Tabs
   groupId="js-package-manager"
@@ -124,7 +124,7 @@ pnpm exec playwright test
 
 </Tabs>
 
-![tests running in command line](./images/getting-started/run-tests-cli.png)
+[tests running in command line](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/run-tests-cli.png)
 
 Tips:
 - See the browser window: add `--headed`.
@@ -132,11 +132,11 @@ Tips:
 - Run one file: `npx playwright test tests/example.spec.ts`.
 - Open testing UI: `--ui`.
 
-See [Running Tests](./running-tests.md) for details on filtering, headed mode, sharding and retries.
+See [Running Tests](running-tests-js.md) for details on filtering, headed mode, sharding and retries.
 
 ## HTML Test Reports
 
-After a test run, the [HTML Reporter](./test-reporters.md#html-reporter) provides a dashboard filterable by the browser, passed, failed, skipped, flaky and more. Click a test to inspect errors, attachments and steps. It auto-opens only when failures occur; open manually with the command below.
+After a test run, the [HTML Reporter](test-reporters-js.md#html-reporter) provides a dashboard filterable by the browser, passed, failed, skipped, flaky and more. Click a test to inspect errors, attachments and steps. It auto-opens only when failures occur; open manually with the command below.
 
 <Tabs
   groupId="js-package-manager"
@@ -173,11 +173,11 @@ pnpm exec playwright show-report
 
 </Tabs>
 
-![HTML Report](./images/getting-started/html-report-basic.png)
+[HTML Report](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/html-report-basic.png)
 
 ## Running the Example Test in UI Mode
 
-Run tests with [UI Mode](./test-ui-mode.md) for watch mode, live step view, time travel debugging and more.
+Run tests with [UI Mode](test-ui-mode-js.md) for watch mode, live step view, time travel debugging and more.
 
 <Tabs
   groupId="js-package-manager"
@@ -215,9 +215,9 @@ pnpm exec playwright test --ui
 
 </Tabs>
 
-![UI Mode](./images/getting-started/ui-mode.png)
+[UI Mode](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/ui-mode.png)
 
-See the [detailed guide on UI Mode](./test-ui-mode.md) for watch filters, step details and trace integration.
+See the [detailed guide on UI Mode](test-ui-mode-js.md) for watch filters, step details and trace integration.
 
 ## Updating Playwright
 
@@ -309,7 +309,9 @@ pnpm exec playwright --version
 
 ## What's next
 
-- [Write tests using web-first assertions, fixtures and locators](./writing-tests.md)
-- [Run single or multiple tests; headed mode](./running-tests.md)
+- [Write tests using web-first assertions, fixtures and locators](writing-tests-js.md)
+- [Run single or multiple tests; headed mode](running-tests-js.md)
 - [Generate tests with Codegen](./codegen-intro.md)
-- [View a trace of your tests](./trace-viewer-intro.md)
+- [View a trace of your tests](trace-viewer-intro-js.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

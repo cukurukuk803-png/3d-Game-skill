@@ -6,7 +6,7 @@ title: "Migrating from Protractor"
 ## Migration Principles
 
 - No need for "webdriver-manager" / Selenium.
-- Protractor’s [ElementFinder] ⇄ [Playwright Test Locator](./api/class-locator)
+- Protractor’s [ElementFinder] ⇄ [Playwright Test Locator](api/class-locator.md)
 - Protractor’s [`waitForAngular`] ⇄ Playwright Test [auto-waiting](./actionability.md)
 - Don’t forget to await in Playwright Test
 
@@ -80,7 +80,7 @@ Migration highlights (see inline comments in the Playwright Test code snippet):
 
 1. Each Playwright Test file has explicit import of the `test` and `expect` functions
 1. Test function is marked with `async`
-1. Playwright Test is given a `page` as one of its parameters. This is one of the many [useful fixtures](./api/class-fixtures) in Playwright Test.
+1. Playwright Test is given a `page` as one of its parameters. This is one of the many [useful fixtures](test-api/class-fixtures.md) in Playwright Test.
 1. Almost all Playwright calls are prefixed with `await`
 1. Locator creation with [`method: Page.locator`] is one of the few methods that is sync.
 
@@ -145,9 +145,9 @@ Once you're on Playwright Test, you get a lot!
 
 - Full zero-configuration TypeScript support
 - Run tests across **all web engines** (Chrome, Firefox, Safari) on **any popular operating system** (Windows, macOS, Ubuntu)
-- Full support for multiple origins, [(i)frames](./api/class-frame), [tabs and contexts](./pages)
+- Full support for multiple origins, [(i)frames](api/class-frame.md), [tabs and contexts](pages.md)
 - Run tests in parallel across multiple browsers
-- Built-in test [artifact collection](./test-use-options.md#recording-options)
+- Built-in test [artifact collection](test-use-options-js.md#recording-options)
 
 You also get all these ✨ awesome tools ✨ that come bundled with Playwright Test:
 - [Playwright Inspector](./debug.md)
@@ -158,11 +158,13 @@ You also get all these ✨ awesome tools ✨ that come bundled with Playwright T
 
 Learn more about Playwright Test runner:
 
-- [Getting Started](./intro)
-- [Fixtures](./test-fixtures)
-- [Locators](./locators)
-- [Assertions](./test-assertions)
-- [Auto-waiting](./actionability)
+- [Getting Started](intro-js.md)
+- [Fixtures](test-fixtures-js.md)
+- [Locators](locators.md)
+- [Assertions](test-assertions-js.md)
+- [Auto-waiting](actionability.md)
 
 [ElementFinder]: https://www.protractortest.org/#/api?view=ElementFinder
 [`waitForAngular`]: https://www.protractortest.org/#/api?view=ProtractorBrowser.prototype.waitForAngular
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

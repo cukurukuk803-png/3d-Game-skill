@@ -288,5 +288,7 @@ and episode files by purpose without creating a second source of truth.
 Routes and stage views are defined in `skills/short-drama/assets/dashboard/app.js`; read-only
 document parsing lives in that skill's `scripts/creator_views.py` and `scripts/dashboard_server.py`. Keep structured views aligned with
 the owning document parsers and save through the existing version-checked Markdown path.
-See the [stage-view decision](.agents/notes/implemented/feature/2026-09-27-dashboard-v2-stage-views.md)
+See the [stage-view decision](agents-host/notes/implemented/feature/2026-09-27-dashboard-v2-stage-views.md)
 for the accepted architecture and tradeoffs.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

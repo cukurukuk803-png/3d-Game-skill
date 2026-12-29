@@ -108,7 +108,7 @@ const game = new Phaser.Game(config);
 
 This will render something similar to this:
 
-![Phaser Labs logo on a dark blue background, above a caption reading "COMPRESSED RGBA S3TC DXT5 EXT"](./s3tc.png)
+[Phaser Labs logo on a dark blue background, above a caption reading "COMPRESSED RGBA S3TC DXT5 EXT"](https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/docs/WebGL%20Compressed%20Textures/s3tc.png)
 
 Note the text below the logo. In this case it displays "COMPRESSED RGBA S3TC DXT5 EXT", but it will vary depending on what device runs the code.
 
@@ -471,3 +471,5 @@ You may want to create variants of the script for other targets. Phaser 4 uses p
 ## Now Make Games!
 
 We hope this guide is a helpful reference to creating WebGL compressed textures. It's mostly pretty simple, if you follow the guidelines. Go forth and have fun!
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -1,6 +1,6 @@
 # Self-update
 
-Part of the Godot AI agent guide — see [AGENTS.md](../AGENTS.md) for the always-loaded rules.
+Part of the Godot AI agent guide — see [AGENTS.md](../AGENTS.upstream.md) for the always-loaded rules.
 
 How the plugin updates itself and what that path defends against. The current
 implementation verifies, stages, swaps, verifies again, and activates the new
@@ -255,3 +255,5 @@ for the visible dock checks and [releasing](releasing.md) for signed qualificati
   our name that launches something other than Godot AI is left untouched by
   the post-update migration and named in the editor output; replacing it is an
   explicit Configure from the dock.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

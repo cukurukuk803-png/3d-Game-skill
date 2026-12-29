@@ -53,11 +53,11 @@ The easiest way to get started with Rapier is to:
 
 | Variant | Examples | User-guide snippets |
 | --- | --- | --- |
-| Rust | [`examples2d/`](examples2d/), [`examples3d/`](examples3d/), [`examples3d-f64/`](examples3d-f64/) | [2D](website/docs-examples/2d/rust/examples/), [3D](website/docs-examples/3d/rust/examples/) |
-| C | [`bindings/c/examples/`](bindings/c/examples/), testbed scenes in [`bindings/c/testbed/examples2d/`](bindings/c/testbed/examples2d/) and [`bindings/c/testbed/examples3d/`](bindings/c/testbed/examples3d/) | [2D](website/docs-examples/2d/c/examples/), [3D](website/docs-examples/3d/c/examples/) |
-| JavaScript | testbed demos in [`bindings/typescript/testbed2d/src/demos/`](bindings/typescript/testbed2d/src/demos/) and [`bindings/typescript/testbed3d/src/demos/`](bindings/typescript/testbed3d/src/demos/) | [2D](website/docs-examples/2d/javascript/src/snippets/), [3D](website/docs-examples/3d/javascript/src/snippets/) |
-| Python | [`bindings/python/examples/`](bindings/python/examples/), testbed scenes in [`bindings/python/rapier-testbed/rapier_testbed/examples3/`](bindings/python/rapier-testbed/rapier_testbed/examples3/) | [3D](website/docs-examples/3d/python/) |
-| Bevy plugin | [`bindings/bevy_rapier/bevy_rapier2d/examples/`](bindings/bevy_rapier/bevy_rapier2d/examples/) and [`bindings/bevy_rapier/bevy_rapier3d/examples/`](bindings/bevy_rapier/bevy_rapier3d/examples/) | [2D](website/docs-examples/2d/bevy/examples/), [3D](website/docs-examples/3d/bevy/examples/) |
+| Rust | [`examples2d/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/examples2d), [`examples3d/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/examples3d), [`examples3d-f64/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/examples3d-f64) | [2D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/2d/rust/examples), [3D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/3d/rust/examples) |
+| C | [`bindings/c/examples/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/c/examples), testbed scenes in [`bindings/c/testbed/examples2d/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/c/testbed/examples2d) and [`bindings/c/testbed/examples3d/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/c/testbed/examples3d) | [2D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/2d/c/examples), [3D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/3d/c/examples) |
+| JavaScript | testbed demos in [`bindings/typescript/testbed2d/src/demos/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/typescript/testbed2d/src/demos) and [`bindings/typescript/testbed3d/src/demos/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/typescript/testbed3d/src/demos) | [2D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/2d/javascript/src/snippets), [3D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/3d/javascript/src/snippets) |
+| Python | [`bindings/python/examples/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/python/examples), testbed scenes in [`bindings/python/rapier-testbed/rapier_testbed/examples3/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/python/rapier-testbed/rapier_testbed/examples3) | [3D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/3d/python) |
+| Bevy plugin | [`bindings/bevy_rapier/bevy_rapier2d/examples/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/bevy_rapier2d/examples) and [`bindings/bevy_rapier/bevy_rapier3d/examples/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/bevy_rapier/bevy_rapier3d/examples) | [2D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/2d/bevy/examples), [3D](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/website/docs-examples/3d/bevy/examples) |
 
 The user-guide snippets are the code shown in the [user guide](https://rapier.rs/docs/): they are compiled (and, for
 C and Python, run) to make sure the guide stays up to date. The bindings and the Bevy plugin live in the
@@ -83,14 +83,14 @@ rapier3d = { version = "*", features = ["parallel"] }
 
 ## C and C++ bindings
 
-See [`bindings/c/README.md`](bindings/c/README.md) for the C ABI, C++ ownership helpers, native build instructions,
+See [`bindings/c/README.md`](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/c/README.md) for the C ABI, C++ ownership helpers, native build instructions,
 and Unity/Unreal integration guidance. The bindings cover 2D/3D and f32/f64, including soft bodies.
 
 ## Python bindings
 
 The Python bindings ship as a single package, `rapier3d`, wrapping the 3D engine with 32-bit floats (there
-are no 2D or f64 Python bindings yet). See [`bindings/python/README.md`](bindings/python/README.md) for how to build the bindings,
-the docs, and the testbed from a checkout, [`bindings/python/docs/`](bindings/python/docs/) for the API documentation, and the
+are no 2D or f64 Python bindings yet). See [`bindings/python/README.md`](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/python/README.md) for how to build the bindings,
+the docs, and the testbed from a checkout, [`bindings/python/docs/`](https://github.com/dimforge/rapier/tree/475caa3ff4646fd9a796b67d14116256f4962bc7/bindings/python/docs) for the API documentation, and the
 [user guide](https://rapier.rs/docs/) for its Python version.
 
 ## AI coding disclaimer and policy
@@ -118,6 +118,6 @@ We accept contributions involving AI coding as long as:
 - [NPM packages](https://www.npmjs.com/search?q=%40dimforge): Check out our NPM packages for Rapier, if you need to
   use it with JavaScript/Typescript.
 
-Please make sure to familiarize yourself with our [Code of Conduct](CODE_OF_CONDUCT.md)
-and our [Contribution Guidelines](CONTRIBUTING.md) before contributing or participating in
+Please make sure to familiarize yourself with our [Code of Conduct](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/CODE_OF_CONDUCT.md)
+and our [Contribution Guidelines](https://github.com/dimforge/rapier/blob/475caa3ff4646fd9a796b67d14116256f4962bc7/CONTRIBUTING.md) before contributing or participating in
 discussions with the community.

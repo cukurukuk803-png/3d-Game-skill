@@ -5,7 +5,7 @@ title: "Getting started - Library"
 
 ## Introduction
 
-Playwright can either be used with the [MSTest, NUnit, xUnit, or xUnit v3 base classes](./test-runners.md) or as a Playwright Library (this guide). If you are working on an application that utilizes Playwright capabilities or you are using Playwright with another test runner, read on.
+Playwright can either be used with the [MSTest, NUnit, xUnit, or xUnit v3 base classes](test-runners-csharp.md) or as a Playwright Library (this guide). If you are working on an application that utilizes Playwright capabilities or you are using Playwright with another test runner, read on.
 
 ## Usage
 
@@ -161,3 +161,5 @@ With a Node.js that is already installed, Playwright does not need the driver pa
 ```
 
 Then set the `PLAYWRIGHT_NODEJS_PATH` environment variable to the full path of the Node.js executable, both when you install browsers and when you run your code. [Learn more](./browsers.md#using-a-pre-installed-nodejs) about using a pre-installed Node.js.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

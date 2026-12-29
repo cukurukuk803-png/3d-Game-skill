@@ -1,7 +1,7 @@
 # Contributing to Godot AI
 
 AI assistants working in this repository should read the shared guide in
-[AGENTS.md](../AGENTS.md). Client-specific files should point there instead of
+[AGENTS.md](../AGENTS.upstream.md). Client-specific files should point there instead of
 duplicating general repo guidance.
 
 ## Development Setup
@@ -155,3 +155,5 @@ in core. Core tools work on the local editor and project and need no vendor
 account or API key. The one existing exception is
 [vision routing](testing.md#vision-routing), which is off by default and sends
 screenshots to a provider the user selects.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

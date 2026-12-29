@@ -6,7 +6,7 @@ Infinigen 2.0 is a top-to-bottom refactor of the system which aims to create sim
 
 However, Infinigen 2.0 is in preview. It does not yet contain all asset types --- currently it only has new high quality indoor materials, a limited subset of indoor objects, and simple indoor room arrangements.
 
-For instructions on using Infinigen 1.0, please see the [Infinigen 1.0 Getting Started guide](Infinigen1).
+For instructions on using Infinigen 1.0, please see the [Infinigen 1.0 Getting Started guide](Infinigen1.md).
 
 ## Installation
 
@@ -23,7 +23,7 @@ uv add infinigen
 ```
 Until the 2.0 interface is final, releases are numbered `1.XX.YY` and some interfaces may change between them, so we recommend pinning the version you develop against within a project. The `2.0.0` release will mark the final interface.
 
-If you are modifying Infinigen itself, follow the [Contributing Guide](Contributing) to install from cloned source code. This is not necessary for most research projects - you can follow our [Example Projects](ExampleProjects) to create customized data using only the documented APIs.
+If you are modifying Infinigen itself, follow the [Contributing Guide](Contributing.md) to install from cloned source code. This is not necessary for most research projects - you can follow our [Example Projects](ExampleProjects.md) to create customized data using only the documented APIs.
 
 ## Examples
 
@@ -124,4 +124,6 @@ uv run infinigen bricks_rand --trace codegen codestats  # both on one graph
 uv run infinigen bricks_rand --trace codestats --trace_level RANDOM_CONTROL  # finer granularity
 ```
 
-See the [Contributing Guide](Contributing) for the full development workflow, including how to transpile Blender node graphs into `procfunc` generators.
+See the [Contributing Guide](Contributing.md) for the full development workflow, including how to transpile Blender node graphs into `procfunc` generators.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

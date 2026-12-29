@@ -1,6 +1,6 @@
 [![Tests](https://github.com/jwagner/simplex-noise.js/actions/workflows/tests.yml/badge.svg)](https://github.com/jwagner/simplex-noise.js/actions/workflows/tests.yml) [![TypeScript](https://img.shields.io/badge/%3C%2F%3E-TypeScript-%230074c1.svg)](http://www.typescriptlang.org/)
 
-![simplex-noise.js header](./doc/github-header-fs8.png)
+[simplex-noise.js header](https://github.com/jwagner/simplex-noise.js/blob/6bfff874f5f0efed6375a9bf27fbd39b3cec6b4e/doc/github-header-fs8.png)
 [API Documentation](https://29a.ch/simplex-noise/docs/modules.html)
 
 

@@ -49,7 +49,7 @@
 
 白底、大黑字和几枚彩色角色围绕奖品提问。随后用奖励现场的镜头承接期待；无衬线标题保持简短，现场画面让位给主体。
 
-![5.00s · 构图参考](assets/reference-2.webp)
+[5.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-96f14740-8874-4048-9ba8-5abb19c7c072/source/assets/reference-2.webp)
 
 ## 角色数量跟着参与关系变化
 
@@ -235,3 +235,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

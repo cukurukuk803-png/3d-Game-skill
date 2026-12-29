@@ -763,7 +763,7 @@ files into 70+ agents, and the ecosystem directory lives at [skills.sh](https://
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow, and [AGENTS.md](AGENTS.md) for
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow, and [AGENTS.md](AGENTS.upstream.md) for
 the authoring contract, the public-content policy, validation, and the application-testing bar.
 One-time setup after cloning: install the [prerequisites](CONTRIBUTING.md#setup), uv included, then
 run `pnpm install` (installs commitlint, cspell, prettier, and the husky git hooks).
@@ -780,3 +780,5 @@ Python suites use stdlib `unittest`, TypeScript suites use vitest.
 ## License
 
 [MIT](LICENSE)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

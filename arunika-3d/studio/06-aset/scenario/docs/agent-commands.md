@@ -1,6 +1,6 @@
 # Repository commands
 
-Read this before adding or editing a repository command. [AGENTS.md](../AGENTS.md) "Authoring aids"
+Read this before adding or editing a repository command. [AGENTS.md](../AGENTS.upstream.md) "Authoring aids"
 links here.
 
 - They live in regular `.agents/skills/skills-*/SKILL.md` files. Codex exposes `$skills-pr-handle`
@@ -22,3 +22,5 @@ links here.
 - `pnpm validate` checks command metadata, argument hints, invocation guards, and symlinks. Strict
   spec validation covers only published `skills/*/`, because the spec rejects Claude frontmatter
   extensions.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

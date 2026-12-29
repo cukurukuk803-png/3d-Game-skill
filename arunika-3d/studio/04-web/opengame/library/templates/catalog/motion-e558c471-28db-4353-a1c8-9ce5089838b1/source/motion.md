@@ -49,7 +49,7 @@
 
 先展示需求文档，再引入数据、规则表、代码块和评论。每种材料保留自己的排版：表格便于比较，代码便于定位，评论附着在被讨论的位置。
 
-![8.00s · 构图参考](assets/reference-2.webp)
+[8.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-e558c471-28db-4353-a1c8-9ce5089838b1/source/assets/reference-2.webp)
 
 ## 协作修订改变组织方式
 
@@ -265,3 +265,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

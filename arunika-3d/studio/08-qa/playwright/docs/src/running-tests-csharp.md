@@ -189,6 +189,8 @@ Check out our [debugging guide](./debug.md) to learn more about the [Playwright 
 ## What's Next
 
 - [Generate tests with Codegen](./codegen-intro.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-csharp.md)
 - [Run tests on CI](./ci-intro.md)
-- [Learn more about the MSTest, NUnit, xUnit and xUnit v3 base classes](./test-runners.md)
+- [Learn more about the MSTest, NUnit, xUnit and xUnit v3 base classes](test-runners-csharp.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

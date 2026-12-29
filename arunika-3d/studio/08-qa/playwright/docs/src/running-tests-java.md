@@ -5,7 +5,7 @@ title: "Running and debugging tests"
 
 ## Introduction
 
-Playwright tests can be run in a variety of ways. We recommend hooking it up to your favorite test runner, e.g., [JUnit](./test-runners.md), since it gives you the ability to run tests in parallel, run single test, etc.
+Playwright tests can be run in a variety of ways. We recommend hooking it up to your favorite test runner, e.g., [JUnit](test-runners-java.md), since it gives you the ability to run tests in parallel, run single test, etc.
 
 You can run a single test, a set of tests or all tests. Tests can be run on one browser or multiple browsers. By default tests are run in a headless manner meaning no browser window will be opened while running the tests and results will be seen in the terminal. If you prefer, you can run your tests in headed mode by using the `launch(new BrowserType.LaunchOptions().setHeadless(false))` option.
 
@@ -81,9 +81,9 @@ public class TestExample {
 }
 ```
 
-See [here](./test-runners.md) for further details on how to run tests in parallel, etc.
+See [here](test-runners-java.md) for further details on how to run tests in parallel, etc.
 
-See experimental [JUnit integration](./junit.md) to automatically initialize Playwright objects and more.
+See experimental [JUnit integration](junit-java.md) to automatically initialize Playwright objects and more.
 
 ### Run tests in headed mode
 
@@ -93,4 +93,6 @@ If you prefer, you can run your tests in headed mode by using the `launch(new Br
 
 - [Debugging tests](./debug.md)
 - [Generate tests with Codegen](./codegen.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-java-python.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

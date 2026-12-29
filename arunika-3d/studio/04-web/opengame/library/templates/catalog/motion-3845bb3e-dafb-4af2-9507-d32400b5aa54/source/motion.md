@@ -69,7 +69,7 @@
 
 浏览器找到资料后，转到本地文件和幻灯片。保留文件名和主题，选中相关页后再写入新内容，沿用原文档的排版。
 
-![20.00s · 构图参考](assets/reference-4.webp)
+[20.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-3845bb3e-dafb-4af2-9507-d32400b5aa54/source/assets/reference-4.webp)
 
 ## 邮件里能找到刚才的成果
 
@@ -252,3 +252,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

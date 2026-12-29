@@ -1629,7 +1629,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/agents-host/skills/desktop-client-dev/SKILL.md",
     "description": "Develop, extend, test and release the OpenMotion / OpenDesign Next cloud-first Electron desktop client, universal host bridge, local atomic capabilities, Web Connect Script, and two-tier signed configuration. Use when changing desktop shell code, native capabilities, preload/IPC contracts, environment switching, auto-u",
-    "hash": "3f9e586d6e34d83046db88a79771aa847fc8eac71e5b5f535329ad9e4ca9b5b7"
+    "hash": "598bbc57a1718b194a3cb8319cf547544d2412a335e952c4f0e32f31826aeb3b"
   },
   {
     "id": "opengame/agents-host/skills/od-feature-intake",
@@ -1645,7 +1645,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/agents-host/skills/od-monetization-ui/SKILL.md",
     "description": "Design, reuse, extend, or review Cloud Studio monetization touchpoints across OpenGame and OpenDesign (global chrome, model/resolution pickers, Super Agent & OpenTV in-turn cards, blocking gate modals, non-blocking nudges, and settings/MCP recovery). Use whenever adding, modifying, retiring, or re-theming any upgrade C",
-    "hash": "72a259bd00cfa5f08bc28e8bc2bc7292c3c14d9711bc9600ac369e36142cd2f8"
+    "hash": "4cb90661b6edab8ef6ddb9bbbbf23e630faeff571d6b92a2d6820bda48f11fcb"
   },
   {
     "id": "opengame/agents-host/skills/od-pre-pr-review",
@@ -1661,7 +1661,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/agents-host/skills/odui-apply/SKILL.md",
     "description": "Apply an existing Open Design UI component in OpenMotion Studio. Use when wiring a shared control into a Studio feature, replacing a native button or range input, or reviewing whether a call site reuses the component library.",
-    "hash": "5ea8b49339982e7ae8a395a5c760431f305030ded9baf7c738d1f796ebcd3af4"
+    "hash": "c0c68b2bdec5eedbbea1f7e89c841eae7c08ea81dd62421b56a09536ae744989"
   },
   {
     "id": "opengame/agents-host/skills/odui-check",
@@ -1669,7 +1669,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/agents-host/skills/odui-check/SKILL.md",
     "description": "Audit Open Design UI usage and component contributions before review. Use when checking design tokens, component boundaries, native controls, registry adoption, theme parity or a component PR.",
-    "hash": "9dd8bce580788cd4862de921f0f2cec5d017c0e0a83d35cc06937a8e53c3661b"
+    "hash": "19b5889fa2d8fb2c1314f3e642f12be05f4fca95d5e4db1a10f5d6b418add5c4"
   },
   {
     "id": "opengame/agents-host/skills/opengame-original-remake",
@@ -4533,7 +4533,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/comet-guard/SKILL.md",
     "description": "Intercept comets → protect the station and ship → recover one shield after the wave.",
-    "hash": "80c67ae1b2fb4f2bd9ac4f766879c0b7166abaf6b793535251c22132f86ff0ba"
+    "hash": "d728ab6e68fc3365ff0752a9eef740f5e2fe6ae5ef5a1129b46c084af5dc49e3"
   },
   {
     "id": "opengame/templates/mechanics/gate-legion",
@@ -4541,7 +4541,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/gate-legion/SKILL.md",
     "description": "Read two arithmetic gates → pick a side → carry the updated squad into the next gate.",
-    "hash": "da9345897c4d7b06034cc6af7a6021cb6d4093fd3caa95d82c9a71f71c3c240a"
+    "hash": "7ac409d28ec78c9c3dee4a4c73ec4b6bac9de57cd8d838354838dad6c4b47b9d"
   },
   {
     "id": "opengame/templates/mechanics/glyph-garden",
@@ -4549,7 +4549,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/glyph-garden/SKILL.md",
     "description": "Swap neighbors → clear matching lines → refill and score cascades.",
-    "hash": "a0146f4945d4fdbe0b19fb2b4d3b0bb19588516c7db3a428c3ec6e2960ab3c2f"
+    "hash": "f07b067ed481838c9951e59fc28c4918fc9ba465138bc47fac3a818c06044941"
   },
   {
     "id": "opengame/templates/mechanics/lane-turret",
@@ -4557,7 +4557,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/lane-turret/SKILL.md",
     "description": "Aim at incoming lanes → catch upgrade cards → strengthen the turret for the next wave.",
-    "hash": "fc57c6f6927ec9ad6e2911107fb4e736af4ff2bb3e1427ca6121052ad475ff9d"
+    "hash": "9f9eaf548f7beb76d8c74bc8e4d570dfd7dc53bb75480a40ee03827285ccd755"
   },
   {
     "id": "opengame/templates/mechanics/lantern-hop",
@@ -4565,7 +4565,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/lantern-hop/SKILL.md",
     "description": "Read the next roof → time a jump or air jump → land and regain both jumps.",
-    "hash": "27b03381bf600c6799d97f34769d13dfc2d5c949f917ce493ce905224cf3c094"
+    "hash": "cedaafe9608f853034a12f05a472f1f559c8040331967ecdd95c592e1c5077cb"
   },
   {
     "id": "opengame/templates/mechanics/merge-bakery",
@@ -4573,7 +4573,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/merge-bakery/SKILL.md",
     "description": "Bake dough → merge matching pastries → serve orders to reach your sales goal.",
-    "hash": "6ad11cc932a1bb3fa60b526bf4d7f9865717217c45dc942e710bacca63157ab3"
+    "hash": "103e0dc9f34f217f0d14ecc90ab0ea64e57cdbb90c3bae8bbd05521c4b2a53c9"
   },
   {
     "id": "opengame/templates/mechanics/neon-drift",
@@ -4581,7 +4581,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/neon-drift/SKILL.md",
     "description": "Read traffic → steer into a gap or graze a car → spend recovered boost on distance.",
-    "hash": "73f5b52ff6361ce34d48809990b0e18a8ddc1dc7b6d1b8332162dd147261026f"
+    "hash": "e0e0444222018bc12607cec969021215ebc5c7d5e6f7c02a13a6ce3f429333dd"
   },
   {
     "id": "opengame/templates/mechanics/pin-rescue",
@@ -4589,7 +4589,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/pin-rescue/SKILL.md",
     "description": "Pull water and lava pins → cool the lava → release all ten coins.",
-    "hash": "51683bcbff404eecefd989d4df75001eb61c370373409277f53f33ef2fd0e76d"
+    "hash": "06e9aef2840274716e3a60dbf856190fa3566c1c61eb7cc73114103abe6c9492"
   },
   {
     "id": "opengame/templates/mechanics/sky-runner",
@@ -4597,7 +4597,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/sky-runner/SKILL.md",
     "description": "Read an upcoming obstacle → switch lanes → collect bonuses and keep a shield until time runs out.",
-    "hash": "a622e570a7d1957f2a1e79dea4a0a818a87b79f6e81109c1c3b6482a4204c02d"
+    "hash": "a58a0f3fc3bd50fe8d3a2cb6922ab1c5f8bad5e202388c59823ca10aeab0a4be"
   },
   {
     "id": "opengame/templates/mechanics/skyline-courier",
@@ -4605,7 +4605,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/skyline-courier/SKILL.md",
     "description": "Read the next roof → jump or wall kick → collect parcels and keep the delivery checkpoint.",
-    "hash": "1e1c162b5d8386483e3894e1cd06ea880391f1d22753c9e33f3d9d0e8e6ac99a"
+    "hash": "8b71251c7f9f746fb0be0fd5e6ac07e1400954e5638b0875d4beb7a9d83da38e"
   },
   {
     "id": "opengame/templates/mechanics/slime-swell",
@@ -4613,7 +4613,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/slime-swell/SKILL.md",
     "description": "Choose food small enough to eat → increase volume → unlock bigger food and race rivals.",
-    "hash": "cd630be5c61eece5d262a0a4888361e266c1d0678fce877c81b624a677a9d357"
+    "hash": "3950ae65ecaac09b7566c4ca4d01de6b2c75676c2a49d750a540a1fbbb27f91f"
   },
   {
     "id": "opengame/templates/mechanics/stack-the-moon",
@@ -4621,7 +4621,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/stack-the-moon/SKILL.md",
     "description": "Time a drop → keep the overlap or recover width with perfect drops → aim higher.",
-    "hash": "ec2432c79391311a28e8fa2c0c63bf776750829960b5dd2a032404161bd1c434"
+    "hash": "9d8b19061d051d267e944b496de094181cdc9791fdf35fe526476e5eae2da079"
   },
   {
     "id": "opengame/templates/mechanics/starlight-bastion",
@@ -4629,7 +4629,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/starlight-bastion/SKILL.md",
     "description": "Intercept enemies → clear a wave → spend the break on an upgrade for the next wave.",
-    "hash": "b6ea07496217152f3981f28152adccb7e2262e3889953901d1ec92241d9cee50"
+    "hash": "450259d046d6491fbfa4ab958cffd4c75fba59a9bf9e62cb768314d28c94557d"
   },
   {
     "id": "opengame/templates/mechanics/tidebreaker",
@@ -4637,7 +4637,7 @@
     "source": "nexu-io/opengame",
     "file": "studio/04-web/opengame/templates/mechanics/tidebreaker/SKILL.md",
     "description": "Line up the next gate → pass it for extra time or jump a hazard → reach the last checkpoint.",
-    "hash": "1806880b9f9008e7d8752a97045607a53e7fd2e78968f4c568a9489c53f2f2e9"
+    "hash": "c6a95acc43ee69f0c55cd68939515fe502c5265308320c6c674cece99db13117"
   },
   {
     "id": "unity-mcp/claude-host/skills/blender-to-unity",
@@ -4677,7 +4677,7 @@
     "source": "hi-godot/godot-ai",
     "file": "studio/03-engine/godot-ai/claude-host/skills/verification/SKILL.md",
     "description": "Verify a Godot AI change before committing — ruff, pytest, GDScript test_run against a live editor, and live-smoke of changed tools. Use before every commit, and whenever asked to check that a change actually works.",
-    "hash": "3657dd25fba57fb7008cba831d184ddd8396c6778ea4b2cb9757eeb7a45eda8a"
+    "hash": "d808a3deeb18fc562614057772d2b56cc81f65da6c52c1a1bacf8be81abe0c6f"
   },
   {
     "id": "unreal-skills/skills/create-toolset",
@@ -5749,7 +5749,7 @@
     "source": "scenario-labs/skills",
     "file": "studio/06-aset/scenario/skills/game-engines/roblox/scenario-roblox-tooling/SKILL.md",
     "description": "Use when setting up or repairing a Roblox team project outside Studio: Rojo or Script Sync, Wally packages, Rokit pins, luau-lsp type checking, Selene, StyLua, unit tests in Lune or the engine, GitHub Actions CI on pull requests, Open Cloud place publishing, Luau Execution or API key scopes, merging builders' Team Crea",
-    "hash": "5a19f9975fb75e0239ce888ea87b8b1b5e8349ba28c6ad0bd487206cd5f9316a"
+    "hash": "df85347e5f6b2cfd41bbe9a6d2bf2350773f99f1f9154dbb7b2a2e335e458cf6"
   },
   {
     "id": "scenario/skills/game-engines/roblox/scenario-roblox-ui",
@@ -7165,7 +7165,7 @@
     "source": "microsoft/playwright",
     "file": "studio/08-qa/playwright/claude-host/skills/playwright-bisect-chromium/SKILL.md",
     "description": "Bisect a Chromium regression down to the upstream commit with the prebuilt per-commit Chrome for Testing builds - no Chromium checkout and no build. Use when a test or a repro passes on an older Chromium and fails on a newer one, for example on a Chromium roll PR or a tip-of-tree roll PR.",
-    "hash": "51c3177a20aa7255df48d4214cc67fd6a56ef44343f0e0e0d29b462320507efe"
+    "hash": "af3ce287ae881884925b5cc84bb6e22093f1765d126620000dc1677c55a827bc"
   },
   {
     "id": "playwright/claude-host/skills/playwright-cherry-pick",
@@ -7189,7 +7189,7 @@
     "source": "microsoft/playwright",
     "file": "studio/08-qa/playwright/claude-host/skills/playwright-dev/SKILL.md",
     "description": "Explains how to develop Playwright - add APIs, MCP tools, CLI commands, and vendor dependencies.",
-    "hash": "388ba64695172e428a2c48ec4f40e6976014373ac2ac4da2136fec2dea4faae4"
+    "hash": "1a17814b02f5965a3f36137b8d0cfdca73088e5737e361967aa6f01ac21b5a60"
   },
   {
     "id": "playwright/claude-host/skills/playwright-devops",
@@ -7637,7 +7637,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/board-ops/SKILL.md",
     "description": "gh recipes for the Servers V2 project board (#43): add an issue's card, move its Status, set or change its Priority, delete a card, and recover from a deleted single-select option. Use when moving a card between columns; when setting Status or Priority; when an option ID is rejected; before editing a board field's opti",
-    "hash": "b3cf8049e869fc2bfd5975df79541f5981e0ce6ee7e628480853c20a97cee50f"
+    "hash": "0ec0c51bb38a2fe12ab33929d423fd220dd552f6366fda5231e3271edc391013"
   },
   {
     "id": "mcp/claude-host/skills/client-smoke",
@@ -7653,7 +7653,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/issue-create/SKILL.md",
     "description": "Create a tracked issue in this repo end to end — duplicate check, v2 label, type label, server-scope label, milestone, board card, Status and Priority. Use when asked to file, create, open or raise an issue; when picking its labels or its milestone; when checking whether one already exists; or when work discovered mid-",
-    "hash": "7574d599cd1d0e5000874b693bbc8e46768b218224654a8ee3f6b24f1c1ab0de"
+    "hash": "57fdce18ad2f5e79af242e9e7f818850f58e25b0dd630f2835768778f160a49f"
   },
   {
     "id": "mcp/claude-host/skills/issue-triage",
@@ -7661,7 +7661,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/issue-triage/SKILL.md",
     "description": "Triage this repo's inflow — sweep unboarded issues onto the Servers V2 board (#43) as Incoming, score Priority with the rubric and post the score, classify outside PRs and spam (server listings, new servers, duplicates, no-ops) and close them with their canned comments, and run the board audit. Use for \\\"triage new iss",
-    "hash": "d49ee1ff802a8eff3f2f7dd47f1836ba8ee580aec7df93269971754905f6998e"
+    "hash": "0cc8a34d749dd2c368b1eabb30ed9e1d98464464cc10e22d128326b4e5b27a77"
   },
   {
     "id": "mcp/claude-host/skills/local-dev",
@@ -7669,7 +7669,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/local-dev/SKILL.md",
     "description": "Install, build and run a server from this checkout. Use when starting a server locally over stdio, SSE or Streamable HTTP; when pointing npx, uvx or an MCP client config at the local build; when a running server still shows old code, or dist is missing; when setting up a git worktree; or when adding an overrides pin.",
-    "hash": "ccf891e4e33ad3e496c8afcf2717d82d2dfb14610a50a9a5793408bfa80cf06c"
+    "hash": "265d219dcc14f5bd7fd462de7af74d01cbe2395e029efd4a90f2bec29c71000d"
   },
   {
     "id": "mcp/claude-host/skills/pr-flow",
@@ -7677,7 +7677,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/pr-flow/SKILL.md",
     "description": "Take an issue through to a PR in this repo and close it out after merge. Use when asked to open, create or submit a PR; when naming a branch; when signing off commits or repairing a missing Signed-off-by; when recording client evidence for a PR; when requesting a Copilot review, answering its comments or deciding wheth",
-    "hash": "fc5813ff07d4e9ad5042915d5383b1163ffaadabc216f66a4c49cfa609d1e6f0"
+    "hash": "609d443c7682263ebcd6fdf623ba9d08aa597338183602aea8c0a5d7f01c5741"
   },
   {
     "id": "mcp/claude-host/skills/pre-push-gate",
@@ -7685,7 +7685,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/pre-push-gate/SKILL.md",
     "description": "Run this repo's pre-push gate and fix it when it goes red. Use when npm run local:gate fails or a stage of it does (verify:install-fresh, a root guard, lint, typecheck, ruff, pyright, pytest, verify:skills:cli, the boot smoke); when the gate says it is waiting on the gate lease; or when checking whether a gate run real",
-    "hash": "3b821a3b453064563809ee796c15e8b16310a5d45507ec4a8c43743185811780"
+    "hash": "6e52aba56aecdf48dc928ae71f0ccc9b8739656582bddf21f14981ddd2696802"
   },
   {
     "id": "mcp/claude-host/skills/project-structure",
@@ -7693,7 +7693,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/project-structure/SKILL.md",
     "description": "Find where code lives in this repo's seven servers and decide where a new file goes. Use when choosing the file or directory for a new tool, resource, prompt, transport, helper module, command-line flag or root script; when a server's layout is unclear; or when asking whether code belongs in a server's entry file or a ",
-    "hash": "7286602391b3600013391d025c8849c5b8b3340ef64ba12a6e63f64b036c4f65"
+    "hash": "f702342b4737ac62517712b531cb7dc2b270abfd4b617b6c68764c3e0adb81a4"
   },
   {
     "id": "mcp/claude-host/skills/release",
@@ -7709,7 +7709,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/security-advisory/SKILL.md",
     "description": "Take a privately reported vulnerability through this repo's security advisory flow: board it as a draft card, check whether the code is this repo's server or the SDK underneath, accept or reject, fix it in the private fork, release, publish, then turn the card into public tracking. Use when a vulnerability is reported ",
-    "hash": "23eac6f72f43f10687ec13659f5de7d36872829b0fb88a8f0a9b1dbbe54e8626"
+    "hash": "894b699f38cf82f07cba9393e602b79f57fae23720ec16836e3da562d6e0fdfb"
   },
   {
     "id": "mcp/claude-host/skills/testing",
@@ -7717,7 +7717,7 @@
     "source": "modelcontextprotocol/servers",
     "file": "studio/12-alat/mcp/claude-host/skills/testing/SKILL.md",
     "description": "Write, place and run tests for a server in this repo. Use when choosing between driving the server through an MCP client and calling its functions directly; when writing a protocol-level test for a TypeScript or Python server; when choosing the command that runs one suite or a coverage report; or when a test is skipped",
-    "hash": "a229de00ef42cb7a1277b5a85de127d4108afb140f5591e9e378d477d16c42cc"
+    "hash": "98dc40d42381bfb0c9badfb10600b7b919e4a659ac07599afe442a09f8a2bffc"
   },
   {
     "id": "babylon/github-host/skills/code-review",
@@ -7749,7 +7749,7 @@
     "source": "BabylonJS/Babylon.js",
     "file": "studio/03-engine/babylon/github-host/skills/porting-tools-to-fluent/SKILL.md",
     "description": "Guide for porting Babylon.js tools from legacy shared-ui-components to Fluent UI using MakeModularTool. Use when: port to fluent, migrate to fluent, fluent migration, porting tool UI.",
-    "hash": "f9bcdc6d17ed12f2151d181f74e4dbc3955564311c58fb693c475445f8e17737"
+    "hash": "edb53fa4f5986db9fc786806cc1e32e5947c72d6abd6c00372c3b09f3ebfe631"
   },
   {
     "id": "gamefactory/agent_skills/asset_qa/3d_object",

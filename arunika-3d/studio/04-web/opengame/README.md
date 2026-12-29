@@ -455,7 +455,7 @@ Share a playable game template, a remixable mini-game genre kit, an art-style gu
 | **Platform publishing adapters** | Packaging scripts, manifest generators, or submission checklists for mini-game & web portals |
 | **Agent & model integrations** | Host setup adapters or BYOK multimodal provider support |
 
-[Contribute](CONTRIBUTING.md) · [Repository Guidelines](AGENTS.md) · [Report an Issue](https://github.com/nexu-io/opengame/issues)
+[Contribute](CONTRIBUTING.md) · [Repository Guidelines](AGENTS.upstream.md) · [Report an Issue](https://github.com/nexu-io/opengame/issues)
 
 <a id="acknowledgements"></a>
 
@@ -532,3 +532,5 @@ Thanks to everyone who has taken part — code, game templates, skills, docs, fe
     <img alt="OpenGame Star History" src="https://api.star-history.com/svg?repos=nexu-io%2Fopengame&amp;type=Date" />
   </picture>
 </a>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

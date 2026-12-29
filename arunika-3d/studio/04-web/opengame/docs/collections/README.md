@@ -10,9 +10,9 @@ Pick a film for the decision you want to borrow: how it opens, how it reveals a 
 
 | Film or excerpt | Look at | Source |
 | --- | --- | --- |
-| [Pond: a new Linux OS · 12s](../readme/media/jake-pond-reference.mp4) | A short operating-system introduction. Where does the product first become recognizable? | @bflycomputer · Hyperframes reference `hf-reference-jake-pond` |
-| [Firecrawl Free Keyless · 32s](../readme/media/remix-firecrawl-reference.mp4) | A developer-tool announcement. How much screen time goes to the promise versus the demonstration? | @ericciarla · Hyperframes reference `hf-reference-remix-firecrawl` |
-| [Firecrawl integration reveal · 5s](../readme/media/M945-clip.mp4) | A single beat from a launch: a headline number gives way to the integration ecosystem. | [Original post by @ericciarla](https://x.com/ericciarla/status/2093375835679977570) · `hf-moment-M945` |
+| [Pond: a new Linux OS · 12s](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/jake-pond-reference.mp4) | A short operating-system introduction. Where does the product first become recognizable? | @bflycomputer · Hyperframes reference `hf-reference-jake-pond` |
+| [Firecrawl Free Keyless · 32s](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/remix-firecrawl-reference.mp4) | A developer-tool announcement. How much screen time goes to the promise versus the demonstration? | @ericciarla · Hyperframes reference `hf-reference-remix-firecrawl` |
+| [Firecrawl integration reveal · 5s](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/docs/readme/media/M945-clip.mp4) | A single beat from a launch: a headline number gives way to the integration ecosystem. | [Original post by @ericciarla](https://x.com/ericciarla/status/2093375835679977570) · `hf-moment-M945` |
 
 Study the shot timing and transitions, then use your own footage and credit the original creator. The [media index](../readme/RESOURCES.md) lists sources and reuse notes.
 
@@ -146,3 +146,5 @@ Open these examples from **Studio → Templates → Ready to edit**. Their nativ
 The planned public site groups films **by editorial theme → brand → video**. For example: one technology brand across several launches; companies on an a16z consumer AI list; or companies announcing funding in a particular month of 2026. A ranking selects companies, not the quality of their videos.
 
 A useful entry pairs the original and its creator with a preview. Add a [Motion.md](../motion-md.md) when the style has been described. Add an editable template when someone has successfully opened, changed and rendered the project. This index is usable today; the public brand/ranking collections and Motion Arena are separate work in progress.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

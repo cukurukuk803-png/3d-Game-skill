@@ -25,14 +25,14 @@ Screen recordings of the Studio viewport while a skill's procedure runs. Each GI
 
 ### Agent-driven playtest (`scenario-roblox-expert`)
 
-[![Agent-driven playtest](videos/scenario-roblox-expert-agent-playtest.gif)](videos/scenario-roblox-expert-agent-playtest.mp4)
+[[Agent-driven playtest](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-expert-agent-playtest.gif)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-expert-agent-playtest.mp4)
 
 In a playtest started over the Studio MCP server, the avatar walks by character_navigation to four
 pads, and each pad lights up when the avatar steps on it. 13 s, recorded 2026-10-19 04:52.
 
 ### NPC crowd chase (`scenario-roblox-gameplay`)
 
-[![NPC crowd chase](videos/scenario-roblox-gameplay-npc-chase.gif)](videos/scenario-roblox-gameplay-npc-chase.mp4)
+[[NPC crowd chase](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-gameplay-npc-chase.gif)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-gameplay-npc-chase.mp4)
 
 48 NPCs from the gameplay kit spawn in a ring around the avatar, detect it and close in; the agent
 walks the avatar out by character_navigation and the crowd follows and surrounds it again. 12 s,
@@ -40,7 +40,7 @@ recorded 2026-10-19 05:01.
 
 ### Lighting moods flythrough (`scenario-roblox-environment`)
 
-[![Lighting moods flythrough](videos/scenario-roblox-environment-lighting-moods.gif)](videos/scenario-roblox-environment-lighting-moods.mp4)
+[[Lighting moods flythrough](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-environment-lighting-moods.gif)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-environment-lighting-moods.mp4)
 
 An Edit-mode camera flies from the spawn path over the graybox village and terrain bowl while the
 Looks kit switches the lighting from neutral to day, sunset and outdoor night. 15 s, recorded
@@ -48,7 +48,7 @@ Looks kit switches the lighting from neutral to day, sunset and outdoor night. 1
 
 ### Effect library in action (`scenario-roblox-vfx-audio`)
 
-[![Effect library in action](videos/scenario-roblox-vfx-audio-effects.gif)](videos/scenario-roblox-vfx-audio-effects.mp4)
+[[Effect library in action](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-vfx-audio-effects.gif)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/videos/scenario-roblox-vfx-audio-effects.mp4)
 
 Effects built from data by the vfx-audio kit play in Studio on a dark stage: an explosion, two sword
 slashes, a fireball with its trail crossing the frame and exploding on impact, then three chained
@@ -62,12 +62,12 @@ Drives Roblox Studio without a mouse through its built-in MCP server, passes eac
 parsed results, frame budgets and captures, and routes each domain to its specialist. Tests: 36 live
 in Studio 0.743; offline suite passes, both Luau type solvers clean.
 
-![L12d](screenshots/expert-1.jpg)
+[L12d](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/expert-1.jpg)
 
 _L12d: the same fixed Edit camera before and after an agent edit through the Studio MCP server; the
 compare check sees 4.4% of pixels change._
 
-![L22](screenshots/expert-2.jpg)
+[L22](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/expert-2.jpg)
 
 _L22: capture from the playtest client after the agent starts play over MCP; passes the image checks
 (no blank or frozen frame), server and client at 60 fps._
@@ -78,12 +78,12 @@ Lays out Roblox game code so each script runs once on the right side, boots in t
 connection is cleaned up, proven in live playtests. Tests: 14 live in Studio 0.743; 8 offline checks
 pass.
 
-![L6](screenshots/architecture-1.jpg)
+[L6](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/architecture-1.jpg)
 
 _L6: the round HUD on the client reads Round 0:16, mirrored from the server's round attributes, with
 one tag-bound sword for the player's team._
 
-![L11](screenshots/architecture-2.jpg)
+[L11](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/architecture-2.jpg)
 
 _L11: the round map cloned from ServerStorage for the round; 3 loads and 3 unloads, 0 maps left in
 Workspace in the Lobby, server p95 frame 17.3 ms._
@@ -94,7 +94,7 @@ Writes and reviews Luau that stays correct under Deferred events, type-checks on
 what it creates, and keeps an optimization only when measured. Tests: 17 live in Studio 0.743;
 offline suite passes, both type solvers clean.
 
-![play-mode run](screenshots/luau-1.jpg)
+[play-mode run](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/luau-1.jpg)
 
 _Playtest client view of the Luau test place, captured after the play-mode tests (deferred signals,
 leak retention, parallel Luau); 17 of 17 live tests pass._
@@ -105,7 +105,7 @@ Treats every client call as attacker input: the server owns state, checks each r
 order, and proves it by firing hostile arguments from a playtest client. Tests: 24 live, 1 skipped
 in Studio 0.743; 8 offline checks pass.
 
-![CAP1, CAP2](screenshots/networking-1.jpg)
+[CAP1, CAP2](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/networking-1.jpg)
 
 _CAP1 and CAP2: the exploit test arena in Edit and from the playtest client; in it the server
 rejects far melee, fake-origin shots and teleports (24 live tests pass)._
@@ -147,22 +147,22 @@ Builds and lights Roblox maps from code: graybox, terrain, materials, foliage an
 checked by probes, voxel reads, image metrics and captures from fixed cameras. Tests: 17 live in
 Studio 0.743; 9 offline checks pass, 26 Lune tests.
 
-![L14](screenshots/environment-1.jpg)
+[L14](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/environment-1.jpg)
 
 _L14: the village from three fixed cameras before (top) and after (bottom) the foliage scatter;
 1,174 trees, bushes and rocks placed in 71 cells, none off the ground._
 
-![L7](screenshots/environment-2.jpg)
+[L7](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/environment-2.jpg)
 
 _L7: the spawn camera in four looks (neutral, day, sunset, outdoor night); sun aimed within 0.27
 degrees, at most 3.1% crushed pixels, even at night._
 
-![L9](screenshots/environment-3.jpg)
+[L9](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/environment-3.jpg)
 
 _L9: one room four ways: neutral, sun patch through a glass window, the patch gone once the glass
 casts shadows, and fake bounce light lifting the room (mean luma 0.17 to 0.61)._
 
-![L15](screenshots/environment-4.jpg)
+[L15](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/environment-4.jpg)
 
 _L15: collision debug view off (top) and on (bottom): an invisible blocker is found and boxed, and
 the Hull door shows its opening filled; overlay cleared after._
@@ -173,17 +173,17 @@ Builds layered Roblox effects that the server decides and each client draws, and
 graphs proven connected and measured, leaving only the listening to a person. Tests: 17 live in
 Studio 0.743; 5 offline checks pass.
 
-![L2](screenshots/vfx-audio-1.jpg)
+[L2](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/vfx-audio-1.jpg)
 
 _L2: the Boom effect frozen at 50, 150, 350, 700, 1,200 and 1,600 ms: flash, burst, fire, smoke,
 then empty by 1.2 s; a re-captured frozen frame matches exactly._
 
-![L15](screenshots/vfx-audio-2.jpg)
+[L15](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/vfx-audio-2.jpg)
 
 _L15: the copy-ready Camera post effect off and on in a playtest; BlurEffect size 16 under this
 client's Camera only, none on the server or under Lighting._
 
-![L4](screenshots/vfx-audio-3.jpg)
+[L4](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/vfx-audio-3.jpg)
 
 _L4: a Beam bent into a semicircle arc from its two attachments (apex 10 studs), with Stretch
 texture length tested at 1 and 4._
@@ -194,17 +194,17 @@ Builds one Roblox UI tree with StyleSheets and Input Action System contexts, the
 device presets with layout numbers, real clicks and keys. Tests: 16 live in Studio 0.743; 3 offline
 checks pass.
 
-![L2](screenshots/ui-1.jpg)
+[L2](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/ui-1.jpg)
 
 _L2: HUD and shop on the iPhone 14 preset, landscape and portrait, through the device simulator; one
 of 9 presets, 18 layout checks, 0 problems._
 
-![L5](screenshots/ui-2.jpg)
+[L5](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/ui-2.jpg)
 
 _L5: gamepad navigation in the shop: Select, arrows and Return move the focus frame from item 1 to
 item 9 and the grid scrolls to the selection._
 
-![L9](screenshots/ui-3.jpg)
+[L9](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/ui-3.jpg)
 
 _L9: settings panel in German (left) and pseudo-localized at +40% length (right) on the iPhone 7
 preset; 12 checks, 0 clipped labels._
@@ -215,17 +215,17 @@ Builds, layers and plays Roblox character, NPC and creature animation in code, t
 clip, IK chain and face by measured joints on server and client. Tests: 23 live in Studio 0.743;
 offline O1 to O5 pass.
 
-![L5](screenshots/animation-1.jpg)
+[L5](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/animation-1.jpg)
 
 _L5: Edit preview of a KeyframeSequence stepped with StepAnimations, arm raised 0 to 90 degrees in
 five poses; 0 blank captures and the rig back at rest after reset._
 
-![L12](screenshots/animation-2.jpg)
+[L12](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/animation-2.jpg)
 
 _L12: a Blender animation sampled onto a 10-bone part rig and played as a KeyframeSequence at t 0,
 0.25, 0.5 and 0.75; bone tails within 0.0002 studs of the Blender pose._
 
-![L9](screenshots/animation-3.jpg)
+[L9](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/animation-3.jpg)
 
 _L9: IKControl set on the server reaches the red target in a playtest and replicates to the client;
 hand gap 0.22 studs, no chain problems._
@@ -236,22 +236,22 @@ Builds NPC AI, melee and projectile combat and constraint cars for Roblox, with 
 every hit, rules tested in Lune and server cost measured in a playtest. Tests: 23 live in Studio
 0.743; 20 Lune tests and 3 audit specs pass.
 
-![A1](screenshots/gameplay-1.jpg)
+[A1](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/gameplay-1.jpg)
 
 _A1: 100 R15 NPCs patrolling on one scheduler; server holds 60 fps (p95 17.7 ms) with AI at 0.22 ms
 per frame._
 
-![A5](screenshots/gameplay-2.jpg)
+[A5](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/gameplay-2.jpg)
 
 _A5: the NPC's path around the wall (22 waypoints) and its query box drawn as debug adornments,
 visible on the client._
 
-![A4](screenshots/gameplay-3.jpg)
+[A4](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/gameplay-3.jpg)
 
 _A4: the hunting NPC detects the player, paths around the wall and lands 6 of 6 melee hits; reached
 the player behind the wall after 4.6 s._
 
-![B4](screenshots/gameplay-4.jpg)
+[B4](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/gameplay-4.jpg)
 
 _B4: constraint car driven with W for 3 s through the MCP keyboard; 177.8 studs straight, top speed
 51 studs/s, chassis level (up 0.997)._
@@ -262,22 +262,22 @@ Turns AI-generated or Blender meshes into Roblox assets at true stud size, facin
 and watertight, then previews, audits and validates them locally without uploading. Tests: 12 live
 in Studio 0.743; 12 offline checks pass.
 
-![L3, L4](screenshots/assets-1.jpg)
+[L3, L4](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/assets-1.jpg)
 
 _L3 and L4 inputs: two image-to-3D GLBs as imported (top: chest facing backwards, hat tipped over)
 and after Blender prep (bottom); hat 15,575 to 3,686 triangles, watertight._
 
-![L5](screenshots/assets-2.jpg)
+[L5](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/assets-2.jpg)
 
 _L5: fit render from the measured wear test on an R15 head; crown opening 1.24 x 1.28 studs over a
 1.16-stud head, attachment error 0, gap -0.296 stud._
 
-![L12](screenshots/assets-3.jpg)
+[L12](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/assets-3.jpg)
 
 _L12: the hat attached on the server, seen from the client before the mesh fill (placeholder cube,
 left) and after ApplyMesh (right); attachment error 0 on 10 samples._
 
-![L12](screenshots/assets-4.jpg)
+[L12](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/assets-4.jpg)
 
 _L12: playtest client view with the client-built chest and the prepared hat seated on the avatar's
 HatAttachment; attachment error 0, gap -0.295 stud._
@@ -288,7 +288,7 @@ Finds what makes a Roblox game slow, leaky or crash-prone, proves each fix with 
 numbers against low-end phone budgets, and prepares safe releases. Tests: 25 live, 4 skipped in
 Studio 0.743; 12 Lune tests pass.
 
-![V0, V7, C8](screenshots/performance-1.jpg)
+[V0, V7, C8](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/performance-1.jpg)
 
 _V0 and V7: the lab before and after all fixes (2,000 coins, 1,200-cell HUD cut to 60); server
 script 12.1 to 0.35 ms per frame, both sides back to 60 fps._
@@ -299,40 +299,40 @@ Builds Roblox shops, receipts, passes, odds disclosures, analytics and live conf
 grants exactly once after a save and every live change is decided by data. Tests: 16 live in Studio
 0.743; 8 offline checks pass.
 
-![L10, L11](screenshots/monetization-1.jpg)
+[L10, L11](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/monetization-1.jpg)
 
 _L10 and L11: the Mystery Egg odds shown before purchase (left); a player under the paid-random
 policy gets a direct-price item and no egg (right)._
 
-![L14](screenshots/monetization-2.jpg)
+[L14](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/screenshots/monetization-2.jpg)
 
 _L14: store art check on a game pass image: clean corners pass (left); detail in a corner is flagged
 because the store crops it to a circle (right)._
 
 ## One-page summaries
 
-[Overview (3 pages)](docs/overview.pdf):
+[Overview (3 pages)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/overview.pdf):
 
-[![Overview page 1](docs/previews/overview-1.jpg)](docs/overview.pdf)
-[![Overview page 2](docs/previews/overview-2.jpg)](docs/overview.pdf)
-[![Overview page 3](docs/previews/overview-3.jpg)](docs/overview.pdf)
+[[Overview page 1](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/overview-1.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/overview.pdf)
+[[Overview page 2](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/overview-2.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/overview.pdf)
+[[Overview page 3](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/overview-3.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/overview.pdf)
 
 One page per skill, each linking to its PDF:
 
-[![Technical Direction](docs/previews/scenario-roblox-expert.jpg)](docs/scenario-roblox-expert.pdf)
-[![Code Architecture](docs/previews/scenario-roblox-architecture.jpg)](docs/scenario-roblox-architecture.pdf)
-[![Luau Engineering](docs/previews/scenario-roblox-luau.jpg)](docs/scenario-roblox-luau.pdf)
-[![Networking and Security](docs/previews/scenario-roblox-networking.jpg)](docs/scenario-roblox-networking.pdf)
-[![Player Data](docs/previews/scenario-roblox-data.jpg)](docs/scenario-roblox-data.pdf)
-[![Tooling and build pipeline](docs/previews/scenario-roblox-tooling.jpg)](docs/scenario-roblox-tooling.pdf)
-[![Environment and lighting](docs/previews/scenario-roblox-environment.jpg)](docs/scenario-roblox-environment.pdf)
-[![VFX and audio](docs/previews/scenario-roblox-vfx-audio.jpg)](docs/scenario-roblox-vfx-audio.pdf)
-[![UI and input](docs/previews/scenario-roblox-ui.jpg)](docs/scenario-roblox-ui.pdf)
-[![Animation and Characters](docs/previews/scenario-roblox-animation.jpg)](docs/scenario-roblox-animation.pdf)
-[![Gameplay Systems](docs/previews/scenario-roblox-gameplay.jpg)](docs/scenario-roblox-gameplay.pdf)
-[![Asset pipeline and UGC](docs/previews/scenario-roblox-assets.jpg)](docs/scenario-roblox-assets.pdf)
-[![Performance and Release](docs/previews/scenario-roblox-performance.jpg)](docs/scenario-roblox-performance.pdf)
-[![Monetization and Live Ops](docs/previews/scenario-roblox-monetization.jpg)](docs/scenario-roblox-monetization.pdf)
+[[Technical Direction](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-expert.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-expert.pdf)
+[[Code Architecture](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-architecture.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-architecture.pdf)
+[[Luau Engineering](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-luau.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-luau.pdf)
+[[Networking and Security](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-networking.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-networking.pdf)
+[[Player Data](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-data.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-data.pdf)
+[[Tooling and build pipeline](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-tooling.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-tooling.pdf)
+[[Environment and lighting](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-environment.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-environment.pdf)
+[[VFX and audio](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-vfx-audio.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-vfx-audio.pdf)
+[[UI and input](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-ui.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-ui.pdf)
+[[Animation and Characters](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-animation.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-animation.pdf)
+[[Gameplay Systems](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-gameplay.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-gameplay.pdf)
+[[Asset pipeline and UGC](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-assets.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-assets.pdf)
+[[Performance and Release](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-performance.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-performance.pdf)
+[[Monetization and Live Ops](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/previews/scenario-roblox-monetization.jpg)](https://github.com/scenario-labs/skills/blob/92e3d14afafc7f3644d90ae68b22a31b87e6d879/tests/scenario-roblox-expert/evidence/docs/scenario-roblox-monetization.pdf)
 
 ## Blind test
 
@@ -367,3 +367,5 @@ went up to Roblox's validation only), real purchases, ads, analytics and configs
 experience, live DataStores (the data layer ran against a simulated multi-server backend),
 multi-client tests (each MCP playtest is one client), Team Create, phones, consoles and VR, and
 Windows.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

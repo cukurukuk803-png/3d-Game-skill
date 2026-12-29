@@ -12,7 +12,7 @@ Playwright comes with the ability to generate tests for you as you perform actio
 ## Generate tests in VS Code
 * langs: js
 
-Install the VS Code extension and generate tests directly from VS Code. The extension is available on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright). Check out our guide on [getting started with VS Code](./getting-started-vscode.md).
+Install the VS Code extension and generate tests directly from VS Code. The extension is available on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright). Check out our guide on [getting started with VS Code](getting-started-vscode-js.md).
 
 <LiteYouTube
     id="LM4yqrOzmFE"
@@ -551,3 +551,5 @@ await context.RouteAsync("**/*", route => route.ContinueAsync());
 var page = await context.NewPageAsync();
 await page.PauseAsync();
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

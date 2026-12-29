@@ -49,7 +49,7 @@
 
 背景文字作为纹理铺满画面，前景窗口保留边界和清楚内容。窗口之间串联时沿用相近的观看尺度，不让背景巨字抢过操作区域。
 
-![5.00s · 构图参考](assets/reference-2.webp)
+[5.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-6b58e785-aace-4d84-9229-7d68d6ed247b/source/assets/reference-2.webp)
 
 ## 先看做了什么，再看取得什么结果
 
@@ -228,3 +228,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

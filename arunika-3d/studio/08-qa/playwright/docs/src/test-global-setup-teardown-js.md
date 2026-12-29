@@ -20,7 +20,7 @@ There are two ways to configure global setup and teardown: using a global setup 
 
 ## Option 1: Project Dependencies
 
-[Project dependencies](./api/class-testproject#test-project-dependencies) are a list of projects that need to run before the tests in another project run. They can be useful for configuring the global setup actions so that one project depends on this running first. Using dependencies allows global setup to produce traces and other artifacts.
+[Project dependencies](test-api/class-testproject.md#test-project-dependencies) are a list of projects that need to run before the tests in another project run. They can be useful for configuring the global setup actions so that one project depends on this running first. Using dependencies allows global setup to produce traces and other artifacts.
 
 ### Setup
 
@@ -65,7 +65,7 @@ export default defineConfig({
 });
 ```
 
-In this example the 'chromium with db' project depends on the 'setup db' project. We then create a setup test, stored at root level of your project (note that setup and teardown code must be defined as regular tests by calling [test()](./api/class-test#test-call) function):
+In this example the 'chromium with db' project depends on the 'setup db' project. We then create a setup test, stored at root level of your project (note that setup and teardown code must be defined as regular tests by calling [test()](test-api/class-test.md#test-call) function):
 
 ```js title="tests/global.setup.ts"
 import { test as setup } from '@playwright/test';
@@ -128,7 +128,7 @@ teardown('delete database', async ({ }) => {
 
 ### Test filtering
 
-All test filtering options, such as `--grep`/`--grep-invert`, `--shard`, filtering directly by location in the command line, or using [`test.only()`](./api/class-test.md#test-only), directly select the primary tests to be run. If those tests belong to a project with dependencies, all tests from those dependencies will also run.
+All test filtering options, such as `--grep`/`--grep-invert`, `--shard`, filtering directly by location in the command line, or using [`test.only()`](test-api/class-test.md#test-only), directly select the primary tests to be run. If those tests belong to a project with dependencies, all tests from those dependencies will also run.
 
 You can pass `--no-deps` command line option to ignore all dependencies and teardowns. Only your directly selected projects will run.
 
@@ -141,7 +141,7 @@ For more detailed examples check out:
 
 ## Option 2: Configure globalSetup and globalTeardown
 
-You can use the `globalSetup` option in the [configuration file](./test-configuration.md#advanced-configuration) to set something up once before running all tests. The global setup file must export a single function that takes a config object. This function will be run once before all the tests.
+You can use the `globalSetup` option in the [configuration file](test-configuration-js.md#advanced-configuration) to set something up once before running all tests. The global setup file must export a single function that takes a config object. This function will be run once before all the tests.
 
 Similarly, use `globalTeardown` to run something once after all the tests. Alternatively, let `globalSetup` return a function that will be used as a global teardown. You can pass data such as port number, authentication tokens, etc. from your global setup to your tests using environment variables.
 
@@ -269,3 +269,5 @@ async function globalSetup(config: FullConfig) {
 
 export default globalSetup;
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

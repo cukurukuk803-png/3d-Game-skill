@@ -77,7 +77,7 @@ Playwright includes auto-retrying assertions that remove flakiness by waiting un
 | [`method: PageAssertions.toHaveURL`] | Page has a URL |
 | [`method: APIResponseAssertions.toBeOK`] | Response has an OK status |
 
-Learn more in the [assertions guide](./test-assertions.md).
+Learn more in the [assertions guide](test-assertions-js.md).
 
 ## Visible
 
@@ -131,3 +131,5 @@ For example, consider a scenario where Playwright will click `Sign Up` button re
 [Editable]: #editable "Editable"
 [Receives Events]: #receives-events "Receives Events"
 [Not Inert]: #not-inert "Not Inert"
+
+<!-- Relative links adapted by Arunika for the offline layout. -->

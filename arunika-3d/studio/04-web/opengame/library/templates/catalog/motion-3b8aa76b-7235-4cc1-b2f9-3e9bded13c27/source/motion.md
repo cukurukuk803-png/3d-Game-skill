@@ -68,7 +68,7 @@
 
 报告用局部放大展示结构，图表用较宽画面保留坐标，视频用清楚的播放区域，后续追问留在同一任务上下文中。不要让不同产物套用同一张空白卡片。
 
-![57.00s · 构图参考](assets/reference-4.webp)
+[57.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-3b8aa76b-7235-4cc1-b2f9-3e9bded13c27/source/assets/reference-4.webp)
 
 ## 从单个成果扩展到成果墙
 
@@ -273,3 +273,5 @@
   "fontFamily": "Georgia, serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -19,7 +19,7 @@ Browse the [repository catalog](https://github.com/nexu-io/openmotion/tree/main/
 
 ## Presenter Tech · local template package
 
-[**Get Presenter Tech**](presenter-tech/README.md) for a landscape presenter-led film with metallic typography, motion cards and visual explanations. The local package includes editable source, parameters, fonts, sound recipes and its runner. [Download package](presenter-tech/presenter-tech.motion) · [Adaptation guide](presenter-tech/TEMPLATE.md) · [Motion Design](presenter-tech/MOTION_DESIGN.md).
+[**Get Presenter Tech**](presenter-tech/README.md) for a landscape presenter-led film with metallic typography, motion cards and visual explanations. The local package includes editable source, parameters, fonts, sound recipes and its runner. [Download package](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/presenter-tech/presenter-tech.motion) · [Adaptation guide](presenter-tech/TEMPLATE.md) · [Motion Design](presenter-tech/MOTION_DESIGN.md).
 
 Use the included runner through your Agent; this Library package is separate from the four Studio-native templates above. See its [verification record](presenter-tech/verification.json) for actual local checks and [acknowledgments](presenter-tech/NOTICE.md) for source and license terms.
 
@@ -44,3 +44,5 @@ For **real people + motion**, browse the [nine creator-video references](../../R
 ## Acknowledgements
 
 The three upstream examples retain their [source and license notices](../../template-library/NOTICE.md). The official welcome retains [reference, artwork, audio and dependency attribution](../../template-library/openmotion-welcome/NOTICE.md).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -52,7 +52,7 @@ needs a protected `release` environment with these secrets:
 | `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` | That key's id and issuer id |
 
 Windows is signed by the [SignPath Foundation](https://signpath.org) through
-[`.github/actions/windows-signpath`](../.github/actions/windows-signpath/action.yml): the
+[`.github/actions/windows-signpath`](../github-host/actions/windows-signpath/action.yml): the
 packaged app's `genex.exe` and `.node` add-ons, then the `Genex-Setup.exe` made from them (the
 SignPath project `genex-desktop`'s artifact configurations `app` and `installer`). The repository
 secret `SIGNPATH_API_TOKEN` is SignPath's CI user's API token. Publishing runs sign only while the
@@ -260,3 +260,5 @@ Configure required Linux `gate`, documentation and relevant platform/rig checks 
 `release` environment with required reviewers and approved main/tag deployment rules; disable
 administrator bypass where supported. Workflow code alone does not configure these controls.
 Check the live settings and exact candidate CI before calling a release cycle accepted.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

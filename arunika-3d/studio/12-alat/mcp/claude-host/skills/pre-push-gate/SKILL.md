@@ -6,7 +6,7 @@ disable-model-invocation: false
 
 # The pre-push gate
 
-**The rule** (stated in [`AGENTS.md`](../../../AGENTS.md#before-pushing)): run
+**The rule** (stated in [`AGENTS.md`](../../../AGENTS.upstream.md#before-pushing)): run
 **`npm run local:gate`** before every push, and push only when it exits 0.
 `npm run validate` is the inner-loop check and is **not** a substitute. The
 one lighter gate is **`npm run local:gate:draft`**, for a push to a PR that is
@@ -419,3 +419,5 @@ The details of the lease are in
 each package's publish artifact and boots it; needs the network, and belongs to
 the release flow) are separate commands. Run the eval suite when you add a
 skill or change a description.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

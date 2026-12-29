@@ -1,7 +1,7 @@
 # Expert tools
 
 Read this before editing anything under `skills/dcc/` or `skills/game-engines/`.
-[AGENTS.md](../AGENTS.md) says what the tier is; this file lists how the authoring contract differs
+[AGENTS.md](../AGENTS.upstream.md) says what the tier is; this file lists how the authoring contract differs
 for it.
 
 The authoring contract applies with these differences, because the tier drives an application rather
@@ -65,3 +65,5 @@ than the MCP server:
 - The [application test protocol](application-test.md) grades MCP plans. For an expert tool, grade
   the plan against the lead skill's execution channels and the application's own documentation
   instead.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

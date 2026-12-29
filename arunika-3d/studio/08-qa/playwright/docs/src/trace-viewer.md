@@ -77,7 +77,7 @@ https://trace.playwright.dev/?trace=https://demo.playwright.dev/reports/todomvc/
 ### Tracing locally
 * langs: js
 
-To record a trace during development mode set the `--trace` flag to `on` when running your tests. You can also use [UI Mode](./test-ui-mode.md) for a better developer experience, as it traces each test automatically.
+To record a trace during development mode set the `--trace` flag to `on` when running your tests. You can also use [UI Mode](test-ui-mode-js.md) for a better developer experience, as it traces each test automatically.
 
 ```bash
 npx playwright test --trace on
@@ -774,7 +774,8 @@ Next to the Actions tab you will find the Metadata tab which will show you more 
 ### Attachments
 * langs: js
 
-The "Attachments" tab allows you to explore attachments. If you're doing [visual regression testing](./test-snapshots.md), you'll be able to compare screenshots by examining the image diff, the actual image and the expected image. When you click on the expected image you can use the slider to slide one image over the other so you can easily see the differences in your screenshots.
+The "Attachments" tab allows you to explore attachments. If you're doing [visual regression testing](test-snapshots-js.md), you'll be able to compare screenshots by examining the image diff, the actual image and the expected image. When you click on the expected image you can use the slider to slide one image over the other so you can easily see the differences in your screenshots.
 
 <img src="https://github.com/microsoft/playwright/assets/13063165/4386178a-5808-4fa8-9436-315350a23b04" alt="attachments tab in trace viewer" width="3598" height="2218" />
 
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

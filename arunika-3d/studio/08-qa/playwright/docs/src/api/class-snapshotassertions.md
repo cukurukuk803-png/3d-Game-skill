@@ -37,7 +37,7 @@ expect(await page.screenshot()).toMatchSnapshot(['landing', 'step2.png']);
 expect(await page.screenshot()).toMatchSnapshot(['landing', 'step3.png']);
 ```
 
-Learn more about [visual comparisons](../test-snapshots.md).
+Learn more about [visual comparisons](../test-snapshots-js.md).
 
 Note that matching snapshots only work with Playwright test runner.
 
@@ -83,7 +83,7 @@ expect(await page.screenshot()).toMatchSnapshot({
 });
 ```
 
-Learn more about [visual comparisons](../test-snapshots.md).
+Learn more about [visual comparisons](../test-snapshots-js.md).
 
 Note that matching snapshots only work with Playwright test runner.
 
@@ -101,3 +101,5 @@ Snapshot name. If not passed, the test name and ordinals are used when called mu
 
 ### option: SnapshotAssertions.toMatchSnapshot#2.threshold = %%-assertions-threshold-%%
 * since: v1.22
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

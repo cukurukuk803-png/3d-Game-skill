@@ -447,7 +447,7 @@ OpenGame はローカル stdio MCP 経由で完全なゲーム開発ツール群
 | **プラットフォーム公開アダプター** | ミニゲームや Web ポータル向けのパッケージングスクリプト・マニフェスト生成・提出チェックリスト |
 | **Agent & モデル統合** | 新規ローカル Agent アダプターや BYOK マルチモーダルプロバイダー対応 |
 
-[コントリビューションガイド](../CONTRIBUTING.md) · [リポジトリ開発規約](../AGENTS.md) · [Issue を報告](https://github.com/nexu-io/opengame/issues)
+[コントリビューションガイド](../CONTRIBUTING.md) · [リポジトリ開発規約](../AGENTS.upstream.md) · [Issue を報告](https://github.com/nexu-io/opengame/issues)
 
 <a id="acknowledgements"></a>
 
@@ -523,3 +523,5 @@ Game Studio のインスピレーション欄でオリジナル投稿へのリ�
     <img alt="OpenGame Star History" src="https://api.star-history.com/svg?repos=nexu-io%2Fopengame&amp;type=Date" />
   </picture>
 </a>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

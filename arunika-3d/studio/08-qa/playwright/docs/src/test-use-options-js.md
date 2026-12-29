@@ -33,7 +33,7 @@ export default defineConfig({
 
 ### Emulation Options
 
-With Playwright you can emulate a real device such as a mobile phone or tablet. See our [guide on projects](./test-projects.md) for more info on emulating devices. You can also emulate the `"geolocation"`, `"locale"` and `"timezone"` for all tests or for a specific test as well as set the `"permissions"` to show notifications or change the `"colorScheme"`. See our [Emulation](./emulation.md) guide to learn more.
+With Playwright you can emulate a real device such as a mobile phone or tablet. See our [guide on projects](test-projects-js.md) for more info on emulating devices. You can also emulate the `"geolocation"`, `"locale"` and `"timezone"` for all tests or for a specific test as well as set the `"permissions"` to show notifications or change the `"colorScheme"`. See our [Emulation](./emulation.md) guide to learn more.
 
 
 ```js title="playwright.config.ts"
@@ -159,7 +159,7 @@ export default defineConfig({
 
 #### Trace modes
 
-The `trace` option supports several modes that differ in **which runs are recorded** and **which recordings are kept** after the test finishes. The initial run of a test is the "first run"; subsequent runs caused by [retries](./test-retries.md) are "retries".
+The `trace` option supports several modes that differ in **which runs are recorded** and **which recordings are kept** after the test finishes. The initial run of a test is the "first run"; subsequent runs caused by [retries](test-retries-js.md) are "retries".
 
 | Mode | Records a trace on | Keeps the trace when |
 | :- | :- | :- |
@@ -239,12 +239,12 @@ export default defineConfig({
 
 | Option | Description |
 | :- | :- |
-| [`property: TestOptions.actionTimeout`] | Timeout for each Playwright action in milliseconds. Defaults to `0` (no timeout). Learn more about [timeouts](./test-timeouts.md) and how to set them for a single test. |
+| [`property: TestOptions.actionTimeout`] | Timeout for each Playwright action in milliseconds. Defaults to `0` (no timeout). Learn more about [timeouts](test-timeouts-js.md) and how to set them for a single test. |
 | [`property: TestOptions.browserName`] | Name of the browser that runs tests. Defaults to 'chromium'. Options include `chromium`, `firefox`, or `webkit`. |
 | [`property: TestOptions.bypassCSP`] |Toggles bypassing Content-Security-Policy. Useful when CSP includes the production origin. Defaults to `false`. |
 | [`property: TestOptions.channel`] | Browser channel to use. [Learn more](./browsers.md) about different browsers and channels. |
 | [`property: TestOptions.headless`] | Whether to run the browser in headless mode meaning no browser is shown when running tests. Defaults to `true`. |
-| [`property: TestOptions.navigationTimeout`] | Timeout for each navigation action in milliseconds. Defaults to `0` (no timeout). Learn more about [timeouts](./test-timeouts.md). |
+| [`property: TestOptions.navigationTimeout`] | Timeout for each navigation action in milliseconds. Defaults to `0` (no timeout). Learn more about [timeouts](test-timeouts-js.md). |
 | [`property: TestOptions.testIdAttribute`] | Changes the default [`data-testid` attribute](./locators.md#locate-by-test-id) used by Playwright locators. |
 
 ### More browser and context options
@@ -404,3 +404,5 @@ test('no base url', async ({ page }) => {
   // This test will not have a base url.
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

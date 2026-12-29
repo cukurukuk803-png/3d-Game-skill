@@ -678,7 +678,7 @@ button 15px under the title. Idea → building turns the computer to face you, b
 hands off to the rising crane; any other change of
 scene cross-fades the art while the words rise out and in. Reuse it for new empty states; any
 new drawing (a loading, empty or being-made state, an icon with depth) follows the
-[wire-art skill](../../.agents/skills/wire-art/SKILL.md).
+[wire-art skill](../../agents-host/skills/wire-art/SKILL.md).
 With no runs, Activity shows only that empty state, centred: **A self-improving harness**, “Runs and
 improvements will show up here.” and **Start building** (the last game chat, composer focused), or
 **New game** when the library is empty.
@@ -1184,3 +1184,5 @@ Authentication failures retain known model names and the user's explicit choices
 model menu operable for recovery; unavailable choices do not silently become another model or
 provider. Submission reports the unavailable selection. A sign-in notice identifies the failing
 provider and does not duplicate the same attempt's adjacent harness reply.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

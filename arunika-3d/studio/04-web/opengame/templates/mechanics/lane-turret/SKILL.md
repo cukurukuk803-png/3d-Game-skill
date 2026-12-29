@@ -23,4 +23,6 @@ Drag horizontally to aim. Catch a card and tap one of three upgrades. Win after 
 
 Apply a [difficulty preset or edit individual numbers](references/settings.json). “Give me more room for mistakes” maps to the Chill preset. Use the [state, rules and event payloads](references/rules.json) to connect the mechanic to your game. The event names describe integration points for the host.
 
-See the [source walkthrough](references/playthrough.md), [original template cover](assets/original.webp), and [reuse notice](RIGHTS.md). Run `node scripts/resolve.mjs` to verify the [recorded cases](references/replays.json) using the [standalone resolver](scripts/resolve.mjs).
+See the [source walkthrough](references/playthrough.md), [original template cover](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/templates/mechanics/lane-turret/assets/original.webp), and [reuse notice](RIGHTS.md). Run `node scripts/resolve.mjs` to verify the [recorded cases](references/replays.json) using the [standalone resolver](scripts/resolve.mjs).
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

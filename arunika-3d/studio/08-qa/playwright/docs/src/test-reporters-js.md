@@ -5,14 +5,14 @@ title: "Reporters"
 
 ## Introduction
 
-Playwright Test comes with a few built-in reporters for different needs and ability to provide custom reporters. The easiest way to try out built-in reporters is to pass `--reporter` [command line option](./test-cli.md).
+Playwright Test comes with a few built-in reporters for different needs and ability to provide custom reporters. The easiest way to try out built-in reporters is to pass `--reporter` [command line option](test-cli-js.md).
 
 
 ```bash
 npx playwright test --reporter=line
 ```
 
-For more control, you can specify reporters programmatically in the [configuration file](./test-configuration.md).
+For more control, you can specify reporters programmatically in the [configuration file](test-configuration-js.md).
 
 ```js title="playwright.config.ts"
 import { defineConfig } from '@playwright/test';
@@ -344,7 +344,7 @@ HTML report supports the following configuration options and environment variabl
 
 ### Blob reporter
 
-Blob reports contain all the details about the test run and can be used later to produce any other report. Their primary function is to facilitate the merging of reports from [sharded tests](./test-sharding.md).
+Blob reports contain all the details about the test run and can be used later to produce any other report. Their primary function is to facilitate the merging of reports from [sharded tests](test-sharding-js.md).
 
 ```bash
 npx playwright test --reporter=blob
@@ -352,7 +352,7 @@ npx playwright test --reporter=blob
 
 By default, the report is written into the `blob-report` directory in the package.json directory or current working directory (if no package.json is found).
 
-The report file name looks like `report-<hash>.zip` or `report-<hash>-<shard_number>.zip` when [sharding](./test-sharding.md) is used. The hash is an optional value computed from `--grep`, `--grep-invert`, `--project`, [`property: TestConfig.tag`] and file filters passed as command line arguments. The hash guarantees that running Playwright with different command line options will produce different but stable between runs report names. The output file name can be overridden in the configuration file or passed as `'PLAYWRIGHT_BLOB_OUTPUT_FILE'` environment variable.
+The report file name looks like `report-<hash>.zip` or `report-<hash>-<shard_number>.zip` when [sharding](test-sharding-js.md) is used. The hash is an optional value computed from `--grep`, `--grep-invert`, `--project`, [`property: TestConfig.tag`] and file filters passed as command line arguments. The hash guarantees that running Playwright with different command line options will produce different but stable between runs report names. The output file name can be overridden in the configuration file or passed as `'PLAYWRIGHT_BLOB_OUTPUT_FILE'` environment variable.
 
 <Tabs
   groupId="blob-report"
@@ -587,3 +587,5 @@ Here's a short list of open source reporter implementations that you can take a 
 * [Mail Reporter](https://github.com/estruyf/playwright-mail-reporter)
 * [ReportPortal](https://github.com/reportportal/agent-js-playwright)
 * [Monocart](https://github.com/cenfun/monocart-reporter)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

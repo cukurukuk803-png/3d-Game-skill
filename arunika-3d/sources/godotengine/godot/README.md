@@ -52,7 +52,7 @@ developers. The main community channels are listed [on the homepage](https://god
 The best way to get in touch with the core engine developers is to join the
 [Godot Contributors Chat](https://chat.godotengine.org).
 
-To get started contributing to the project, see the [contributing guide](CONTRIBUTING.md).
+To get started contributing to the project, see the [contributing guide](https://github.com/godotengine/godot/blob/1d0a6fe97e8e19781f4915dafa6f745f795ce73e/CONTRIBUTING.md).
 This document also includes guidelines for reporting bugs.
 
 ## Documentation and demos

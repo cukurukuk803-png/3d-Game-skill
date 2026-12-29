@@ -14,18 +14,27 @@ def main():
     tracked = subprocess.check_output(["git", "ls-files", "-z", "."], cwd=ROOT)
     files = sorted(tracked.decode().strip("\0").split("\0"))
     groups = defaultdict(list)
-    manifest = []
+    manifests = defaultdict(list)
     for rel in files:
         path = ROOT / rel
         if rel.startswith("studio-lokal/") or path.is_symlink() or not path.is_file():
             raise ValueError(rel)
         group = rel.split("/")[1] if rel.startswith("studio/") else "Skill"
         groups[group].append(rel)
-        if rel != "SHA256SUMS":
-            manifest.append(f"{sha256(path.read_bytes()).hexdigest()}  {rel}\n")
+        if rel not in ("SHA256SUMS", f"studio/{group}/SHA256SUMS"):
+            if any(char in rel for char in ("\\", "\r", "\n")):
+                raise ValueError("Nama tidak portabel: " + rel)
+            manifests[group].append(f"{sha256(path.read_bytes()).hexdigest()}  {rel}\n")
     if len(groups) != 13 or "SHA256SUMS" not in files:
         raise ValueError("Perlu checkout Git lengkap dengan 12 bagian Studio")
-    (ROOT / "SHA256SUMS").write_bytes("".join(manifest).encode())
+    for group in sorted(set(groups) - {"Skill"}):
+        rel = f"studio/{group}/SHA256SUMS"
+        if rel not in groups[group]:
+            raise ValueError("Manifest belum tercatat di Git: " + rel)
+        data = "".join(manifests[group]).encode()
+        (ROOT / rel).write_bytes(data)
+        manifests["Skill"].append(f"{sha256(data).hexdigest()}  {rel}\n")
+    (ROOT / "SHA256SUMS").write_bytes("".join(manifests["Skill"]).encode())
     folder = ROOT.parent / "paket"
     folder.mkdir(exist_ok=True)
     table = [

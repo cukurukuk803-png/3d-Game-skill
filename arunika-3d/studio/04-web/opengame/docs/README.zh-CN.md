@@ -447,7 +447,7 @@ OpenGame 通过本地 stdio MCP 暴露完整的游戏开发与测试工具集（
 | **平台上架与打包适配器** | 面向微信小游戏、抖音小游戏、Web 门户的打包脚本与提交清单 |
 | **Agent 与模型接入** | 更多本地 Agent 适配或 BYOK 多模态供应商集成 |
 
-[贡献指南](../CONTRIBUTING.zh-CN.md) · [仓库开发规范](../AGENTS.md) · [提交 Issue](https://github.com/nexu-io/opengame/issues)
+[贡献指南](../CONTRIBUTING.zh-CN.md) · [仓库开发规范](../AGENTS.upstream.md) · [提交 Issue](https://github.com/nexu-io/opengame/issues)
 
 <a id="acknowledgements"></a>
 
@@ -523,3 +523,5 @@ OpenGame 的诞生离不开开源游戏、创作工具与 AI Agent 社区的共�
     <img alt="OpenGame Star History" src="https://api.star-history.com/svg?repos=nexu-io%2Fopengame&amp;type=Date" />
   </picture>
 </a>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

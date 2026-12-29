@@ -6,7 +6,7 @@
 
 **正式效果馆继续使用 WebGLRenderer。** 正式页面已采用共享展台、按渲染器复用资源、原生全屏三角形和网格粒子实例化。现代管线留在[项目展台对照页](../../../website/render-lab/studio-study.ts)。运行项目后打开 `render-lab/?studio=1&route=C&case=pbr`。选项 A、B、C 分别请求 WebGLRenderer、WebGPURenderer 的 WebGL2 和 WebGPU 后端，右上角显示实际结果。保留最小原型入口 `render-lab/`。
 
-![项目展台的 PBR 对照](pbr-desktop.png)
+[项目展台的 PBR 对照](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/pbr-desktop.png)
 
 ## 正式页面的变更
 
@@ -19,12 +19,12 @@
 
 Windows，RTX 4070 Ti，Edge 159 无头，ANGLE D3D11，DPR 1，画布 960 × 540。分数为 100 × (1 − 8 位通道平均绝对误差 / 255)。全图比较 RGBA，中心区域取中间三分之一宽度和二分之一高度的 RGB，地面区域取底部三分之一的 RGB。差分图按 RGB 绝对差放大 8 倍。默认帧只衡量对应镜头和时刻。
 
-**正式页面对照**以本阶段修改前的生产构建为基线，沿用当时的目录编排。固定时钟和随机种子 93716，等待实际资源就绪，按 60 Hz 推进 5 步。[204 条路由](gallery.json)中 203 条可绘制，160 条逐像素一致。整图最低 99.997987%，中心最低 99.991120%。三个隐藏 Unity 旧地址仍可播放，隐藏的 prismatic-black-hole 按既有逻辑跳转到目录。人工复查了[贴花](review/diff-urp-e139261c16ccf1d42b1e3823a88fd895.png)和[屏幕空间反射](review/diff-urp-a0d45f0e9cb93114f8d293fca5b16c91.png)，分别有 39 和 3 个像素的单通道差值超过 12。位置集中在图案或反射的细边。另有[七个正式案例的第 30 步截图和差分](gallery/gallery-smoke.json)。
+**正式页面对照**以本阶段修改前的生产构建为基线，沿用当时的目录编排。固定时钟和随机种子 93716，等待实际资源就绪，按 60 Hz 推进 5 步。[204 条路由](gallery.json)中 203 条可绘制，160 条逐像素一致。整图最低 99.997987%，中心最低 99.991120%。三个隐藏 Unity 旧地址仍可播放，隐藏的 prismatic-black-hole 按既有逻辑跳转到目录。人工复查了[贴花](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/review/diff-urp-e139261c16ccf1d42b1e3823a88fd895.png)和[屏幕空间反射](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/review/diff-urp-a0d45f0e9cb93114f8d293fca5b16c91.png)，分别有 39 和 3 个像素的单通道差值超过 12。位置集中在图案或反射的细边。另有[七个正式案例的第 30 步截图和差分](gallery/gallery-smoke.json)。
 
 | 正式案例 | 检查 | 结果 |
 |---|---|---|
-| [粒子动画](particles/cycle.json) | 10 秒 201 帧，400 到 8,000 粒子，寿命、速度、扩散、显示和拖尾切换 | 最低整图 99.999999%，中心 99.999992%，最大单通道差 1。[截图](particles/137-after.png)与[差分](particles/137-diff.png) |
-| [彩虹黑洞](rainbow/gallery.json) | 10 秒 201 帧及 0.25、2 倍下的 8 个时刻，原有 WebGL2 路径 | 最低整图 99.999981%。[稳定期](rainbow/gallery-70-after.png)、[爆发期](rainbow/gallery-175-after.png)及[差分](rainbow/gallery-175-diff.png) |
+| [粒子动画](particles/cycle.json) | 10 秒 201 帧，400 到 8,000 粒子，寿命、速度、扩散、显示和拖尾切换 | 最低整图 99.999999%，中心 99.999992%，最大单通道差 1。[截图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/particles/137-after.png)与[差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/particles/137-diff.png) |
+| [彩虹黑洞](rainbow/gallery.json) | 10 秒 201 帧及 0.25、2 倍下的 8 个时刻，原有 WebGL2 路径 | 最低整图 99.999981%。[稳定期](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/rainbow/gallery-70-after.png)、[爆发期](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/rainbow/gallery-175-after.png)及[差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/rainbow/gallery-175-diff.png) |
 
 **展台实验**的 A 直接调用正式 createStudio。B 和 C 共享相机、灯光与布局，用 MeshStandardNodeMaterial、PMREMGenerator、VSM、reflector、pass、RTTNode 和 RenderPipeline 实现节点版。正式 PBR 示例 A 复用 sampleFinish 和项目球体，B/C 用 TSL 重建三档粗糙度与凹槽，验证金属度变化。其他测试对象沿用第一轮独立材质与几何。粒子和黑洞只包含核心算法。这里没有移植 Unity 全部材质、完整剧情时间轴、角色交互或所有后处理选项。
 
@@ -32,12 +32,12 @@ Windows，RTX 4070 Ti，Edge 159 无头，ANGLE D3D11，DPR 1，画布 960 × 54
 
 | 测试对象与差分 | 全图 | 中心 | 地面 |
 |---|---:|---:|---:|
-| [标准展台](nodes/stage-diff-C.png) | 99.74963 | 99.57370 | 99.35940 |
-| [菲涅尔](nodes/fresnel-diff-C.png) | 99.75340 | 99.35599 | 99.37782 |
-| [消融](nodes/dissolve-diff-C.png) | 99.83235 | 99.71904 | 99.62249 |
-| [网格粒子](nodes/particles-diff-C.png) | 99.82027 | 99.73324 | 99.58554 |
-| [彩虹黑洞](nodes/rainbow-diff-C.png) | 99.82652 | 99.74234 | 99.59202 |
-| [微表面 PBR](nodes/pbr-diff-C.png) | 99.70806 | 99.33335 | 99.31311 |
+| [标准展台](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/nodes/stage-diff-C.png) | 99.74963 | 99.57370 | 99.35940 |
+| [菲涅尔](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/nodes/fresnel-diff-C.png) | 99.75340 | 99.35599 | 99.37782 |
+| [消融](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/nodes/dissolve-diff-C.png) | 99.83235 | 99.71904 | 99.62249 |
+| [网格粒子](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/nodes/particles-diff-C.png) | 99.82027 | 99.73324 | 99.58554 |
+| [彩虹黑洞](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/nodes/rainbow-diff-C.png) | 99.82652 | 99.74234 | 99.59202 |
+| [微表面 PBR](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/nodes/pbr-diff-C.png) | 99.70806 | 99.33335 | 99.31311 |
 
 人工复核发现阴影软硬、镜面高光和部分轮廓仍有差异。展台平移后半球光可能落在世界原点，节点直接归一化零向量曾造成黑色结果。现按原版两个半球等权混合。原生 BloomNode 会让黑洞中心发亮，保留原来的四级软阈值算法并交给 Three.js 组织渲染目标。镜像视角剔除背景，避免不透明背景压暗地面。第一轮独立原型的关闭 HDR 粒子中心仍只有 97.11843%，本轮项目展台固定使用 HDR，禁止由本表推出无 HDR 组合通过。
 
@@ -60,7 +60,7 @@ Windows，RTX 4070 Ti，Edge 159 无头，ANGLE D3D11，DPR 1，画布 960 × 54
 - [缓存前](nodes/pre-cache.json)与最终样本中，五个基础案例合并的热首帧中位数 A 为 40.8 → 34.4，B 为 66.9 → 64.3，C 为 42.8 → 36.9 毫秒。最终 CPU P95 在每个基础案例上均为 A 最低。维持正式默认路径。PBR 另行测量，同期还有回放测试，避免跨批次排名。
 - [Compute](compute.json)直接复用正式 Quinn 表面、种子、三角形面积采样和出生时间。4,200 与 8,000 粒子各预热 60 帧并测 600 帧 × 3，逐 60 帧读回一次做正确性校验。402,600 次比对中出生轮次全部一致，位置和法线最大误差低于 0.00000024。每帧还需提交约 180.07 KiB 姿态，CPU 采样常低于计时分辨率。每轮 60 次 GPU 计时只有 2–5 个非零值。保留现有 CPU 锁定出生姿势和顶点着色器漂移，避免在 WebGL 展台引入跨设备读回。
 - [生命周期](lifecycle.json)每后端连续切换 30 次。初测 B/C 每五次增加 10 个几何体与 10 张纹理。追踪到背景节点和方向光持有的 VSM 目标，改为释放节点、灯和关联通道。最终每六次采样，A 稳定在 5 个几何体与 14 张纹理，B/C 均为 4 个与 17 张，约 26.34 / 26.33 MiB。
-- [恢复](recovery/recovery.json)覆盖基础实验各 100 次切换、WebGPU 不可用、A/B 实际 WebGL 上下文丢失、C 的设备丢失回调注入、黑洞旧参数链接、键盘撤销、重置、刷新和恢复。验证了[桌面](desktop.png)与[窄屏](narrow.png)。尚未实测手机、真实 GPU 设备断开、多厂商驱动和移动功耗。
+- [恢复](recovery/recovery.json)覆盖基础实验各 100 次切换、WebGPU 不可用、A/B 实际 WebGL 上下文丢失、C 的设备丢失回调注入、黑洞旧参数链接、键盘撤销、重置、刷新和恢复。验证了[桌面](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/desktop.png)与[窄屏](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/studio/narrow.png)。尚未实测手机、真实 GPU 设备断开、多厂商驱动和移动功耗。
 
 ## 交付检查
 
@@ -91,3 +91,5 @@ node tools/render-package.mjs
 ```
 
 项目展台试验可直接回到 A，也可撤下 studio-study 入口。正式后处理可单独关闭 acquireCapture 的复用开关。回滚粒子时一起恢复原始拖尾、属性上传与完整姿态更新。布局回滚需同时恢复 detail、studio 和相应布局描述，避免把世界高度重复变换。全部路径继续保留既有参数、URL 键与复现包。后续按 L2、L3、L4 顺序逐例验证，再决定哪些现代材质可以接入正式详情页。
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

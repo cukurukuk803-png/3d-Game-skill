@@ -34,7 +34,7 @@ Playwright tests can be run on any CI provider. In this section we cover running
 ## Setting up GitHub Actions
 * langs: js
 
-When [installing Playwright](./intro.md) using the [VS Code extension](./getting-started-vscode.md) or with `npm init playwright@latest`, you are given the option to add a [GitHub Actions](https://docs.github.com/en/actions) workflow. This creates a `playwright.yml` file inside a `.github/workflows` folder containing everything you need so that your tests run on each push and pull request into the main/master branch. Here's how that file looks:
+When [installing Playwright](intro-js.md) using the [VS Code extension](getting-started-vscode-js.md) or with `npm init playwright@latest`, you are given the option to add a [GitHub Actions](https://docs.github.com/en/actions) workflow. This creates a `playwright.yml` file inside a `.github/workflows` folder containing everything you need so that your tests run on each push and pull request into the main/master branch. Here's how that file looks:
 
 ```yml js title=".github/workflows/playwright.yml"
 name: Playwright Tests
@@ -74,7 +74,7 @@ The workflow performs these steps:
 1. Run Playwright tests
 1. Upload HTML report to the GitHub UI
 
-Note that the workflow does not set a job-level `timeout-minutes`. Instead, set [`globalTimeout`](./test-timeouts.md#global-timeout) in your config:
+Note that the workflow does not set a job-level `timeout-minutes`. Instead, set [`globalTimeout`](test-timeouts-js.md#global-timeout) in your config:
 
 ```js title="playwright.config.ts"
 import { defineConfig } from '@playwright/test';
@@ -268,17 +268,17 @@ Once you have served the report using `npx playwright show-report`, click on the
 
 [trace.playwright.dev](https://trace.playwright.dev) is a statically hosted variant of the Trace Viewer. You can upload trace files using drag and drop.
 
-![playwright trace viewer](./images/getting-started/trace-viewer-failed-test.png)
+[playwright trace viewer](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/trace-viewer-failed-test.png)
 
 ## Viewing the Trace
 * langs: csharp
 
-You can upload Traces which get created on your CI like GitHub Actions as artifacts. This requires [starting and stopping the trace](./trace-viewer-intro#recording-a-trace). We recommend only recording traces for failing tests. Once your traces have been uploaded to CI, they can then be downloaded and opened using [trace.playwright.dev](https://trace.playwright.dev), which is a statically hosted variant of the Trace Viewer. You can upload trace files using drag and drop.
+You can upload Traces which get created on your CI like GitHub Actions as artifacts. This requires [starting and stopping the trace](trace-viewer-intro-js.md#recording-a-trace). We recommend only recording traces for failing tests. Once your traces have been uploaded to CI, they can then be downloaded and opened using [trace.playwright.dev](https://trace.playwright.dev), which is a statically hosted variant of the Trace Viewer. You can upload trace files using drag and drop.
 
 ######
 * langs: csharp
 
-![playwright trace viewer](./images/getting-started/trace-viewer-failed-test.png)
+[playwright trace viewer](https://github.com/microsoft/playwright/blob/004e4aa85abe752ad6450dc812cb338f0f9372ae/docs/src/images/getting-started/trace-viewer-failed-test.png)
 
 ## Publishing report on the web
 * langs: js
@@ -340,7 +340,9 @@ If you upload reports and traces as part of your CI workflow, make sure that you
 
 - [Learn how to use Locators](./locators.md)
 - [Learn how to perform Actions](./input.md)
-- [Learn how to write Assertions](./test-assertions.md)
+- [Learn how to write Assertions](test-assertions-js.md)
 - [Learn more about the Trace Viewer](/trace-viewer.md)
 - [Learn more ways of running tests on GitHub Actions](/ci.md#github-actions)
 - [Learn more about running tests on other CI providers](/ci.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

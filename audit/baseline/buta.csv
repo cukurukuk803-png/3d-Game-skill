@@ -1,0 +1,31 @@
+prompt,harapan,hasil,status,top1
+Unity3D menampilkan partikel salju,scenario-unity-vfx,scenario-unity-vfx,benar,1
+Susun alur misi untuk penyihir,game-narrative-quest-structure,game-narrative-quest-structure,benar,1
+goyang kamera saat mendarat,camera-systems,camera-systems,benar,1
+gamepad kedua tidak aktif,input-systems,input-systems,benar,1
+sfx button,audio,audio,benar,1
+sinkronisasi save antar perangkat,save-systems,save-systems,benar,1
+benerin animasi kaki Unity,unity-animation,unity-animation,benar,1
+build untuk kacamata pakai Unity,unity-build-pipeline,unity-build-pipeline,benar,1
+percakapan pemain dengan pedagang,dialogue-systems,dialogue-systems,benar,1
+netcode bola voli berdua,game-multiplayer-netcode-basics,game-multiplayer-netcode-basics,benar,1
+gravitasi planet mini,physics-tuning,physics-tuning,benar,1
+tower defense dilawan robot,tower-defense,tower-defense,benar,1
+mulai Phaser 3 untuk balita,phaser-core,phaser-core,benar,1
+bara api memakai Niagara UE5,unreal-niagara,unreal-niagara,benar,1
+enemy mengejar dari belakang,game-ai-npc-behavior,,kosong,0
+rekam playwright trace saat tes,playwright-trace,playwright-trace,benar,1
+level design untuk kastil,level-design,level-design,benar,1
+seimbangkan ekonomi petani,game-economy-balance-sheet,game-economy-balance-sheet,benar,1
+core loop untuk barista,game-design-loop,game-design-loop,benar,1
+partikel di bawah air Godot,scenario-godot-vfx,scenario-godot-vfx,benar,1
+rigging blender bagian bahu,blender-character-rigging,blender-character-rigging / blender-core,benar,1
+blender export props,blender-export-pipelines,blender-export-pipelines,benar,1
+inventory capacity,§5 • Inventory and equipment,§5 • Inventory and equipment,benar,1
+subtitle untuk cutscene,game-accessibility-l10n,game-accessibility-l10n,benar,1
+buat demo memakai Babylon.js,babylon.md,babylon.md,benar,1
+cek lisensi aset texture pack,game-license-auditor,game-license-auditor,benar,1
+React Three Fiber,React Three Fiber • Canvas,React Three Fiber • Canvas,benar,1
+jam berapa kereta datang,-,,benar,1
+saran buku perjalanan,-,,benar,1
+jelaskan anatomi bunga,-,,benar,1

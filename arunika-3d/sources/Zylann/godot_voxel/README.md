@@ -12,9 +12,9 @@ A C++ module/extension for creating volumetric terrains in Godot Engine 4.
 
 [![Discord](https://img.shields.io/discord/850070170793410582?style=flat-square&logo=discord "Discord")](https://discord.gg/pkXmESmrAR)
 
-![Blocky screenshot](doc/source/images/blocky_screenshot.webp)
-![Smooth screenshot](doc/source/images/smooth_screenshot.webp)
-![Textured screenshot](doc/source/images/textured-terrain.jpg)
+[Blocky screenshot](https://github.com/Zylann/godot_voxel/blob/e2716bbb1a088b65af18ef2f85c4c7a3c20ded0f/doc/source/images/blocky_screenshot.webp)
+[Smooth screenshot](https://github.com/Zylann/godot_voxel/blob/e2716bbb1a088b65af18ef2f85c4c7a3c20ded0f/doc/source/images/smooth_screenshot.webp)
+[Textured screenshot](https://github.com/Zylann/godot_voxel/blob/e2716bbb1a088b65af18ef2f85c4c7a3c20ded0f/doc/source/images/textured-terrain.jpg)
 
 Features
 ---------------------------

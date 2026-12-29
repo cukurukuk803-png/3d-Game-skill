@@ -1,6 +1,6 @@
 # Tests
 
-Root rules and the test-first loop are in [AGENTS.md](../AGENTS.md); the authoritative scope table and the
+Root rules and the test-first loop are in [AGENTS.md](../AGENTS.upstream.md); the authoritative scope table and the
 L0–L5 layer catalog are in [verification](../docs/agent/verification.md#test-layers).
 
 ## Runner
@@ -112,3 +112,5 @@ runs the real Antigravity CLI in the real sandbox on the Google account it is si
 (`antigravity-cli-live.test.ts`; it uses that account's plan, so only with permission). Never make a default test depend on this machine. `STUDIO_RIG_UNSANDBOXED=1`
 runs rigs without the process sandbox, for a container where it cannot start (no user
 namespaces); containment cases prove nothing there, and CI keeps the sandbox.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

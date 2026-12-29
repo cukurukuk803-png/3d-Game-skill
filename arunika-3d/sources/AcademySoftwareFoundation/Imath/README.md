@@ -30,11 +30,11 @@ or numerical analysis package.
 
 OpenEXR is a project of the [Academy Software
 Foundation](https://www.aswf.io). See the project's [governance
-policies](GOVERNANCE.md), [contribution guidelines](CONTRIBUTING.md), and [code of conduct](CODE_OF_CONDUCT.md)
+policies](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/GOVERNANCE.md), [contribution guidelines](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/CONTRIBUTING.md), and [code of conduct](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/CODE_OF_CONDUCT.md)
 for more information.
 
 The OpenEXR project is dedicated to promoting a harassment-free
-community. Read our [code of conduct](CODE_OF_CONDUCT.md).
+community. Read our [code of conduct](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/CODE_OF_CONDUCT.md).
 
 ## Supported Platforms
 
@@ -88,7 +88,7 @@ explains some of the differences and how to address them.
 
 * **Contribute a Fix, Feature, or Improvement:**
 
-  - Read the [Contribution Guidelines](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
+  - Read the [Contribution Guidelines](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/CONTRIBUTING.md) and [Code of Conduct](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/CODE_OF_CONDUCT.md)
 
   - Sign the [Contributor License
     Agreement](https://contributor.easycla.lfx.linuxfoundation.org/#/cla/project/2e8710cb-e379-4116-a9ba-964f83618cc5/user/564e571e-12d7-4857-abd4-898939accdd7)
@@ -99,9 +99,9 @@ explains some of the differences and how to address them.
 
 - Technical documentation: https://imath.readthedocs.io
 - Porting help: [OpenEXR/Imath Version 2.x to 3.x Porting Guide](https://openexr.readthedocs.io/en/latest/PortingGuide.html)
-- Security policy: [SECURITY.md](SECURITY.md)
-- Release notes: [CHANGES.md](CHANGES.md)
-- Contributors: [CONTRIBUTORS.md](CONTRIBUTORS.md)  
+- Security policy: [SECURITY.md](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/SECURITY.md)
+- Release notes: [CHANGES.md](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/CHANGES.md)
+- Contributors: [CONTRIBUTORS.md](https://github.com/AcademySoftwareFoundation/Imath/blob/a657a5160fbda640cda4e621d0e22184f9697dcc/CONTRIBUTORS.md)  
 
 # License
 

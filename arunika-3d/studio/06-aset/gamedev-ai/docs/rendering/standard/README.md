@@ -73,9 +73,9 @@ flowchart TD
 
 | 原效果 | 节点实现与复用边界 | 证据 |
 |---|---|---|
-| [六边形网格](http://localhost:5189/GameDev-AI/effects/?case=eb3abc17cec24d04f89f46b1732968cf&collection=urp&lang=zh&pipeline=C) | 两组交错格点、切线倒角、屏幕导数。保留原 hash 和蓝色沟槽 | [A](patterns/hex-A.png) · [C](patterns/hex-C.png) · [差分](patterns/hex-C-diff.png) |
-| [卡通漫反射](http://localhost:5189/GameDev-AI/effects/?case=311d4afec92843c40b741fde59fb965d&collection=urp&lang=zh&pipeline=C) | 法线分段、内线、高光，保留原变体 2 的光照教学 | [A](patterns/bands-A.png) · [C](patterns/bands-C.png) · [差分](patterns/bands-C-diff.png) |
-| [Bayer](http://localhost:5189/GameDev-AI/effects/?case=609e5b049b26f504782c421a77a64493&collection=urp&lang=zh&pipeline=C) | 八级灰阶，原 4×4 矩阵。按实际目标高度转换左下角像素相位 | [A](patterns/dither-A.png) · [C](patterns/dither-C.png) · [差分](patterns/dither-C-diff.png) |
+| [六边形网格](http://localhost:5189/GameDev-AI/effects/?case=eb3abc17cec24d04f89f46b1732968cf&collection=urp&lang=zh&pipeline=C) | 两组交错格点、切线倒角、屏幕导数。保留原 hash 和蓝色沟槽 | [A](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/hex-A.png) · [C](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/hex-C.png) · [差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/hex-C-diff.png) |
+| [卡通漫反射](http://localhost:5189/GameDev-AI/effects/?case=311d4afec92843c40b741fde59fb965d&collection=urp&lang=zh&pipeline=C) | 法线分段、内线、高光，保留原变体 2 的光照教学 | [A](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/bands-A.png) · [C](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/bands-C.png) · [差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/bands-C-diff.png) |
+| [Bayer](http://localhost:5189/GameDev-AI/effects/?case=609e5b049b26f504782c421a77a64493&collection=urp&lang=zh&pipeline=C) | 八级灰阶，原 4×4 矩阵。按实际目标高度转换左下角像素相位 | [A](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/dither-A.png) · [C](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/dither-C.png) · [差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/patterns/dither-C-diff.png) |
 | PBR | 物理材质、模型和预设共用，去掉替换前的三套球体网格 | [五组机位与预设](pbr/scores.json) |
 | 网格粒子 | 网格面积采样、出生姿态与拖尾共享，C 用实例四边形实现可变点径 | [A](particles-A/cycle.json) · [B](particles-B/cycle.json) · [C](particles-C/cycle.json) |
 
@@ -93,8 +93,8 @@ WebGL 通过 WEBGL_lose_context 触发，WebGPU 通过注入丢失通知模拟�
 
 | 最低的两个局部对照 | 得分 | 人工复核 |
 |---|---:|---|
-| [泳池原图](review/pool-baseline.png) · [新图](review/pool-candidate.png) · [差分](review/pool-diff.png) | 99.863524% | 变化集中于水面反射波峰。池沿、受光物体及物体倒影位置稳定 |
-| [深度边缘光原图](review/rim-baseline.png) · [新图](review/rim-candidate.png) · [差分](review/rim-diff.png) | 99.950912% | 交叠轮廓处有零星差异，主体形状与地面保留 |
+| [泳池原图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/review/pool-baseline.png) · [新图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/review/pool-candidate.png) · [差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/review/pool-diff.png) | 99.863524% | 变化集中于水面反射波峰。池沿、受光物体及物体倒影位置稳定 |
+| [深度边缘光原图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/review/rim-baseline.png) · [新图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/review/rim-candidate.png) · [差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/review/rim-diff.png) | 99.950912% | 交叠轮廓处有零星差异，主体形状与地面保留 |
 
 独立包验证使用实际下载的归档和单独的临时工作目录。场景文件按清单检查哈希，重放时禁止请求原站。共享依赖来自本地安装，未对每份归档重新联网安装依赖。
 
@@ -112,8 +112,8 @@ WebGL 通过 WEBGL_lose_context 触发，WebGPU 通过注入丢失通知模拟�
 全馆扫描定位到 `Geometry_hair`。源三角形的三条边各自形成一面，原来同一个面片为三面写 9 个顶点。改为 Three.js BufferGeometry 索引，复用三个角点和一个尖端。不同源面仍然拥有各自的面法线、随机值和 UV。只在容量变化时生成索引，顶点数大于 65,535 时使用 32 位。合并后顶点顺序与三角形绕序由单测逐项检查。
 
 - 该分支在公开卡片中只被表面毛发使用。全馆计时结束后用相同设备、视口、种子和三轮各 600 帧单独对照。[原记录](indexed/gallery-baseline-timings.json)与[新记录](indexed/gallery-candidate-timings.json)均为每帧 14 次绘制、116,996 个三角形。缓冲上传中位数由 2.68 MiB 降至 1.19 MiB，降幅 55.56%。CPU P50/P95/P99 由 10.7/11.5/12.6 ms 变为 7.1/7.7/7.9 ms。GPU 独立样本的 P95 三轮中位数由 3.08 ms 变为 2.67 ms。
-- [40 秒原图](indexed/hair-baseline.png) · [索引版](indexed/hair-candidate.png) · [差分](indexed/hair-diff.png)。人工复核尖端、脚部和地面，索引改造后的 22 组画面最低 99.999782%，加入显式聚焦后复测同一批画面最低 99.999891%。
-- 原入口把长度拉到 20 时镜头会在位移范围内。[保留原镜头](indexed/hair-960-max.png)。调参不强迫镜头跳走。主动点「聚焦主体」时，按当前动画包围球、毛发长度和较小的视场角把相机移出范围。默认视图与旧链接仍按原参数打开。[横屏聚焦](indexed/hair-960-focus.png) · [竖屏聚焦](indexed/hair-390-focus.png) · [分享回读与机位](indexed/focus.json)。这是极端参数下主动聚焦的行为修复，未用它代替原机位的 98% 检查。
+- [40 秒原图](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/indexed/hair-baseline.png) · [索引版](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/indexed/hair-candidate.png) · [差分](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/indexed/hair-diff.png)。人工复核尖端、脚部和地面，索引改造后的 22 组画面最低 99.999782%，加入显式聚焦后复测同一批画面最低 99.999891%。
+- 原入口把长度拉到 20 时镜头会在位移范围内。[保留原镜头](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/indexed/hair-960-max.png)。调参不强迫镜头跳走。主动点「聚焦主体」时，按当前动画包围球、毛发长度和较小的视场角把相机移出范围。默认视图与旧链接仍按原参数打开。[横屏聚焦](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/indexed/hair-960-focus.png) · [竖屏聚焦](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/indexed/hair-390-focus.png) · [分享回读与机位](indexed/focus.json)。这是极端参数下主动聚焦的行为修复，未用它代替原机位的 98% 检查。
 - 两次[粒子与反射复测](performance.md)保留原始测量的波动。[复测原 A](repeat/baseline-timings.json)和[复测新 A](repeat/candidate-timings.json)的粒子 CPU P95 均为 2.0 ms，SSPR 从 1.5 变为 1.4 ms，SSR 从 1.4 变为 1.3 ms。结合首轮结果，时延差异不足以支持进一步替换。
 
 ### 静态模型的缓冲上传
@@ -132,7 +132,7 @@ Three.js r187 的 `BufferGeometry.copy` 保留属性的 usage。`renderers/commo
 
 ### 原有问题和验证范围
 
-- 在修改前的构建上也能复现窄屏工具栏换行。320×568、DPR 1、Edge 触摸模拟、深色、减少动态效果下，白平衡图像列表第一行和工具按钮有重叠。使用现有工具栏实测高度定位列表后，首行按钮中心的命中目标从效果说明变为图片选项。两次列表顶部坐标分别为 253 和 301，工具栏底部为 295。见[调整前](picker/before.png)和[调整后](picker/after.png)。320、375、390 像素宽均实际点选模型与图片，检查了滑杆回显和静态页停止绘制。
+- 在修改前的构建上也能复现窄屏工具栏换行。320×568、DPR 1、Edge 触摸模拟、深色、减少动态效果下，白平衡图像列表第一行和工具按钮有重叠。使用现有工具栏实测高度定位列表后，首行按钮中心的命中目标从效果说明变为图片选项。两次列表顶部坐标分别为 253 和 301，工具栏底部为 295。见[调整前](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/picker/before.png)和[调整后](https://github.com/csdjk/GameDev-AI/blob/c454a9ae22d8059c6aa92316208452a3cbdd1a89/docs/rendering/standard/picker/after.png)。320、375、390 像素宽均实际点选模型与图片，检查了滑杆回显和静态页停止绘制。
 - 草海点 Esc 后立即斜跑的竞态在整套浏览器回归中首次出现。在修复前构建中拦截一次原生解锁通知，延迟到新方向键按下时再分发，可稳定重现位移归零。原先 `release()` 在显式退出和原生通知中会执行两次。现在显式退出时就注销本次锁定，外部解锁时仍会取消输入。复查 URP 草海和旧版 Unity 金秋的移动方向、足迹、点燃、角色切换、鼠标控制与再次进入。该问题没有证据表明由节点材质改动引入。
 - 旧浏览器测试引用已移除案例、既往参数分组、旧图片默认值和已更换的预取资源。按在用页面修改用例，保留重定向、材质编辑、撤销、控件尺寸、点击命中、默认值和加载时序的验证。泳池检查八个分组的逐组行数。旧移除记录未转为新增卡片。
 - [参数与链接回读](controls.json)覆盖每个案例的一个可用滑杆、Ctrl+Z、重置与真实分享按钮生成的链接。测试替代剪贴板写入，重新访问并读取相同控件。未发送到外部服务。
@@ -204,3 +204,5 @@ node tools/render-standard.mjs --strict --files
 | preview | preview-model.ts 和窄屏选择器样式可分别恢复 | 复测静态上传、Quinn 动画和 320 像素的图片点选 |
 | host | 其余批次依赖公共接口，最后恢复这一组 | 保留旧入口与共享预览运行时，执行全馆对照 |
 | validation | 新增探针与测试独立保存，不随单例回滚自动撤除 | 对照证据与源代码版本，勿将旧结果覆盖新结果 |
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

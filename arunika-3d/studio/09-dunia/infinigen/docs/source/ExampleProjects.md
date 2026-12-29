@@ -6,7 +6,7 @@ Each example is a single standalone script that renders a multi-pass video datas
 
 A stereo video of a furnished room with animated floating objects and lights, with ground truth for the left camera. Renders a fixed 24-frame `1280x720` clip.
 
-[![Infinigen2 Flying Indoors Datarelease](./_static/images/example_projects/flying_indoor_youtube.jpg)](https://www.youtube.com/watch?v=a9VPKJofFo8)
+[[Infinigen2 Flying Indoors Datarelease](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/_static/images/example_projects/flying_indoor_youtube.jpg)](https://www.youtube.com/watch?v=a9VPKJofFo8)
 
 ▶ [Watch the 2.0.0a2 flying-indoor video](https://www.youtube.com/watch?v=a9VPKJofFo8) &nbsp;|&nbsp; 📦 [**Download pregenerated data for this setting here!**](https://huggingface.co/datasets/infinigen/infinigen2-flying-indoors)
 
@@ -72,3 +72,5 @@ uv run python examples/house_tour/render.py --seed 0 --output outputs/house_tour
 - Scenes whose render-level triangle count exceeds `--max_render_tris` (default 32M), or where no tour can be planned, raise `RejectedScene`; try another seed.
 
 The output folder receives rgb frames `%c/%f.png`, `camera.npz`, and `metadata.json` with seeds and per-step timings.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

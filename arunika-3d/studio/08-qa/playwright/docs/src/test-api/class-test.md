@@ -56,10 +56,10 @@ test('another test @smoke', async ({ page }) => {
 Test tags are displayed in the test report, and are available to a custom reporter via `TestCase.tags` property.
 
 You can also filter tests by their tags during test execution:
-* in the [command line](../test-cli.md#all-options);
+* in the [command line](../test-cli-js.md#all-options);
 * in the config with [`property: TestConfig.grep`] and [`property: TestProject.grep`];
 
-Learn more about [tagging](../test-annotations.md#tag-tests).
+Learn more about [tagging](../test-annotations-js.md#tag-tests).
 
 **Annotations**
 
@@ -83,11 +83,11 @@ Test annotations are displayed in the test report, and are available to a custom
 
 You can also add annotations during runtime by manipulating [`property: TestInfo.annotations`].
 
-Learn more about [test annotations](../test-annotations.md).
+Learn more about [test annotations](../test-annotations-js.md).
 
 **Locks**
 
-You can declare named locks to prevent specific tests from running at the same time, while all other tests continue to run in parallel. Tests that share a lock name never run concurrently, even when they are declared in different files or belong to different [projects](../test-projects.md). This is useful when a few tests access a shared resource that does not support concurrent access.
+You can declare named locks to prevent specific tests from running at the same time, while all other tests continue to run in parallel. Tests that share a lock name never run concurrently, even when they are declared in different files or belong to different [projects](../test-projects-js.md). This is useful when a few tests access a shared resource that does not support concurrent access.
 
 ```js
 import { test, expect } from '@playwright/test';
@@ -102,7 +102,7 @@ test('update user settings', {
 
 The built-in `-exclusive-` lock runs the test only when no other tests are running.
 
-Learn more about [test locks](../test-parallel.md#test-locks).
+Learn more about [test locks](../test-parallel-js.md#test-locks).
 
 ### param: Test.(call).title
 * since: v1.10
@@ -140,7 +140,7 @@ When called in the scope of a test file, runs after all tests in the file. When 
 
 When multiple `afterAll` hooks are added, they will run in the order of their registration.
 
-Note that worker process is restarted on test failures, and `afterAll` hook runs again in the new worker. Learn more about [workers and failures](../test-retries.md).
+Note that worker process is restarted on test failures, and `afterAll` hook runs again in the new worker. Learn more about [workers and failures](../test-retries-js.md).
 
 Playwright will continue running all applicable hooks even if some of them have failed.
 
@@ -254,7 +254,7 @@ You can use [`method: Test.afterAll`] to teardown any resources set up in `befor
 
 When multiple `beforeAll` hooks are added, they will run in the order of their registration.
 
-Note that worker process is restarted on test failures, and `beforeAll` hook runs again in the new worker. Learn more about [workers and failures](../test-retries.md).
+Note that worker process is restarted on test failures, and `beforeAll` hook runs again in the new worker. Learn more about [workers and failures](../test-retries-js.md).
 
 Playwright will continue running all applicable hooks even if some of them have failed.
 
@@ -420,7 +420,7 @@ test.describe('two tagged tests', {
 });
 ```
 
-Learn more about [tagging](../test-annotations.md#tag-tests).
+Learn more about [tagging](../test-annotations-js.md#tag-tests).
 
 **Annotations**
 
@@ -445,11 +445,11 @@ test.describe('two annotated tests', {
 });
 ```
 
-Learn more about [test annotations](../test-annotations.md).
+Learn more about [test annotations](../test-annotations-js.md).
 
 **Locks**
 
-You can declare named locks for all tests in a group by providing additional details. Tests that share a lock name never run concurrently. Learn more about [test locks](../test-parallel.md#test-locks).
+You can declare named locks for all tests in a group by providing additional details. Tests that share a lock name never run concurrently. Learn more about [test locks](../test-parallel-js.md#test-locks).
 
 ```js
 import { test, expect } from '@playwright/test';
@@ -497,7 +497,7 @@ A callback that is run immediately when calling [`method: Test.describe`]. Any t
 
 Configures the enclosing scope. Can be executed either on the top level or inside a describe. Configuration applies to the entire scope, regardless of whether it run before or after the test declaration.
 
-Learn more about the execution modes [here](../test-parallel.md).
+Learn more about the execution modes [here](../test-parallel-js.md).
 
 **Usage**
 
@@ -579,7 +579,7 @@ Additional named locks for all tests in the enclosing scope, including nested gr
 * since: v1.10
 - `mode` "TestMode" <"default"|"parallel"|"serial">
 
-Execution mode. Learn more about the execution modes [here](../test-parallel.md).
+Execution mode. Learn more about the execution modes [here](../test-parallel-js.md).
 
 ### option: Test.describe.configure.retries
 * since: v1.28
@@ -974,7 +974,7 @@ A callback that is run immediately when calling [`method: Test.describe.skip`]. 
 * since: v1.10
 - type: <[Object]>
 
-`expect` function can be used to create test assertions. Read more about [test assertions](../test-assertions.md).
+`expect` function can be used to create test assertions. Read more about [test assertions](../test-assertions-js.md).
 
 **Usage**
 
@@ -1090,13 +1090,13 @@ export default defineConfig<Options>({
 });
 ```
 
-Learn more about [fixtures](../test-fixtures.md) and [parametrizing tests](../test-parameterize.md).
+Learn more about [fixtures](../test-fixtures-js.md) and [parametrizing tests](../test-parameterize-js.md).
 
 ### param: Test.extend.fixtures
 * since: v1.10
 - `fixtures` <[Object]>
 
-An object containing fixtures and/or options. Learn more about [fixtures format](../test-fixtures.md).
+An object containing fixtures and/or options. Learn more about [fixtures format](../test-fixtures-js.md).
 
 
 
@@ -1452,7 +1452,7 @@ Test body that takes one or two arguments: an object with fixtures and optional 
 ## method: Test.setTimeout
 * since: v1.10
 
-Changes the timeout for the test. Zero means no timeout. Learn more about [various timeouts](../test-timeouts.md).
+Changes the timeout for the test. Zero means no timeout. Learn more about [various timeouts](../test-timeouts-js.md).
 
 Timeout for the currently running test is available through [`property: TestInfo.timeout`].
 
@@ -1994,3 +1994,4 @@ test('test with locale', async ({ page }) => {
 
 An object with local options.
 
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

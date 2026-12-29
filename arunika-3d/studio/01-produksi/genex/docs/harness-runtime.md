@@ -1,7 +1,7 @@
 # Harness runtime guide
 
 Read this when changing the in-app game-building harness. External developer memory is
-owned by [AGENTS.md](../AGENTS.md); this page describes product behavior.
+owned by [AGENTS.md](../AGENTS.upstream.md); this page describes product behavior.
 
 What the harness may assume of a served page: nothing. The studio observes a page from outside — it
 serves it, takes page screenshots (the compositor's, DOM included), reads the console's errors, and agents
@@ -1099,3 +1099,5 @@ Unset model roles defer to the selected coding CLI under Genex settings. An expl
 pick fills unset roles with that same request ID; there is no version-specific planner/worker
 split. Persisted role selections and user-edited harness files remain authoritative. Catalog
 discovery belongs to the host; the seed never maintains a list of available provider models.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

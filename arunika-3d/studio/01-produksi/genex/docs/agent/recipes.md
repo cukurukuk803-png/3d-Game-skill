@@ -231,7 +231,7 @@ renderer or shared), and the seed cannot import the app.
 ## Vocabulary
 
 A closed set of names code compares or writes: statuses, phases, kinds, event or method names.
-The conventions are in [AGENTS.md](../../AGENTS.md#readability).
+The conventions are in [AGENTS.md](../../AGENTS.upstream.md#readability).
 
 1. Grep the values first: every spelling in use, persisted or on the wire, keeps its exact text.
 2. Declare it in the module that owns the type (`src/shared/<domain>.ts` for a contract, the top
@@ -280,3 +280,5 @@ A loop failure seen in a real run.
    [scope table](verification.md#choose-the-verification-scope) requires.
 4. Prompt text under `src/harness-seed/prompts/` and in the seed's `*-prompts.ts` files is product
    copy; edit it as such.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

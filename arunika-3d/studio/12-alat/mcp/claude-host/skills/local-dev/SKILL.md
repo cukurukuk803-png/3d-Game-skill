@@ -7,7 +7,7 @@ disable-model-invocation: false
 # Local development
 
 The short form of the commands, and the dependency **rules**, are in
-[`AGENTS.md`](../../../AGENTS.md) under **Development setup**. This skill is
+[`AGENTS.md`](../../../AGENTS.upstream.md) under **Development setup**. This skill is
 how to get a server running from the checkout, and what goes wrong on the way.
 Driving a running server with a client is `/client-smoke`; tests are
 `/testing`.
@@ -189,3 +189,5 @@ differs by language. The TypeScript images build from the **repo root**,
 because they copy the root `tsconfig.json`:
 `docker build -t mcp/<server> -f src/<server>/Dockerfile .`. The Python images
 build from the **server's directory**: `docker build -t mcp/<server> .`.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

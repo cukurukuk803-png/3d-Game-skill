@@ -39,7 +39,7 @@
 
 - 原画最大的问题是取景而不是画质：背景里本来就画了平地，却被指令台挡住，人物因此悬在岩壁前。
 - 纯 3D 的空间感和落影更好，但细节、火焰和天空都不如彩绘，没有采用。
-- 最后采用的是彩绘画面加一套统一的机位、地面投影和光照，由浏览器实时绘制（见[决策笔记](../../.agents/notes/implemented/feature/2026-12-22-xiyou-painted-stage.md)）。成品不含 Blender 模型，Blender 只在前期用来确定机位和验证投影方向。
+- 最后采用的是彩绘画面加一套统一的机位、地面投影和光照，由浏览器实时绘制（见[决策笔记](../../agents-host/notes/implemented/feature/2026-12-22-xiyou-painted-stage.md)）。成品不含 Blender 模型，Blender 只在前期用来确定机位和验证投影方向。
 
 ### 三个不报错但结果是错的坑（5.2.0 实测）
 
@@ -48,3 +48,5 @@
 - 物体超出画布会被静默裁切，渲染照常成功，要检查图边是否透明。
 
 它们只在选用 Blender 时才会碰到，目前也没有在本项目的正式构建里造成过失败，所以只记在这里，不占运行时 skill 的篇幅。
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

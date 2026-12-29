@@ -26,7 +26,7 @@ Many skills in this repo are open source (Apache 2.0). We've also included the d
 # Skill Sets
 - [./skills](./skills): Skill examples for Creative & Design, Development & Technical, Enterprise & Communication, and Document Skills
 - [./spec](./spec): The Agent Skills specification
-- [./template](./template): Skill template
+- [./template](https://github.com/anthropics/skills/tree/719bc4d770751e89b8937629f83a2f87bcdef070/template): Skill template
 
 # Try in Claude Code, Claude.ai, and the API
 
@@ -94,3 +94,5 @@ The markdown content below contains the instructions, examples, and guidelines t
 Skills are a great way to teach Claude how to get better at using specific pieces of software. As we see awesome example skills from partners, we may highlight some of them here:
 
 - **Notion** - [Notion Skills for Claude](https://www.notion.so/notiondevs/Notion-Skills-for-Claude-28da4445d27180c7af1df7d8615723d0)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

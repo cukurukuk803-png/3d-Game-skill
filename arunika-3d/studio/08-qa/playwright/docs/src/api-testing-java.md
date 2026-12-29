@@ -375,7 +375,7 @@ public class TestGitHubAPI {
 }
 ```
 
-See experimental [JUnit integration](./junit.md) to automatically initialize Playwright objects and more.
+See experimental [JUnit integration](junit-java.md) to automatically initialize Playwright objects and more.
 
 ## Prepare server state via API calls
 
@@ -451,3 +451,5 @@ String state = requestContext.storageState();
 // Create a new context with the saved storage state.
 BrowserContext context = browser.newContext(new Browser.NewContextOptions().setStorageState(state));
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

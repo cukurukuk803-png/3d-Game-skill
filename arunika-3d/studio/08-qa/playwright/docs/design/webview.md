@@ -144,8 +144,10 @@ everything else is done by the fixture.
 
 ## CI
 
-[.github/workflows/pr-tests-webview-simulator.yml](../../.github/workflows/pr-tests-webview-simulator.yml)
+[.github/workflows/pr-tests-webview-simulator.yml](../../github-host/workflows/pr-tests-webview-simulator.yml)
 runs the same suite on `macos-15` (booted iOS Simulator +
 `brew install ios-webkit-debug-proxy`). Triggers: `workflow_dispatch`, and
 `pull_request` only when paths under `tests/webview/**`, the `webview/` source
 folder, or the workflow file itself change.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

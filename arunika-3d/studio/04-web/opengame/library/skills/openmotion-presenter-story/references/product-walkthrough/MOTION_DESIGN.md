@@ -4,7 +4,7 @@
 
 ## Reference and creative intent
 
-[Tool demo with callouts — @john.tagudin](https://www.tiktok.com/@john.tagudin/video/7524883942328126728), catalog ID `hf-reference-aroll-john-tagudin-capso`, combines a presenter, stacked interface recordings, captions and callouts. The [upstream remix](../../assets/john-tagudin-capso-result.mp4) changes the presenter and demonstrates a video editor. The paired README excerpts are external catalog media, not this recipe's output.
+[Tool demo with callouts — @john.tagudin](https://www.tiktok.com/@john.tagudin/video/7524883942328126728), catalog ID `hf-reference-aroll-john-tagudin-capso`, combines a presenter, stacked interface recordings, captions and callouts. The [upstream remix](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/skills/openmotion-presenter-story/assets/john-tagudin-capso-result.mp4) changes the presenter and demonstrates a video editor. The paired README excerpts are external catalog media, not this recipe's output.
 
 Start with a relatable problem, show the person using the product, demonstrate the useful result and close with the creator's own conclusion. Motion should make the product action easier to follow.
 
@@ -32,3 +32,5 @@ Use the creator's presenter take, the actual product screen recording, screensho
 ## Review and community handoff
 
 Check that each screen state, label and narration agree; verify the product sequence and every cut in normal-speed playback with sound. Compare the reference and new film at the hook, main demonstration, result and close. Share a template only after the new editable project and actual export have been reviewed, with sources, input slots and permitted assets recorded.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

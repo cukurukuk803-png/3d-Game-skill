@@ -6,7 +6,7 @@ title: "Other locators"
 ## Introduction
 
 :::note
-Check out the main [locators guide](./locators) for most common and recommended locators.
+Check out the main [locators guide](locators.md) for most common and recommended locators.
 :::
 
 In addition to recommended locators like [`method: Page.getByRole`] and [`method: Page.getByText`], Playwright supports a variety of other locators described in this guide.
@@ -830,3 +830,5 @@ We recommend [filtering by another locator](./locators.md#filter-by-childdescend
 By default, chained selectors resolve to an element queried by the last selector. A selector can be prefixed with `*` to capture elements that are queried by an intermediate selector.
 
 For example, `css=article >> text=Hello` captures the element with the text `Hello`, and `*css=article >> text=Hello` (note the `*`) captures the `article` element that contains some element with the text `Hello`.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

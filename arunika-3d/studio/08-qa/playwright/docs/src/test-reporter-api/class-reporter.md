@@ -64,7 +64,7 @@ class MyReporter implements Reporter {
 export default MyReporter;
 ```
 
-Now use this reporter with [`property: TestConfig.reporter`]. Learn more about [using reporters](../test-reporters.md).
+Now use this reporter with [`property: TestConfig.reporter`]. Learn more about [using reporters](../test-reporters-js.md).
 
 ```js title="playwright.config.ts"
 import { defineConfig } from '@playwright/test';
@@ -94,7 +94,7 @@ errors, you must wrap and handle them yourself.
 
 **Merged report API notes**
 
-When merging multiple [`blob`](../test-reporters#blob-reporter) reports via [`merge-reports`](../test-sharding#merge-reports-cli) CLI
+When merging multiple [`blob`](../test-reporters-js.md#blob-reporter) reports via [`merge-reports`](../test-sharding-js.md#merge-reports-cli) CLI
 command, the same [Reporter] API is called to produce final reports and all existing reporters
 should work without any changes. There some subtle differences though which might affect some custom
 reporters.
@@ -314,3 +314,5 @@ Called after the configuration has been resolved and before [`method: Reporter.o
 The suite reflects `--project`, `--grep`/`--grep-invert` and `.only` filtering, so it only contains tests that match the current invocation. Setup and dependency projects are readonly and cannot be changed through [TestRun].
 
 The suite ignores the `--shard` argument: it always contains the full, un-sharded corpus. Playwright applies its built-in sharding after [`method: Reporter.preprocess`] returns, unless the reporter calls [`method: TestRun.skipSharding`].
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

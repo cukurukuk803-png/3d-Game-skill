@@ -8,7 +8,7 @@ Use the single unified `npm run dev` command for all local Studio development so
 
 - **Frontend UI / product / ops development (default, zero Docker required):** set `APP_REMOTE_STUDIO_ORIGIN=https://<your-staging-host>` in gitignored `.env.local` (or pass `npm run dev -- --target=https://<your-staging-host>`). Studio HMR starts on `http://127.0.0.1:5173/explore` proxied to the target cloud environment with automatic cloud `<meta>` sync and CSRF/cookie handling. Visit `http://127.0.0.1:5173/__dev-auth` when signed-in UI testing is needed.
 - **Full-stack local cloud backend (when editing `src/` routes, services, or DB migrations):** configure the host environment and start the backing services as described in the [local setup guide](docs/local-studio-dev.md#3-full-stack-local-cloud-backend-optional-docker), and run `npm run dev -- --local-backend` (or `npm run dev:cloud`), which starts the same cloud backend (`src/entrypoints/api.ts`, `AUTH_MODE=dev`) plus Studio Vite HMR.
-- Never hardcode internal hostnames or credentials in tracked files; keep environment URLs and optional dev session cookies/tokens strictly inside gitignored `.env.local`. See [docs/local-studio-dev.md](docs/local-studio-dev.md) and [.agents/skills/studio-local-dev/SKILL.md](.agents/skills/studio-local-dev/SKILL.md).
+- Never hardcode internal hostnames or credentials in tracked files; keep environment URLs and optional dev session cookies/tokens strictly inside gitignored `.env.local`. See [docs/local-studio-dev.md](docs/local-studio-dev.md) and [.agents/skills/studio-local-dev/SKILL.md](agents-host/skills/studio-local-dev/SKILL.md).
 
 ## Local validation
 
@@ -56,13 +56,13 @@ During an ongoing PR follow-up task, use the current client's available monitori
 
 Source-checkout contributor Skills live under `.agents/skills/`. When adding or maintaining a built-in BYOK media provider, read `.agents/skills/add-byok-provider/SKILL.md` in this checkout. It covers provider research, implementation, references and verification. These repository-local Skills are excluded from application/plugin distribution and host installation; root `skills/` continues to hold product workflows. Installed product copies may not contain `.agents/skills/`. Other Agents following `CLAUDE.md` use this same source-checkout guidance.
 
-When applying or migrating an existing shared control in Studio, follow the [ODUI apply Skill](.agents/skills/odui-apply/SKILL.md).
-For Open Design UI work in this repository, use [odui-apply](.agents/skills/odui-apply/SKILL.md) to adopt an existing `open-design-ui` component in Studio, and [odui-check](.agents/skills/odui-check/SKILL.md) before review. Authoring or evolving shared components and the catalogue happens in the standalone [`open-design-ui`](https://github.com/nexu-io/open-design-ui) repository.
-For restrained frontend page, modal, motion, and bundle performance reviews or before/after optimization benchmarks, use [web-perf-review](.agents/skills/web-perf-review/SKILL.md).
-When starting local Studio development, debugging against a staging/cloud backend, or guiding product/ops UI edits safely into `cloud/main`, follow [studio-local-dev](.agents/skills/studio-local-dev/SKILL.md).
-When creating, upgrading, or auditing Game Studio template covers (for either `templates/games/<id>/cover.webp` or standalone CMS/CDN uploads), follow [opengame-template-cover](.agents/skills/opengame-template-cover/SKILL.md).
-When creating, compiling, validating, or contributing built-in 3D white-box prop kits under `templates/game-kits/props/` with Forma, follow [opengame-prop-kit](.agents/skills/opengame-prop-kit/SKILL.md).
-When adding, modifying, retiring, or re-theming any Cloud Studio monetization touchpoint (upgrade CTA, paywall, tier lock, balance gate, promo banner, or campaign skin), follow [od-monetization-ui](.agents/skills/od-monetization-ui/SKILL.md) to reuse canonical primitives, enforce tier/Team non-Owner/AMR-routing/2.0-attribution guardrails, and sync campaign skins across Dark and Paper Light themes.
+When applying or migrating an existing shared control in Studio, follow the [ODUI apply Skill](agents-host/skills/odui-apply/SKILL.md).
+For Open Design UI work in this repository, use [odui-apply](agents-host/skills/odui-apply/SKILL.md) to adopt an existing `open-design-ui` component in Studio, and [odui-check](agents-host/skills/odui-check/SKILL.md) before review. Authoring or evolving shared components and the catalogue happens in the standalone [`open-design-ui`](https://github.com/nexu-io/open-design-ui) repository.
+For restrained frontend page, modal, motion, and bundle performance reviews or before/after optimization benchmarks, use [web-perf-review](agents-host/skills/web-perf-review/SKILL.md).
+When starting local Studio development, debugging against a staging/cloud backend, or guiding product/ops UI edits safely into `cloud/main`, follow [studio-local-dev](agents-host/skills/studio-local-dev/SKILL.md).
+When creating, upgrading, or auditing Game Studio template covers (for either `templates/games/<id>/cover.webp` or standalone CMS/CDN uploads), follow [opengame-template-cover](agents-host/skills/opengame-template-cover/SKILL.md).
+When creating, compiling, validating, or contributing built-in 3D white-box prop kits under `templates/game-kits/props/` with Forma, follow [opengame-prop-kit](agents-host/skills/opengame-prop-kit/SKILL.md).
+When adding, modifying, retiring, or re-theming any Cloud Studio monetization touchpoint (upgrade CTA, paywall, tier lock, balance gate, promo banner, or campaign skin), follow [od-monetization-ui](agents-host/skills/od-monetization-ui/SKILL.md) to reuse canonical primitives, enforce tier/Team non-Owner/AMR-routing/2.0-attribution guardrails, and sync campaign skins across Dark and Paper Light themes.
 
 ## Shared design system — required for every Agent
 
@@ -300,3 +300,5 @@ Every PR is checked by `npm run security:check` (wired into `npm run check` and 
 - Live application page: `https://open-design.ai/studio/explore`.
 - Prism Visual CMS for Explore uses document-driven locale (`<html lang>` + `data-prism-locale` set in `studio/src/i18n/I18n.tsx`) rather than URL locale prefixes; the visual manifest lives in `shared/prism-visual-manifest.ts` and is served at `/prism-visual.json` (dev plaintext; prod encrypted via `PRISM_VISUAL_PUBLIC_KEY_PEM`).
 - Use `prism-content` for content migration/edits (validate `dev/default` previews and wait for explicit user approval before production JSON publication) and `prism-file` for uploading public media files into this Workspace.
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

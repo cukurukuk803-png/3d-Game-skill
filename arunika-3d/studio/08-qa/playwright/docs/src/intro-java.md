@@ -145,7 +145,9 @@ By default browsers launched with Playwright run headless, meaning no browser UI
 
 ## What's next
 
-- [Write tests using web first assertions, page fixtures and locators](./writing-tests.md)
-- [Run single test, multiple tests, headed mode](./running-tests.md)
+- [Write tests using web first assertions, page fixtures and locators](writing-tests-java.md)
+- [Run single test, multiple tests, headed mode](running-tests-java.md)
 - [Generate tests with Codegen](./codegen.md)
-- [See a trace of your tests](./trace-viewer-intro.md)
+- [See a trace of your tests](trace-viewer-intro-java-python.md)
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

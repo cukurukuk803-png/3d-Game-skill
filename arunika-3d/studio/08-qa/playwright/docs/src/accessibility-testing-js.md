@@ -32,7 +32,7 @@ This example demonstrates how to test an entire page for automatically detectabl
 1. Uses normal Playwright Test syntax to define a test case
 1. Uses normal Playwright syntax to navigate to the page under test
 1. Awaits `AxeBuilder.analyze()` to run the accessibility scan against the page
-1. Uses normal Playwright Test [assertions](./test-assertions) to verify that there are no violations in the returned scan results
+1. Uses normal Playwright Test [assertions](test-assertions-js.md) to verify that there are no violations in the returned scan results
 
 ```js tab=js-ts
 import { test, expect } from '@playwright/test';
@@ -167,7 +167,7 @@ test('should not have any accessibility violations outside of rules with known i
 
 ### Using snapshots to allow specific known issues
 
-If you would like to allow for a more granular set of known issues, you can use [Snapshots](./test-snapshots.md) to verify that a set of preexisting violations has not changed. This approach avoids the downsides of using `AxeBuilder.exclude()` at the cost of slightly more complexity and fragility.
+If you would like to allow for a more granular set of known issues, you can use [Snapshots](test-snapshots-js.md) to verify that a set of preexisting violations has not changed. This approach avoids the downsides of using `AxeBuilder.exclude()` at the cost of slightly more complexity and fragility.
 
 Do not use a snapshot of the entire `accessibilityScanResults.violations` array. It contains implementation details of the elements in question, such as a snippet of their rendered HTML; if you include these in your snapshots, it will make your tests prone to breaking every time one of the components in question changes for an unrelated reason:
 
@@ -199,7 +199,7 @@ function violationFingerprints(accessibilityScanResults) {
 
 Most accessibility tests are primarily concerned with the `violations` property of the axe scan results. However, the scan results contain more than just `violations`. For example, the results also contain information about rules which passed and about elements which axe found to have inconclusive results for some rules. This information can be useful for debugging tests that aren't detecting all the violations you expect them to.
 
-To include *all* of the scan results as part of your test results for debugging purposes, you can add the scan results as a test attachment with [`testInfo.attach()`](./api/class-testinfo#test-info-attach). [Reporters](./test-reporters) can then embed or link the full results as part of your test output.
+To include *all* of the scan results as part of your test results for debugging purposes, you can add the scan results as a test attachment with [`testInfo.attach()`](test-api/class-testinfo.md#test-info-attach). [Reporters](test-reporters-js.md) can then embed or link the full results as part of your test output.
 
 The following example demonstrates attaching scan results to a test:
 
@@ -220,7 +220,7 @@ test('example with attachment', async ({ page }, testInfo) => {
 
 ## Using a test fixture for common axe configuration
 
-[Test fixtures](./test-fixtures) are a good way to share common `AxeBuilder` configuration across many tests. Some scenarios where this might be useful include:
+[Test fixtures](test-fixtures-js.md) are a good way to share common `AxeBuilder` configuration across many tests. Some scenarios where this might be useful include:
 * Using a common set of rules among all of your tests
 * Suppressing a known violation in a common element which appears in many different pages
 * Attaching standalone accessibility reports consistently for many scans
@@ -294,3 +294,5 @@ test('example using custom fixture', async ({ page, makeAxeBuilder }) => {
   expect(accessibilityScanResults.violations).toEqual([]);
 });
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -16,7 +16,7 @@ A few examples where it may come in handy:
 
 All of that could be achieved via [APIRequestContext] methods.
 
-The following examples rely on the [`pytest-playwright`](./test-runners.md) package which add Playwright fixtures to the Pytest test-runner.
+The following examples rely on the [`pytest-playwright`](test-runners-python.md) package which add Playwright fixtures to the Pytest test-runner.
 
 ## Writing API Test
 
@@ -287,3 +287,5 @@ state = request_context.storage_state()
 # Create a new context with the saved storage state.
 context = browser.new_context(storage_state=state)
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -64,7 +64,7 @@
 
 技能名称和文件身份在编辑页、仓库和代理窗口中持续可见。转场改变容器而保留关键词，观众不用通过漂浮箭头也能判断这是同一份内容。
 
-![8.00s · 构图参考](assets/reference-3.webp)
+[8.00s · 构图参考](https://github.com/nexu-io/opengame/blob/8b497f8fa76efedcfa763bd20bb793b12366e5a9/library/templates/catalog/motion-c14908dc-a53c-4f6b-a97d-a4904219902d/source/assets/reference-3.webp)
 
 ## 让内容比应用装饰更突出
 
@@ -223,3 +223,5 @@
   "fontFamily": "Arial, sans-serif"
 }
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

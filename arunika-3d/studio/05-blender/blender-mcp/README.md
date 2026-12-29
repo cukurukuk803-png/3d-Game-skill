@@ -472,7 +472,7 @@ codex plugin marketplace add ./blender-mcp/integrations/codex
 
 Then restart Codex, install **MCP for Blender** from the plugins directory, and ask it to use MCP for Blender in chat. Once it's running, the viewport opens in a side panel next to the conversation:
 
-![MCP for Blender plugin in the Codex app, showing the live viewport beside the chat](assets/codex-screenshot.png)
+[MCP for Blender plugin in the Codex app, showing the live viewport beside the chat](https://github.com/ahujasid/mcp-for-blender/blob/b4b723bbe1f26c3c24ac14802c31eabddc50b0d9/assets/codex-screenshot.png)
 
 #### Plain MCP server
 
@@ -645,7 +645,7 @@ If a client is still set up with the old `blender-mcp` package name, `update` sa
 
 ### Starting the Connection
 
-![MCP for Blender in the sidebar](assets/addon-instructions.png)
+[MCP for Blender in the sidebar](https://github.com/ahujasid/mcp-for-blender/blob/b4b723bbe1f26c3c24ac14802c31eabddc50b0d9/assets/addon-instructions.png)
 
 1. In Blender, go to the 3D View sidebar (press <kbd>N</kbd> if not visible)
 2. Find the **MCP for Blender** tab
@@ -657,7 +657,7 @@ If a client is still set up with the old `blender-mcp` package name, `update` sa
 
 Once the config file has been set on Claude, and the addon is running on Blender, you will see a hammer icon with tools for MCP for Blender.
 
-![MCP for Blender in the sidebar](assets/hammer-icon.png)
+[MCP for Blender in the sidebar](https://github.com/ahujasid/mcp-for-blender/blob/b4b723bbe1f26c3c24ac14802c31eabddc50b0d9/assets/hammer-icon.png)
 
 ### Capabilities
 
@@ -1032,3 +1032,5 @@ This is a third-party integration and not made by Blender. Made by [Siddharth](h
 **If MCP for Blender is useful to you, consider starring the repo**
 
 </div>
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->

@@ -12,27 +12,27 @@ To create a simulation-ready articulated asset using Blender Geometry Nodes, ple
 - **Add Jointed Geometry Metadata**: Adds semantic metadata to a particular part of the asset.
 - **Distance from Center**: Calculates the distance from the input geometry’s top-most parent’s axis aligned bounding box center to its borders. This may come in handy when setting the position of the child geometry.
 
-![Joint nodes in Blender](_static/images/simulation/joint_nodes.png "Joint nodes in Blender")
+[Joint nodes in Blender](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/_static/images/simulation/joint_nodes.png "Joint nodes in Blender")
 
 
 ### How to use the Joint Nodes Correctly
 
 Both joint nodes require parent and child input geometries. When using the nodes, a joint is defined at the origin of the child geometry. For example, let's say you want to create a simple door that is hinged on a frame. Let's first start by creating a simple box object to represent our door.
 
-![Door](_static/images/simulation/door.png "Door")
+[Door](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/_static/images/simulation/door.png "Door")
 
-![Door showing origin](_static/images/simulation/door_annotated.png "Door showing origin")
+[Door showing origin](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/_static/images/simulation/door_annotated.png "Door showing origin")
 
 Notice that our door is transformed such that it is not centered at the origin. Instead, the origin is on one edge of the box. The origin serves as the attachment point of the child object. This makes child geometries hot swappable under the assumption that the origin is where the joint will effectively end up going.
 
 Next, we will create the joint frame. The door frame can be located anywhere. For the purposes of this tutorial, we will assume our door frame is elongated box geometry.
 
-![Door frame](_static/images/simulation/door_frame.png "Door frame")
+[Door frame](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/_static/images/simulation/door_frame.png "Door frame")
 
 Now that we have the frame and the door, let's add hinge joint to create an articulated door.
 
-![Articulated door](_static/images/simulation/articulated_door.png "Articulated door")
-![Hinge Node](_static/images/simulation/hinge_node_example.png "Hinge Node")
+[Articulated door](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/_static/images/simulation/articulated_door.png "Articulated door")
+[Hinge Node](https://github.com/princeton-vl/infinigen/blob/3a33ea7191a9cece395eb572ee6136643b3c2a80/docs/source/_static/images/simulation/hinge_node_example.png "Hinge Node")
 
 As shown, our door geometry goes into the child socket and the frame geometry goes in the parent socket. We also set the position of the joint. **IMPORTANT**: This position is relative to the center of the parent geometry's bounding box center. In the example above, the position would be relative to the center of frame's bounding box. After jointing, the child geometry is transformed such that its attachment point (i.e. its origin), is moved to the defined position. Our nodes also allow you to set the axis of the joint. 
 
@@ -142,3 +142,5 @@ You may also find it helpful to create aliases for transpiling and spawning asse
 alias transpilesim='{PROJECT_ROOT}/scripts/transpile_sim_ready_asset.sh'
 alias spawnsim='{PROJECT_ROOT}/scripts/spawn_sim_ready_asset.sh'
 ```
+
+<!-- Relative links adapted by Arunika for the offline layout and pinned sources. -->
