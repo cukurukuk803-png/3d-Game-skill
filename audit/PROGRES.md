@@ -28,3 +28,7 @@ Dua Universal Animation Library dipulihkan dan byte/CRC diperiksa (uji/animasi.t
 ## 06 • Router dibekukan
 
 Hasil pengembangan 150/150 pada tiga hasil pertama, sebelumnya 132/150. Lima tes studio termasuk semua alias peta cocok. Penambahan ID jalur membedakan varian dengan nama sama. Frontmatter ditambahkan ke 34 salinan, satu fixture eksplisit dipertahankan. Plan juga menyertakan panduan tugas. Berikutnya uji tahan 30 kasus tanpa penyetelan ulang, lalu rekonsiliasi tautan, dokumentasi dan arsip.
+
+## 07 • Pengukuran terpisah pertama
+
+Versi 6a9a4973 mendapat 27 benar dan 3 kosong dari 30. Hasil sebelum perbaikan 26 benar, 1 salah dan 3 kosong. Masukkan kasus ini sebagai regresi lanjutan. Bekukan 30 kasus uji baru di buta.tsv untuk evaluasi akhir tanpa penyetelan. Seluruh 1.169 ID (termasuk dua lokal) diuji melalui fungsi pencarian, tidak ada yang yatim.
