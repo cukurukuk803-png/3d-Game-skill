@@ -10,3 +10,7 @@
 ## 02 • Ledger awal
 
 Inventaris awal di baseline/LEDGER.csv berisi 33.895 baris termasuk isi arsip dan bukti audit saat itu. Dua potongan UAL2 terdeteksi dengan offset negatif 425984. UAL1 kehilangan direktori pusat. Baca byte dan tanda format tidak membuktikan runtime. Berikutnya pindai seluruh materi statis per bidang dan catat diagnostik.
+
+## 03 • Audit statis awal dan spesifikasi tes
+
+Dari studio/01 sampai 12, sources, scripts, engine, systems, templates dan sisanya. 4.354 berkas diparse, 35 metadata tidak lengkap, 57 nama ganda, 1.039 referensi relatif kandidat dan 259 impor relatif kandidat. Data mentah di baseline/*.csv. Sinyal pola bukan vonis. 150 ekspektasi pengembangan dan 30 holdout dibekukan sebelum pengukuran. Berikutnya bandingkan seluruh pohon 47 pin dan batasi impor menurut izin.

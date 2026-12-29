@@ -1,0 +1,150 @@
+scenario-unity-vfx|efek ledakan Unity
+game-design-loop|bikin game masak restoran
+game-design-loop|cooking game loop
+game-design-loop|rancang gameplay
+threejs-scene-setup|mulai pakai Three.js
+scenario-godot-architecture|start a Godot project
+scenario-unity-architecture|Unity3D
+scenario-unreal-gameplay|UE5
+scenario-roblox-architecture|Roblox
+phaser-core|PhaserJS
+babylon.md|Babylon.js
+PlayCanvas Engine • Usage|bikin dunia pakai PlayCanvas
+React Three Fiber • Canvas|react three fiber
+bevy-ecs|Bevy project
+pygame-core|project pygame
+defold-core|defold engine
+love2d-core|LÖVE
+pixijs-rendering|pixi.js
+ebitengine-game|Ebiten
+game-narrative-quest-structure|rancang quest bercabang
+game-narrative-quest-structure|Misi sampingan RPG
+game-narrative-quest-structure|sidequest dong
+game-narrative-quest-structure|quset bercabang
+§6 • Quest state model|status quest
+§6 • Quest state model|cegah hadiah dobel
+§5 • Inventory and equipment|tambah inventaris
+§5 • Inventory and equipment|inventory slots
+§5 • Inventory and equipment|tas barang pemain
+§3 • Levelling curves|leveling karakter
+§2 • Damage formulas|damage formula
+dialogue-systems|obrolan NPC
+dialogue-systems|dialog bercabang
+dialogue-systems|dialogue choice
+dialogue-systems|npc ngomong
+save-systems|simpan progres
+save-systems|autosave game
+save-systems|save load
+game-economy-balance-sheet|ekonomi dalam game
+game-economy-balance-sheet|balance harga toko
+game-ai-npc-behavior|npc patroli
+game-ai-npc-behavior|enemy patrol
+ai-behavior-trees-utility-ai|utility AI
+game-combat-feel-qa|pertarungan jarak dekat
+game-combat-feel-qa|parry
+game-combat-feel-qa|melee combat
+camera-systems|kamera orang ketiga
+camera-systems|camera follow
+camera-systems|kamera ngikutin karakter
+camera-systems|kamrea orbit
+physics-tuning|gravitasi
+physics-tuning|collision tuning
+physics-tuning|benturan dua bola
+input-systems|gamepad
+input-systems|kontrol keyboard
+level-design|level design
+level-design|checkpoint
+game-ui-ux|buat layar HUD
+game-ui-ux|antarmuka menu
+game-accessibility-l10n|aksesibilitas
+game-accessibility-l10n|subtitle
+game-multiplayer-netcode-basics|co-op
+game-multiplayer-netcode-basics|main bareng online
+procedural-gen|dungeon procedural
+rpg|JRPG fantasi
+platformer|platformer 2D
+platformer|game lompat
+fps-shooter|tembak
+fps-shooter|fps shooter
+visual-novel|visual novel romance
+survival-crafting|crafting
+tower-defense|pertahanan menara
+roguelike|roguelite
+puzzle|teka-teki
+card-game|card game
+racing.md|balapan mobil
+racing.md|drift
+survival-horror.md|game horor
+fighting.md|duel
+real-time-strategy.md|strategi
+farming-life-sim.md|berkebun
+stealth.md|menyelinap
+soulslike.md|soulslike
+city-builder.md|bangun kota
+moba.md|moba
+sandbox.md|sandbox
+game_design|open world
+vertical-slice|vertical slice
+qa-plan|rencana uji
+release-checklist|rilis
+game|Opengame
+game-studio|wechat
+genex|Genex
+mod-any-game|modifikasi game
+scenario-godot-vfx|efek ledakan di Godot
+unreal-niagara|partikel niagara ue5
+scenario-unity-vfx|unity explosion
+scenario-unity-vfx|ledakkan di unity
+scenario-unity-vfx|unity particle effect
+scenario-godot-3d-world|Godot terrain
+scenario-unity-world-building|world streaming unity
+scenario-unreal-world-building|unreal dunia terbuka
+scenario-godot-rendering-lighting|Godot pencahayaan
+scenario-unity-rendering-lighting|lighting unity
+scenario-unreal-lighting-rendering|Unreal lighting
+godot-animation|Godot animasi
+godot-signals-groups|godot signal
+godot-export|export godot
+godot-shaders|shader Godot
+godot-tilemap|tilemap godot
+godot-gdscript-headless-testing|godot headless
+unity-input-system|unity input
+unity-physics|unity physics
+unity-scriptableobjects|unity inventory
+unity-animation|unity animation
+unity-navmesh|Unity NavMesh
+unity-build-pipeline|Unity export
+unreal-blueprints|blueprints unreal
+unreal-enhanced-input|Unreal input
+unreal-packaging|ue5 packaging
+unreal-cpp-gameplay|unreal C++
+roblox-networking|roblox multiplayer
+phaser-core|Phaser 3
+physics-arcade|Phaser arcade physics
+Godot AI • tools|Godot AI
+unity-mcp-skill|unity mcp
+unreal-mcp|unreal mcp
+Drei • useGLTF|Drei gltf
+threejs-gltf-loading|threejs glb
+blender-character-rigging|rigging blender
+blender-retopology-uv|retopologi
+blender-texture-baking|bake tekstur
+blender-pbr-materials|material blender
+blender-export-pipelines|export blender
+UniRig • skeleton dan skin|unirig
+generate2dsprite|sprite sheet
+generate2dmap|peta 2d
+vfx-portal|efek portal
+instanced-grass|rumput
+game-license-auditor|lisensi aset
+novel-to-game|novel to game
+short-drama-storyboard|storyboard
+audio|efek suara
+Kokoro • Usage|suara npc
+audio-design|sound design
+playwright-trace|playwright trace
+performance-optimization|optimasi fps
+-|buat faktur akuntansi
+-|hitung pajak penghasilan
+-|tolong bantu
+-|xyzzy
