@@ -13,6 +13,14 @@ Dalam produksi, pencarian wajib untuk setiap kebutuhan baru. Pilih satu ID per f
 
 Khronos dipakai untuk memeriksa format. Jika tujuannya karakter produksi dan sampel tidak sesuai, jelaskan ketidakcocokan itu. three-texture berarti mencoba tekstur yang sah pada THREE.Points atau THREE.Sprite. Metadata Freesound dan OpenGameArt diperiksa manual di situs resminya. Adapter Mixkit di Asset Scout hanya melayani efek suara. Periksa VFX di situs penyedia bila ada dan jangan mengarang nama adapter. Rujuk [SFX](suara.md) dan [VFX](vfx.md).
 
+## Sketchfab di generator
+
+Simpan `SKETCHFAB_API_TOKEN` sebagai rahasia HTTP dengan tujuan tunggal `api.sketchfab.com`. Jangan masukkan nilainya ke chat, argumen, kode, log atau jurnal. Izinkan akses HTTPS ke host unduhan yang diberikan API secara terpisah. Unduhan GLB memakai URL sementara tanpa header autentikasi. Generator menolak pengalihan dan tidak menyimpan URL sementara.
+
+Dengan token, `new` mengaktifkan produksi dan mencari satu pohon dan satu batu. Pencarian bisa mengembalikan lisensi singkat. Generator memeriksa ID, status unduh, animasi dan versi lisensi Creative Commons di detail model sebelum meminta URL unduhan. Pemuat menerima GLB statis hingga 32 MiB per model. Kegagalan pengambilan menghentikan proyek. Model yang dipilih bergantung pada katalog saat itu.
+
+Periksa `data/asset-search.json`, `data/assets.json` dan `dist/web/CREDITS.txt`. Untuk RPG kamera orang ketiga yang telah dibangun, jalankan `python3 -B tests/browser.py --adventure ../proyek ../bukti`. Tes mencatat SHA-256 model di HTML, jumlah mesh, panggilan gambar dari kamera, klip dan UI di `../bukti/runtime.json`. Uji rutin `tests/generator.py` dan `tests/browser.py` mengisolasi token agar pembuatan proyek uji tidak menghabiskan kuota.
+
 ## Jurnal yang bisa diaudit
 
 Perintah di bawah dimulai dari direktori skill. Perintah start, reject dan select mencatat pekerjaan. Pencarian sendiri dilakukan dengan perintah search atau pemeriksaan situs. Contoh memakai prop dari arsip lokal milik toolkit.

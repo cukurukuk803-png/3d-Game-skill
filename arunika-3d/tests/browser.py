@@ -181,6 +181,7 @@ def adventure(project, out):
     """Record only actions advanced by normal input/gameplay, never injected poses."""
     out.mkdir(parents=True, exist_ok=True)
     file = project / "dist/web/index.html"
+    assets = json.loads((file.parent / "manifest.json").read_text())["assets"]
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
             executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium"),
@@ -193,7 +194,19 @@ def adventure(project, out):
         page.on("console", lambda msg: errors.append(msg.text[:150]) if msg.type == "error" else None)
         page.add_init_script("""addEventListener('arunika:ready',e=>{
           const {graphics:v,game:g,config,skin}=e.detail
-          window.live = {v,g,config,skin,seen:{},start:v.camera.quaternion.clone()}
+          window.live = {v,g,config,skin,seen:{},models:{},start:v.camera.quaternion.clone()}
+          for (const group of v.models) {
+            const row = live.models[group.name] = {meshes:0, draws:0}
+            group.traverse(node => {
+              if (!node.isMesh) return
+              row.meshes++
+              const after = node.onAfterRender
+              node.onAfterRender = function(...args) {
+                if (args[2] === v.camera) row.draws++
+                after.apply(this,args)
+              }
+            })
+          }
           const record = () => {
             for(const [i,m] of v.cast.entries()) {
               const action=m.driver.action
@@ -217,6 +230,20 @@ def adventure(project, out):
         page.click("#start")
         page.wait_for_function("live.g.state.time > .1")
         page.screenshot(path=out/"Penjaga-Pijar.png")
+        models = page.evaluate("""async () => {
+          for (const [key, row] of Object.entries(live.models)) {
+            const bytes = await (await fetch(window.ASSETS[key])).arrayBuffer()
+            const hash = await crypto.subtle.digest('SHA-256', bytes)
+            row.sha256 = Array.from(new Uint8Array(hash), n=>n.toString(16).padStart(2,'0')).join('')
+          }
+          return live.models
+        }""")
+        if json.loads((project/"project.json").read_text())["sketchfab"]:
+            assert set(models) == {"environment","prop"}, models
+            for key, row in models.items():
+                assert row["sha256"] == assets[key]["sha256"] and row["meshes"] and row["draws"], models
+                row.update({field:assets[key][field] for field in ("title","creator","license","source")})
+            print("Sketchfab", models, flush=True)
         page.set_viewport_size({"width": 600, "height": 440})
         page.keyboard.press("f")
         page.wait_for_function("live.seen.player0.Melee_Hook")
@@ -260,6 +287,7 @@ def adventure(project, out):
             cameraRadians:v.camera.quaternion.angleTo(start),hp:g.state.player.hp,
             enemyHp:g.state.npcs.map(n=>n.hp),seen,ui}
         }""")
+        report["models"] = models
         report["errors"] = errors
         (out/"runtime.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
         print(json.dumps(report, ensure_ascii=False),flush=True)
@@ -354,4 +382,6 @@ def main():
 
 
 if __name__ == "__main__":
+    # Exercise existing exports or local test fixtures only. No live account in Chromium.
+    os.environ.pop("SKETCHFAB_API_TOKEN", None)
     main()

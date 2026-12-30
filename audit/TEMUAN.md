@@ -2,7 +2,7 @@
 
 Lokasi awal merujuk 9d092a28. Path tanpa awalan audit/ relatif ke arunika-3d/ kecuali ZIP di akar. CSV yang disebut di setiap temuan melampirkan semua lokasi per kelompok. Angka parser menyatakan kandidat. Status DIPERBAIKI pada fixture berarti klasifikasi dan isolasi teruji, tanpa mengubah data negatif.
 
-28 kelompok, 23 DIPERBAIKI, 5 TIDAK-BISA. 0 KRITIS · 11 TINGGI · 11 SEDANG · 6 RENDAH
+30 kelompok, 25 DIPERBAIKI, 5 TIDAK-BISA. 0 KRITIS · 12 TINGGI · 12 SEDANG · 6 RENDAH
 
 ### [A01] Ledakan tidak membuka VFX engine
 
@@ -588,6 +588,46 @@ Lokasi awal merujuk 9d092a28. Path tanpa awalan audit/ relatif ke arunika-3d/ ke
 **Perbaikan:** Saring dengan normalisasi router, pertahankan hasil mentah, bekukan satu kasus pengganti pada b0aa9be7 lalu nilai tanpa mengubah router.
 
 **Verifikasi:** audit/test_router.py dengan --independent --strict. audit/ROUTER.md melampirkan hasil terpisah 30 kasus.
+
+**Status:** DIPERBAIKI
+
+### [A29] Generator menolak lisensi ringkas dari pencarian Sketchfab
+
+**Tingkat:** TINGGI
+
+**Posisi:** Pada `17a08cdc`, `scripts/sourcing.py:152–165` dan `tests/generator.py:124–128`.
+
+**Bukti:** Permintaan akun dan pencarian menghasilkan HTTP 200. Ke-24 hasil pencarian pohon tidak memiliki `license.slug`. Salah satu lisensi berisi `uid` dan `label="CC Attribution"` saja. Detail model mengembalikan `slug="by"` dan tautan Creative Commons BY 4.0. Perintah `new` sebelumnya berhenti dengan `Sketchfab gagal untuk environment`.
+
+**Masalah:** Pembuatan proyek dengan token aktif gagal meski model berlisensi tersedia. Kandidat pertama juga berupa satu scene berukuran 53.854.892 byte, di luar kemampuan pemuat GLB.
+
+**Penyebab:** Respons simulasi memakai bentuk lisensi dari endpoint detail. Kode lama membaca slug langsung dari hasil pencarian dan tidak memeriksa metadata arsip GLB sebelum mengunduh.
+
+**Dampak:** Pengguna tidak bisa membuat proyek produksi dengan akses Sketchfab.
+
+**Perbaikan:** `scripts/sourcing.py:150–226` menyaring kandidat statis dan memeriksa ID, izin unduhan, slug dan versi lisensi pada detail model. Header token hanya untuk API. Kegagalan unduh tetap menghentikan generator.
+
+**Verifikasi:** `tests/generator.py:121–217`, termasuk penolakan enam detail tidak sah. Uji langsung Penjaga Pijar mengunduh dua GLB CC BY 4.0. Hash keduanya cocok dengan berkas di dalam HTML. Lihat bagian 16 di PROGRES.md.
+
+**Status:** DIPERBAIKI
+
+### [A30] Model Sketchfab bertumpuk dengan titik penting level
+
+**Tingkat:** SEDANG
+
+**Posisi:** Pada `17a08cdc`, `pipelines/terrain/index.mjs:60–65`, `templates/horror/preset.json:8–26`, `templates/rpg/preset.json:8–38` dan `templates/puzzle/preset.json:8–24`.
+
+**Bukti:** Di antara 24 posisi dari 12 preset, lima posisi lebih dekat dari jarak bebas medan 3,6 m. Batu horror tepat di musuh (5, 2). RPG memiliki pohon 1 m dari lentera dan batu 3,16 m dari musuh. Pohon serta batu puzzle berjarak 2,24 m dari tujuan masing-masing.
+
+**Masalah:** Penempatan relatif pemain dapat memotong jalur akses atau menyembunyikan target.
+
+**Penyebab:** Model unduhan selalu memakai koordinat X awal ±5 dan Z awal −4 tanpa pemeriksaan titik penting seperti pada objek medan lainnya.
+
+**Dampak:** Musuh bisa muncul di dalam collider dan petunjuk tujuan terhalang.
+
+**Perbaikan:** Gunakan pemeriksaan jarak yang sama, cari lokasi aman dalam batas level dan cadangkan lokasi dari objek medan tambahan.
+
+**Verifikasi:** `node --test --test-name-pattern="Sketchfab props" tests/systems.mjs` dari arunika-3d. Tes `tests/systems.mjs:22–42` gagal di preset horror sebelum perbaikan. Seluruh 24 posisi memenuhi jarak bebas dan menghentikan gerak melintasi penghalang setelah perbaikan.
 
 **Status:** DIPERBAIKI
 

@@ -36,6 +36,14 @@ def read(f):
 
 
 class Generator(unittest.TestCase):
+    def setUp(self):
+        # These regression projects must never use a developer's real download quota.
+        from unittest.mock import patch
+        clean = patch.dict(os.environ)
+        clean.start()
+        self.addCleanup(clean.stop)
+        os.environ.pop("SKETCHFAB_API_TOKEN", None)
+
     def test_required_archives(self):
         from unittest.mock import patch
         sys.path.insert(0, str(ROOT / "scripts"))
@@ -116,6 +124,9 @@ class Generator(unittest.TestCase):
         sys.path.insert(0, str(ROOT/"scripts"))
         import arunika, sourcing
         credential = secrets.token_hex(24)
+        for destination in ("https://media.sketchfab.com/file.glb", "https://api.sketchfab.com.example.org/v3/"):
+            with self.assertRaisesRegex(ValueError, "Kredensial hanya"):
+                sourcing.sketchfab_get(destination, credential)
         requests = []
         def response(url, token=None):
             requests.append(url)
@@ -123,9 +134,25 @@ class Generator(unittest.TestCase):
                 self.assertTrue(token == credential)
                 if "/search?" in url:
                     uid = ("a" if "tree" in url else "b") * 32
-                    return {"results":[dict(uid=uid, isDownloadable=True, name="Model",
-                        user={"displayName":"Fixture"},license={"slug":"by"})]}
-                return {"glb":{"url":"https://media.sketchfab.com/"+url.split("/")[-2]}}
+                    # /search returns a short license and can rank oversized scenes first.
+                    name = "Low poly tree" if "tree" in url else "Low poly rock"
+                    candidate = dict(uid=uid, isDownloadable=True, name=name,
+                        archives={"glb":{"size":40000}}, animationCount=0,
+                        license={"uid":"e"*32, "label":"CC Attribution" if "tree" in url else "CC0 Public Domain"})
+                    return {"results":[
+                        dict(candidate, uid="c"*32, archives={"glb":{"size":54000000}}),
+                        dict(candidate, uid="d"*32, animationCount=1),
+                        dict(candidate, uid="f"*32, archives={"glb":{"size":2000}}, name=name+" Pack"),
+                        candidate]}
+                if url.endswith("/download"):
+                    return {"glb":{"url":"https://media.sketchfab.com/"+url.split("/")[-2]}}
+                uid = url.split("/")[-1]
+                self.assertIn(uid, ["a"*32, "b"*32])
+                license_info = ({"slug":"by","url":"http://creativecommons.org/licenses/by/4.0/"}
+                                if uid.startswith("a") else
+                                {"slug":"cc0","url":"https://creativecommons.org/publicdomain/zero/1.0/"})
+                return dict(uid=uid, isDownloadable=True, animationCount=0, name="Model",
+                            user={"displayName":"Fixture"}, license=license_info)
             self.assertIsNone(token)
             return (ROOT/"teluk-bara/assets/models"/("kelapa.glb" if url.endswith("a") else "bangku.glb")).read_bytes()
         with TemporaryDirectory() as d:
@@ -141,7 +168,10 @@ class Generator(unittest.TestCase):
                 with patch.object(sourcing,"sketchfab_get",side_effect=response):
                     arunika.main()
             self.assertTrue(credential not in output.getvalue() and all(credential not in url for url in requests))
-            self.assertEqual(len(requests),6)
+            self.assertEqual(len(requests),8)
+            assets = read(dest/"data/assets.json")
+            self.assertEqual(assets["environment"]["license"], "CC BY 4.0")
+            self.assertEqual(assets["prop"]["license"], "CC0-1.0")
             self.assertEqual(read(dest/"project.json")["mode"],"production")
             run("build",dest,"--mode","prototype",ok=False)
             run("build",dest)
@@ -150,6 +180,41 @@ class Generator(unittest.TestCase):
                     self.assertTrue(credential.encode() not in file.read_bytes(),file)
             (dest/"assets/sketchfab/prop.glb").unlink()
             run("build",dest,ok=False)
+
+    def test_sketchfab_rejects_ineligible_details(self):
+        from unittest.mock import patch
+        sys.path.insert(0, str(ROOT/"scripts"))
+        import sourcing
+        uid = "a" * 32
+        hit = dict(uid=uid, name="Low Poly Tree", isDownloadable=True,
+                   license={"label":"CC Attribution"}, archives={"glb":{"size":1024}})
+        by = dict(slug="by",url="https://creativecommons.org/licenses/by/4.0/")
+        detail = dict(hit, license=by, user={"displayName":"Fixture"})
+        with TemporaryDirectory() as d:
+            p = Path(d)
+            (p/"data").mkdir()
+            sourcing.save(sourcing.journal_path(p), sourcing.empty())
+            for change in (dict(license={"slug":"by-nc"}), dict(license={"label":"CC Attribution"}),
+                           dict(license=dict(by,url="https://creativecommons.org/licenses/by/3.0/")),
+                           dict(uid="b"*32), dict(isDownloadable=False), dict(animationCount=2)):
+                with self.subTest(change=change), patch.object(sourcing, "sketchfab_get",
+                        side_effect=[{"results":[hit]}, dict(detail, **change)]) as get:
+                    with self.assertRaisesRegex(ValueError, "Sketchfab gagal"):
+                        sourcing.install_sketchfab(p, {"preset":"rpg"}, {}, "dummy")
+                    self.assertEqual(get.call_count, 2)
+                    self.assertEqual(get.call_args.args[0], "https://api.sketchfab.com/v3/models/"+uid)
+                    self.assertFalse((p/"assets").exists())
+
+    def test_sketchfab_candidates(self):
+        sys.path.insert(0, str(ROOT/"scripts"))
+        import sourcing
+        def model(letter, size, name="Low Poly Tree"):
+            return dict(uid=letter*32, isDownloadable=True, name=name, archives={"glb":{"size":size}})
+        matches = [model("a", 54_000_000), model("b", 2500), model("c", 2000, "Low Poly Tree Pack"),
+                   model("d", 2100, "Low_Poly_Tree"), dict(model("e", 400), archives={"source":{}}),
+                   dict(model("f", 300), animationCount=2)]
+        self.assertEqual(sourcing.sketchfab_candidates(matches, "low poly tree"),
+                         ["d"*32, "b"*32, "c"*32])
 
     def test_planner(self):
         for idea, expected in [

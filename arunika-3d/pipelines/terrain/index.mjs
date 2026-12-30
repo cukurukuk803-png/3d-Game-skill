@@ -34,6 +34,7 @@ export function ground(seed){
 // Physics samples the same seeded world as the renderer, including unloaded tiles.
 export function obstacles(cfg, height) {
   const excluded = [cfg.spawn, cfg.home, ...cfg.beacons, ...cfg.enemies]
+  const reserved = (x,z) => excluded.some(([a,b]) => Math.hypot(x-a,z-b) < 3.6)
   const cache = new Map()
   function tile(i, j) {
     const key = i + ',' + j
@@ -42,8 +43,7 @@ export function obstacles(cfg, height) {
     const rand = seed(cfg.seed + Math.imul(i,747796405) + Math.imul(j,2891336453))
     for (let n = 0; n < 43; n++) {
       const x = (i + rand()) * 24, z = (j + rand()) * 24, h = height(x,z)
-      if (h < -0.18 || Math.abs(x) < 3.4 ||
-          excluded.some(([a,b]) => Math.hypot(x-a,z-b) < 3.6)) continue
+      if (h < -0.18 || Math.abs(x) < 3.4 || reserved(x,z)) continue
       const s = .65 + rand()*.9, tree = n % 4 === 0
       rows.push({x,z,h,s,n,tree,radius:s*(tree ? .16 : .38),yaw:rand()*6})
     }
@@ -59,7 +59,15 @@ export function obstacles(cfg, height) {
   }
   if (cfg.sketchfab) {
     for (const [key,dx] of [['environment', -5], ['prop', 5]]) {
-      const x = cfg.spawn[0]+dx, z = cfg.spawn[1]-4
+      // Keep a clear approach to quest markers, even in custom levels.
+      const x = cfg.spawn[0]+dx
+      const offsets = [4,3]
+      for (let d=5; d<cfg.limit; d++) offsets.push(d)
+      const z = offsets.map(d=>cfg.spawn[1]-d).find(candidate =>
+        Math.max(Math.abs(x),Math.abs(candidate)) < cfg.limit-1 && !reserved(x,candidate) &&
+        (cfg.surface !== 'hills' || height(x,candidate) >= -.18))
+      if (z === undefined) throw Error('Tidak ada posisi aman untuk model Sketchfab: '+key)
+      excluded.push([x,z])
       fixed.push({key,x,z,tree:dx<0,radius:dx<0 ? 1 : .8,
         h:cfg.surface === 'sky' ? cfg.platforms[0][2] : height(x,z)})
     }

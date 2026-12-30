@@ -17,7 +17,29 @@ import { seed } from '../game/systems/valley.mjs'
 import { actor } from '../game/systems/actor.mjs'
 import { localSearch } from '../scripts/asset-scout.mjs'
 import * as T from '../vendor/three.mjs'
+import { obstacles, ground } from '../pipelines/terrain/index.mjs'
 import fs from 'node:fs'
+test('Sketchfab props keep objectives and spawn points accessible in every preset', () => {
+  const root = new URL('../templates/', import.meta.url)
+  const presets = fs.readdirSync(root).map(dir => new URL(dir + '/preset.json', root))
+    .filter(file => fs.existsSync(file))
+  assert.equal(presets.length, 12)
+  for (const file of presets) {
+    const cfg = JSON.parse(fs.readFileSync(file))
+    const height = cfg.surface === 'hills' ? ground(cfg.seed) : () => 0
+    const field = obstacles({...cfg, sketchfab:true}, height)
+    const models = field.fixed.filter(o => o.key)
+    assert.deepEqual(models.map(o=>o.key), ['environment','prop'])
+    for (const {x,z,radius,key} of models) {
+      for (const [a,b] of [cfg.spawn, cfg.home, ...cfg.beacons, ...cfg.enemies]) {
+        assert.ok(Math.hypot(x-a,z-b) >= 3.6, file.pathname + ' ' + key)
+      }
+      const body = {x:x+2,z}
+      field.move(body, {x:x-2,z})
+      assert.ok(body.x <= x-radius-.36+1e-6, file.pathname + ' ' + key)
+    }
+  }
+})
 test('deterministic step, cap pause', () => {
   for (const hz of [24, 30, 60, 90, 120, 144]) {
     let steps = 0

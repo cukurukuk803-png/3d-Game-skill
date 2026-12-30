@@ -16,6 +16,8 @@ Baca HP per kemunculan. Dalam konteks perangkat atau tanpa petunjuk lain, arahka
 
 Baca [kontrak aset wajib](SKILL.md#aset-wajib-generator) sebelum `new`. Inti mencakup empat ZIP CC0 yang harus tetap di sebelah folder ini. Paket 01-produksi menyediakan enam HTML tambahan dan 06-aset menyediakan galeri scan serta PBR. Kedua paket itu opsional untuk generator. Gunakan [rig dan klip](references/rig.md) untuk humanoid, [sumber aset](references/aset.md) untuk properti dan [pengemasan](workflows/distribution.md) untuk tes runtime di Chromium. Gunakan `plan` untuk melihat uiPack, rig, clips dan exemption sebelum membangun.
 
+Jika ada `SKETCHFAB_API_TOKEN`, baca [Sketchfab di generator](references/aset.md#sketchfab-di-generator) sebelum membuat proyek. Periksa kredit kedua model di ekspor dan hasil penggambaran di `runtime.json` untuk pengujian petualangan.
+
 ## Pencarian lokal
 
 Jalankan dari folder yang memuat SKILL.md. `route` membaca tabel di bawah, mencocokkan frasa, sinonim dan pertukaran dua huruf bersebelahan pada kata panjang dan mendahulukan aturan khusus engine. `skills` mencari nama, jalur dan deskripsi hulu termasuk alat khusus di luar tabel. Masukkan nama skill persis atau kata kunci Inggris bila istilah Indonesia belum cocok. Nama bisa sama di dua sumber. Untuk memilih persis satu salinan, salin `id` dari hasil pencarian atau catalog/studio.json, misalnya `skills "game-agent/skills/game-design-loop"`. Fixture tes hanya bisa dipilih melalui ID. Gunakan `--limit` untuk menghemat konteks.

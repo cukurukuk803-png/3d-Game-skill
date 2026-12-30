@@ -126,7 +126,7 @@ Perubahan di `audit-total` ini berfokus pada pemilihan panduan dan modul. Batas 
 
 - Keempat arsip asli di akar disertakan juga di Skill.zip. Masing-masing menyatakan CC0 dalam License.txt. SHA-256 terkunci di `scripts/sourcing.py`. `new` memasang kedua GLB non-root-motion beserta PNG untuk lima peran kontrol per tema dan keempat lisensi. Ekspor hanya menyertakan tema terpilih. Pengecualian animasi terbatas pada mobil tanpa manusia dan bidak kartu dalam preset blank tanpa humanoid.
 - `scripts/arunika.py build` menguji HTML sementara pada Chromium dengan SwiftShader. Uji ini menggerakkan setiap aktor melalui idle, jalan, lari, serang, kena pukul dan mati sambil memeriksa AnimationAction, bobot dan perubahan kuaternion tulang. UI diverifikasi dari gambar yang didekode dan gaya kontrol. Pengujian mutasi menolak pemain primitif, pengendali yang terkunci di idle dan tombol tanpa gambar, selain berkas hilang, rig dimatikan atau nama klip rusak. Penempatan properti mengikuti koordinat dunia yang juga dipakai untuk tabrakan.
-- `SKETCHFAB_API_TOKEN` tidak tersedia di sesi pengujian. Akses API langsung **BELUM-DIVERIFIKASI**. Respons pencarian dan unduhan disimulasikan dengan GLB lokal. Tes memastikan kredensial sementara hanya diberikan kepada API, tidak masuk URL, keluaran maupun proyek. Tes juga memeriksa mode produksi, kegagalan unduh, kehadiran model lingkungan dan properti di scene, serta penolakan properti yang dihapus.
+- `SKETCHFAB_API_TOKEN` belum tersedia pada pengujian pertama. Respons pencarian dan unduhan saat itu disimulasikan dengan GLB lokal. Tes memastikan kredensial sementara hanya diberikan kepada API, tidak masuk URL, keluaran maupun proyek. Tes juga memeriksa mode produksi, kegagalan unduh, kehadiran model lingkungan dan properti di scene, serta penolakan properti yang dihapus. Uji API langsung dan koreksi format respons ada di bagian 16.
 - Contoh Penjaga Pijar dibangun dari direktori kosong. Ekspor web, desktop dan Android melewati pemeriksaan runtime HTML. Kompilasi APK dan perangkat fisik **BELUM-DIVERIFIKASI**. Sampel sumber dan tangkapan layar diperbarui di `examples/`. Enam contoh HTML lainnya masuk paket 01, sedangkan galeri scans dan pbr masuk paket 06. Checkout lengkap mempertahankan jalur aslinya.
 - Pindai nama ulang juga mengidentifikasi delapan jalur berkas laporan lama yang memakai nama perangkat Windows NUL. Lihat PLATFORM.csv. Jalur ini berada di audit/, di luar distribusi skill.
 
@@ -164,3 +164,30 @@ Melee_Hook dan Hit_Knockback berasal dari UAL 2. Lima klip lainnya berasal dari 
 - [Browser](akhir/browser.txt) memeriksa editor serta 12 preset pada SwiftShader. [Generator](akhir/generator.txt) menjalankan 11 kasus lama, empat kasus baru dan pengulangan tiga kasus setelah penyempurnaan audit PNG dan deteksi genre. Semua perintah tersebut keluar dengan kode 0. Tes Node memeriksa kondisi menang dan kalah, serta kontak dengan pohon dan batu pada kedua preset berbukit. Seluruh 29 tes npm dan enam tes Studio lulus.
 - [Inspeksi kode dalam arsip](akhir/arsip-kode.txt) memeriksa 177 berkas. Teks lisensi asli ikut disalin ke panel kredit HTML. Spasi dan tab penutup baris milik lisensi ikut terbawa.
 - [Ledger terkini](akhir/validasi.txt) mencakup 194.655 entri termasuk salinan bertingkat. Hasil 150 prompt awal, 30 regresi, 30 kasus terpisah dan 50 percakapan tetap identik. Label pemeriksaan statis, GPU dan layanan pada materi hulu tetap berlaku.
+
+## 16 • Uji langsung Sketchfab
+
+Setelah akses HTTPS dan rahasia HTTP tersedia, endpoint akun dan pencarian merespons HTTP 200. Pengujian memakai API Sketchfab langsung. Permintaan unduhan model tidak membawa header token API. Di `17a08cdc`, generator menolak hasil pencarian dengan lisensi singkat. Lihat [temuan A29 dan A30](TEMUAN.md#a29-generator-menolak-lisensi-ringkas-dari-pencarian-sketchfab).
+
+Perintah berikut memakai variabel lingkungan yang sudah diikat di pengaturan. Pembuatan baru menggunakan kuota Sketchfab. Hasil pencarian dan model dapat berubah. Ganti nama folder untuk pengujian berikutnya.
+
+```sh
+python3 -B scripts/arunika.py new ../Penjaga-Pijar "Game petualangan RPG fantasi di pulau dengan mercusuar, dua musuh dan tiga lentera" --preset rpg --name "Penjaga Pijar" --mode production --camera third --target web
+python3 -B scripts/arunika.py build ../Penjaga-Pijar --mode production
+python3 -B scripts/assets.py audit ../Penjaga-Pijar
+node tests/play-project.mjs ../Penjaga-Pijar
+python3 -B tests/browser.py --adventure ../Penjaga-Pijar ../Bukti-Sketchfab
+```
+
+| Model hasil unduhan | Pembuat | Lisensi | Byte | SHA-256 |
+|---|---|---|---:|---|
+| [Low poly tree](https://sketchfab.com/models/6d986e0b24b54d85a5354e5cac6207a1) | Kotzuo | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 9.932 | `975d107e70ae5237015f0022bfb83fe1339625472186d44936494221d6cf5f65` |
+| [Low Poly Rock](https://sketchfab.com/models/491da500467d4dd08fd9cba89c919f64) | MMandali | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 746.296 | `5815166b34b4ca20e6ecbbbcf5e9ff23cc95d764443330f67dc58adc7d91bf11` |
+
+Kedua model dipakai dengan penyesuaian skala dan posisi. Berkas unduhan tetap berada dalam proyek uji di luar Git. Model bawaan Penjaga Pijar versi offline tidak berubah. Pada level RPG, koordinat XZ pohon berubah dari (−5, 3) ke (−5, −2) dan batu dari (5, 3) ke (5, 4). Tes Node memeriksa jarak ke titik penting dan tabrakan dengan kedua model pada 12 preset. Perintah `npm test` menghasilkan 30 tes berhasil, 0 gagal.
+
+Chromium dengan SwiftShader memainkan ekspor produksi. Setelah tombol mulai ditekan, dua mesh pohon menerima total 14 panggilan gambar dari kamera utama dan satu mesh batu menerima 7. Jumlah ini bergantung pada waktu cuplikan. Kedua SHA-256 dari data HTML cocok dengan GLB lokal. Panel kredit dan CREDITS.txt menyertakan judul, pembuat, sumber, lisensi dan perubahan pada setiap model.
+
+Dalam permainan, kamera berputar 0,24 radian. HP pemain akhir 101 dari 110, HP musuh 0 dan 48. Tujuh klip UAL serta lima gambar Kenney yang tercantum di bagian 15 teramati kembali. Tidak ada error konsol. Pengujian sesi lewat Node memeriksa menang, kalah dan simpan-muat secara terpisah. Perangkat fisik dan performa GPU tetap **BELUM-DIVERIFIKASI**.
+
+Regresi dengan kredensial jaringan dinonaktifkan untuk proses tes mencakup 17 tes generator, 6 tes Studio, 30 tes Node dan 13 pemeriksaan Asset Scout. Seluruhnya berhasil. Ekstraksi bersih `Skill.zip` juga menjalankan ulang tiga tes generator khusus Sketchfab dan satu tes penempatan Node. Pemeriksaan `tests/archive.py` dan `audit/test_install.py` mencocokkan 87.702 berkas dari 13 ZIP. Paket inti diperbarui dan 12 paket bidang identik dengan versi sebelumnya. Pemeriksaan integritas mengenali ketujuh kasus berkas hilang.

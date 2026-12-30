@@ -124,6 +124,10 @@ def install_required(project, cfg, assets, verify=False):
         cfg["required"] = paths
 
 
+SKETCHFAB_API = "https://api.sketchfab.com/v3/"
+GLB_LIMIT = 32 * 1024**2
+
+
 def sketchfab_get(url, token=None):
     # A signed asset URL never receives the API credential, even on redirects.
     class NoRedirect(HTTPRedirectHandler):
@@ -132,8 +136,10 @@ def sketchfab_get(url, token=None):
 
     headers = {"User-Agent": "Arunika-3D"}
     if token:
+        if not url.startswith(SKETCHFAB_API):
+            raise ValueError("Kredensial hanya untuk API Sketchfab")
         headers["Authorization"] = "Token " + token
-    limit = 32 * 1024**2 if not token else 2 * 1024**2
+    limit = GLB_LIMIT if not token else 2 * 1024**2
     with build_opener(NoRedirect()).open(Request(url, headers=headers), timeout=30) as response:
         data = response.read(limit + 1)
     if not data or len(data) > limit:
@@ -141,25 +147,53 @@ def sketchfab_get(url, token=None):
     return json.loads(data) if token else data
 
 
+def sketchfab_candidates(results, query):
+    # Prefer a single matching prop over a pack or a scene, then fewer bytes.
+    ranked = []
+    for hit in results:
+        uid = hit.get("uid", "")
+        if not re.fullmatch("[0-9a-f]{32}", uid) or not hit.get("isDownloadable") or hit.get("animationCount"):
+            continue
+        archive = (hit.get("archives") or {}).get("glb")
+        if "archives" in hit and not archive:
+            continue
+        size = (archive or {}).get("size") or GLB_LIMIT
+        if not isinstance(size, int) or not 0 < size <= GLB_LIMIT:
+            continue
+        name = " ".join(re.findall(r"[a-z0-9]+", (hit.get("name") or "").lower()))
+        ranked.append((name != query, size, uid))
+    return [uid for _, _, uid in sorted(ranked)]
+
+
+def sketchfab_license(model):
+    # /search only supplies uid and label. Verify the license version on /models/{uid}.
+    license_info = model.get("license") or {}
+    slug = license_info.get("slug")
+    url = license_info.get("url") or ""
+    if slug in ("by", "cc-by") and re.fullmatch(r"https?://creativecommons[.]org/licenses/by/4[.]0/?", url):
+        return "CC BY 4.0"
+    if slug == "cc0" and re.fullmatch(r"https?://creativecommons[.]org/publicdomain/zero/1[.]0/?", url):
+        return "CC0-1.0"
+    return None
+
+
 def install_sketchfab(project, cfg, assets, token):
     sys.path.insert(0, str(ROOT / "pipelines/assets"))
     from check_asset import inspect_glb
-    base = "https://api.sketchfab.com/v3/"
     path = journal_path(project)
     doc = json.loads(path.read_text(encoding="utf8"))
     for key, query in (("environment", "low poly tree"), ("prop", "low poly rock")):
         try:
-            result = sketchfab_get(base + "search?" + urlencode(dict(
+            result = sketchfab_get(SKETCHFAB_API + "search?" + urlencode(dict(
                 type="models", q=query, downloadable="true", animated="false")), token)
-            for model in result["results"]:
-                uid = model["uid"]
-                if not re.fullmatch("[0-9a-f]{32}", uid):
+            for uid in sketchfab_candidates(result["results"], query):
+                endpoint = SKETCHFAB_API + "models/" + uid
+                model = sketchfab_get(endpoint, token)
+                lic = sketchfab_license(model)
+                if (model.get("uid") != uid or not lic or not model.get("isDownloadable")
+                        or model.get("animationCount")):
                     continue
-                lic = {"cc0": "CC0-1.0", "by": "CC BY 4.0", "cc-by": "CC BY 4.0"}.get(
-                    (model.get("license") or {}).get("slug"))
-                if not lic or not model.get("isDownloadable"):
-                    continue
-                link = sketchfab_get(base + "models/" + uid + "/download", token).get("glb")
+                link = sketchfab_get(endpoint + "/download", token).get("glb")
                 if not link:
                     continue
                 url = link["url"]
@@ -177,7 +211,7 @@ def install_sketchfab(project, cfg, assets, token):
                 dest.parent.mkdir(exist_ok=True)
                 dest.write_bytes(data)
                 glb = inspect_glb(dest)
-                if not glb.get("meshes") or glb.get("skins"):
+                if not glb.get("meshes") or glb.get("skins") or glb.get("animations"):
                     raise ValueError("Butuh model statis")
                 meta = dict(source="https://sketchfab.com/models/" + uid, title=title,
                             creator=creator, license=lic, changes="Skala dan penempatan di dunia")
