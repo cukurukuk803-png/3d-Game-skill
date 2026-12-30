@@ -212,6 +212,28 @@
     ]
   },
   {
+    "topic": "Fisika",
+    "terms": ["collision", "collider", "tunneling", "fisika", "physics", "tabrakan", "benturan"],
+    "owner": "Programmer",
+    "deliverable": "Periksa collider, lapisan kontak serta sapuan gerak antara dua tick saat menabrak batas padat.",
+    "files": [
+      "engine/physics/index.mjs",
+      "engine/physics/motion.mjs",
+      "references/simulasi.md"
+    ]
+  },
+  {
+    "topic": "Game feel",
+    "terms": ["gamefeel", "hitstop", "knockback", "screenshake", "juice"],
+    "owner": "Desainer",
+    "deliverable": "Uji bobot aksi dengan jeda saat kontak, reaksi visual dan suara yang sinkron.",
+    "files": [
+      "references/simulasi.md",
+      "references/suara.md",
+      "references/vfx.md"
+    ]
+  },
+  {
     "topic": "Pertarungan",
     "terms": [
       "attack",
@@ -220,7 +242,8 @@
       "damage",
       "fight",
       "hitbox",
-      "hp",
+      "nyawa",
+      "health",
       "lawan",
       "musuh",
       "rpg",
@@ -443,7 +466,7 @@
       "build",
       "desktop",
       "ekspor",
-      "hp",
+      "ponsel",
       "kemas",
       "mobile",
       "optimasi",

@@ -4,6 +4,11 @@ import hashlib
 import json
 import re
 
+if __package__:
+    from .clarify import resolve_hp
+else:
+    from clarify import resolve_hp
+
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = "BACA-DULU.md"
 INDEX = ROOT / "catalog/studio.json"
@@ -11,6 +16,69 @@ INDEX = ROOT / "catalog/studio.json"
 
 def normalize(value):
     return " ".join(re.findall(r"\w+\+*", value.casefold().replace("_", " ")))
+
+
+# Pair nearby evidence instead of treating every wall, hit or adjective as a task.
+PASS_THROUGH = frozenset("""
+    tembus nembus nembusin menembus ditembus ketembus tembusin
+    nerobos terobos menerobos lolos bablas nyelonong
+    ngelewatin ngelewati melewati nyangkut kejebak terjebak jatuh jatoh
+    clipping clips clip stuck falls falling through
+""".split())
+SOLID = frozenset("""
+    tembok dinding pagar lantai tanah batu pintu gerbang atap plafon objek
+    penghalang pembatas rintangan collider beton platform map
+    wall walls door ground floor barrier obstacle geometry
+""".split())
+ACTION = frozenset("""
+    pukul pukulan dipukul mukul memukul nonjok tonjok tonjokan tinju punch punches
+    tendang tendangan nendang kick tebas tebasan sabetan gebuk hantam hantaman
+    serang serangan nyerang hit hits melee combat pedang senjata tembakan
+    nembak tembak shoot shooting lompat lompatan mendarat landing jump dash
+    ledakan benturan impact tabrakan
+""".split())
+FEEDBACK = frozenset("""
+    rasa rasanya berasa kerasa terasa feel feels feedback impact bobot berbobot
+    berat ringan mantap mantep mantul nampol nendang puas satisfying punchy juicy
+    hambar lemes lemah datar flat weightless garing greget bertenaga ngena ngangkat
+""".split())
+
+
+def nearby(tokens, actions, cues, radius=5):
+    for i, token in enumerate(tokens):
+        if token in actions:
+            left = tokens[max(0, i-radius):i]
+            right = tokens[i+1:i+radius+1]
+            if cues.intersection(left + right):
+                return True
+    return False
+
+
+def route_terms(query):
+    """Return shared tokens and the specific task to prioritize in both routers."""
+    tokens = normalize(resolve_hp(query)).split()
+    # Possessives are common on action words and object names in informal briefs.
+    roots = [re.sub(r"(?:nya|ku|mu)$", "", t) for t in tokens]
+    physical = [t for i, t in enumerate(roots)
+                if not (t == "tembus" and roots[i+1:i+2] == ["pandang"])]
+    if ({"tunneling", "tunnelling", "collider", "collision", "collisions", "kolisi"}.intersection(roots)
+            or nearby(physical, PASS_THROUGH, SOLID)
+            or ({"bug", "glitch", "malah", "kok"}.intersection(roots)
+                and nearby(physical, {"masuk", "nyusup", "masukin"}, {"tembok", "dinding", "lantai", "tanah", "batu"}))):
+        return tokens, "collision"
+    # On mobile, distinguish sluggish performance from feedback after an action.
+    feel = []
+    for token in roots:
+        if token in {"berat", "ringan", "kerasa", "terasa", "berasa"}:
+            recent = feel[-3:]
+            if "ponsel" in recent and not ACTION.intersection(recent):
+                continue
+        feel.append(token)
+    if (set(roots) & {"gamefeel", "hitstop", "knockback", "screenshake", "juice"}
+            or re.search(r"\b(?:game feel|screen shake|hit stop|umpan balik aksi)\b", " ".join(roots))
+            or nearby(feel, ACTION, FEEDBACK)):
+        return tokens, "gamefeel"
+    return tokens, None
 
 
 def rules():
@@ -83,7 +151,8 @@ def route(query, project, limit):
         hits = variants & vocabulary
         return hits.pop() if len(hits) == 1 else word
 
-    q = " " + " ".join(map(correct, normalize(query).split())) + " "
+    tokens, intent = route_terms(query)
+    q = " " + " ".join(map(correct, tokens)) + " "
 
     # Prefer longer phrases, then the first mention. Never match "ui" in "build".
     def rank(terms):
@@ -107,23 +176,29 @@ def route(query, project, limit):
         if phaser3 and scope == "phaser":
             continue
         size, pos = rank(terms)
-        if size:
+        primary = intent in terms
+        if primary or size:
             # Prefer specific mechanics over a genre or tool introduction.
             specific = (entry["topic"] != "blender-core"
                         and "/skills/genres/" not in entry["file"]
                         and "/genres/chipsets/" not in entry["file"])
-            ranked.append(((size, scope != "semua", specific, pos), entry))
+            # One inferred task may have both a generic and an engine guide.
+            # Rank those together, letting the engine-specific one win.
+            ranked.append(((primary, 0 if primary else size, scope != "semua", specific, pos), entry))
     ranked.sort(key=lambda pair: pair[0], reverse=True)
     results = []
     covered = set()
-    for (size, _, _, pos), entry in ranked:
-        start = len(q[:-pos].split()) if pos else 0
-        span = set(range(start, start + size))
+    for (primary, size, _, _, pos), entry in ranked:
+        if primary:
+            span = {intent}
+        else:
+            start = len(q[:-pos].split()) if pos else 0
+            span = set(range(start, start + size))
         if span <= covered:
             continue
         covered.update(span)
         results.append(status(entry))
-    if engine and not any(k[1] for k, _ in ranked):
+    if engine and not any(k[2] for k, _ in ranked):
         results.insert(min(1, len(results)), status(engines[engine][1]))
     if not results:
         results = search(query, limit, exact=True)

@@ -1,6 +1,6 @@
 """After generating the ledger, independently verify coverage of the indexed snapshot."""
 from pathlib import Path
-import collections,hashlib,csv,json,subprocess,zipfile
+import collections,hashlib,csv,json,subprocess,tempfile,zipfile
 from test_ledger import paths
 seen=set(); c=collections.Counter();z=collections.Counter()
 for r in csv.DictReader(open('audit/LEDGER.csv')):
@@ -24,12 +24,16 @@ for p,n in sorted(z.items()):
 assert not subprocess.check_output(['git','ls-files','arunika-3d/studio-lokal'])
 print('Tidak ada file khusus lokal dilacak Git')
 for dataset,report in [('prompts','router-akhir'),('holdout','regresi'),('buta','buta')]:
- import tempfile
  with tempfile.TemporaryDirectory() as temp:
     file=Path(temp)/'actual.csv'
     subprocess.run(['python3','-B','audit/test_router.py','.',file,'audit/'+dataset+'.tsv','--strict'],check=True,stdout=subprocess.PIPE)
     assert file.read_bytes()==Path('audit/uji',report+'.csv').read_bytes()
     print('Identik',dataset,len(list(csv.DictReader(file.open()))))
+with tempfile.TemporaryDirectory() as temp:
+ file=Path(temp)/'gaul.csv'
+ subprocess.run(['python3','-B','audit/test_gaul.py','.',file],check=True,stdout=subprocess.PIPE)
+ assert file.read_bytes()==Path('audit/uji/gaul.csv').read_bytes()
+ print('Identik gaul 50')
 with open('audit/CAKUPAN.csv') as f:
  rows=list(csv.DictReader(f))
  assert len(rows)==47

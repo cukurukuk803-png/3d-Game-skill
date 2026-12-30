@@ -10,6 +10,8 @@
 
 Saat merancang simulasi restoran, mulai dari putaran pesan, masak, sajikan, lalu kelola biaya dan antrean pelanggan. Preset `blank` adalah kerangka awal untuk mekanik yang belum memiliki preset. Perintah `plan` menyertakan panduan tugas di `skills`. Periksa kembali maksud pengguna bila istilah ambigu atau ada lebih dari satu engine.
 
+Baca HP per kemunculan. Dalam konteks perangkat atau tanpa petunjuk lain, arahkan ke ponsel. Angka nyawa, bar, pemulihan atau pemilik statistik mengarah ke atribut karakter. Kedua arti bisa muncul bersama. Jika benda melewati batas padat, utamakan fisika engine terkait. Jika aksi sudah bekerja tetapi dampaknya kurang terasa, mulai dari game-feel. Gunakan rumus damage untuk perubahan angka dan panduan combat untuk aturan pertarungan.
+
 ## Pencarian lokal
 
 Jalankan dari folder yang memuat SKILL.md. `route` membaca tabel di bawah, mencocokkan frasa, sinonim dan pertukaran dua huruf bersebelahan pada kata panjang dan mendahulukan aturan khusus engine. `skills` mencari nama, jalur dan deskripsi hulu termasuk alat khusus di luar tabel. Masukkan nama skill persis atau kata kunci Inggris bila istilah Indonesia belum cocok. Nama bisa sama di dua sumber. Untuk memilih persis satu salinan, salin `id` dari hasil pencarian atau catalog/studio.json, misalnya `skills "game-agent/skills/game-design-loop"`. Fixture tes hanya bisa dipilih melalui ID. Gunakan `--limit` untuk menghemat konteks.
@@ -51,6 +53,8 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | semua | status quest, progres misi, hadiah, quest state | [§6 • Quest state model](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | inventaris, inventory, equipment, item, perlengkapan, tas barang, tas pemain, backpack, item bag | [§5 • Inventory and equipment](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | xp, leveling, naik level | [§3 • Levelling curves](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
+| semua | nyawa, health, hit points | [§1 • Stat block](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
+| semua | gamefeel, game feel, screen shake, hit stop, knockback, juice | [game-feel](studio/02-gameplay/gamedev/skills/disciplines/game-feel/SKILL.md) |
 | semua | damage, kerusakan | [§2 • Damage formulas](studio/02-gameplay/gamedev/skills/genres/rpg/references/stats-combat-quests.md) |
 | semua | dialog, dialog npc, npc dialog, dialogue, percakapan, yarn, ink, obrolan, obrolan npc, ngobrol, npc ngomong, npc bicara, ngobrol sama npc, npc conversation | [dialogue-systems](studio/02-gameplay/gamedev/skills/disciplines/dialogue-systems/SKILL.md) |
 | semua | save, simpan, menyimpan, load game, save load, autosave, auto save, checkpoint save, simpan otomatis, nyimpen, disimpan, tersimpan, kesimpen, simpen, penyimpanan progres | [save-systems](studio/02-gameplay/gamedev/skills/disciplines/save-systems/SKILL.md) |
@@ -59,7 +63,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | semua | behavior tree, utility ai | [ai-behavior-trees-utility-ai](studio/02-gameplay/gamedev/skills/disciplines/ai-behavior-trees-utility-ai/SKILL.md) |
 | semua | combat, bertarung, parry, pertarungan, hitstop | [game-combat-feel-qa](studio/02-gameplay/game-agent/skills/game-combat-feel-qa/SKILL.md) |
 | semua | kamera, camera, orbit | [camera-systems](studio/02-gameplay/gamedev/skills/disciplines/camera-systems/SKILL.md) |
-| semua | fisika, tabrakan, collision, physics, gravitasi, benturan, bertabrakan, collide, collisions, gravity | [physics-tuning](studio/02-gameplay/gamedev/skills/disciplines/physics-tuning/SKILL.md) |
+| semua | fisika, tabrakan, collision, collider, tunneling, physics, gravitasi, benturan, bertabrakan, collide, collisions, gravity | [physics-tuning](studio/02-gameplay/gamedev/skills/disciplines/physics-tuning/SKILL.md) |
 | semua | input, kontrol, gamepad | [input-systems](studio/02-gameplay/gamedev/skills/disciplines/input-systems/SKILL.md) |
 | semua | level, level design, checkpoint | [level-design](studio/02-gameplay/gamedev/skills/disciplines/level-design/SKILL.md) |
 | semua | ui, hud, menu, antarmuka | [game-ui-ux](studio/02-gameplay/gamedev/skills/disciplines/game-ui-ux/SKILL.md) |
@@ -223,7 +227,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | semua | trace playwright, playwright trace | [playwright-trace](studio/08-qa/playwright/packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md) |
 | semua | playtest, uji game web | [web-game-playtest](studio/02-gameplay/gamedev/skills/web-engines/web-game-playtest/SKILL.md) |
 | semua | optimasi, performa, fps drop | [performance-optimization](studio/02-gameplay/gamedev/skills/disciplines/performance-optimization/SKILL.md) |
-| semua | sentuh, mobile, ponsel | [game-mobile-touch-perf](studio/02-gameplay/game-agent/skills/game-mobile-touch-perf/SKILL.md) |
+| semua | sentuh, mobile, ponsel, handphone, hape | [game-mobile-touch-perf](studio/02-gameplay/game-agent/skills/game-mobile-touch-perf/SKILL.md) |
 | semua | mcp server, server mcp | [mcp-builder](studio/12-alat/anthropic/skills/mcp-builder/SKILL.md) |
 | semua | skill creator, buat skill | [skill-creator](studio/12-alat/anthropic/skills/skill-creator/SKILL.md) |
 | semua | frontend, desain web | [frontend-design](studio/12-alat/anthropic/skills/frontend-design/SKILL.md) |

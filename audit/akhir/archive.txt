@@ -1,5 +1,5 @@
 python3 -B tests/archive.py
-Skill.zip 7503 files verified 1dfcb2653fc018792b4c8b133cfc60bc18485e64fabb78f26fe717146dee1470
+Skill.zip 7503 files verified 6b3e210fad28eab53cf769ef78e7cc4a84d12fe98c666fd08bd8ba204439549a
 01-produksi.zip 5632 files verified f609ffc3b76ea42cc7642c081bd9a0b2e4ef5c0eb2173f2603bbbfa999e83333
 02-gameplay.zip 1295 files verified bfeeda96fbe4e4e1c0922fa01a77ce817a72f5ef61869f5abd3b2e86927c6706
 03-engine.zip 24850 files verified 0c1b6cdd08396185d4b5de064f56c811dc865b9b9e7ceff04b912fd1566f5b7c

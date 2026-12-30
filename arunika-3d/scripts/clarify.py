@@ -22,7 +22,52 @@ STYLES = {"anime-cel": r"anime(?: cel)?|cel shading", "low-poly": r"low ?poly",
           "semi-realistic": r"(?:semi )?reali(?:stis|stic)"}
 CAMERAS = {"first": r"first person|orang pertama|fps", "third": r"third person|orang ketiga|tps|kamera belakang|chase",
            "top": r"top ?down|kamera atas|dari atas"}
-DEVICE = r"hp|android|ios|mobile|pc|laptop|desktop|web|ponsel"
+DEVICE = r"android|ios|mobile|pc|laptop|desktop|web|ponsel"
+PHONE = re.compile(r"\b(hp|hape|handphone|smartphone)(?:-?(?:nya|ku|mu))?\b", re.I)
+HEALTH = frozenset("""
+    nyawa darah health stat stats bar meter regen regenerasi heal healing potion
+    damage kurangi kurang berkurang ngurang nambah tambah pulih restore
+    isi habis abis sekarat mati sisa tinggal kehilangan turun naik drop penuh
+    max maksimal maksimum minimum min full low sedikit dikit kritis diserang
+""".split())
+
+ACTORS = frozenset("boss bos player pemain karakter musuh enemy monster hero npc".split())
+HARDWARE = frozenset("""
+    android ios kentang jadul ram spek spec specs lowend budget panas lemot
+    fps hz gb mb giga inci mah baterai batere batre batrei battery chipset
+    prosesor processor layar touchscreen lag ngelag ngeframe
+""".split())
+
+
+def resolve_hp(prompt):
+    """Resolve each occurrence locally so a phone can also display a health bar."""
+    def replacement(match):
+        if match[1].casefold() != "hp":
+            return "ponsel"
+        # Do not borrow cues from another HP mention or another clause.
+        left = re.split(r"[.,!?;:]", prompt[max(0, match.start()-60):match.start()])[-1]
+        right = re.split(r"[.,!?;:]", prompt[match.end():match.end()+60])[0]
+        before = re.findall(r"\w+", PHONE.sub(",", left).split(",")[-1].casefold())[-3:]
+        after = re.findall(r"\w+", PHONE.sub(",", right).split(",")[0].casefold())[:3]
+        prev, nxt = (before or [""])[-1], (after or [""])[0]
+        if prev in {"bar", "max", "min", "regen", "heal", "darah", "sisa"}:
+            return "nyawa"
+        if prev in {"di", "lewat", "versi", "layar", "perangkat", "pake", "pakai", "target"}:
+            return "ponsel"
+        if prev in ACTORS or nxt in ACTORS or nxt in {"bar", "regen"}:
+            return "nyawa"
+        # Hardware terms disambiguate shared cues like "low" and "tinggal".
+        context = {re.sub(r"(?:nya|ku|mu)$", "", w) for w in before + after}
+        if (HARDWARE.intersection(context) or after[:2] == ["low", "end"]
+                or any(re.fullmatch(r"\d+(?:fps|hz|gb|mb|mah)", w) for w in context)):
+            return "ponsel"
+        if prev.isdecimal() or nxt.isdecimal() or HEALTH.intersection(context):
+            return "nyawa"
+        # A standalone HP is ambiguous. Prefer the target device.
+        return "ponsel"
+
+    return PHONE.sub(replacement, prompt)
+
 CONFLICTS = [
     ("style", r"realistis|realistic", r"pixel|voxel|kartun|low ?poly", "Gaya bentrok. Pilih bentuk stilisasi dengan cahaya realistis atau realistis penuh?"),
     (None, r"santai", r"susah|hardcore|soulslike", "Pilih tingkat kesulitan santai atau menantang?"),
@@ -30,7 +75,7 @@ CONFLICTS = [
     (None, r"hor{1,2}or", r"anak|lucu|imut", "Pilih misteri ringan atau horor menegangkan?"),
     (None, r"tanpa kekerasan", r"tembak\w*|shooter", "Pilih kamera foto atau semprotan air?"),
     (None, r"open ?world|dunia terbuka", r"(?:1|satu) file kecil", "Utamakan pulau kecil atau peta luas?"),
-    (None, r"hp|mobile|android", r"banyak tombol", "Pilih tiga aksi utama atau kontrol lengkap?"),
+    (None, r"ponsel|mobile|android", r"banyak tombol", "Pilih tiga aksi utama atau kontrol lengkap?"),
     (None, r"cepat jadi", r"super lengkap", "Pilih satu level selesai atau semua fitur?"),
     ("camera", r"first person|orang pertama", r"lihat baju|isometri[kc]|side ?scroll", "Pilih kamera orang pertama atau tampilan luar?"),
 ]
@@ -53,7 +98,7 @@ NEGATIVE = re.compile(
 
 def positive(prompt):
     # Keep punctuation as a boundary until after negation has been resolved.
-    t = re.sub(r'["“][^"”]+["”]', " ", prompt.casefold()).replace("-", " ")
+    t = re.sub(r'["“][^"”]+["”]', " ", resolve_hp(prompt).casefold()).replace("-", " ")
     t = " ".join(t.split())
     return " ".join(re.findall(r"[a-z0-9]+", NEGATIVE.sub(" ", t)))
 

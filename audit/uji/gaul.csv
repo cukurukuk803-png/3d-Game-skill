@@ -1,0 +1,51 @@
+kelompok,prompt,skills,routes,hasil
+ponsel,biar main di hp kentang tetep lancar dong,game-mobile-touch-perf,Platform,OK
+ponsel,HP gue gampang panas pas buka gamenya,game-mobile-touch-perf,Platform,OK
+ponsel,mau bikin versi hp buat adek gw,game-mobile-touch-perf,Platform,OK
+ponsel,bisa gak ini jalan di hape jadul?,game-mobile-touch-perf,"Platform, Karakter",OK
+ponsel,tolong bikin enteng buat hp ram 2 giga,game-mobile-touch-perf,Platform,OK
+ponsel,ngeframe parah kalo di HP android,game-mobile-touch-perf,Platform,OK
+ponsel,"buat hp, joystick sentuhnya kegedean nih",game-mobile-touch-perf,"Platform, Antarmuka",OK
+ponsel,menu kepotong di layar hp kecil,"game-ui-ux, game-mobile-touch-perf","Platform, Antarmuka",OK
+ponsel,main di hp kok ngelag ya,game-mobile-touch-perf,Platform,OK
+ponsel,game buat handphone biar irit batre,game-mobile-touch-perf,Platform,OK
+nyawa,hp musuh kok ga abis abis?,"game-ai-npc-behavior, §1 • Stat block","Pertarungan, NPC",OK
+nyawa,darah boss sisa 3 HP masih tebel bet,§1 • Stat block,Pertarungan,OK
+nyawa,bar hp player ga nongol di hud,"game-ui-ux, §1 • Stat block","Pertarungan, Karakter, Antarmuka",OK
+nyawa,abis minum potion hp gw malah turun,§1 • Stat block,Pertarungan,OK
+nyawa,max HP naik tiap naik level dong,"§3 • Levelling curves, §1 • Stat block","Pertarungan, Level",OK
+nyawa,bikin regen hp pelan pas diem,§1 • Stat block,Pertarungan,OK
+campur,di hp gue bar HP karakter suka ilang,"game-mobile-touch-perf, §1 • Stat block","Pertarungan, Platform, Karakter",OK
+campur,mau combat di hp pake touch doang,"game-combat-feel-qa, game-mobile-touch-perf","Platform, Pertarungan, Antarmuka",OK
+tabrakan,bug nih karakter suka nembus dinding,physics-tuning,"Fisika, Perbaikan, Karakter",OK
+tabrakan,mobil gw bablas lewat pagar kayak ga ada apa apa,"physics-tuning, racing.md","Fisika, Kendaraan",OK
+tabrakan,player bisa jalan ngelewatin tembok utuh,physics-tuning,"Fisika, Karakter",OK
+tabrakan,kok pelurunya tembus tembok padahal beton?,physics-tuning,Fisika,OK
+tabrakan,lari kenceng dikit malah nerobos pintu tertutup,physics-tuning,"Fisika, Karakter",OK
+tabrakan,pas dash suka nyelonong nembus batu,physics-tuning,Fisika,OK
+tabrakan,karakter gw jatoh nembus lantai mulu,physics-tuning,"Fisika, Karakter, Animasi",OK
+tabrakan,bola kadang lolos dari collider tipis,physics-tuning,Fisika,OK
+tabrakan,ini npc nyangkut di dalem tembok,"physics-tuning, game-ai-npc-behavior","Fisika, NPC",OK
+tabrakan,bantu fix player clipping through walls dong,physics-tuning,"Fisika, Perbaikan, Karakter",OK
+tabrakan,"unity nih, mobilnya tembus pembatas jalan",unity-physics,,OK
+tabrakan,di godot kenapa badan gue nembus pintu sih,godot-physics,,OK
+rasa,bikin pukulannya lebih berasa dong,game-feel,Game feel,OK
+rasa,pas nonjok kok hambar banget ya,game-feel,Game feel,OK
+rasa,pengen tendangan gue kerasa berat,game-feel,Game feel,OK
+rasa,tebasan pedangnya kurang nampol nih,"game-feel, ink-slash",Game feel,OK
+rasa,impact tinjunya kayak kapas wkwk,game-feel,Game feel,OK
+rasa,biar mukul musuh tuh ada bobotnya,"game-feel, game-ai-npc-behavior","Game feel, Pertarungan, NPC",OK
+rasa,combat udah jalan tapi hitnya kurang nendang,"game-feel, game-combat-feel-qa","Game feel, Karakter, Pertarungan",OK
+rasa,kasih screen shake dikit pas kena hit,game-feel,Game feel,OK
+rasa,biar lompat terus landing berasa mantap,"game-feel, platformer","Game feel, Karakter",OK
+rasa,"tembakan gue flat banget, kasih feedback dong",game-feel,"Game feel, Pertarungan",OK
+kontrol,damage pukulan gw naikin jadi 25 dong,§2 • Damage formulas,Pertarungan,OK
+kontrol,kamera ngikutin jagoan dari belakang dong,camera-systems,Kamera,OK
+kontrol,combat gw butuh sistem parry nih,game-combat-feel-qa,Pertarungan,OK
+kontrol,cari tekstur tembok bata dong,,"Aset, Kendaraan",OK
+kontrol,kaca jendelanya mau dibikin tembus pandang,,,OK
+kontrol,target skor akhirnya tembus seribu cuy,,,OK
+kontrol,lag di hp kerasa banget pas loading,game-mobile-touch-perf,"Platform, Perbaikan, Simpanan",OK
+kontrol,harga item di toko kerasa mahal bgt,"game-economy-balance-sheet, §5 • Inventory and equipment",Barang,OK
+kontrol,bikin counter php buat situs gw,,,OK
+kontrol,collision bola sama lantai masih aneh nih,physics-tuning,Fisika,OK

@@ -4,11 +4,11 @@ path,sumber,tipe,status,id_temuan,catatan
 AGENTS.md,Arunika,md,OK,,sha256=4e0e6fe593bf0d380040d743711142b6005997706bc9daf75ec2443833e8ae26
 CHANGELOG.md,Arunika,md,OK,,sha256=029c95207ba57861da13acb2df37cb333626218758c2cd506f3fa50fecedf657
 LICENSE,Arunika,data,OK,,sha256=491bd52ccee8caa45fa19f3fdb6d2aedd93cba5a8814c42653cf3e7c6f9debb5
-README.md,Arunika,md,OK,,sha256=56dd23c8c670d993974cb3a30f4b460960663b869deccff4c1e492dfb15095bf
+README.md,Arunika,md,OK,,sha256=89b748272f653a18ca4b349a4cec8aef53dee49433dcec03f255c1ea34ba2fc0
 Skill.zip!/arunika-3d/.gitignore,Arunika,data,OK,,sha256=4740fbe5a321dda0d691f2f0bf8e4f7978365251a060eb88913f48b08d59a72f
 Skill.zip!/arunika-3d/AGENTS.md,Arunika,md,OK,,sha256=05b853ca99e5aa1073efb7fffd6fa08846cde552373ad5d4a953144f4155dea7
 Skill.zip!/arunika-3d/ARCHITECTURE.md,Arunika,md,OK,,sha256=93b20ef7c8d6c77cb8a25b64c5b2578e2a72258278009ed66670bcf0e0210525
-Skill.zip!/arunika-3d/BACA-DULU.md,Arunika,md,BUTUH-LAYANAN,,sha256=c4468c19654a6504338b11bb8061f91a91b15bf0715712a9bf58374fbc9d2871; API/editor/server
+Skill.zip!/arunika-3d/BACA-DULU.md,Arunika,md,BUTUH-LAYANAN,,sha256=15332ff7fd029fd7d1f904c3a708be209cb4061bb0ea6354da47486ff1bde18d; API/editor/server
 Skill.zip!/arunika-3d/CHANGELOG.md,Arunika,md,OK,,sha256=28e4db2228e1f6b02d7c6dc767da5dae38be5406116251eef56c3a6a8cb1699b
 Skill.zip!/arunika-3d/ISI-KODE.md,Arunika,md,OK,,sha256=be430c28465bf515fe27d0455e7fa72906c9d4baf0def1d5a5052fea1fad35ac
 Skill.zip!/arunika-3d/KEPULAUAN-EMBUN.html,Arunika,html,OK,,sha256=01249ec18413e31ce21d340a81ed3a1fb0cdbcaa96c7e682bf4edbdb6fd2c2ce
@@ -18,9 +18,9 @@ Skill.zip!/arunika-3d/LICENSE,Arunika,data,OK,,sha256=491bd52ccee8caa45fa19f3fdb
 Skill.zip!/arunika-3d/MAIN.html,Arunika,html,OK,,sha256=4f7082ed1587cf425ab81a507cc26e9f0589a37b4e9b2967f4cca621226fa81a
 Skill.zip!/arunika-3d/ORBIT-MERAH.html,Arunika,html,OK,,sha256=e8d1a2f64dd576654da7580b83bf97b1b46bc8ee5fe622e91097014dfbb9b11f
 Skill.zip!/arunika-3d/PENJAGA-PIJAR.html,Arunika,html,OK,,sha256=72df580f855a8d736c2ffee5c3a2b3b5395bc12e6e48f073a14febdfde61f317
-Skill.zip!/arunika-3d/PROJECT_MEMORY.md,Arunika,md,OK,,sha256=a4bc96cf0b4229d65e32f2b3d5b2281c8a9a8e4dc35a906b658fea191215a0b8
+Skill.zip!/arunika-3d/PROJECT_MEMORY.md,Arunika,md,OK,,sha256=40f85c644d2ccba1cc3cf5b8467145f9cab40fd37c049491cd5cb11422942650
 Skill.zip!/arunika-3d/README.md,Arunika,md,OK,,sha256=2a38a52665446e7e9ec18f8d3e836955205fa29bad6b0d1e803083037406bf80
-Skill.zip!/arunika-3d/SHA256SUMS,Arunika,data,OK,,sha256=5ad365ad4b22ca771ceb3c64a79ba96463b98191cf9ac5f10d7bc9bda3076c3e
+Skill.zip!/arunika-3d/SHA256SUMS,Arunika,data,OK,,sha256=fd17d2ec8a2e7378afc9f2504d61beef20db21f5ec4c54c31b1971acc28f779d
 Skill.zip!/arunika-3d/SIRKUIT-SENJA.html,Arunika,html,OK,,sha256=c0849bbfb952118ea4788369f991d38e94ce881377048e4749e92d950092d7ac
 Skill.zip!/arunika-3d/SKILL.md,Arunika,md,OK,,sha256=9f36efdcd41a7ccbcf42a91345e52d3edfcb9e58c3935e6c60206bcfe61930d7
 Skill.zip!/arunika-3d/TANGGA-AWAN.html,Arunika,html,OK,,sha256=97993039f81e9038c9eddff0ae34dcf7e29a9535419f412684ba9034b02baca4
@@ -196,7 +196,7 @@ Skill.zip!/arunika-3d/catalog/discovery.json,Arunika,json,BUTUH-LAYANAN,,sha256=
 Skill.zip!/arunika-3d/catalog/effects.json,Arunika,json,OK,,sha256=b80427be2369c8d3a8398806d67ae28686f08bace8ad5c8ff50e9421d25f3fa1
 Skill.zip!/arunika-3d/catalog/modules.json,Arunika,json,OK,,sha256=56fe9b00c7268d51e7c1d618ce97fe23395e387f79f7c2850b2e112aed2b2028
 Skill.zip!/arunika-3d/catalog/repos.json,Arunika,json,OK,,sha256=1502679dcd41dc1c58c8dc99eb8232a50d7146bc4a3f9ccaece90a10c2067d50
-Skill.zip!/arunika-3d/catalog/routes.json,Arunika,json,OK,,sha256=d92361453f74bb3d9bb8ad7d6f6f449bb95612b5fe62bf48eba54077068cfbcd
+Skill.zip!/arunika-3d/catalog/routes.json,Arunika,json,OK,,sha256=56272226e27b030a35624b1cbf3e3b1895703f9896f2f0e3d8d9bc0bec9f8d03
 Skill.zip!/arunika-3d/catalog/sources.json,Arunika,json,OK,,sha256=f2eedc3cc49b2aa295c8e816770d22d42696033a14b360cf7cd31404b6289ad6
 Skill.zip!/arunika-3d/catalog/studio-sources.json,Arunika,json,OK,,sha256=17d9d8c367fd406bb44c0c59939fa0da286b460e0c5ab676d5162c9e057b2e18
 Skill.zip!/arunika-3d/catalog/studio.json,Arunika,json,BUTUH-GPU,,sha256=9ab43ca3891df38da319443cd06f9ee8281a76bf50d6b064448d3f51b3112058; indikasi CUDA/GPU atau paket inferensi/render
@@ -359,11 +359,11 @@ Skill.zip!/arunika-3d/references/suara.md,Arunika,md,OK,,sha256=1cf0ca0ebf26b3fd
 Skill.zip!/arunika-3d/references/teks.md,Arunika,md,OK,,sha256=77edd64be2587f530c5f0635deeef84fd4c57f177150878927ad5a3144364309
 Skill.zip!/arunika-3d/references/vfx.md,Arunika,md,OK,,sha256=01cb5935cc2dd2c2e9f0c86fc5878ea77fb4307381befe30e6fc385a1aad6f3c
 Skill.zip!/arunika-3d/references/visual.md,Arunika,md,OK,,sha256=8ac3ded96d43be5bab86faaee7215c94b199e8e63583dfbf3806a9c3fcc3af2e
-Skill.zip!/arunika-3d/scripts/arunika.py,Arunika,py,OK,,sha256=6bb247bf997d491db3bf018ad8921576e4045d60d1c9f2c9fbb8b2680a6c2fea
+Skill.zip!/arunika-3d/scripts/arunika.py,Arunika,py,OK,,sha256=057609d61c8244cc6a2065d3e517cec3e6bdd88f03623041bca2ea3ed91b8fd6
 Skill.zip!/arunika-3d/scripts/asset-scout.mjs,Arunika,mjs,BUTUH-LAYANAN,,sha256=738141680b91ff53dcc95086ef18ead1f5c2f39a2381ca7db0d7f7389425d986; API/editor/server
 Skill.zip!/arunika-3d/scripts/assets.py,Arunika,py,OK,,sha256=827b635f0005d275f1368459af778cc5484133771bde9ee7ff673fc6e6731b5c
 Skill.zip!/arunika-3d/scripts/build-tools.mjs,Arunika,mjs,OK,,sha256=b3d8aa37cda37adba4d71c5898e51f3b1bd9ede29b541fa37f9324b21e1689e5
-Skill.zip!/arunika-3d/scripts/clarify.py,Arunika,py,OK,,sha256=082d06f2f534f4bbb3e89a6aba774e72deb78d60303a4c9ed4b24c3c4fbc35bb
+Skill.zip!/arunika-3d/scripts/clarify.py,Arunika,py,OK,,sha256=029171056fd177f7daa9e732e4f4396ea9be926152e0db05619ba3e0a80cc3d2
 Skill.zip!/arunika-3d/scripts/gltf_pack.py,Arunika,py,OK,,sha256=3c6d435b3d04836766b03599f72163450501fa6beaa5d3b67ed7faef0ab2de9d
 Skill.zip!/arunika-3d/scripts/kit.py,Arunika,py,OK,,sha256=bd285f069544f6571ac59259f9bd65cfab1c05a02735c969f142515a0588ed7d
 Skill.zip!/arunika-3d/scripts/pack.py,Arunika,py,OK,,sha256=a999de788994afa5a55698d51446b53d092f095dae29bb5cca2b261283c7b5c3
@@ -372,7 +372,7 @@ Skill.zip!/arunika-3d/scripts/rig_blender.py,Arunika,py,OK,,sha256=87844f680a8b7
 Skill.zip!/arunika-3d/scripts/scout-source/asset-scout.mjs,Arunika,mjs,BUTUH-LAYANAN,,sha256=ce49130ad7c1ea78943b22fb3d08557939f4ff7b19a6ed6e517795c05588cb3a; API/editor/server
 Skill.zip!/arunika-3d/scripts/scout-source/asset-scout.original.mjs,Arunika,mjs,BUTUH-LAYANAN,,sha256=fdd8486be6c4d91497465ec5882c4f0e2026ed936512d815157c230ad1a921cc; API/editor/server
 Skill.zip!/arunika-3d/scripts/sourcing.py,Arunika,py,OK,,sha256=651feeceaa44c3e11a5ddb1868b81d4ff69bd3145bcff7cf1d7a1535074fc961
-Skill.zip!/arunika-3d/scripts/studio.py,Arunika,py,OK,,sha256=dd8a017dff6dfc67dc9b9fbf9bd5608be2b18ce5fe3e12778865d032d325c234
+Skill.zip!/arunika-3d/scripts/studio.py,Arunika,py,OK,,sha256=9c0123164482ddd56b28a6a25bbf3608428e24e7c6581e87387bd6c3ff27d8b9
 Skill.zip!/arunika-3d/scripts/sync-motion.py,Arunika,py,OK,,sha256=0a6b9eb044a9fdd55a3d7f66aaedc2f9dc487fe440ffae0b131755c6fc52ae17
 Skill.zip!/arunika-3d/scripts/voice.py,Arunika,py,OK,,sha256=1aa40e26931b071b3241e7de3e8101e4da21d64cb84f0128c30d491f51d7f6f0
 Skill.zip!/arunika-3d/sources/101arrowz/fflate/LICENSE,101arrowz/fflate,data,BELUM-DIVERIFIKASI,,sha256=0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551; perilaku pihak ketiga tidak dieksekusi
@@ -7433,7 +7433,7 @@ Skill.zip!/arunika-3d/tests/dash.mjs,Arunika,mjs,OK,,sha256=321a20d1d5d2ce6ab8f2
 Skill.zip!/arunika-3d/tests/generator.py,Arunika,py,OK,,sha256=4e9bbfd6262d702e81c8194662a69c2af674add6d155aaa68936b6080bbb6f8f
 Skill.zip!/arunika-3d/tests/play-project.mjs,Arunika,mjs,OK,,sha256=a367fb7be7a197c227fddccbb791494ebf6ba9e012e02d8ab8c70e4a616cde96
 Skill.zip!/arunika-3d/tests/runtime.mjs,Arunika,mjs,OK,,sha256=293eaadcfd6f7935522a455a467ebbe4238bf7ac19ae5e110a1a0cddc085a2dd
-Skill.zip!/arunika-3d/tests/studio.py,Arunika,py,OK,,sha256=1222c378a80e534daa4ce1db0afb4c219dc77256f492f5851b7699bc166d27bd
+Skill.zip!/arunika-3d/tests/studio.py,Arunika,py,OK,,sha256=529943e6c723a5b98563aa17152f064a2b659c313f59bc8f0dab4429fdcddc57
 Skill.zip!/arunika-3d/tests/systems.mjs,Arunika,mjs,OK,,sha256=416d2af72a85c08c02817040d414f7abdb5de7836869242a4ebc18c6f8cffedf
 Skill.zip!/arunika-3d/tests/teluk.py,Arunika,py,OK,,sha256=bddbf935c615fcbff37fb54a110c5f62321df7b2d3272bac198b36332b217e74
 Skill.zip!/arunika-3d/vendor/BokehPass.mjs,Arunika,mjs,BELUM-DIVERIFIKASI,,sha256=3c2e68a065430ef67acde238b8b91fbd55012b267c82976f46ea478f04e55f49; perilaku pihak ketiga tidak dieksekusi
@@ -7508,7 +7508,7 @@ Skill.zip!/arunika-3d/workflows/migrate.md,Arunika,md,OK,,sha256=cc5aedeb0e2cb2d
 Skill.zip!/arunika-3d/workflows/new-mechanic.md,Arunika,md,OK,,sha256=e1fef9ee42caec1fa214989206b5045b18ffc611920f90cf803b6c8cca7f6ec4
 Skill.zip!/arunika-3d/workflows/optimize-game.md,Arunika,md,OK,,sha256=006a0e8d54ea0adc827a05a86f4fe475c5bb92d4e0fa8b8940a72163e5ba8b0e
 Skill.zip!/arunika-3d/workflows/team.md,Arunika,md,OK,,sha256=b60ee906a154144eeee7c868b9f6280ac294377dda09f4795f0321110364c2eb
-Skill.zip,Arunika,zip,OK,,sha256=1dfcb2653fc018792b4c8b133cfc60bc18485e64fabb78f26fe717146dee1470; baca byte; semua CRC dan entri dibaca
+Skill.zip,Arunika,zip,OK,,sha256=6b3e210fad28eab53cf769ef78e7cc4a84d12fe98c666fd08bd8ba204439549a; baca byte; semua CRC dan entri dibaca
 Universal Animation Library 2_Standard_.zip!/Universal Animation Library 2[Standard]/Female Mannequin/Mannequin_F.blend,Quaternius,blend,BELUM-DIVERIFIKASI,,sha256=980c6eee3a2fb2ee1028d8bdd5bb95f7df983bc9de45e974ee77646b1eafbc70; perilaku pihak ketiga tidak dieksekusi; baca byte; lisensi dan rujukan di BINER.csv
 Universal Animation Library 2_Standard_.zip!/Universal Animation Library 2[Standard]/Female Mannequin/README.txt,Quaternius,txt,BELUM-DIVERIFIKASI,,sha256=3447416d55d5cf3a82311c4941578068d544cc4cfa1d49a6a26a28c98b96c393; perilaku pihak ketiga tidak dieksekusi
 Universal Animation Library 2_Standard_.zip!/Universal Animation Library 2[Standard]/Female Mannequin/Unity/Mannequin_F.fbx,Quaternius,fbx,BELUM-DIVERIFIKASI,,sha256=1a7fb4bb8850860eff36aabd60d65d19273a4a072b3c638001fbb38e42add4de; perilaku pihak ketiga tidak dieksekusi; signature FBX; lisensi dan rujukan di BINER.csv
@@ -7536,7 +7536,7 @@ Universal Animation Library_Standard_.zip,Quaternius,zip,BELUM-DIVERIFIKASI,,sha
 arunika-3d/.gitignore,Arunika,data,OK,,sha256=4740fbe5a321dda0d691f2f0bf8e4f7978365251a060eb88913f48b08d59a72f
 arunika-3d/AGENTS.md,Arunika,md,OK,,sha256=05b853ca99e5aa1073efb7fffd6fa08846cde552373ad5d4a953144f4155dea7
 arunika-3d/ARCHITECTURE.md,Arunika,md,OK,,sha256=93b20ef7c8d6c77cb8a25b64c5b2578e2a72258278009ed66670bcf0e0210525
-arunika-3d/BACA-DULU.md,Arunika,md,BUTUH-LAYANAN,,sha256=c4468c19654a6504338b11bb8061f91a91b15bf0715712a9bf58374fbc9d2871; API/editor/server
+arunika-3d/BACA-DULU.md,Arunika,md,BUTUH-LAYANAN,,sha256=15332ff7fd029fd7d1f904c3a708be209cb4061bb0ea6354da47486ff1bde18d; API/editor/server
 arunika-3d/CHANGELOG.md,Arunika,md,OK,,sha256=28e4db2228e1f6b02d7c6dc767da5dae38be5406116251eef56c3a6a8cb1699b
 arunika-3d/ISI-KODE.md,Arunika,md,OK,,sha256=be430c28465bf515fe27d0455e7fa72906c9d4baf0def1d5a5052fea1fad35ac
 arunika-3d/KEPULAUAN-EMBUN.html,Arunika,html,OK,,sha256=01249ec18413e31ce21d340a81ed3a1fb0cdbcaa96c7e682bf4edbdb6fd2c2ce
@@ -7546,9 +7546,9 @@ arunika-3d/LICENSE,Arunika,data,OK,,sha256=491bd52ccee8caa45fa19f3fdb6d2aedd93cb
 arunika-3d/MAIN.html,Arunika,html,OK,,sha256=4f7082ed1587cf425ab81a507cc26e9f0589a37b4e9b2967f4cca621226fa81a
 arunika-3d/ORBIT-MERAH.html,Arunika,html,OK,,sha256=e8d1a2f64dd576654da7580b83bf97b1b46bc8ee5fe622e91097014dfbb9b11f
 arunika-3d/PENJAGA-PIJAR.html,Arunika,html,OK,,sha256=72df580f855a8d736c2ffee5c3a2b3b5395bc12e6e48f073a14febdfde61f317
-arunika-3d/PROJECT_MEMORY.md,Arunika,md,OK,,sha256=a4bc96cf0b4229d65e32f2b3d5b2281c8a9a8e4dc35a906b658fea191215a0b8
+arunika-3d/PROJECT_MEMORY.md,Arunika,md,OK,,sha256=40f85c644d2ccba1cc3cf5b8467145f9cab40fd37c049491cd5cb11422942650
 arunika-3d/README.md,Arunika,md,OK,,sha256=2a38a52665446e7e9ec18f8d3e836955205fa29bad6b0d1e803083037406bf80
-arunika-3d/SHA256SUMS,Arunika,data,OK,,sha256=5ad365ad4b22ca771ceb3c64a79ba96463b98191cf9ac5f10d7bc9bda3076c3e
+arunika-3d/SHA256SUMS,Arunika,data,OK,,sha256=fd17d2ec8a2e7378afc9f2504d61beef20db21f5ec4c54c31b1971acc28f779d
 arunika-3d/SIRKUIT-SENJA.html,Arunika,html,OK,,sha256=c0849bbfb952118ea4788369f991d38e94ce881377048e4749e92d950092d7ac
 arunika-3d/SKILL.md,Arunika,md,OK,,sha256=9f36efdcd41a7ccbcf42a91345e52d3edfcb9e58c3935e6c60206bcfe61930d7
 arunika-3d/TANGGA-AWAN.html,Arunika,html,OK,,sha256=97993039f81e9038c9eddff0ae34dcf7e29a9535419f412684ba9034b02baca4
@@ -7724,7 +7724,7 @@ arunika-3d/catalog/discovery.json,Arunika,json,BUTUH-LAYANAN,,sha256=9c6cd0f08ee
 arunika-3d/catalog/effects.json,Arunika,json,OK,,sha256=b80427be2369c8d3a8398806d67ae28686f08bace8ad5c8ff50e9421d25f3fa1
 arunika-3d/catalog/modules.json,Arunika,json,OK,,sha256=56fe9b00c7268d51e7c1d618ce97fe23395e387f79f7c2850b2e112aed2b2028
 arunika-3d/catalog/repos.json,Arunika,json,OK,,sha256=1502679dcd41dc1c58c8dc99eb8232a50d7146bc4a3f9ccaece90a10c2067d50
-arunika-3d/catalog/routes.json,Arunika,json,OK,,sha256=d92361453f74bb3d9bb8ad7d6f6f449bb95612b5fe62bf48eba54077068cfbcd
+arunika-3d/catalog/routes.json,Arunika,json,OK,,sha256=56272226e27b030a35624b1cbf3e3b1895703f9896f2f0e3d8d9bc0bec9f8d03
 arunika-3d/catalog/sources.json,Arunika,json,OK,,sha256=f2eedc3cc49b2aa295c8e816770d22d42696033a14b360cf7cd31404b6289ad6
 arunika-3d/catalog/studio-sources.json,Arunika,json,OK,,sha256=17d9d8c367fd406bb44c0c59939fa0da286b460e0c5ab676d5162c9e057b2e18
 arunika-3d/catalog/studio.json,Arunika,json,BUTUH-GPU,,sha256=9ab43ca3891df38da319443cd06f9ee8281a76bf50d6b064448d3f51b3112058; indikasi CUDA/GPU atau paket inferensi/render
@@ -7887,11 +7887,11 @@ arunika-3d/references/suara.md,Arunika,md,OK,,sha256=1cf0ca0ebf26b3fde89becb7714
 arunika-3d/references/teks.md,Arunika,md,OK,,sha256=77edd64be2587f530c5f0635deeef84fd4c57f177150878927ad5a3144364309
 arunika-3d/references/vfx.md,Arunika,md,OK,,sha256=01cb5935cc2dd2c2e9f0c86fc5878ea77fb4307381befe30e6fc385a1aad6f3c
 arunika-3d/references/visual.md,Arunika,md,OK,,sha256=8ac3ded96d43be5bab86faaee7215c94b199e8e63583dfbf3806a9c3fcc3af2e
-arunika-3d/scripts/arunika.py,Arunika,py,OK,,sha256=6bb247bf997d491db3bf018ad8921576e4045d60d1c9f2c9fbb8b2680a6c2fea
+arunika-3d/scripts/arunika.py,Arunika,py,OK,,sha256=057609d61c8244cc6a2065d3e517cec3e6bdd88f03623041bca2ea3ed91b8fd6
 arunika-3d/scripts/asset-scout.mjs,Arunika,mjs,BUTUH-LAYANAN,,sha256=738141680b91ff53dcc95086ef18ead1f5c2f39a2381ca7db0d7f7389425d986; API/editor/server
 arunika-3d/scripts/assets.py,Arunika,py,OK,,sha256=827b635f0005d275f1368459af778cc5484133771bde9ee7ff673fc6e6731b5c
 arunika-3d/scripts/build-tools.mjs,Arunika,mjs,OK,,sha256=b3d8aa37cda37adba4d71c5898e51f3b1bd9ede29b541fa37f9324b21e1689e5
-arunika-3d/scripts/clarify.py,Arunika,py,OK,,sha256=082d06f2f534f4bbb3e89a6aba774e72deb78d60303a4c9ed4b24c3c4fbc35bb
+arunika-3d/scripts/clarify.py,Arunika,py,OK,,sha256=029171056fd177f7daa9e732e4f4396ea9be926152e0db05619ba3e0a80cc3d2
 arunika-3d/scripts/gltf_pack.py,Arunika,py,OK,,sha256=3c6d435b3d04836766b03599f72163450501fa6beaa5d3b67ed7faef0ab2de9d
 arunika-3d/scripts/kit.py,Arunika,py,OK,,sha256=bd285f069544f6571ac59259f9bd65cfab1c05a02735c969f142515a0588ed7d
 arunika-3d/scripts/pack.py,Arunika,py,OK,,sha256=a999de788994afa5a55698d51446b53d092f095dae29bb5cca2b261283c7b5c3
@@ -7900,7 +7900,7 @@ arunika-3d/scripts/rig_blender.py,Arunika,py,OK,,sha256=87844f680a8b7500f5e99873
 arunika-3d/scripts/scout-source/asset-scout.mjs,Arunika,mjs,BUTUH-LAYANAN,,sha256=ce49130ad7c1ea78943b22fb3d08557939f4ff7b19a6ed6e517795c05588cb3a; API/editor/server
 arunika-3d/scripts/scout-source/asset-scout.original.mjs,Arunika,mjs,BUTUH-LAYANAN,,sha256=fdd8486be6c4d91497465ec5882c4f0e2026ed936512d815157c230ad1a921cc; API/editor/server
 arunika-3d/scripts/sourcing.py,Arunika,py,OK,,sha256=651feeceaa44c3e11a5ddb1868b81d4ff69bd3145bcff7cf1d7a1535074fc961
-arunika-3d/scripts/studio.py,Arunika,py,OK,,sha256=dd8a017dff6dfc67dc9b9fbf9bd5608be2b18ce5fe3e12778865d032d325c234
+arunika-3d/scripts/studio.py,Arunika,py,OK,,sha256=9c0123164482ddd56b28a6a25bbf3608428e24e7c6581e87387bd6c3ff27d8b9
 arunika-3d/scripts/sync-motion.py,Arunika,py,OK,,sha256=0a6b9eb044a9fdd55a3d7f66aaedc2f9dc487fe440ffae0b131755c6fc52ae17
 arunika-3d/scripts/voice.py,Arunika,py,OK,,sha256=1aa40e26931b071b3241e7de3e8101e4da21d64cb84f0128c30d491f51d7f6f0
 arunika-3d/sources/101arrowz/fflate/LICENSE,101arrowz/fflate,data,BELUM-DIVERIFIKASI,,sha256=0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551; perilaku pihak ketiga tidak dieksekusi
@@ -111068,7 +111068,7 @@ arunika-3d/tests/dash.mjs,Arunika,mjs,OK,,sha256=321a20d1d5d2ce6ab8f2c5078f17cd6
 arunika-3d/tests/generator.py,Arunika,py,OK,,sha256=4e9bbfd6262d702e81c8194662a69c2af674add6d155aaa68936b6080bbb6f8f
 arunika-3d/tests/play-project.mjs,Arunika,mjs,OK,,sha256=a367fb7be7a197c227fddccbb791494ebf6ba9e012e02d8ab8c70e4a616cde96
 arunika-3d/tests/runtime.mjs,Arunika,mjs,OK,,sha256=293eaadcfd6f7935522a455a467ebbe4238bf7ac19ae5e110a1a0cddc085a2dd
-arunika-3d/tests/studio.py,Arunika,py,OK,,sha256=1222c378a80e534daa4ce1db0afb4c219dc77256f492f5851b7699bc166d27bd
+arunika-3d/tests/studio.py,Arunika,py,OK,,sha256=529943e6c723a5b98563aa17152f064a2b659c313f59bc8f0dab4429fdcddc57
 arunika-3d/tests/systems.mjs,Arunika,mjs,OK,,sha256=416d2af72a85c08c02817040d414f7abdb5de7836869242a4ebc18c6f8cffedf
 arunika-3d/tests/teluk.py,Arunika,py,OK,,sha256=bddbf935c615fcbff37fb54a110c5f62321df7b2d3272bac198b36332b217e74
 arunika-3d/vendor/BokehPass.mjs,Arunika,mjs,BELUM-DIVERIFIKASI,,sha256=3c2e68a065430ef67acde238b8b91fbd55012b267c82976f46ea478f04e55f49; perilaku pihak ketiga tidak dieksekusi
@@ -111200,6 +111200,7 @@ audit/baseline/buta.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/baseline/check.txt,Arunika,txt,OK,,laporan atau bukti audit
 audit/baseline/ci.txt,Arunika,txt,OK,,laporan atau bukti audit
 audit/baseline/doctor.txt,Arunika,txt,OK,,laporan atau bukti audit
+audit/baseline/gaul.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/baseline/generator.txt,Arunika,txt,OK,,laporan atau bukti audit
 audit/baseline/hashes.txt,Arunika,txt,OK,,laporan atau bukti audit
 audit/baseline/holdout.csv,Arunika,csv,OK,,laporan atau bukti audit
@@ -111227,6 +111228,7 @@ audit/final/nama-ganda.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/final/sintaks.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/final/sinyal.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/final/tautan.csv,Arunika,csv,OK,,laporan atau bukti audit
+audit/gaul.tsv,Arunika,tsv,OK,,laporan atau bukti audit
 audit/holdout.tsv,Arunika,tsv,OK,,laporan atau bukti audit
 audit/nul/impor.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/nul/kode.csv,Arunika,csv,OK,,laporan atau bukti audit
@@ -111250,6 +111252,7 @@ audit/test_classify.py,Arunika,py,OK,,laporan atau bukti audit
 audit/test_delta.py,Arunika,py,OK,,laporan atau bukti audit
 audit/test_deps.py,Arunika,py,OK,,laporan atau bukti audit
 audit/test_extra.py,Arunika,py,OK,,laporan atau bukti audit
+audit/test_gaul.py,Arunika,py,OK,,laporan atau bukti audit
 audit/test_heads.py,Arunika,py,OK,,laporan atau bukti audit
 audit/test_install.py,Arunika,py,OK,,laporan atau bukti audit
 audit/test_integrity.py,Arunika,py,OK,,laporan atau bukti audit
@@ -111268,6 +111271,7 @@ audit/test_validate.py,Arunika,py,OK,,laporan atau bukti audit
 audit/uji/animasi.txt,Arunika,txt,OK,,laporan atau bukti audit
 audit/uji/browser-12.txt,Arunika,txt,OK,,laporan atau bukti audit
 audit/uji/buta.csv,Arunika,csv,OK,,laporan atau bukti audit
+audit/uji/gaul.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/uji/holdout.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/uji/id.csv,Arunika,csv,OK,,laporan atau bukti audit
 audit/uji/id.txt,Arunika,txt,OK,,laporan atau bukti audit

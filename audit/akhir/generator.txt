@@ -12,6 +12,6 @@ test_sourcing (__main__.Generator.test_sourcing) ... ok
 test_styles (__main__.Generator.test_styles) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 16.481s
+Ran 11 tests in 17.701s
 
 OK

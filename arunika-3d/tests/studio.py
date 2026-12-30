@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts import studio
+from scripts import arunika, clarify, studio
 
 
 class Studio(unittest.TestCase):
@@ -74,6 +74,35 @@ class Studio(unittest.TestCase):
             with self.subTest(query=query):
                 hits = studio.route(query, None, max(1, len(expected)))[1]
                 self.assertEqual([h["topic"] for h in hits], expected)
+
+    def test_context(self):
+        for query, skill, module in [
+            ("HP", "game-mobile-touch-perf", "Platform"),
+            ("hp 60 fps", "game-mobile-touch-perf", "Platform"),
+            ("hp low-end", "game-mobile-touch-perf", "Platform"),
+            ("baterai hp gue tinggal 5%", "game-mobile-touch-perf", "Platform"),
+            ("hp low spec biar ga lemot", "game-mobile-touch-perf", "Platform"),
+            ("hp low budget", "game-mobile-touch-perf", "Platform"),
+            ("hp gua batrenya abis", "game-mobile-touch-perf", "Platform"),
+            ("boss HP", "§1 • Stat block", "Pertarungan"),
+            ("hp-ku tinggal 5", "§1 • Stat block", "Pertarungan"),
+            ("bug tembus tembok", "physics-tuning", "Fisika"),
+            ("bug karakter bisa masuk ke tembok", "physics-tuning", "Fisika"),
+            ("peluru nembusin pagar", "physics-tuning", "Fisika"),
+            ("pukulan kerasa mantep", "game-feel", "Game feel"),
+            ("biar pukulannya makin mantul", "game-feel", "Game feel"),
+            ("di hp serangan kurang kerasa", "game-feel", "Game feel"),
+        ]:
+            with self.subTest(query=query):
+                hit = studio.route(query, None, 1)[1][0]
+                self.assertEqual(hit["topic"], skill)
+                self.assertEqual(arunika.modules(query, 1)[0]["topic"], module)
+                if module == "Platform":
+                    self.assertNotIn("Pertarungan", [r["topic"] for r in arunika.modules(query)])
+        self.assertEqual(clarify.positive("bar HP di HP"), "bar nyawa di ponsel")
+        self.assertNotIn("Fisika", [r["topic"] for r in arunika.modules("dinding tembus pandang")])
+        self.assertNotIn("Fisika", [r["topic"] for r in arunika.modules("masuk pintu gerbang kota")])
+        self.assertNotIn("Game feel", [r["topic"] for r in arunika.modules("hp kerasa berat pas main combat")])
 
     def test_project(self):
         with tempfile.TemporaryDirectory() as temp:

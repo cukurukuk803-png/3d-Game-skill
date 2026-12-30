@@ -63,3 +63,36 @@ Jalankan `python3 -B audit/test_router.py . /tmp/independen.csv audit/buta.tsv -
 | saran buku perjalanan | - | kosong | kosong |
 | jelaskan anatomi bunga | - | kosong | kosong |
 | Gimana bikin viewport mini buat pratinjau produk 3D di React Three Fiber? | React Three Fiber • Canvas | React Three Fiber • Canvas | React Three Fiber • Canvas |
+
+## 50 prompt gaul untuk HP, tabrakan dan game feel
+
+**10/50 sebelum, 50/50 sesudah.** [Prompt dan ekspektasi](gaul.tsv) serta [tes CLI](test_gaul.py) dikunci di `fddd8ec6`, sebelum perubahan router. [Hasil awal](baseline/gaul.csv) direkam di `78380b94` dengan kode router `de43d660`. [Hasil akhir](uji/gaul.csv) menyimpan kedua daftar keluaran untuk setiap prompt. Sebanyak 40 kasus berubah dari salah ke benar. Kesepuluh kasus yang sudah benar tetap benar. Kenaikan 80 poin persentase ini berlaku untuk kasus yang diketahui saat implementasi. Akurasi pada percakapan baru belum diukur.
+
+| Kelompok | Sebelum | Sesudah |
+|---|---:|---:|
+| HP sebagai perangkat | 0/10 | 10/10 |
+| HP sebagai nyawa | 1/6 | 6/6 |
+| Perangkat dan pertarungan bersama | 0/2 | 2/2 |
+| Benda melewati batas padat | 0/12 | 12/12 |
+| Bobot dan umpan balik aksi | 0/10 | 10/10 |
+| Kontrol pembeda | 9/10 | 10/10 |
+| **Total** | **10/50 (20%)** | **50/50 (100%)** |
+
+Satu prompt dihitung tepat hanya jika seluruh syarat dipenuhi dalam keluaran standar `route`. Kolom `skill` memeriksa `skills` dan `modul` memeriksa `routes`. Awalan `^` mensyaratkan hasil pertama, nama lainnya wajib hadir dalam tiga teratas, dan tanda minus membebaskan kolom tersebut. Semua label larangan harus absen dari kedua daftar. Kontrol negatif bisa tepat meskipun tidak ada rekomendasi. Saat engine eksternal dipilih, CLI hanya memberi panduan Studio.
+
+- Pada 10 prompt perangkat, Pertarungan keliru muncul 8 kali sebelum perbaikan dan 0 kali sesudahnya. Pada 6 prompt nyawa, Platform keliru muncul 5 kali dan kini 0 kali. Setiap penyebutan HP dinilai sendiri. Tanpa petunjuk kesehatan, HP dianggap ponsel.
+- Menembus penghalang padat mengutamakan fisika. Perbaikan tetap tersedia sebagai petunjuk kedua untuk bug. Godot dan Unity memakai panduan fisika masing-masing.
+- Isyarat kualitas yang berdekatan dengan aksi memilih game-feel dari koleksi gamedev. Permintaan menaikkan angka damage tetap menuju rumus kerusakan.
+- Uji di luar 50 prompt tercatat di `arunika-3d/tests/studio.py` pada `test_context`. Ini mencakup HP dengan satuan fps atau konteks baterai, spesifikasi rendah, dinding transparan, label tunggal HP, dan permintaan asli. Ketiga korpus lama menghasilkan CSV identik. Uji terpisah lama dengan penyaring duplikat juga tetap 30/30.
+
+Untuk mengulang dari akar checkout, ekstrak kode dan katalog versi awal ke direktori sementara. Opsi `--baseline` mengizinkan ketidakcocokan saat mengukur versi lama. Kedua perintah `cmp` harus keluar dengan kode 0.
+
+```sh
+uji=$(mktemp -d)
+git archive de43d660 -- arunika-3d/scripts arunika-3d/catalog arunika-3d/BACA-DULU.md | tar -x -C "$uji"
+python3 -B audit/test_gaul.py "$uji" "$uji/awal.csv" --baseline
+python3 -B audit/test_gaul.py . "$uji/akhir.csv"
+cmp audit/baseline/gaul.csv "$uji/awal.csv"
+cmp audit/uji/gaul.csv "$uji/akhir.csv"
+python3 -B arunika-3d/tests/studio.py
+```

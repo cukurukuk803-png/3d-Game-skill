@@ -42,3 +42,7 @@ Peta awal ada di BACA-DULU.md. Router membaca tabel langsung agar jalur manual d
 ## Audit total
 
 Gunakan ID pada catalog/studio.json untuk membedakan nama yang sama. Jangan pernah mengaktifkan kumpulan sumber sebagai plugin. Uji ulang rute, indeks dan kemasan setelah mengubah BACA-DULU.md atau studio/. Bukti dan urutan kerja disimpan di audit/PROGRES.md di akar checkout.
+
+## Router bahasa percakapan
+
+Pencarian panduan dan modul lokal memakai interpretasi yang sama dari scripts/studio.py. HP tanpa petunjuk lain dianggap ponsel. Petunjuk statistik di sekitar setiap penyebutan bisa mengubah artinya menjadi nyawa. Rute masalah kontak benda padat mengutamakan fisika. Permintaan umpan balik aksi mengutamakan game-feel. Periksa kedua daftar keluaran CLI dengan audit/test_gaul.py dari checkout, serta kasus batas di tests/studio.py.

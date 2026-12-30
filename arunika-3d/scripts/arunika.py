@@ -50,16 +50,13 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def words(idea):
-    return re.findall(r"[a-z0-9]+", idea.casefold())
-
-
 def infer(idea):
     return analyze(idea)["preset"]
 
 
 def modules(idea, limit=4):
-    q = set(words(idea))
+    tokens, intent = studio.route_terms(idea)
+    q = set(tokens)
     stems = set()
     for w in q:
         for prefix in (
@@ -96,9 +93,18 @@ def modules(idea, limit=4):
 
     def score(r):
         terms = set(r["terms"])
-        return 2 * len(q & terms) + len((stems - q) & terms)
+        # Specific problems outrank general topics such as character or camera.
+        priority = 0
+        if intent in terms:
+            priority = 3
+        elif intent and "bug" in terms and q & terms:
+            priority = 2
+        elif q & terms & {"ponsel", "nyawa"}:
+            priority = 1
+        return priority, 2 * len(q & terms) + len((stems - q) & terms)
 
-    return sorted(filter(score, routes), key=lambda r: -score(r))[:limit]
+    ranked = sorted(((score(r), r) for r in routes), key=lambda pair: pair[0], reverse=True)
+    return [r for rank, r in ranked if any(rank)][:limit]
 
 
 def brief(idea, kind, name=None):
