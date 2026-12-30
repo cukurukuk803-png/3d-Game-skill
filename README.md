@@ -14,8 +14,8 @@ Skill berbahasa Indonesia untuk membuat game 3D di sandbox. 12 preset Three.js p
 
 Koleksi distribusi mencakup **1.167 berkas SKILL.md** (1.105 isi unik) dari 29 repo, plus dokumentasi atau kode dari 14 repo lainnya. [Manifest 47 repo](arunika-3d/catalog/studio-sources.json) juga menandai materi khusus lokal dan [batas distribusi](arunika-3d/KREDIT.md#studio). Generator bawaan tetap menghasilkan Three.js. Unity, Unreal, Godot, PlayCanvas, Babylon.js, Phaser dan engine lain mengikuti alat masing-masing.
 
-- **Checkout lengkap** — salin seluruh folder `arunika-3d/`. Materi sudah diekstrak.
-- **ZIP modular** — ekstrak `Skill.zip` dan [12 paket Studio](paket/README.md) ke direktori induk yang sama. Pilih semua paket untuk koleksi distribusi lengkap. Untuk instalasi sebagian, perhatikan field `missing` di hasil router.
+- **Checkout lengkap** — pertahankan empat ZIP CC0 di sebelah folder `arunika-3d/`. Generator mengekstrak anggota yang dipakai secara otomatis.
+- **ZIP modular** — ekstrak `Skill.zip` dan [12 paket Studio](paket/README.md) ke direktori induk yang sama. Inti mencakup ZIP UAL 1, UAL 2 dan kedua paket UI Kenney. Jangan pisahkan dari folder skill. Paket 01-produksi memuat enam contoh HTML tambahan, 06-aset memuat galeri scan dan PBR. Untuk instalasi sebagian, perhatikan field `missing` di hasil router.
 
 ```sh
 cd arunika-3d
@@ -27,7 +27,7 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 ## Mulai
 
 1. Ekstrak paket sesuai petunjuk di atas atau buka folder [arunika-3d](arunika-3d/) setelah mengkloning repo.
-2. Mulai dari [peta tugas](arunika-3d/BACA-DULU.md), kemudian buka [SKILL.md](arunika-3d/SKILL.md). Jika agen mendukung pemasangan skill berbasis folder, salin seluruh folder `arunika-3d` ke direktori skill miliknya.
+2. Mulai dari [peta tugas](arunika-3d/BACA-DULU.md), kemudian buka [SKILL.md](arunika-3d/SKILL.md). Jika agen mendukung pemasangan skill berbasis folder, salin folder `arunika-3d` beserta empat ZIP CC0 di induknya.
 3. Buka salah satu file HTML di bawah dengan browser modern yang mendukung WebGL 2 dan import map. Jika browser memblokir file lokal, jalankan server sesuai petunjuk di bawah.
 
 | Game | File dalam folder arunika-3d | Isi |
@@ -36,17 +36,17 @@ python3 -B scripts/arunika.py skills "tilemap" --source phaser
 | Tangga Awan | [TANGGA-AWAN.html](arunika-3d/TANGGA-AWAN.html) | Lompat, jatuh, checkpoint dan nyawa |
 | Kepulauan Embun | [KEPULAUAN-EMBUN.html](arunika-3d/KEPULAUAN-EMBUN.html) | Misi evakuasi lintas lima distrik sebelum badai |
 | Sirkuit Senja | [SIRKUIT-SENJA.html](arunika-3d/SIRKUIT-SENJA.html) | Akselerasi, kemudi, putaran dan batas waktu |
-| Orbit Merah | [ORBIT-MERAH.html](arunika-3d/ORBIT-MERAH.html) | Hadapi drone dengan peluru terbatas |
+| Orbit Merah | [ORBIT-MERAH.html](arunika-3d/ORBIT-MERAH.html) | Hadapi penjaga dengan peluru terbatas |
 | Kode Prisma | [KODE-PRISMA.html](arunika-3d/KODE-PRISMA.html) | Aktifkan ubin dengan urutan yang benar |
 | Titik Awal | [TITIK-AWAL.html](arunika-3d/TITIK-AWAL.html) | Capai target dalam batas arena |
 | Teluk Bara | [teluk-bara/Teluk-Bara.html](arunika-3d/teluk-bara/Teluk-Bara.html) | Berkendara di kota pesisir, kontrak kurir dan jelajah bebas |
 | Jejak Senja | [MAIN.html](arunika-3d/MAIN.html) | Eksplorasi, animasi karakter dan sinematik |
 
-[Unduh proyek Penjaga Pijar (6,5 MiB)](https://raw.githubusercontent.com/cukurukuk803-png/3d-Game-skill/main/examples/Penjaga-Pijar-source.zip) untuk menyunting contoh RPG beserta hasil ekspor web, desktop dan wrapper Android. Pembuatan APK memerlukan Android SDK.
+[Unduh sumber Penjaga Pijar](examples/Penjaga-Pijar-source.zip) untuk menyunting contoh RPG beserta hasil ekspor web, desktop dan wrapper Android. Pembuatan APK memerlukan Android SDK.
 
 ## Buat proyek baru
 
-Gunakan Python 3.9 atau lebih baru. Pilih `rpg`, `platformer`, `open-world`, `racing`, `shooter`, `puzzle`, `horror`, `fighting`, `survival`, `visual-novel`, `tower-defense` atau `blank`. Periksa pertanyaan dan skor dari plan sebelum new. Lihat [panduan gaya dan klarifikasi](arunika-3d/README.md#dari-ide-ke-permainan) dan [editor level](arunika-3d/editor.html). Pilih direktori baru untuk setiap proyek.
+Gunakan Python 3.9 atau lebih baru. Build memerlukan [Playwright Python dan Chromium](arunika-3d/README.md#tes-browser-dan-ci). Baca [kontrak aset wajib](arunika-3d/SKILL.md#aset-wajib-generator) untuk UAL, Kenney dan akses Sketchfab. Pilih `rpg`, `platformer`, `open-world`, `racing`, `shooter`, `puzzle`, `horror`, `fighting`, `survival`, `visual-novel`, `tower-defense` atau `blank`. Periksa pertanyaan dan skor dari plan sebelum new. Lihat [panduan gaya dan klarifikasi](arunika-3d/README.md#dari-ide-ke-permainan) dan [editor level](arunika-3d/editor.html). Pilih direktori baru untuk setiap proyek.
 
 ```sh
 cd arunika-3d
@@ -84,4 +84,4 @@ python3 -B tests/archive.py
 
 [Tes browser dan CI](arunika-3d/README.md#tes-browser-dan-ci) · [Lisensi MIT untuk kode orisinal](LICENSE) · [Lisensi komponen pihak ketiga](arunika-3d/KREDIT.md)
 
-SHA-256 untuk `Skill.zip` 3.1.0 adalah `6b3e210fad28eab53cf769ef78e7cc4a84d12fe98c666fd08bd8ba204439549a`.
+SHA-256 untuk `Skill.zip` 3.1.0 adalah `69219828216e9649524de6b18dc522c64990966739ba8cbf157dd5a65d6b523e`.
