@@ -6,6 +6,7 @@ import subprocess,json,hashlib
 from shutil import copyfileobj
 K=Path('arunika-3d')
 tracked=set(subprocess.check_output(['git','ls-files','-z','arunika-3d']).decode().strip('\0').split('\0'))
+tracked.update(str(p) for p in Path('.').glob('*.zip') if p.name != 'Skill.zip')
 seen=set()
 with TemporaryDirectory() as d:
  parent=Path(d)
@@ -29,12 +30,20 @@ with TemporaryDirectory() as d:
     missing=[v['missing'] for v in route['skills'] if 'missing' in v]
     print('absen',parts,'hash',report['hashes'],'missing',missing,flush=True)
     assert missing=={12:['paket/02-gameplay.zip','paket/06-aset.zip'],11:['paket/06-aset.zip'],10:[],0:[]}[parts]
+ def generate(kind):
+    project=parent/("uat-"+kind)
+    cli=['python3','-B','scripts/arunika.py']
+    subprocess.run([*cli,'new',project,kind,'--preset',kind],cwd=parent/K,check=True)
+    subprocess.run([*cli,'build',project],cwd=parent/K,check=True)
+    assert (project/'dist/web/index.html').is_file()
  extract('Skill.zip')
+ generate('rpg')
  check(12)
  order=sorted(Path('paket').glob('*.zip'))
  for i in (1,5):extract(order[i]);check(12-(1 if i==1 else 2))
  for i,p in enumerate(order):
     if i not in (1,5):extract(p)
+ generate("racing")
  assert len(order)==12 and seen==tracked
  check(0)
  print(len(seen),'anggota unik dari 13 ZIP, persis checkout')

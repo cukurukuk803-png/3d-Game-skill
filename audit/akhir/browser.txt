@@ -1,8 +1,8 @@
 python3 -B tests/browser.py
-/tmp/tmprzke5j8h/editor-blank
-/tmp/tmprzke5j8h/editor-blank/dist/web
-/tmp/tmprzke5j8h/editor-visual-novel
-/tmp/tmprzke5j8h/editor-visual-novel/dist/web
+/tmp/tmp4mpm221q/editor-blank
+/tmp/tmp4mpm221q/editor-blank/dist/web
+/tmp/tmp4mpm221q/editor-visual-novel
+/tmp/tmp4mpm221q/editor-visual-novel/dist/web
 Editor OK
 blank OK
 platformer OK
@@ -16,3 +16,109 @@ horror OK
 visual-novel OK
 survival OK
 tower-defense OK
+
+python3 -B tests/browser.py --adventure ../penjaga-pijar ../bukti
+{
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "title": "Penjaga Pijar",
+  "theme": "adventure",
+  "cameraRadians": 0.24000000000000002,
+  "hp": 101,
+  "enemyHp": [
+    0,
+    48
+  ],
+  "seen": {
+    "player0": {
+      "Idle_Loop": {
+        "library": "ual1",
+        "seconds": 0.1
+      },
+      "Melee_Hook": {
+        "library": "ual2",
+        "seconds": 0.4166999999999971
+      },
+      "Walk_Loop": {
+        "library": "ual1",
+        "seconds": 0.25104875400385407
+      },
+      "Sprint_Loop": {
+        "library": "ual1",
+        "seconds": 0.2610317105329452
+      },
+      "Jump_Loop": {
+        "library": "ual1",
+        "seconds": 0.5167000000000044
+      },
+      "Hit_Knockback": {
+        "library": "ual2",
+        "seconds": 0.30000000000000004
+      }
+    },
+    "enemy1": {
+      "Idle_Loop": {
+        "library": "ual1",
+        "seconds": 0.016700000000004364
+      },
+      "Walk_Loop": {
+        "library": "ual1",
+        "seconds": 0.4402154736684817
+      },
+      "Melee_Hook": {
+        "library": "ual2",
+        "seconds": 0.4
+      },
+      "Hit_Knockback": {
+        "library": "ual2",
+        "seconds": 0.30000000000000004
+      },
+      "Death01": {
+        "library": "ual1",
+        "seconds": 0.4166999999999971
+      }
+    },
+    "enemy2": {
+      "Idle_Loop": {
+        "library": "ual1",
+        "seconds": 0.016666666666666666
+      },
+      "Walk_Loop": {
+        "library": "ual1",
+        "seconds": 1.1662577240031076
+      }
+    }
+  },
+  "ui": [
+    {
+      "path": "assets/kenney/adventure/panel_brown_dark_corners_a.png",
+      "width": 64,
+      "height": 64,
+      "styled": 15
+    },
+    {
+      "path": "assets/kenney/adventure/button_brown.png",
+      "width": 48,
+      "height": 24,
+      "styled": 20
+    },
+    {
+      "path": "assets/kenney/adventure/button_red.png",
+      "width": 48,
+      "height": 24,
+      "styled": 7
+    },
+    {
+      "path": "assets/kenney/adventure/panel_brown_dark.png",
+      "width": 64,
+      "height": 64,
+      "styled": 4
+    },
+    {
+      "path": "assets/kenney/adventure/minimap_icon_jewel_yellow.png",
+      "width": 16,
+      "height": 16,
+      "styled": 4
+    }
+  ],
+  "errors": []
+}

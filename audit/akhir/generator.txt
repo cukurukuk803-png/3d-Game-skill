@@ -12,6 +12,27 @@ test_sourcing (__main__.Generator.test_sourcing) ... ok
 test_styles (__main__.Generator.test_styles) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 17.701s
+Ran 11 tests in 766.833s
+
+OK
+
+python3 -B tests/generator.py Generator.test_required_archives Generator.test_sketchfab_credential_boundary Generator.test_themes_and_exemptions Generator.test_no_silent_substitution
+test_required_archives (__main__.Generator.test_required_archives) ... ok
+test_sketchfab_credential_boundary (__main__.Generator.test_sketchfab_credential_boundary) ... ok
+test_themes_and_exemptions (__main__.Generator.test_themes_and_exemptions) ... ok
+test_no_silent_substitution (__main__.Generator.test_no_silent_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 146.569s
+
+OK
+
+python3 -B tests/generator.py Generator.test_planner Generator.test_themes_and_exemptions Generator.test_no_silent_substitution
+test_planner (__main__.Generator.test_planner) ... ok
+test_themes_and_exemptions (__main__.Generator.test_themes_and_exemptions) ... ok
+test_no_silent_substitution (__main__.Generator.test_no_silent_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 137.729s
 
 OK

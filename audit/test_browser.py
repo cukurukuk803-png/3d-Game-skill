@@ -28,7 +28,7 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
  for kind in PRESETS:
     log=[]
     page=browser.new_page(has_touch=True, viewport=dict(width=640,height=480))
-    page.set_default_timeout(18000)
+    page.set_default_timeout(45000)
     page.on('pageerror',lambda err:log.append(str(err)[:170]))
     page.on('console',lambda msg:log.append(msg.text[:170]) if msg.type=='error' else None)
     try:
@@ -43,6 +43,8 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
         page.goto(url)
         def mode(name):
             page.wait_for_selector(f'main[data-mode="{name}"]',state='attached')
+        mode('start')
+        page.locator('#start').tap()
         mode('play')
         renderer=page.evaluate("""()=>{const gl=document.querySelector('canvas').getContext('webgl2')
           return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}""")
@@ -56,6 +58,8 @@ with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
         tap('pause'); mode('pause')
         tap('restart');mode('confirm')
         with page.expect_navigation():tap('erase')
+        mode('start')
+        page.locator('#start').tap()
         mode('play')
         assert not log,log
         print(kind,'plan/new/build SwiftShader win lost resize touch restart no-console-errors',flush=True)

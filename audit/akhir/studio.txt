@@ -7,6 +7,6 @@ test_search (__main__.Studio.test_search) ... ok
 test_topics (__main__.Studio.test_topics) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 2.996s
+Ran 6 tests in 7.807s
 
 OK

@@ -121,3 +121,46 @@ Perubahan di `audit-total` ini berfokus pada pemilihan panduan dan modul. Batas 
 - Panduan pertama dari `plan` dan `route` cocok untuk delapan pemeriksaan langsung. Tiga kumpulan lama tetap identik (150, 30 dan 30 baris). Versi 30 kasus yang menghapus duplikat setelah normalisasi juga tetap tepat. Hasil tes Studio 6/6, generator 11/11, Node 29/29.
 - `Skill.zip` diperbarui. Verifikasi arsip mencocokkan 13 ZIP distribusi dan pemeriksaan integritas meliputi 87.697 hash. Pada ekstraksi bersih, hasil 50 prompt identik dengan checkout saat hanya inti terpasang maupun setelah menambahkan `paket/02-gameplay.zip`. Untuk tiga permintaan utama, indikator `missing` menunjuk paket itu sebelum pemasangan dan hilang setelahnya.
 - Validasi akhir mencocokkan 193.104 entri ledger, termasuk empat berkas baru untuk uji ini. Semua entri memiliki status. Saat menambah kosakata berikutnya, jalankan ulang `audit/test_gaul.py` dan ketiga kumpulan lama sebelum mengemas ulang.
+
+## 15 • Aset wajib generator
+
+- Keempat arsip asli di akar disertakan juga di Skill.zip. Masing-masing menyatakan CC0 dalam License.txt. SHA-256 terkunci di `scripts/sourcing.py`. `new` memasang kedua GLB non-root-motion beserta PNG untuk lima peran kontrol per tema dan keempat lisensi. Ekspor hanya menyertakan tema terpilih. Pengecualian animasi terbatas pada mobil tanpa manusia dan bidak kartu dalam preset blank tanpa humanoid.
+- `scripts/arunika.py build` menguji HTML sementara pada Chromium dengan SwiftShader. Uji ini menggerakkan setiap aktor melalui idle, jalan, lari, serang, kena pukul dan mati sambil memeriksa AnimationAction, bobot dan perubahan kuaternion tulang. UI diverifikasi dari gambar yang didekode dan gaya kontrol. Pengujian mutasi menolak pemain primitif, pengendali yang terkunci di idle dan tombol tanpa gambar, selain berkas hilang, rig dimatikan atau nama klip rusak. Penempatan properti mengikuti koordinat dunia yang juga dipakai untuk tabrakan.
+- `SKETCHFAB_API_TOKEN` tidak tersedia di sesi pengujian. Akses API langsung **BELUM-DIVERIFIKASI**. Respons pencarian dan unduhan disimulasikan dengan GLB lokal. Tes memastikan kredensial sementara hanya diberikan kepada API, tidak masuk URL, keluaran maupun proyek. Tes juga memeriksa mode produksi, kegagalan unduh, kehadiran model lingkungan dan properti di scene, serta penolakan properti yang dihapus.
+- Contoh Penjaga Pijar dibangun dari direktori kosong. Ekspor web, desktop dan Android melewati pemeriksaan runtime HTML. Kompilasi APK dan perangkat fisik **BELUM-DIVERIFIKASI**. Sampel sumber dan tangkapan layar diperbarui di `examples/`. Enam contoh HTML lainnya masuk paket 01, sedangkan galeri scans dan pbr masuk paket 06. Checkout lengkap mempertahankan jalur aslinya.
+- Pindai nama ulang juga mengidentifikasi delapan jalur berkas laporan lama yang memakai nama perangkat Windows NUL. Lihat PLATFORM.csv. Jalur ini berada di audit/, di luar distribusi skill.
+
+### Permainan dengan input pengguna yang disimulasikan
+
+Perintah berikut dijalankan dari arunika-3d memakai direktori baru. Untuk uji ulang, kosongkan variabel kredensial di lingkungan uji offline. Skrip menghasilkan dua screenshot desktop, satu tampilan sentuh dan runtime.json di direktori bukti.
+
+```sh
+python3 -B scripts/arunika.py new ../penjaga-pijar "Game petualangan RPG fantasi di pulau dengan mercusuar, dua musuh dan tiga lentera" --preset rpg --camera third
+python3 -B scripts/arunika.py build ../penjaga-pijar
+python3 -B tests/browser.py --adventure ../penjaga-pijar ../bukti
+```
+
+Sesi pertama kehabisan waktu menunggu serangan sesudah melompat. Uji ulang menekan F sebelum bergerak dan menunggu waktu pemulihan serangan. Posisi, HP dan pose tidak disetel langsung oleh tes ini. Kamera berubah 0,24 radian setelah seretan mouse. HP pemain berubah dari 110 ke 101 dan dua musuh berakhir pada 0 dan 48 HP. Tidak ada error konsol. Hasil ini mencatat satu pertarungan dan pemeriksaan kontrol. Tes sesi per preset menguji kondisi menang dan kalah secara terpisah.
+
+| Aktor | Klip yang teramati aktif pada mixer |
+|---|---|
+| Pemain | Idle_Loop, Walk_Loop, Sprint_Loop, Jump_Loop, Melee_Hook, Hit_Knockback |
+| Musuh 1 | Idle_Loop, Walk_Loop, Melee_Hook, Hit_Knockback, Death01 |
+| Musuh 2 | Idle_Loop, Walk_Loop |
+
+Melee_Hook dan Hit_Knockback berasal dari UAL 2. Lima klip lainnya berasal dari UAL 1. Setiap pustaka berisi 43 klip. Gambar berikut terdekode dari `assets/kenney/adventure/`. Hitungan elemen juga mencakup panel yang tersembunyi.
+
+| PNG | Piksel | Elemen dengan gambar tersebut |
+|---|---:|---:|
+| panel_brown_dark_corners_a.png | 64 × 64 | 15 |
+| button_brown.png | 48 × 24 | 20 |
+| button_red.png | 48 × 24 | 7 |
+| panel_brown_dark.png | 64 × 64 | 4 |
+| minimap_icon_jewel_yellow.png | 16 × 16 | 4 |
+
+### Verifikasi paket
+
+- [Ekstraksi](akhir/ekstrak.txt) menghasilkan 87.702 berkas unik identik dengan checkout dari 13 ZIP. Generator membuat dan membangun RPG dari inti saja dan balapan dari instalasi lengkap. Keempat [uji kehilangan ZIP](akhir/integritas.txt) menghentikan generator. Pemeriksaan kit mencocokkan 87.697 hash.
+- [Browser](akhir/browser.txt) memeriksa editor serta 12 preset pada SwiftShader. [Generator](akhir/generator.txt) menjalankan 11 kasus lama, empat kasus baru dan pengulangan tiga kasus setelah penyempurnaan audit PNG dan deteksi genre. Semua perintah tersebut keluar dengan kode 0. Tes Node memeriksa kondisi menang dan kalah, serta kontak dengan pohon dan batu pada kedua preset berbukit. Seluruh 29 tes npm dan enam tes Studio lulus.
+- [Inspeksi kode dalam arsip](akhir/arsip-kode.txt) memeriksa 177 berkas. Teks lisensi asli ikut disalin ke panel kredit HTML. Spasi dan tab penutup baris milik lisensi ikut terbawa.
+- [Ledger terkini](akhir/validasi.txt) mencakup 194.655 entri termasuk salinan bertingkat. Hasil 150 prompt awal, 30 regresi, 30 kasus terpisah dan 50 percakapan tetap identik. Label pemeriksaan statis, GPU dan layanan pada materi hulu tetap berlaku.

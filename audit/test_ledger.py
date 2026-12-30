@@ -68,8 +68,8 @@ def inspect(path,b,problem='',extra=''):
     origin='/'.join(parts[:3])
     group=parts[2] if len(parts)>2 and parts[0]=='studio' else parts[1] if len(parts)>1 and parts[0]=='studio-lokal' else 'inti'
     src=source_map.get(group,'/'.join(parts[1:3]) if rel.startswith('sources/') else 'Arunika')
-    if path.startswith('Universal'):src='Quaternius'
-    if path.startswith('kenney_'):src='Kenney'
+    if path.removeprefix('Skill.zip!/').startswith('Universal'):src='Quaternius'
+    if path.removeprefix('Skill.zip!/').startswith('kenney_'):src='Kenney'
     ext=Path(path.split('!/')[-1]).suffix.lower().lstrip('.') or 'data'
     digest=hashlib.sha256(b).hexdigest()
     note='sha256='+digest
@@ -115,7 +115,7 @@ def inspect(path,b,problem='',extra=''):
         if rel.startswith('studio-lokal/'):license_ref='lokal, hak individual belum terbukti, lihat FILE-HULU.csv'
         if src in ('Kenney','Quaternius'):
             license_ref='CC0, License.txt dalam paket'
-            ref='arsip opsional, impor manual (KREDIT.md)'
+            ref='scripts/sourcing.py required + KREDIT.md, sumber CC0 wajib untuk new'
         if ext=='zip' and extra:test+='; '+extra
         if path=='Skill.zip' or path.startswith('paket/') and '!/' not in path:ref='tests/archive.py dan audit/test_install.py'
         binrow.writerow([path,src,digest,license_ref,ref,test])

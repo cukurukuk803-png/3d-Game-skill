@@ -1,3 +1,7 @@
 Ditolak sesuai harapan ['SHA256SUMS']
 Ditolak sesuai harapan ['studio/02-gameplay/SHA256SUMS']
 Ditolak sesuai harapan ['studio/02-gameplay/INDEX.md']
+Generator menolak kehilangan Universal Animation Library 2_Standard_.zip
+Generator menolak kehilangan Universal Animation Library_Standard_.zip
+Generator menolak kehilangan kenney_ui-pack-adventure.zip
+Generator menolak kehilangan kenney_ui-pack-space-expansion.zip

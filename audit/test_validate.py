@@ -46,5 +46,6 @@ with open('audit/akhir/status.txt') as f:
  assert len(status)==11 and all(t.startswith('0 ') for t in status),status
  print('11 perintah akhir, 0 gagal')
 assert len([line for line in Path('audit/akhir/browser-12.txt').read_text().splitlines() if line.endswith('no-console-errors')])==12
-assert len(list(csv.DictReader(open('audit/ARSIP-KODE.csv'))))==176
-print('12 browser software dan 176 analisis sintaks anggota ZIP terlampir')
+syntax=list(csv.DictReader(open('audit/ARSIP-KODE.csv')))
+assert len(syntax)==177 and all(row['hasil']=='OK' for row in syntax)
+print('12 browser software dan 177 analisis sintaks anggota ZIP terlampir')

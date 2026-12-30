@@ -1,5 +1,5 @@
-ledger 193104 file 102875 dalam arsip 90229 tanpa status 0 Counter({'BELUM-DIVERIFIKASI': 152119, 'BUTUH-LAYANAN': 31205, 'BUTUH-GPU': 8823, 'OK': 956, 'BERMASALAH': 1})
-Skill.zip file 7503 bersama arsip bertingkat 7503
+ledger 194655 file 102875 dalam arsip 91780 tanpa status 0 Counter({'BELUM-DIVERIFIKASI': 153666, 'BUTUH-LAYANAN': 31205, 'BUTUH-GPU': 8823, 'OK': 960, 'BERMASALAH': 1})
+Skill.zip file 7470 bersama arsip bertingkat 9002
 Universal Animation Library 2_Standard_.zip file 13 bersama arsip bertingkat 13
 Universal Animation Library_Standard_.zip file 9 bersama arsip bertingkat 9
 arunika-3d/studio-lokal/babylon/packages/tools/babylonServer/public/babylonUsdImporter/testAssets/instances.usdz file 1 bersama arsip bertingkat 1
@@ -28,15 +28,15 @@ arunika-3d/studio-lokal/playwright/tests/assets/trace-remote-time-diff.zip file 
 arunika-3d/studio-lokal/trellis/dataset_toolkits/blender_script/io_scene_usdz.zip file 11 bersama arsip bertingkat 11
 arunika-3d/studio-lokal/trellis2/data_toolkit/blender_script/io_scene_usdz.zip file 11 bersama arsip bertingkat 11
 arunika-3d/studio-lokal/unirig/blender/add-on-vrm-v2.20.77_modified.zip file 123 bersama arsip bertingkat 123
-examples/Penjaga-Pijar-source.zip file 94 bersama arsip bertingkat 94
+examples/Penjaga-Pijar-source.zip file 109 bersama arsip bertingkat 109
 kenney_ui-pack-adventure.zip file 393 bersama arsip bertingkat 393
 kenney_ui-pack-space-expansion.zip file 1117 bersama arsip bertingkat 1117
-paket/01-produksi.zip file 5632 bersama arsip bertingkat 5632
+paket/01-produksi.zip file 5638 bersama arsip bertingkat 5638
 paket/02-gameplay.zip file 1295 bersama arsip bertingkat 1295
 paket/03-engine.zip file 24850 bersama arsip bertingkat 24850
 paket/04-web.zip file 20284 bersama arsip bertingkat 20284
 paket/05-blender.zip file 337 bersama arsip bertingkat 337
-paket/06-aset.zip file 5463 bersama arsip bertingkat 5463
+paket/06-aset.zip file 5494 bersama arsip bertingkat 5494
 paket/07-audio.zip file 1743 bersama arsip bertingkat 1743
 paket/08-qa.zip file 3995 bersama arsip bertingkat 3995
 paket/09-dunia.zip file 2139 bersama arsip bertingkat 2139
@@ -50,4 +50,4 @@ Identik buta 30
 Identik gaul 50
 47 total per sumber cocok
 11 perintah akhir, 0 gagal
-12 browser software dan 176 analisis sintaks anggota ZIP terlampir
+12 browser software dan 177 analisis sintaks anggota ZIP terlampir
