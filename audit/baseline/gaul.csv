@@ -1,0 +1,51 @@
+kelompok,prompt,skills,routes,hasil
+ponsel,biar main di hp kentang tetep lancar dong,,"Pertarungan, Platform","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,HP gue gampang panas pas buka gamenya,,"Pertarungan, Platform","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,mau bikin versi hp buat adek gw,,"Pertarungan, Platform","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,bisa gak ini jalan di hape jadul?,,Karakter,"perlu game-mobile-touch-perf, perlu Platform"
+ponsel,tolong bikin enteng buat hp ram 2 giga,,"Pertarungan, Platform","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,ngeframe parah kalo di HP android,,"Platform, Pertarungan","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,"buat hp, joystick sentuhnya kegedean nih",,"Antarmuka, Pertarungan, Platform","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,menu kepotong di layar hp kecil,game-ui-ux,"Pertarungan, Antarmuka, Platform","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,main di hp kok ngelag ya,,"Pertarungan, Platform","perlu game-mobile-touch-perf, hindari Pertarungan"
+ponsel,game buat handphone biar irit batre,,,"perlu game-mobile-touch-perf, perlu Platform"
+nyawa,hp musuh kok ga abis abis?,game-ai-npc-behavior,"Pertarungan, NPC, Platform",hindari Platform
+nyawa,darah boss sisa 3 HP masih tebel bet,,"Pertarungan, Platform",hindari Platform
+nyawa,bar hp player ga nongol di hud,game-ui-ux,"Karakter, Pertarungan, Antarmuka",OK
+nyawa,abis minum potion hp gw malah turun,,"Pertarungan, Platform",hindari Platform
+nyawa,max HP naik tiap naik level dong,§3 • Levelling curves,"Level, Pertarungan, Platform",hindari Platform
+nyawa,bikin regen hp pelan pas diem,,"Pertarungan, Platform",hindari Platform
+campur,di hp gue bar HP karakter suka ilang,,"Karakter, Animasi, Pertarungan","perlu game-mobile-touch-perf, perlu Platform"
+campur,mau combat di hp pake touch doang,game-combat-feel-qa,"Pertarungan, Antarmuka, Platform",perlu game-mobile-touch-perf
+tabrakan,bug nih karakter suka nembus dinding,,"Karakter, Animasi, Perbaikan","perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,mobil gw bablas lewat pagar kayak ga ada apa apa,racing.md,Kendaraan,"perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,player bisa jalan ngelewatin tembok utuh,,Karakter,"perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,kok pelurunya tembus tembok padahal beton?,,,"perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,lari kenceng dikit malah nerobos pintu tertutup,,Karakter,"perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,pas dash suka nyelonong nembus batu,,,"perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,karakter gw jatoh nembus lantai mulu,,"Karakter, Animasi","perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,bola kadang lolos dari collider tipis,,,"perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,ini npc nyangkut di dalem tembok,game-ai-npc-behavior,NPC,"perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,bantu fix player clipping through walls dong,,"Karakter, Perbaikan","perlu ^physics-tuning, perlu ^Fisika"
+tabrakan,"unity nih, mobilnya tembus pembatas jalan",scenario-unity-architecture,,perlu ^unity-physics
+tabrakan,di godot kenapa badan gue nembus pintu sih,scenario-godot-architecture,,perlu ^godot-physics
+rasa,bikin pukulannya lebih berasa dong,,,"perlu ^game-feel, perlu ^Game feel"
+rasa,pas nonjok kok hambar banget ya,,,"perlu ^game-feel, perlu ^Game feel"
+rasa,pengen tendangan gue kerasa berat,,,"perlu ^game-feel, perlu ^Game feel"
+rasa,tebasan pedangnya kurang nampol nih,ink-slash,,"perlu ^game-feel, perlu ^Game feel"
+rasa,impact tinjunya kayak kapas wkwk,,,"perlu ^game-feel, perlu ^Game feel"
+rasa,biar mukul musuh tuh ada bobotnya,game-ai-npc-behavior,"Pertarungan, NPC","perlu ^game-feel, perlu ^Game feel"
+rasa,combat udah jalan tapi hitnya kurang nendang,game-combat-feel-qa,"Karakter, Pertarungan","perlu ^game-feel, perlu ^Game feel"
+rasa,kasih screen shake dikit pas kena hit,,,"perlu ^game-feel, perlu ^Game feel"
+rasa,biar lompat terus landing berasa mantap,platformer,Karakter,"perlu ^game-feel, perlu ^Game feel"
+rasa,"tembakan gue flat banget, kasih feedback dong",,Pertarungan,"perlu ^game-feel, perlu ^Game feel"
+kontrol,damage pukulan gw naikin jadi 25 dong,§2 • Damage formulas,Pertarungan,OK
+kontrol,kamera ngikutin jagoan dari belakang dong,camera-systems,Kamera,OK
+kontrol,combat gw butuh sistem parry nih,game-combat-feel-qa,Pertarungan,OK
+kontrol,cari tekstur tembok bata dong,,"Aset, Kendaraan",OK
+kontrol,kaca jendelanya mau dibikin tembus pandang,,,OK
+kontrol,target skor akhirnya tembus seribu cuy,,,OK
+kontrol,lag di hp kerasa banget pas loading,,"Pertarungan, Platform, Perbaikan",OK
+kontrol,harga item di toko kerasa mahal bgt,"game-economy-balance-sheet, §5 • Inventory and equipment",Barang,OK
+kontrol,bikin counter php buat situs gw,,,OK
+kontrol,collision bola sama lantai masih aneh nih,physics-tuning,,perlu ^Fisika
