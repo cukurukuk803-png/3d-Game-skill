@@ -9,7 +9,38 @@ export const el = (id) => document.getElementById(id)
 const set = (id, s) => {
   if (el(id).textContent !== s) el(id).textContent = s
 }
-export function ui(g, cfg, preferences, controls, command) {
+// Decode before enabling the controls. The same URLs drive the CSS and the live check.
+export async function skinUI(config) {
+  const sheet = document.documentElement.style
+  const images = {}
+  document.body.dataset.theme = config.uiPack
+  for (const key of ['panel', 'button', 'primary', 'stick', 'gem']) {
+    const id = 'ui_' + key, image = new Image()
+    image.src = window.ASSETS?.[id] ?? config.required[id]
+    try { await image.decode() } catch { throw Error('Gambar Kenney gagal: ' + id) }
+    sheet.setProperty('--ui-' + key, 'url("' + image.src + '")')
+    images[key] = image
+  }
+  function check() {
+    for (const [selector,key] of [
+      ['section,#quest,#stats,#hints,#prompt,#toast,#target','panel'],
+      ['button:not(.main),select,summary,kbd,input[type=range]','button'],
+      ['button.main,#stick i','primary'], ['#stick,progress','stick'],
+      ['#crest,#dots i','gem'],
+    ]) {
+      const nodes = document.querySelectorAll(selector)
+      if (!nodes.length || !images[key].naturalWidth) throw Error('UI Kenney hilang: ' + key)
+      for (const node of nodes)
+        if (!getComputedStyle(node).backgroundImage.includes(images[key].src))
+          throw Error('UI tanpa Kenney: ' + (node.id || node.tagName))
+    }
+  }
+  return {images, check}
+}
+
+export function ui(g, cfg, preferences, controls, command, skin) {
+  set('coverTitle', cfg.title)
+  set('coverGoal', cfg.goal)
   const panels = screen(document.querySelector('main')),
     settings = preferences.data,
     p = g.state.player
@@ -210,6 +241,7 @@ export function ui(g, cfg, preferences, controls, command) {
       set('message', '')
       options()
     }
+    skin.check()
     if (mode === 'result') {
       const reward = cfg.quest.rewards?.[g.state.quest.branch]
       set('ending', t(g.state.result))

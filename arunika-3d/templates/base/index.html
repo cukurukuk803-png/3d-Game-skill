@@ -38,9 +38,61 @@ details{margin:.9rem 0}summary{cursor:pointer;color:var(--gold);padding:.45rem 0
 }
 #novel{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);width:min(90vw,640px);max-height:65vh}
 #novel button{margin:.2em}#novel details{margin-bottom:0}
+/* Kenney PNG skins. Keep text and focus rings independent of the artwork. */
+:root{--shade:linear-gradient(#23151c59,#140e1c8a)}
+body[data-theme=space]{--shade:linear-gradient(#08223677,#04152abb)}
+section,#quest,#stats,#hints,#prompt,#toast,#target{
+ background:var(--shade),var(--ui-panel) center/100% 100% no-repeat;
+ background-color:transparent;border:0;box-shadow:0 5px 14px #0c152944;
+ text-shadow:0 1px 3px #180f18;border-radius:8px}
+button,button.main,select,summary,kbd,input[type=range],#stick i{
+ background:linear-gradient(#190a111c,#180e243b),var(--ui-button) center/100% 100% no-repeat;
+ border:0;border-radius:4px;color:#fff6db;text-shadow:0 1px 2px #211220;
+ box-shadow:0 2px 5px #160d1224}
+button.main,#stick i{background-image:linear-gradient(#27080a14,#28000029),var(--ui-primary)}
+summary{padding:.6em 1em}
+select option{background:#25212b;color:#fff}
+#stick,progress{background:var(--ui-stick) center/100% 100% no-repeat}
+#stick,#stick i{border-radius:50%}
+progress{appearance:none}progress::-webkit-progress-bar{background:transparent}
+progress::-webkit-progress-value{background:var(--fill,#ffcf5e) var(--ui-primary) center/100% 100%;background-blend-mode:luminosity}
+#crest,#dots i,#dots .lit{display:inline-block;background:var(--ui-gem) center/contain no-repeat;border:0;transform:none;width:15px;height:15px;opacity:.45}
+#dots .lit,#crest{opacity:1}
+#crest{width:38px;height:38px;filter:drop-shadow(0 2px 4px #210f10)}
+main [data-panel=start][data-panel]{background:linear-gradient(90deg,#0b1225c9,transparent 80%);place-items:center start;backdrop-filter:none;padding:5vw}
+[data-panel=start] section{width:min(90vw,390px);text-align:center;padding:clamp(1rem,4vw,2.6rem);box-shadow:0 14px 56px #12121e66}
+#coverTitle{font:700 clamp(2.1rem,5vw,3.1rem)/1.03 Georgia,serif;letter-spacing:-.03em;color:#fff4d2;margin:.42em 0}
+#coverGoal{font-size:1.02rem;line-height:1.48;text-wrap:balance;margin-bottom:1.6em}
+#start{width:100%;font-size:1.08rem;padding:1em}
+#quest{padding:1.12em 1.45em}
+#hints{gap:.6em;padding:.9em 1.4em}
+#quest,#stats,#hints,#prompt,#target,#toast{pointer-events:none}
+#quest,#stats,#hints,#prompt,#target,#toast,section,button,kbd,select,summary{image-rendering:pixelated}
+nav button{color:#48291a;text-shadow:none;border-radius:6px}
+body[data-theme=adventure] :is(button:not(.main),kbd,select,summary){color:#382110;text-shadow:none}
+body[data-theme=space] nav button{color:white}
+body[data-theme=adventure] :is(#stats,#hints,#prompt,#target,#toast){background-image:var(--shade),var(--ui-panel);background-size:100%,125% 160%;background-position:center}
+body[data-theme=adventure] #quest{padding-inline:1.85rem}
+@media(max-width:790px),(pointer:coarse){body[data-theme=adventure] #quest{padding-inline:1.1rem}}
+@media(min-width:791px) and (pointer:fine){#prompt{bottom:calc(4vh + 3.8rem)}}
+@media(max-width:650px){main [data-panel=start][data-panel]{place-items:end center}}
+@media(max-width:790px),(pointer:coarse){
+ #quest{padding:.62rem .88rem}
+ #stats{top:calc(3vh + 108px)}
+ #hints{display:none}
+ #buttons button{min-height:45px}
+}
+@media(max-height:530px){
+ [data-panel=start] section{padding:1em 1.6em}
+ #coverTitle{font-size:2rem;margin:.25em}
+ #coverGoal{margin-bottom:.7em}
+ #crest{width:25px;height:25px}
+ #start{padding:.75em}
+}
 </style></head><body><canvas id="world"></canvas>
 <main>
 <div data-panel="loading"><section><small>Arunika · 3D</small><h2 id="loadingText">Memuat permainan</h2><progress id="loading" max="100" value="8"></progress></section></div>
+<div data-panel="start" hidden><section><span id="crest" aria-hidden="true"></span><h2 id="coverTitle"></h2><p id="coverGoal"></p><button id="start" class="main" data-command="play">Mulai bermain</button></section></div>
 <div data-panel="play" hidden>
 <section id="novel" hidden></section>
 <div id="quest"><small id="phase"></small><h1 id="title"></h1><div id="counter"><span id="dots"></span><span id="objective"></span></div></div>

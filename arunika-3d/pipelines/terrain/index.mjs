@@ -31,25 +31,92 @@ export function ground(seed){
  return (x,z)=>.22*Math.sin(x*.33+seed)*Math.cos(z*.3)+.15*Math.sin(z*.37)
  -T.MathUtils.smoothstep(Math.abs(x),8,15)*(.32+.99*Math.cos(x*.074+z*.105))
 }
-export function tiles(height,cfg,low=false){
+// Physics samples the same seeded world as the renderer, including unloaded tiles.
+export function obstacles(cfg, height) {
+  const excluded = [cfg.spawn, cfg.home, ...cfg.beacons, ...cfg.enemies]
+  const cache = new Map()
+  function tile(i, j) {
+    const key = i + ',' + j
+    if (cache.has(key)) return cache.get(key)
+    const rows = []
+    const rand = seed(cfg.seed + Math.imul(i,747796405) + Math.imul(j,2891336453))
+    for (let n = 0; n < 43; n++) {
+      const x = (i + rand()) * 24, z = (j + rand()) * 24, h = height(x,z)
+      if (h < -0.18 || Math.abs(x) < 3.4 ||
+          excluded.some(([a,b]) => Math.hypot(x-a,z-b) < 3.6)) continue
+      const s = .65 + rand()*.9, tree = n % 4 === 0
+      rows.push({x,z,h,s,n,tree,radius:s*(tree ? .16 : .38),yaw:rand()*6})
+    }
+    cache.set(key, rows)
+    return rows
+  }
+  const fixed = []
+  if (cfg.surface === 'track') {
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8
+      fixed.push({x:24*Math.sin(a), z:24*Math.cos(a), tree:true, radius:1.35})
+    }
+  }
+  if (cfg.sketchfab) {
+    for (const [key,dx] of [['environment', -5], ['prop', 5]]) {
+      const x = cfg.spawn[0]+dx, z = cfg.spawn[1]-4
+      fixed.push({key,x,z,tree:dx<0,radius:dx<0 ? 1 : .8,
+        h:cfg.surface === 'sky' ? cfg.platforms[0][2] : height(x,z)})
+    }
+  }
+  function nearby(x,z) {
+    const items = [...fixed]
+    if (cfg.surface === 'hills')
+      for (let i=Math.floor((x-2)/24); i<=Math.floor((x+2)/24); i++)
+        for (let j=Math.floor((z-2)/24); j<=Math.floor((z+2)/24); j++)
+          items.push(...tile(i,j))
+    return items
+  }
+  function move(body, from, radius=.36) {
+    const dx=body.x-from.x, dz=body.z-from.z
+    const distance=Math.hypot(dx,dz)
+    // A respawn is a teleport, not a sweep through the whole level.
+    if (!distance || distance > 10) return
+    const steps=Math.ceil(distance/.2)
+    let x=from.x, z=from.z
+    for(let step=0;step<steps;step++) {
+      x+=dx/steps
+      z+=dz/steps
+      const local=nearby(x,z)
+      for(let pass=0;pass<3;pass++) {
+        let contact=false
+        for(const o of local) {
+          const ax=x-o.x, az=z-o.z, limit=o.radius+radius
+          if(ax*ax+az*az >= limit*limit) continue
+          const d=Math.hypot(ax,az)
+          x=o.x+(d ? ax/d : 1)*limit
+          z=o.z+(d ? az/d : 0)*limit
+          contact=true
+        }
+        if(!contact)break
+      }
+    }
+    body.x=x
+    body.z=z
+  }
+  return {tile, fixed, move}
+}
+export function tiles(height,cfg,low=false,field=obstacles(cfg,height)){
  const mat=new T.MeshLambertMaterial({vertexColors:true,flatShading:true}),solid=new T.MeshLambertMaterial({flatShading:true})
  const trunk=new T.CylinderGeometry(.086,.16,1,6),crown=new T.IcosahedronGeometry(1,0),stone=new T.DodecahedronGeometry(1,0)
- const excluded=[cfg.spawn,cfg.home,...cfg.beacons]
  function load({i,j,size}){
   const node=new T.Group(),x=(i+.5)*size,z=(j+.5)*size
   node.position.set(x,0,z)
   const fine=terrain(size,x,z,low?12:24,height),coarse=terrain(size,x,z,6,height)
   const floor=levels([[new T.Mesh(fine,mat),0],[new T.Mesh(coarse,mat),32]])
   floor.children.forEach(m=>m.receiveShadow=true);node.add(floor)
-  const rand=seed(cfg.seed+Math.imul(i,747796405)+Math.imul(j,2891336453)),logs=[],leaves=[],rocks=[]
-  for(let n=0;n<(low?31:53);n++){
-   const u=rand()*size-size/2,v=rand()*size-size/2,h=height(x+u,z+v)
-   if(h<-.18||Math.abs(x+u)<3.4||excluded.some(([a,b])=>Math.hypot(x+u-a,z+v-b)<3.6))continue
-   const s=.65+rand()*.9
-   if(n%4===0){
+  const logs=[],leaves=[],rocks=[]
+  for(const {x:wx,z:wz,n,s,h,tree,yaw} of field.tile(i,j)){
+   const u=wx-x,v=wz-z
+   if(tree){
     logs.push({position:[u,h+s,v],scale:[s,2*s,s],color:palette.bark})
-    for(let k=0;k<2;k++)leaves.push({position:[u+k*.46,h+s*(2.6-k*.67),v],scale:[s*1.14,s*1.25,s],yaw:rand()*6,color:[0x3a9b79,0x207466,0x96c765,0x53a96a][n%3+k]})
-   }else rocks.push({position:[u,h,v],scale:[s*.38,s*.32,s*.32],yaw:rand()*6,color:n%2?palette.stone:0xb6d874})
+    for(let k=0;k<2;k++)leaves.push({position:[u+k*.46,h+s*(2.6-k*.67),v],scale:[s*1.14,s*1.25,s],yaw,color:[0x3a9b79,0x207466,0x96c765,0x53a96a][n%3+k]})
+   }else rocks.push({position:[u,h,v],scale:[s*.38,s*.32,s*.32],yaw,color:n%2?palette.stone:0xb6d874})
   }
   const batches=[]
   for(const [geo,poses] of [[trunk,logs],[crown,leaves],[stone,rocks]]){

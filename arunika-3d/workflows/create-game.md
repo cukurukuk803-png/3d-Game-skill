@@ -1,7 +1,7 @@
 # Membuat proyek
 
 1. Tentukan engine dari proyek pengguna. Untuk greenfield, buka [matriks pilihan](engines.md). Periksa batas platform, dukungan WebGL 2, instalasi lokal dan format akhir.
-2. Jalankan dari direktori skill. Ganti ../proyek dengan folder baru di luar skill.
+2. Pastikan [keempat arsip CC0](../SKILL.md#aset-wajib-generator) berada di induk folder skill. Jalankan dari direktori skill. Ganti ../proyek dengan folder baru di luar skill.
 
 ```sh
 python3 scripts/arunika.py plan "RPG pulau dengan dialog dan patroli NPC" --target web

@@ -81,5 +81,7 @@
   "goal": "Lompat ke empat pulau. Setiap pendaratan menjadi pos ulang.",
   "artist": "Warnai tepi dan bayangan pijakan.",
   "designer": "Ukur jarak dari kecepatan dan lama terbang.",
-  "lives": 3
+  "lives": 3,
+  "exemption": null,
+  "uiPack": "adventure"
 }

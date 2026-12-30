@@ -56,5 +56,7 @@
   "goal": "Jemput warga di tiap distrik dan antar ke pos berikutnya sebelum badai.",
   "artist": "Tandai distrik dengan warna atap.",
   "designer": "Rancang rute antarwilayah sebelum badai.",
-  "seconds": 145
+  "seconds": 145,
+  "exemption": null,
+  "uiPack": "adventure"
 }

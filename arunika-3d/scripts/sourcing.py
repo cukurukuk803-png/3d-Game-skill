@@ -2,7 +2,10 @@
 
 from pathlib import Path
 import argparse, datetime, json, os, re, sys, tempfile
-from urllib.parse import urlsplit
+import hashlib
+from zipfile import ZipFile
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.parse import urlsplit, urlencode
 
 ORDER = {
     "model": ["sketchfab", "polyhaven", "kenney", "quaternius", "khronos"],
@@ -12,6 +15,182 @@ ORDER = {
 }
 FALLBACK = {"model": "procedural", "sfx": "web-audio", "vfx": "custom-particles"}
 ROOT = Path(__file__).resolve().parents[1]
+
+
+# These four CC0 releases are pinned inputs, not search results or optional fallbacks.
+PACKS = {
+    "ual1": ("Universal Animation Library_Standard_.zip", "ad1d9ce1250ab594464dc645d696da40c173960dfd30fcdf9dcfa9ecad725c3d"),
+    "ual2": ("Universal Animation Library 2_Standard_.zip", "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68"),
+    "adventure": ("kenney_ui-pack-adventure.zip", "982e8ab66842509ee9214f9c2038e594cbe029f19d1dc177fecaad3b41a67ed3"),
+    "space": ("kenney_ui-pack-space-expansion.zip", "4ae5a4949b71ba6c08bfb4d4708b3880915782f7deae7bc5872e1d56f0a668af"),
+}
+INTERFACE = {
+    "adventure": {
+        "panel": "panel_brown_dark_corners_a", "button": "button_brown",
+        "primary": "button_red", "stick": "panel_brown_dark", "gem": "minimap_icon_jewel_yellow",
+    },
+    "space": {
+        "panel": "button_square_header_large_rectangle", "button": "button_square_header_blade_rectangle",
+        "primary": "button_square_header_notch_rectangle", "stick": "button_square_header_small_square",
+        "gem": "crosshair_color_a",
+    },
+}
+CLIPS = {
+    "idle": ["ual1", "Idle_Loop"], "walk": ["ual1", "Walk_Loop"],
+    "run": ["ual1", "Sprint_Loop"], "jump": ["ual1", "Jump_Loop"],
+    "attack": ["ual2", "Melee_Hook"], "hit": ["ual2", "Hit_Knockback"],
+    "death": ["ual1", "Death01"],
+}
+
+
+def design(kind, idea):
+    preset = json.loads((ROOT / "templates" / kind / "preset.json").read_text(encoding="utf8"))
+    theme = preset["uiPack"]
+    if re.search(r"\b(sci[ -]?fi|space|galaksi|luar angkasa|antariksa|futur\w*|cyberpunk|spaceship)\b", idea, re.I):
+        theme = "space"
+    elif re.search(r"\b(fanta[sz][iy]|adventure|petualang\w*|medieval|sihir)\b", idea, re.I):
+        theme = "adventure"
+    if kind == "blank" and re.search(r"\b(kartu|cards?|solitaire|poker)\b", idea, re.I) and not re.search(
+            r"\b(humanoid|manusia|karakter|npc|avatar)\b", idea, re.I):
+        return dict(uiPack=theme, rig=False, exemption="Bidak kartu tanpa humanoid.", clips={})
+    clips = dict(CLIPS)
+    if kind == "shooter":
+        clips["attack"] = ["ual1", "Pistol_Shoot"]
+        clips["idle"] = ["ual2", "Idle_FoldArms_Loop"]
+    return dict(uiPack=theme, rig=preset["rig"], exemption=preset["exemption"],
+                clips=clips if preset["rig"] else {})
+
+
+def archives(folder):
+    for pack, (name, pin) in PACKS.items():
+        path = folder / name
+        if not path.is_file() or path.is_symlink():
+            raise ValueError(f"Aset wajib hilang: {name}. Ekstrak seluruh Skill.zip di induk arunika-3d.")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != pin:
+            raise ValueError("Arsip wajib rusak atau berubah: " + name)
+        yield pack, path
+
+
+def required(folder):
+    # Only write whitelisted runtime members to fixed paths. Never extract links,
+    # executable extras, or arbitrary archive names into the project.
+    for pack, path in archives(folder):
+        with ZipFile(path) as z:
+            ual = pack.startswith("ual")
+            prefix = ("Universal Animation Library" + (" 2" if pack == "ual2" else "") + "[Standard]/") if ual else ""
+            license_data = z.read(prefix + "License.txt")
+            if b"CC0" not in license_data:
+                raise ValueError("Lisensi CC0 tidak ditemukan pada " + path.name)
+            yield pack, "license", f"licenses/{pack}/License.txt", license_data
+            if ual:
+                filename = pack.upper() + "_Standard.glb"
+                yield pack, pack, "assets/ual/" + filename, z.read(prefix + "Unreal-Godot/" + filename)
+            else:
+                src = "PNG/Default/" if pack == "adventure" else "PNG/Blue/Default/"
+                for role, stem in INTERFACE[pack].items():
+                    filename = stem + ".png"
+                    yield pack, "ui_" + role, f"assets/kenney/{pack}/{filename}", z.read(src + filename)
+
+
+def install_required(project, cfg, assets, verify=False):
+    paths = {}
+    for pack, key, rel, data in required(ROOT.parent):
+        dest = project / rel
+        if verify:
+            if (not dest.is_file() or project not in dest.resolve().parents
+                    or dest.read_bytes() != data):
+                raise ValueError("Aset wajib hilang atau berubah: " + rel)
+        else:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        if key == "license" or (pack.startswith("ual") and not cfg["rig"]):
+            continue
+        if key.startswith("ui_") and pack != cfg["uiPack"]:
+            continue
+        item = dict(path=rel, kind="ui" if key.startswith("ui_") else "model",
+                    creator="Kenney" if key.startswith("ui_") else "Quaternius",
+                    source=PACKS[pack][0], license="CC0-1.0", changes="Berkas asli CC0",
+                    sha256=hashlib.sha256(data).hexdigest(), scenes=[cfg["preset"]])
+        if verify:
+            if assets.get(key) != item:
+                raise ValueError("Manifest aset wajib tidak sesuai: " + key)
+        else:
+            assets[key] = item
+        paths[key] = rel
+    if verify:
+        if cfg.get("required") != paths:
+            raise ValueError("Konfigurasi aset wajib berbeda dari paket")
+    else:
+        cfg["required"] = paths
+
+
+def sketchfab_get(url, token=None):
+    # A signed asset URL never receives the API credential, even on redirects.
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+
+    headers = {"User-Agent": "Arunika-3D"}
+    if token:
+        headers["Authorization"] = "Token " + token
+    limit = 32 * 1024**2 if not token else 2 * 1024**2
+    with build_opener(NoRedirect()).open(Request(url, headers=headers), timeout=30) as response:
+        data = response.read(limit + 1)
+    if not data or len(data) > limit:
+        raise ValueError("Data Sketchfab di luar batas pemuat GLB")
+    return json.loads(data) if token else data
+
+
+def install_sketchfab(project, cfg, assets, token):
+    sys.path.insert(0, str(ROOT / "pipelines/assets"))
+    from check_asset import inspect_glb
+    base = "https://api.sketchfab.com/v3/"
+    path = journal_path(project)
+    doc = json.loads(path.read_text(encoding="utf8"))
+    for key, query in (("environment", "low poly tree"), ("prop", "low poly rock")):
+        try:
+            result = sketchfab_get(base + "search?" + urlencode(dict(
+                type="models", q=query, downloadable="true", animated="false")), token)
+            for model in result["results"]:
+                uid = model["uid"]
+                if not re.fullmatch("[0-9a-f]{32}", uid):
+                    continue
+                lic = {"cc0": "CC0-1.0", "by": "CC BY 4.0", "cc-by": "CC BY 4.0"}.get(
+                    (model.get("license") or {}).get("slug"))
+                if not lic or not model.get("isDownloadable"):
+                    continue
+                link = sketchfab_get(base + "models/" + uid + "/download", token).get("glb")
+                if not link:
+                    continue
+                url = link["url"]
+                addr = urlsplit(url)
+                if (addr.scheme != "https" or addr.username or addr.password or addr.port not in (None, 443)
+                        or not (addr.hostname or "").endswith((".sketchfab.com", ".sketchfab.io", ".amazonaws.com"))):
+                    raise ValueError("Host unduhan tidak dikenal")
+                data = sketchfab_get(url)
+                creator = checked_text(model["user"]["displayName"])
+                title = checked_text(model["name"])
+                if token in creator + title + uid or token.encode() in data or b'X-Amz-Signature=' in data:
+                    raise ValueError("Konten tidak aman")
+                rel = f"assets/sketchfab/{key}.glb"
+                dest = project / rel
+                dest.parent.mkdir(exist_ok=True)
+                dest.write_bytes(data)
+                glb = inspect_glb(dest)
+                if not glb.get("meshes") or glb.get("skins"):
+                    raise ValueError("Butuh model statis")
+                meta = dict(source="https://sketchfab.com/models/" + uid, title=title,
+                            creator=creator, license=lic, changes="Skala dan penempatan di dunia")
+                assets[key] = dict(**meta, kind="model", path=rel, scenes=[cfg["preset"]],
+                                   sha256=hashlib.sha256(data).hexdigest())
+                doc["entries"][key] = dict(kind="model", query=query, attempts=[], decision=dict(
+                    **meta, provider="sketchfab", mode="selected", date=datetime.date.today().isoformat()))
+                break
+            else:
+                raise ValueError("Tidak ada GLB berlisensi cocok")
+        except Exception:
+            raise ValueError("Sketchfab gagal untuk " + key + ". Periksa akses API, GLB statis dan lisensi CC0/CC BY. Tidak ada substitusi.") from None
+    save(path, check(doc, assets, True))
 
 
 def media_type(p, kind):
@@ -27,7 +206,7 @@ def media_type(p, kind):
     ):
         return "audio/ogg"
     if (
-        kind == "vfx"
+        kind in ("vfx", "ui")
         and p.suffix.lower() == ".png"
         and head.startswith(b"\x89PNG\r\n\x1a\n")
         and head[12:16] == b"IHDR"
@@ -162,19 +341,12 @@ def check(doc, assets=None, final=False):
 def audit(project, assets):
     p = journal_path(project)
     doc = check(json.loads(p.read_text(encoding="utf-8")), assets, True)
+    cfg = json.loads((project / "data/config.mjs").read_text(encoding="utf8").split("=", 1)[1])
+    install_required(project, cfg, assets, verify=True)
     for key, r in assets.items():
-        # Only the unmodified rig shipped with the starter predates the policy.
-        inherited = (
-            key == "knight"
-            and r.get("path") == "assets/rigs/Knight.glb"
-            and r.get("sha256")
-            == "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
-            and r.get("creator") == "Kay Lousberg"
-            and r.get("license") == "CC0-1.0"
-            and r.get("source")
-            == "https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Knight.glb"
-        )
-        if not inherited and key not in doc["entries"]:
+        if key in cfg["required"]:
+            continue
+        if key not in doc["entries"]:
             raise ValueError("Pencarian belum dicatat untuk " + key)
     for key, row in doc["entries"].items():
         selected = row["decision"]

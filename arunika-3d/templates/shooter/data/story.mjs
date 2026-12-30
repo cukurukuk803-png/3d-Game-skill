@@ -1,8 +1,8 @@
 export const story = {
   id: {
     phase: 'Pertahanan',
-    objective: 'drone',
-    seek: 'Hadap ke drone lalu tembak sebelum mereka mendekat.',
+    objective: 'penjaga',
+    seek: 'Hadap ke penjaga lalu tembak sebelum mereka mendekat.',
     win: 'Langit aman',
     lost: 'Pertahanan jatuh',
     attack: 'Tembak',
@@ -10,8 +10,8 @@ export const story = {
   },
   en: {
     phase: 'Defense',
-    objective: 'drones',
-    seek: 'Face the drones and fire before they reach you.',
+    objective: 'sentinels',
+    seek: 'Face the sentinels and fire before they reach you.',
     win: 'Clear skies',
     lost: 'Defense failed',
     attack: 'Shoot',

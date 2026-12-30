@@ -1,5 +1,7 @@
 # Rigging dan animasi yang bisa diuji
 
+Untuk proyek hasil new, gunakan [mannequin wajib](../SKILL.md#aset-wajib-generator) di assets/ual. Periksa `Idle_Loop`, `Walk_Loop`, `Sprint_Loop`, `Jump_Loop`, `Death01`, `Melee_Hook` dan `Hit_Knockback` di data/config.mjs. Pustaka Knight berikut berlaku untuk eksperimen di galeri. Ekspor generator memerlukan rig UAL yang sudah diuji.
+
 ## Koleksi
 
 | Rangka | Sendi per GLB | Isi |

@@ -10,7 +10,7 @@ Ekstrak paket dan masuk ke folder arunika-3d. **PENJAGA-PIJAR.html** adalah game
 
 ### Dalam lima langkah
 
-Jalankan dari folder yang memuat SKILL.md. Python 3.9+ cukup untuk generator dan pengemas web. Ganti ../pulau dengan jalur proyek yang diinginkan.
+Jalankan dari folder yang memuat SKILL.md. Ekstrak empat ZIP CC0 bersama folder skill ke induk yang sama dan biarkan keempat ZIP tetap utuh. Python 3.9+ menjalankan new. Build memerlukan Playwright Python dan Chromium. Lihat [kontrak generator](SKILL.md#aset-wajib-generator). Ganti ../pulau dengan jalur proyek yang diinginkan.
 
 ```sh
 python3 scripts/arunika.py plan "RPG pulau dengan patroli NPC dan pilihan dialog"
@@ -22,13 +22,15 @@ python3 scripts/arunika.py build ../pulau --target web
 
 Buka ../pulau/dist/web/index.html. Generator membuat titik awal berdasarkan preset dan kata kunci. AI tetap bertugas menyesuaikan isi game terhadap brief. Untuk pengembangan lanjut, sunting src/ dan data/config.mjs di proyek yang terbentuk. Lihat templates/base/README.md untuk kontrol dan alur misi.
 
+Paket 01-produksi melengkapi enam HTML contoh selain Penjaga Pijar. Paket 06-aset melengkapi assets/scans dan assets/pbr. Kedua paket opsional untuk new dan build.
+
 | Preset | Mekanik awal | Titik awal desain |
 |---|---|---|
 | rpg | Pertarungan, XP, tas, keterampilan dan dua pilihan hadiah | [Penjaga Pijar](PENJAGA-PIJAR.html) |
 | platformer | Pijakan bertingkat, nyawa, jatuh dan checkpoint | [Tangga Awan](TANGGA-AWAN.html) |
 | open-world | Jemput dan antar warga melintasi lima distrik sebelum badai | [Kepulauan Embun](KEPULAUAN-EMBUN.html) |
 | racing | Akselerasi, rem, kemudi, gerbang dan putaran berbatas waktu | [Sirkuit Senja](SIRKUIT-SENJA.html) |
-| shooter | Hadap ke drone, tekan F untuk menembak, kelola sisa peluru | [Orbit Merah](ORBIT-MERAH.html) |
+| shooter | Hadap ke penjaga, tekan F untuk menembak, kelola sisa peluru | [Orbit Merah](ORBIT-MERAH.html) |
 | puzzle | Aktifkan ubin bernomor dengan E sesuai urutan HUD | [Kode Prisma](KODE-PRISMA.html) |
 | blank | Masuk zona finis tanpa keluar arena atau kehabisan waktu | [Titik Awal](TITIK-AWAL.html) |
 | horror | Ambil kunci, matikan senter dengan F dan diam untuk bersembunyi, lalu buka pintu dengan E | Pintu Terakhir |
@@ -133,7 +135,7 @@ Jalankan `python3 -B scripts/kit.py check` dari folder ini. SHA256SUMS memeriksa
 
 ### Tes browser dan CI
 
-Tes browser memerlukan Python dengan Playwright 1.62.0 dan Chromium. Instal dependensi uji dalam lingkungan terpisah. CHROMIUM dapat diarahkan ke executable Chromium lokal. Perintah generator dan build web tetap memakai pustaka standar.
+Tes browser memerlukan Python dengan Playwright 1.62.0 dan Chromium. Instal dependensi uji dalam lingkungan terpisah. CHROMIUM dapat diarahkan ke executable Chromium lokal. Build menguji HTML akhir di Chromium memakai SwiftShader. Kegagalan runtime membatalkan penerbitan ekspor.
 
 ~~~sh
 python3 -m pip install playwright==1.62.0

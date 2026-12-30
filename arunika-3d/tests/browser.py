@@ -1,7 +1,7 @@
 """Drive production HTML via a local Playwright route, with real keyboard/touch input."""
 
 from pathlib import Path
-import json, os, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +27,11 @@ def exercise(page):
     def mode(name):
         page.wait_for_selector('main[data-mode="' + name + '"]', state="attached")
 
+    def start():
+        mode("start")
+        page.locator("#start").tap()
+        mode("play")
+
     def cmd(k):
         page.locator('[data-command="' + k + '"]:visible').click()
 
@@ -48,7 +53,7 @@ def exercise(page):
         mode("confirm")
         with page.expect_navigation():
             cmd("erase")
-        mode("play")
+        start()
         assert saved() is None
 
     pause()
@@ -92,7 +97,7 @@ def exercise(page):
     cmd("load")
     mode("play")
     page.reload()
-    mode("play")
+    start()
     pause()
     page.locator("#settings summary").click()
     assert page.inner_text("[data-bind=up]") == "Z"
@@ -137,7 +142,7 @@ def exercise(page):
     assert "kembali" in page.inner_text("#graphicsMessage")
     with page.expect_navigation():
         cmd("reload")
-    mode("play")
+    start()
 
 
 def editor(browser, folder):
@@ -172,10 +177,107 @@ def editor(browser, folder):
     print("Editor OK", flush=True)
 
 
+def adventure(project, out):
+    """Record only actions advanced by normal input/gameplay, never injected poses."""
+    out.mkdir(parents=True, exist_ok=True)
+    file = project / "dist/web/index.html"
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(
+            executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium"),
+            args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+                  "--disable-dev-shm-usage"])
+        page = browser.new_page(viewport={"width": 1120, "height": 680})
+        page.set_default_timeout(90000)
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)[:150]))
+        page.on("console", lambda msg: errors.append(msg.text[:150]) if msg.type == "error" else None)
+        page.add_init_script("""addEventListener('arunika:ready',e=>{
+          const {graphics:v,game:g,config,skin}=e.detail
+          window.live = {v,g,config,skin,seen:{},start:v.camera.quaternion.clone()}
+          const record = () => {
+            for(const [i,m] of v.cast.entries()) {
+              const action=m.driver.action
+              if(action?.isRunning() && action.time>0 && action.getEffectiveWeight()>.1) {
+                const clip=action.getClip().name
+                const key=m.role+i
+                const row=live.seen[key] ??= {}
+                row[clip] = {library:config.clips[m.driver.state][0], seconds:action.time}
+              }
+            }
+            requestAnimationFrame(record)
+          }
+          record()
+        })""")
+        url = "http://localhost/penjaga-pijar"
+        page.route(url,lambda route:route.fulfill(path=file,content_type="text/html;charset=utf-8"))
+        page.goto(url)
+        page.wait_for_selector("#start")
+        page.screenshot(path=out/"Mulai.png")
+        assert page.evaluate("live.g.state.time") == 0
+        page.click("#start")
+        page.wait_for_function("live.g.state.time > .1")
+        page.screenshot(path=out/"Penjaga-Pijar.png")
+        page.set_viewport_size({"width": 600, "height": 440})
+        page.keyboard.press("f")
+        page.wait_for_function("live.seen.player0.Melee_Hook")
+        page.wait_for_function("live.g.state.player.cool===0")
+        page.mouse.move(320,230)
+        page.mouse.down()
+        page.mouse.move(360,230,steps=3)
+        page.mouse.up()
+        page.wait_for_function("live.v.camera.quaternion.angleTo(live.start)>.15")
+        page.keyboard.down("w")
+        page.wait_for_function("live.seen.player0.Walk_Loop")
+        page.keyboard.down("Shift")
+        page.wait_for_function("live.seen.player0.Sprint_Loop")
+        page.keyboard.up("Shift")
+        page.keyboard.up("w")
+        page.keyboard.press("Space")
+        page.wait_for_function("live.seen.player0.Jump_Loop")
+        page.wait_for_function("live.g.state.player.grounded")
+        print("Gerak dan serang",page.evaluate("live.seen"),flush=True)
+        page.wait_for_function("live.seen.player0.Hit_Knockback")
+        for _ in range(16):
+            page.wait_for_function("live.g.state.result || (live.g.state.player.cool===0 && live.g.state.player.hit===0)")
+            if page.evaluate("live.g.state.result || Object.values(live.seen).some(row=>row.Death01)"):
+                break
+            before = page.evaluate("live.g.state.time")
+            page.keyboard.press("f")
+            page.wait_for_function("t=>live.g.state.time>t+.5 || live.g.state.result",arg=before)
+        page.wait_for_function("Object.values(live.seen).some(row=>row.Death01)",timeout=10000)
+        report = page.evaluate("""()=>{
+          const {config,v,g,skin,start,seen}=live
+          skin.check()
+          const gl=document.querySelector('#world').getContext('webgl2')
+          const ui=Object.entries(skin.images).map(([role,img])=>{
+            const styled=[...document.querySelectorAll('main *')].filter(node=>
+              getComputedStyle(node).backgroundImage.includes(img.src))
+            return {path:config.required['ui_'+role],width:img.naturalWidth,
+                    height:img.naturalHeight,styled:styled.length}
+          })
+          return {renderer:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),
+            title:config.title,theme:config.uiPack,
+            cameraRadians:v.camera.quaternion.angleTo(start),hp:g.state.player.hp,
+            enemyHp:g.state.npcs.map(n=>n.hp),seen,ui}
+        }""")
+        report["errors"] = errors
+        (out/"runtime.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
+        print(json.dumps(report, ensure_ascii=False),flush=True)
+        assert not errors and "swiftshader" in report["renderer"].lower()
+        assert all(x["width"] and x["styled"] for x in report["ui"])
+        assert any("Death01" in row for row in report["seen"].values())
+        page.set_viewport_size({"width": 390, "height": 740})
+        page.wait_for_selector('#stick')
+        page.screenshot(path=out/"Sentuh.png")
+        browser.close()
+
+
 def main():
+    if sys.argv[1:2] == ["--adventure"]:
+        return adventure(Path(sys.argv[2]).resolve(), Path(sys.argv[3]).resolve())
     with tempfile.TemporaryDirectory() as d, sync_playwright() as pw:
         browser = pw.chromium.launch(
-            executable_path=os.environ.get("CHROMIUM"),
+            executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium"),
             args=[
                 "--use-gl=angle",
                 "--use-angle=swiftshader",
@@ -188,7 +290,7 @@ def main():
             file = build(d, kind)
             errors = []
             page = browser.new_page(viewport={"width": 640, "height": 480}, has_touch=True)
-            page.set_default_timeout(30000)
+            page.set_default_timeout(60000)
             page.on("pageerror", lambda e: errors.append(str(e)[:350]))
             page.on(
                 "console",
@@ -203,6 +305,7 @@ def main():
             )
             try:
                 page.goto(url)
+                page.locator("#start").tap()
                 page.wait_for_selector('main[data-mode="play"]', state="attached")
                 page.wait_for_function(
                     "document.querySelector('#objective').textContent.length>0"

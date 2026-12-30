@@ -5,6 +5,18 @@ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import unquote,urlparse
 from functools import partial
 ROOT=Path(__file__).resolve().parents[1]
+DEMOS = ("SIRKUIT-SENJA.html", "ORBIT-MERAH.html", "KODE-PRISMA.html",
+         "TITIK-AWAL.html", "KEPULAUAN-EMBUN.html", "TANGGA-AWAN.html")
+
+
+def package_for(path):
+    if path in DEMOS:
+        return "01-produksi"
+    if path.startswith(("assets/scans/", "assets/pbr/")):
+        return "06-aset"
+    return path.split("/")[1] if path.startswith("studio/") else "Skill"
+
+
 def catalog(key):
     return json.loads((ROOT/'catalog'/(key+'.json')).read_text(encoding='utf-8'))
 def show(obj):print(json.dumps(obj,ensure_ascii=False,indent=2))
@@ -54,8 +66,15 @@ def find(where,terms,limit,kind):
     hits=[x for x in items if ok(x)]
     show(dict(count=len(hits),results=[{k:v for k,v in r.items() if k not in ('tags','topics','clips')} for r in hits[:limit]]))
 def check():
+    from sourcing import archives
     failures=[];checks=0
+    try:list(archives(ROOT.parent))
+    except ValueError as exc:failures.append(str(exc))
+    def optional(path):
+        group = package_for(path)
+        return group != 'Skill' and not path.startswith('studio/') and not (ROOT/'studio'/group).exists() and not (ROOT/path).exists()
     for row in catalog('assets'):
+        if optional(row['path']):continue
         path=ROOT/row['path'];checks+=1
         if not path.is_file():failures.append(str(path));continue
         for dep in row.get('dependencies',[]):
@@ -79,6 +98,7 @@ def check():
         if not current.is_file():continue
         for line in current.read_text(encoding='utf-8').splitlines():
             expected,path=line.split('  ',1);f=(ROOT/path).resolve()
+            if optional(path):continue
             if prefix and not path.startswith(prefix):
                 failures.append(path)
                 continue

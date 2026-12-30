@@ -41,10 +41,20 @@ Pisahkan genre dari gaya. Gunakan --style anime-cel, low-poly atau semi-realisti
 
 Untuk kota, kendaraan dan rig manusia, ikuti [Teluk Bara dan aset kota](references/aset.md#teluk-bara-dan-aset-kota).
 
+## Aset wajib generator
+
+Ekstrak seluruh `Skill.zip`. Pertahankan empat ZIP CC0 di direktori induk `arunika-3d/`. Salinan Git sudah memuat keempatnya. `new` memeriksa SHA-256 dan License.txt, lalu memasang dua GLB standar Quaternius dan PNG antarmuka dari kedua paket Kenney. Arsip hilang atau berbeda menghentikan pembuatan proyek.
+
+- Pemain, musuh dan NPC memakai mannequin UAL dengan 65 sendi. Idle, jalan, lari, lompat dan mati memakai UAL 1. Serang dan reaksi kena pukul memakai UAL 2. Preset shooter memakai pose diam UAL 2 dan tembakan pistol UAL 1. Jangan mengganti rig sebelum kompatibilitas dan gerak pengganti terbukti. Build sekarang hanya menerima mannequin bawaan.
+- Mobil tanpa pengemudi terlihat dan bidak kartu pada preset blank mencatat alasan `exemption` di proyek dan ekspor. Pengecualian hanya berlaku untuk animasi humanoid. Instruksi kartu dengan karakter tetap memilih mannequin.
+- Tema petualangan dan fantasi memilih Adventure. Tema sci-fi memakai Space Expansion. Baca `uiPack` di data/config.mjs. HUD, panel, tombol dan joystick memakai gambar asli. Gunakan tombol mulai lalu seret dunia untuk memutar kamera. Tabrakan pohon dan batu memakai posisi yang sama dengan tampilan dunia.
+- Jika pengguna menyediakan akses Sketchfab melalui lingkungan `SKETCHFAB_API_TOKEN`, `new` memilih production dan mengambil GLB statis lingkungan dan properti berlisensi CC0 atau CC BY 4.0. Jangan memasukkan nilai rahasia ke prompt, kode, argumen atau jurnal. Unduhan yang gagal menghentikan pembuatan. Tanpa akses, gunakan aset lokal.
+- Semua mode build memerlukan Playwright Python dan Chromium. Ekspor ke folder sementara diperiksa di SwiftShader sebelum dipublikasikan ke dist. Build memeriksa pemutaran klip dan gerak tulang setiap aktor, pemakaian gambar Kenney, pemuatan efek, dan model eksternal bila dipilih. Periksa `scripts/assets.py audit` dan pesan runtime jika pemeriksaan gagal. Untuk proyek versi lama, buat proyek baru lalu pindahkan aturan permainan secara bertahap.
+
 ## Cara membuat game
 
 ### Mode aset
-**Prototipe offline.** Gunakan `new ... --mode prototype` untuk primitif sementara tanpa pencarian. Daftarkan tiap primitif di data/assets.json dengan ID unik dan nilai seperti `{"placeholder": true, "kind": "model"}` tanpa path. Build mengikuti mode proyek dan menulis dist/web-prototype. Aset berkas tetap memerlukan hash, izin dan kredit. Simpan jurnal bawaan agar mudah beralih. Ganti semua placeholder, lengkapi jurnal lalu jalankan `build ../proyek --mode production` untuk distribusi. Aturan pencarian berlaku untuk produksi.
+**Prototipe offline.** Gunakan `new ... --mode prototype` untuk properti sementara tanpa pencarian. Primitif tidak boleh menggantikan humanoid maupun kontrol Kenney. Daftarkan tiap primitif di data/assets.json dengan ID unik dan nilai seperti `{"placeholder": true, "kind": "model"}` tanpa path. Build mengikuti mode proyek dan menulis dist/web-prototype. Aset berkas tetap memerlukan hash, izin dan kredit. Simpan jurnal bawaan agar mudah beralih. Ganti semua placeholder, lengkapi jurnal lalu jalankan `build ../proyek --mode production` untuk distribusi. Aturan pencarian berlaku untuk produksi.
 
 **Produksi.** Ikuti [urutan sumber dan aturan jurnal per kategori](references/aset.md#wajib-cari-dulu-sebelum-membuat-aset-produksi-baru). Saat offline, gunakan salinan berizin dan catat batas akses. Jangan mengarang hasil pencarian. Lengkapi lisensi, atribusi dan jurnal sebelum distribusi.
 

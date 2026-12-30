@@ -129,7 +129,7 @@ def main():
     graph = {}
     for key, r in records.items():
         f = inside(d, r["path"])
-        if r.get("kind") in ("vfx", "sfx"):
+        if r.get("kind") in ("vfx", "sfx", "ui"):
             from sourcing import media_type
 
             media_type(f, r["kind"])

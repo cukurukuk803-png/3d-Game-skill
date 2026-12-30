@@ -10,13 +10,13 @@ GENRES = {
     "puzzle": (r"teka teki|tekateki|puzzles?|sokoban", r"logika|riddle|susun kotak"),
     "platformer": (r"platform(?:er|ing)?|parkour|runner", r"(?:me)?lompat(?:an)?|jump(?:ing)?"),
     "open-world": (r"open ?world|dunia terbuka", r"(?:men)?jelajah(?:i|an)?|eksplorasi|exploration|streaming|kota bebas"),
-    "rpg": (r"rpg|role playing|bermain peran(?:an)?", r"quest|dungeon|naik level|bertarung|fantasi|petualangan pedang"),
+    "rpg": (r"rpg|role playing|bermain peran(?:an)?", r"quest|dungeon|naik level|bertarung|fantasi|petualangan(?: pedang)?|adventure"),
     "horror": (r"hor{1,2}or", r"hantu|rumah berhantu"),
     "survival": (r"survival|bertahan hidup", r"crafting"),
     "fighting": (r"fighting|duel|1v1", r"tinju|silat"),
     "visual-novel": (r"visual novel|novel visual", r"cerita bercabang"),
     "tower-defense": (r"tower defen[cs]e|pertahanan menara", r"pasang menara"),
-    "blank": (r"blank|game kosong|^kosong$", None),
+    "blank": (r"blank|game kosong|^kosong$", r"game kartu|permainan kartu|card game|solitaire|poker"),
 }
 STYLES = {"anime-cel": r"anime(?: cel)?|cel shading", "low-poly": r"low ?poly",
           "semi-realistic": r"(?:semi )?reali(?:stis|stic)"}

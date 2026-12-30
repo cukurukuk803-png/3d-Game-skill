@@ -1,4 +1,4 @@
-"""Pengelola proyek Arunika. Hanya pustaka standar Python 3.9+."""
+"""Pengelola proyek Arunika. Build memerlukan Playwright dan Chromium."""
 
 from pathlib import Path
 import argparse, datetime, uuid, hashlib, json, re, shutil, sys, tempfile, os
@@ -389,7 +389,7 @@ def level_data(path, kind):
 
 
 def create(p, idea, kind, target, app_id, analysis, decisions, mode, cfg):
-    if p.exists():
+    if p.exists() and (not p.is_dir() or p.is_symlink() or any(p.iterdir())):
         raise ValueError("Folder sudah ada. Lanjutkan lewat route, add, note atau done.")
     p.parent.mkdir(parents=True, exist_ok=True)
     title = cfg["title"]
@@ -444,16 +444,12 @@ def create(p, idea, kind, target, app_id, analysis, decisions, mode, cfg):
             "platforms/web/runtime.mjs",
             "platforms/android/README.md",
             "platforms/desktop/README.md",
-            "assets/rigs/Knight.glb",
-            "licenses/KayKit-Adventures.txt",
             "licenses/npm/three-0.180.0-LICENSE.txt",
             "licenses/npm/three-pathfinding-1.3.0-LICENSE.txt",
             "AGENTS.md",
             "LICENSE",
             "VERSION",
         ]:
-            if path.endswith(".glb") and not cfg["rig"]:
-                continue
             (d / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / path, d / path)
         deps = load(ROOT / "catalog/dependencies.json")
@@ -477,20 +473,13 @@ def create(p, idea, kind, target, app_id, analysis, decisions, mode, cfg):
         )
 
         assets = {}
-        if cfg["rig"]:
-            src = next(
-                r for r in load(ROOT / "catalog/assets.json") if r["name"] == "Knight"
-            )
-            assets["knight"] = {
-                "path": src["path"],
-                "creator": "Kay Lousberg",
-                "source": src["url"],
-                "license": "CC0-1.0",
-                "changes": "Skala dan animasi di runtime",
-                "sha256": sha(d / src["path"]),
-                "scenes": [kind],
-            }
+        from sourcing import install_required, install_sketchfab
+        install_required(d, cfg, assets)
         install_effects(d, kind, cfg["rig"], cfg, assets)
+        token = os.environ.get("SKETCHFAB_API_TOKEN")
+        cfg["sketchfab"] = bool(token)
+        if token:
+            install_sketchfab(d, cfg, assets, token)
         save(d / "data/config.mjs", "export const config=" + dump(cfg))
         save(d / "data/assets.json", dump(assets))
         save(
@@ -506,7 +495,8 @@ def create(p, idea, kind, target, app_id, analysis, decisions, mode, cfg):
         save(d / "NOTES.md", "# Catatan manual\n")
         state = dict(
             version=2,
-            assetPolicy=1,
+            assetPolicy=2,
+            exemption=cfg["exemption"], uiPack=cfg["uiPack"], sketchfab=cfg["sketchfab"],
             goal=cfg["goal"],
             projectId=project_id,
             title=title,
@@ -522,6 +512,8 @@ def create(p, idea, kind, target, app_id, analysis, decisions, mode, cfg):
         )
         record(d, state)
         docs(d)
+        if p.exists():
+            p.rmdir()  # empty destinations are supported on Windows too
         d.rename(p)
     print(p)
 
@@ -565,7 +557,12 @@ def main():
             c.add_argument(
                 "--mode", choices=["development", "production", "prototype"]
             )
+    token = os.environ.get("SKETCHFAB_API_TOKEN")
+    if token and any(token in arg for arg in sys.argv[1:]):
+        sys.exit("Rahasia tidak boleh masuk argumen proyek.")
     a = cli.parse_args()
+    if a.cmd == "new" and token:
+        a.mode = "production"
     if a.cmd in ("plan", "new"):
         answer = text(" ".join(a.answer))
         idea = text(a.idea + " " + answer)
@@ -578,6 +575,8 @@ def main():
             print(warning, file=sys.stderr)
         level = level_data(a.level, kind)
         cfg = {**brief(idea, kind, a.name), **level}
+        from sourcing import design
+        cfg.update(design(kind, idea))
         for field in ("camera", "mood", "style"):
             if result.get(field):
                 cfg[field] = result[field]
@@ -591,6 +590,8 @@ def main():
             ", suasana " + (result["mood"] or "sesuai preset") + ".",
             "Target " + a.target + ", mode " + a.mode + ". " + cfg["goal"],
         ]
+        if cfg["exemption"]:
+            decisions.append(cfg["exemption"])
         if answer:
             decisions.append("Jawaban pengguna — " + answer)
         if result["defaults"]:

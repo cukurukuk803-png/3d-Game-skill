@@ -32,7 +32,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 13,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "fighting",
@@ -69,5 +69,7 @@
     "cost": 6,
     "duration": 0.35,
     "recovery": 0.12
-  }
+  },
+  "exemption": null,
+  "uiPack": "adventure"
 }

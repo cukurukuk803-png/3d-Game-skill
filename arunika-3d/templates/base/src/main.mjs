@@ -6,8 +6,9 @@ import { scenes } from '../engine/scenes/index.mjs'
 import { fixedStep } from './physics.mjs'
 import { game } from './gameplay.mjs'
 import { display } from './rendering.mjs'
-import { ui, el } from './ui.mjs'
+import { ui, el, skinUI } from './ui.mjs'
 async function boot() {
+  const skin = await skinUI(config)
   const manager = scenes(),
     storage = {
       getItem: (k) => localStorage.getItem(k),
@@ -32,19 +33,14 @@ async function boot() {
     ctx.resume().catch(() => {})
     sound = mixer(ctx, 6)
     levels()
-    for (const [id, path] of Object.entries(config.effects)) {
-      if (!id.startsWith('sfx_')) continue
-      const url = window.ASSETS?.[id] ?? path
-      fetch(url)
-        .then((r) => {
-          if (!r.ok) throw Error(id)
-          return r.arrayBuffer()
-        })
-        .then((bytes) => ctx.decodeAudioData(bytes))
-        .then((buffer) => buffers.set(id.slice(4), buffer))
-        .catch(() => console.warn('Audio unavailable', id))
-    }
   }
+  const decoder = new OfflineAudioContext(1, 1, 44100)
+  await Promise.all(Object.entries(config.effects).map(async ([id,path]) => {
+    if (!id.startsWith('sfx_')) return
+    const response = await fetch(window.ASSETS?.[id] ?? path)
+    if (!response.ok) throw Error('Gagal memuat ' + id)
+    buffers.set(id.slice(4), await decoder.decodeAudioData(await response.arrayBuffer()))
+  }))
   window.addEventListener('pointerdown', enable, { once: true })
   window.addEventListener('keydown', enable, { once: true })
   function event(k) {
@@ -119,7 +115,7 @@ async function boot() {
     }
     view.show(k)
   }
-  const view = ui(g, config, pref, input, command)
+  const view = ui(g, config, pref, input, command, skin)
   const resumed = g.load()
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
@@ -156,11 +152,17 @@ async function boot() {
   graphics = manager.active.graphics
   ready = true
   if (!lost) {
-    view.show('play')
-    if (resumed) view.notice('saved')
+    graphics.frame(1/60, 0)
+    if (resumed) el('start').textContent = 'Lanjutkan'
+    view.show('start')
+    window.dispatchEvent(new CustomEvent('arunika:ready', {
+      detail:{graphics, game:g, view, skin, config, buffers}
+    }))
   }
-  let last = 0,
+  let checkAt = 0,
+    last = 0,
     yaw = 0,
+    orbit = 0,
     pitch = 0,
     pending = {}
   const tick = fixedStep((dt) => {
@@ -169,6 +171,10 @@ async function boot() {
     pending.jump = pending.use = pending.attack = false
   })
   function loop(now) {
+    if (now >= checkAt) {
+      skin.check()
+      checkAt = now + 1000
+    }
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0.016
     last = now
     const a = input.read()
@@ -183,7 +189,8 @@ async function boot() {
       command(view.mode === 'bag' ? 'play' : 'bag')
     if (view.mode === 'play') {
       if (a.save) command('save')
-      if (config.surface !== 'track') yaw += a.turn
+      orbit += a.turn
+      yaw = orbit
       pitch = Math.max(-2, Math.min(2, pitch + a.tilt))
       if ((elapsed += dt) >= 15) auto()
       const c = Math.cos(yaw),
@@ -197,10 +204,13 @@ async function boot() {
       for (const key of ['jump', 'use', 'attack']) if (pending[key]) rotated[key] = true
       pending = { ...rotated }
       tick(dt)
-      if (config.surface === 'track') yaw = Math.PI - g.state.player.yaw
+      if (config.surface === 'track') yaw = Math.PI - g.state.player.yaw + orbit
       const pos = manager.active.graphics.frame(dt, yaw, pitch)
       view.draw(dt, pos, yaw)
-    } else pending = {}
+    } else {
+      pending = {}
+      if (view.mode === 'result' && !lost) graphics.frame(dt, yaw, pitch)
+    }
     requestAnimationFrame(loop)
   }
   window.addEventListener('blur', () => {
@@ -208,8 +218,15 @@ async function boot() {
   })
   requestAnimationFrame(loop)
 }
-boot().catch((e) => {
+function fatal(e) {
+  document.querySelector('main').dataset.mode = 'failed'
+  for (const panel of document.querySelectorAll('[data-panel]'))
+    panel.hidden = panel.dataset.panel !== 'loading'
+
   console.error(e)
   el('loadingText').textContent =
-    'Pemuatan gagal. Periksa WebGL 2 dan berkas aset. ' + e.message.slice(0, 100)
-})
+    'Pemuatan gagal. Periksa WebGL 2 dan berkas aset. ' + String(e.message).slice(0, 100)
+}
+window.addEventListener("error", event => fatal(event.error || event))
+window.addEventListener("unhandledrejection", event => fatal(event.reason))
+boot().catch(fatal)

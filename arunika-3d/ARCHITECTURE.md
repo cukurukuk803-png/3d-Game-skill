@@ -35,6 +35,8 @@ templates/base berisi sumber sebelum modul runtime disalin oleh generator. Jalan
 | engine/audio | buffer, kanal dan cue | Mixer, pool, perubahan volume, timeline. |
 | pipelines/packaging | graf impor, manifest aset, lisensi | HTML mandiri beserta manifest dan kredit. |
 
+Generator memakai `scripts/sourcing.py` untuk mengunci aset. `src/session.mjs` dan renderer membaca satu bidang penghalang dari `pipelines/terrain`. `src/main.mjs` memeriksa kontrol saat berjalan. `pipelines/packaging/package_game.py` membuka HTML sementara di Chromium untuk menguji tiap aktor dan menu lewat peristiwa `arunika:ready`. Kegagalan mempertahankan hasil ekspor terdahulu.
+
 ## Memperluas proyek
 
 - Tambahkan fitur melalui input → aturan gameplay → event → UI dan audio. Hindari pemberian reward di event visual. Perubahan skema memerlukan validator dan migrasi.

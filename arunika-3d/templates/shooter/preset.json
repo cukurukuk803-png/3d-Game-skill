@@ -44,7 +44,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 18,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "shooter",
@@ -56,9 +56,11 @@
   ],
   "surface": "arena",
   "title": "Orbit Merah",
-  "goal": "Hadap ke drone lalu tembak sebelum mereka mendekat.",
+  "goal": "Hadap ke penjaga lalu tembak sebelum mereka mendekat.",
   "artist": "Tunjukkan lintasan tembakan dan kilatan kena.",
   "designer": "Batasi peluru dan beri waktu untuk membidik.",
   "ammo": 15,
-  "seconds": 50
+  "seconds": 50,
+  "exemption": null,
+  "uiPack": "space"
 }

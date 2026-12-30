@@ -12,6 +12,10 @@ Saat merancang simulasi restoran, mulai dari putaran pesan, masak, sajikan, lalu
 
 Baca HP per kemunculan. Dalam konteks perangkat atau tanpa petunjuk lain, arahkan ke ponsel. Angka nyawa, bar, pemulihan atau pemilik statistik mengarah ke atribut karakter. Kedua arti bisa muncul bersama. Jika benda melewati batas padat, utamakan fisika engine terkait. Jika aksi sudah bekerja tetapi dampaknya kurang terasa, mulai dari game-feel. Gunakan rumus damage untuk perubahan angka dan panduan combat untuk aturan pertarungan.
 
+## Saat memakai generator Arunika
+
+Baca [kontrak aset wajib](SKILL.md#aset-wajib-generator) sebelum `new`. Inti mencakup empat ZIP CC0 yang harus tetap di sebelah folder ini. Paket 01-produksi menyediakan enam HTML tambahan dan 06-aset menyediakan galeri scan serta PBR. Kedua paket itu opsional untuk generator. Gunakan [rig dan klip](references/rig.md) untuk humanoid, [sumber aset](references/aset.md) untuk properti dan [pengemasan](workflows/distribution.md) untuk tes runtime di Chromium. Gunakan `plan` untuk melihat uiPack, rig, clips dan exemption sebelum membangun.
+
 ## Pencarian lokal
 
 Jalankan dari folder yang memuat SKILL.md. `route` membaca tabel di bawah, mencocokkan frasa, sinonim dan pertukaran dua huruf bersebelahan pada kata panjang dan mendahulukan aturan khusus engine. `skills` mencari nama, jalur dan deskripsi hulu termasuk alat khusus di luar tabel. Masukkan nama skill persis atau kata kunci Inggris bila istilah Indonesia belum cocok. Nama bisa sama di dua sumber. Untuk memilih persis satu salinan, salin `id` dari hasil pencarian atau catalog/studio.json, misalnya `skills "game-agent/skills/game-design-loop"`. Fixture tes hanya bisa dipilih melalui ID. Gunakan `--limit` untuk menghemat konteks.

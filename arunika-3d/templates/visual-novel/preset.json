@@ -23,7 +23,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 18,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "visual-novel",
@@ -78,5 +78,7 @@
         ]
       ]
     }
-  ]
+  ],
+  "exemption": null,
+  "uiPack": "adventure"
 }

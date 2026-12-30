@@ -50,5 +50,7 @@
   "artist": "Tonjolkan gerbang aktif dan tikungan.",
   "designer": "Seimbangkan jarak pengereman dan waktu putaran.",
   "laps": 2,
-  "seconds": 95
+  "seconds": 95,
+  "exemption": "Kendaraan tanpa pengemudi terlihat. Tidak ada aktor humanoid.",
+  "uiPack": "space"
 }

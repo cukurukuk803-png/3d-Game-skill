@@ -72,5 +72,7 @@
   "title": "Penjaga Pijar",
   "goal": "Nyalakan tiga lentera dan pilih penjaga mercusuar.",
   "artist": "Bedakan senjata dan zirah pada rig.",
-  "designer": "Hadiah mengubah perlengkapan dan reputasi."
+  "designer": "Hadiah mengubah perlengkapan dan reputasi.",
+  "exemption": null,
+  "uiPack": "adventure"
 }

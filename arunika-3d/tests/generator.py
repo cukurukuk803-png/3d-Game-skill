@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import json, subprocess, sys, unittest
+import json, os, shutil, subprocess, sys, unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
@@ -36,8 +36,124 @@ def read(f):
 
 
 class Generator(unittest.TestCase):
+    def test_required_archives(self):
+        from unittest.mock import patch
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import sourcing
+        with TemporaryDirectory() as d:
+            parent = Path(d)
+            (parent / "arunika-3d").mkdir()
+            for name, _ in sourcing.PACKS.values():
+                shutil.copyfile(ROOT.parent/name, parent/name)
+            with patch.object(sourcing, "ROOT", parent/"arunika-3d"):
+                for name, _ in sourcing.PACKS.values():
+                    f = parent/name
+                    f.rename(parent/"absent")
+                    with self.assertRaisesRegex(ValueError, "Aset wajib hilang"):
+                        list(sourcing.required(parent))
+                    (parent/"absent").rename(f)
+                f.write_bytes(b"corrupt")
+                with self.assertRaisesRegex(ValueError, "rusak"):
+                    list(sourcing.required(parent))
+
+    def test_no_silent_substitution(self):
+        with TemporaryDirectory() as d:
+            p = Path(d)/"adventure"
+            p.mkdir()
+            run("new", p, "petualangan fantasi", "--preset", "rpg")
+            graph = json.loads(subprocess.check_output([sys.executable,"-B",ROOT/"scripts/assets.py","audit",p]))
+            self.assertEqual(len(graph["rpg"]["ual1"]["clips"]),43)
+            self.assertEqual(len(graph["rpg"]["ual2"]["clips"]),43)
+            self.assertEqual(graph["rpg"]["ui_button"]["creator"],"Kenney")
+            data = read(p/"data/assets.json")
+            self.assertEqual(read(p/"project.json")["uiPack"], "adventure")
+            for pack in ("ual1", "ual2", "space", "adventure"):
+                self.assertIn(b"CC0", (p/"licenses"/pack/"License.txt").read_bytes())
+            for key in ("ual1","ual2","ui_button","ui_panel","vfx_slash"):
+                f = p/data[key]["path"]
+                f.rename(p/"removed")
+                run("build", p, ok=False)
+                (p/"removed").rename(f)
+            for file, before, after in (
+                ("data/config.mjs", '"rig": true', '"rig": false'),
+                ("data/config.mjs", 'Idle_Loop', 'Bogus_Loop'),
+                ("src/rendering.mjs", 'scene.add(hero.root)', 'scene.add(new T.Mesh(new T.BoxGeometry()))'),
+                ("src/rendering.mjs", 'animation.step(p, dt)', 'animation.step({...p,hit:0,cool:0,vx:0,vz:0},dt)'),
+                ("index.html", '</style>', 'button{background:none!important}</style>'),
+            ):
+                with self.subTest(mutation=after):
+                    f = p/file
+                    clean = f.read_text()
+                    self.assertIn(before, clean)
+                    f.write_text(clean.replace(before, after))
+                    run("build",p,ok=False)
+                    self.assertFalse((p/"dist/web").exists())
+                    f.write_text(clean)
+
+    def test_themes_and_exemptions(self):
+        with TemporaryDirectory() as d:
+            for kind, phrase, theme, exempt in [
+                ("rpg", "RPG sci-fi antariksa", "space", False),
+                ("shooter", "shooter fantasi", "adventure", False),
+                ("racing", "balap", "space", True),
+                ("blank", "permainan kartu", "adventure", True),
+            ]:
+                p = Path(d)/kind
+                run("new",p,phrase,*([] if kind=="blank" else ["--preset",kind]))
+                info=read(p/"project.json")
+                assets=read(p/"data/assets.json")
+                self.assertEqual(bool(info["exemption"]),exempt)
+                self.assertEqual("ual2" in assets,not exempt)
+                self.assertTrue((p/"assets/ual/UAL2_Standard.glb").exists())
+                self.assertIn("/"+theme+"/",assets["ui_button"]["path"])
+                if kind == "blank":
+                    run("build",p)
+                    self.assertTrue(read(p/"dist/web/manifest.json")["exemption"])
+
+    def test_sketchfab_credential_boundary(self):
+        from unittest.mock import patch
+        import contextlib, io, secrets
+        sys.path.insert(0, str(ROOT/"scripts"))
+        import arunika, sourcing
+        credential = secrets.token_hex(24)
+        requests = []
+        def response(url, token=None):
+            requests.append(url)
+            if url.startswith("https://api.sketchfab.com/"):
+                self.assertTrue(token == credential)
+                if "/search?" in url:
+                    uid = ("a" if "tree" in url else "b") * 32
+                    return {"results":[dict(uid=uid, isDownloadable=True, name="Model",
+                        user={"displayName":"Fixture"},license={"slug":"by"})]}
+                return {"glb":{"url":"https://media.sketchfab.com/"+url.split("/")[-2]}}
+            self.assertIsNone(token)
+            return (ROOT/"teluk-bara/assets/models"/("kelapa.glb" if url.endswith("a") else "bangku.glb")).read_bytes()
+        with TemporaryDirectory() as d:
+            dest = Path(d)/"scene"
+            output = io.StringIO()
+            with patch.dict(os.environ, SKETCHFAB_API_TOKEN=credential), patch.object(sys,"argv",
+                ["arunika.py","new",str(dest),"balap","--mode","prototype"]), contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                with patch.object(sourcing,"sketchfab_get",side_effect=ValueError(credential)):
+                    with self.assertRaisesRegex(ValueError,"Sketchfab gagal") as error:
+                        arunika.main()
+                    self.assertNotIn(credential, str(error.exception))
+                    self.assertFalse(dest.exists())
+                with patch.object(sourcing,"sketchfab_get",side_effect=response):
+                    arunika.main()
+            self.assertTrue(credential not in output.getvalue() and all(credential not in url for url in requests))
+            self.assertEqual(len(requests),6)
+            self.assertEqual(read(dest/"project.json")["mode"],"production")
+            run("build",dest,"--mode","prototype",ok=False)
+            run("build",dest)
+            for file in dest.rglob("*"):
+                if file.is_file():
+                    self.assertTrue(credential.encode() not in file.read_bytes(),file)
+            (dest/"assets/sketchfab/prop.glb").unlink()
+            run("build",dest,ok=False)
+
     def test_planner(self):
         for idea, expected in [
+            ("game petualangan", "rpg"),
             ("game tanpa tembak menembak, santai", "blank"),
             ("game tembak tanpa darah", "shooter"),
             ("jangan bikin yang ada tembaknya", "blank"),
@@ -286,6 +402,10 @@ class Generator(unittest.TestCase):
                 "Scale",
             )
             source("audit")
+            run("build", project, ok=False)  # selected model was never installed
+            doc = read(journal)
+            doc["entries"].pop("prop")
+            journal.write_text(json.dumps(doc))
             run("build", project)
             dist = project / "dist/web"
             html = (dist / "index.html").read_text()

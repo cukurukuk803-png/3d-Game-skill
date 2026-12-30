@@ -13,14 +13,14 @@
 | 07 | Rendering Optimization | Terhubung untuk LOD dan instancing. Culling frustum dari Three.js. Uji oklusi CPU tersedia untuk kotak penghalang padat. |
 | 08 | Terrain & Environment | Terhubung. Medan prosedural, pewarnaan sesuai tinggi, pepohonan, air bergelombang, hujan, kabut dan siklus matahari. Heightmap dan post-processing tersedia terpisah. |
 | 09 | Character Framework | Terhubung. Motor, lompatan, deteksi interaksi, atribut, XP, level dan pohon kemampuan. |
-| 10 | Animation Framework | Terhubung. State, crossfade, arah dan marker animasi. Retarget, IK, root motion dan morph membutuhkan konfigurasi per rig. |
+| 10 | Animation Framework | Terhubung. Mannequin UAL untuk setiap humanoid, crossfade, arah dan marker animasi. Build memeriksa pergeseran pose tulang. Retarget, IK, root motion dan morph membutuhkan konfigurasi per rig. |
 | 11 | Combat Framework | Terhubung. Proyektil, area, combo, parry, dodge, serangan jarak dekat, fase tebasan, jangkauan, sudut, pertahanan, stamina, status dan jeda serangan. |
 | 12 | NPC AI Framework | Terhubung. Pohon perilaku, radius pandang, suara, ingatan, penghindaran dan jadwal. Utility, crowd dan NavMesh tersedia sebagai API. |
 | 13 | Quest & Dialogue | Terhubung. Tujuan, percabangan, pilihan hadiah dan teks berdasarkan kondisi. |
 | 14 | Inventory & Equipment | Terhubung. Bobot, kategori, transaksi, ramuan, slot dan bonus. |
 | 15 | Save & Persistence | Terhubung. Snapshot JSON pemain, progres, jam, kelompok dan NPC. Validasi berbasis preset, migrasi eksplisit dan satu cadangan. |
 | 16 | Asset Pipeline | Terhubung. Asset Scout lama, import GLB lokal, audit per scene, manifest, asal dan kredit. Dekimasi eksternal lewat Blender. Atlas dan variasi tersedia di JS. |
-| 17 | UI & Input | Terhubung. Panel, HUD, pengaturan, tutorial, teks ID/EN, joystick, gamepad, keyboard dan kamera. Pengurangan gerak, invert Y dan volume per kanal tersimpan. Semua 11 aksi keyboard dan mouse dapat diubah dari panel jeda. Tombol ganda ditolak. |
+| 17 | UI & Input | Terhubung. Layar mulai, panel, HUD dan tombol Kenney, pengaturan, tutorial, teks ID/EN, joystick, gamepad, keyboard dan kamera. Pengurangan gerak, invert Y dan volume per kanal tersimpan. Semua 11 aksi keyboard dan mouse dapat diubah dari panel jeda. Tombol ganda ditolak. |
 | 18 | Audio & Cinematic | Terhubung untuk SFX OGG lokal dan mixer. Timeline, ducking, layer, subtitle, lip sync dan kamera tersedia melalui modul. Pengembang memasok rekaman dan cue. |
 | 19 | Mobile Optimization | Terhubung. Profil grafis, resolusi adaptif dan batas chunk. Alokasi resource umum menggunakan perkiraan biaya dari pemanggil. |
 | 20 | Build & Distribution | Terhubung. Web mandiri, desktop dengan launcher browser dan ekspor proyek Capacitor. Kompilasi native dan penandatanganan eksternal. |

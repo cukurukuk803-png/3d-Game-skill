@@ -16,6 +16,21 @@ const g = game(c, store),
 const tick = (n = 1, keys = {}) => {
   for (let i = 0; i < n; i++) g.step(1 / 60, keys)
 }
+if (c.surface === 'hills') {
+  const rows = g.field.tile(0,0)
+  for (const tree of [true,false]) {
+    const o = rows.find(o => o.tree === tree &&
+      rows.every(n => n === o || Math.hypot(o.x-n.x,o.z-n.z)>2))
+    assert.ok(o)
+    const probe = {x:o.x+1.2,z:o.z}
+    g.field.move(probe, {x:o.x-1.2,z:o.z})
+    assert.ok(probe.x < o.x && Math.hypot(probe.x-o.x,probe.z-o.z) >= o.radius+.36-1e-6)
+    const test = game(c,store)
+    Object.assign(test.state.player,{x:o.x-1.2,z:o.z,y:test.height(o.x-1.2,o.z)})
+    for (let i=0;i<30;i++) test.step(1/60,{x:1})
+    assert.ok(test.state.player.x <= o.x-o.radius-.36+1e-5)
+  }
+}
 assert.ok(g.save())
 p.x += 3
 assert.ok(g.load())

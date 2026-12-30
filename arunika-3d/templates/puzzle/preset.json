@@ -31,7 +31,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 13,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "code",
@@ -51,5 +51,7 @@
     3,
     1
   ],
-  "mistakes": 3
+  "mistakes": 3,
+  "exemption": null,
+  "uiPack": "space"
 }

@@ -36,7 +36,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 13,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "tower-defense",
@@ -71,5 +71,7 @@
   "towerRange": 6,
   "towerDamage": 12,
   "enemySpeed": 2,
-  "baseHp": 2
+  "baseHp": 2,
+  "exemption": null,
+  "uiPack": "space"
 }

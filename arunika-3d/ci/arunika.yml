@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: arunika-3d
@@ -29,14 +29,14 @@ jobs:
           python3 -B tests/studio.py
           python3 -B tests/archive.py
           node scripts/asset-scout.mjs selftest
-      - name: Exercise engine, presets, exports and simulation
-        run: |
-          node --test tests/runtime.mjs tests/systems.mjs teluk-bara/tests/*.mjs
-          python3 -B tests/generator.py
       - name: Install a software browser
         run: |
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --with-deps chromium
+      - name: Exercise engine, presets, exports and simulation
+        run: |
+          node --test tests/runtime.mjs tests/systems.mjs teluk-bara/tests/*.mjs
+          python3 -B tests/generator.py
       - name: Play generated games and restore a Teluk Bara session
         run: |
           python3 -B tests/browser.py

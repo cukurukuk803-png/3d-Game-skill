@@ -15,6 +15,7 @@ export function animator(
   actor,
   {
     clips = {},
+    strict = false,
     events = {
       walk: [
         [0.18, 'foot'],
@@ -34,6 +35,7 @@ export function animator(
     elapsed = 0,
     action
   return {
+    get action() { return action },
     get state() {
       return current
     },
@@ -56,8 +58,9 @@ export function animator(
                       ? 'run'
                       : 'walk'
       const rate = mode === 'run' ? speed / 6 : mode === 'walk' ? speed / 3.5 : 1
-      const clip = names[mode],
-        key = actor.clips.has(clip) ? clip : names.idle
+      const clip = names[mode]
+      if (strict && !actor.clips.has(clip)) throw Error('Klip UAL hilang: ' + clip)
+      const key = actor.clips.has(clip) ? clip : names.idle
       if (current !== mode) {
         current = mode
         elapsed = 0
@@ -75,7 +78,12 @@ export function animator(
       }
       actor.root.position.set(p.x, p.y, p.z)
       actor.root.rotation.y = p.yaw
+      const previous = action.time
       actor.update(dt)
+      if (strict && (action.getClip() !== actor.clips.get(clip) ||
+          (!action.isRunning() && !(action.clampWhenFinished && action.time >= duration)) ||
+          (dt > 0 && action.time === previous && action.time < duration)))
+        throw Error('Klip UAL berhenti: ' + clip)
     },
   }
 }

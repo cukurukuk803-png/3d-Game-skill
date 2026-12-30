@@ -1,3 +1,4 @@
+import { obstacles } from '../pipelines/terrain/index.mjs'
 import { physics } from './physics.mjs'
 import { character, interactions } from '../systems/character/index.mjs'
 import { quest, complete } from '../systems/quests/index.mjs'
@@ -11,6 +12,7 @@ export const count = (n, max) => Number.isInteger(n) && n >= 0 && n <= max
 export function session(cfg, storage, emit = () => {}, rules) {
   const { height, body } = physics(cfg),
     p = body.p
+  const field = obstacles(cfg, height)
   const water = sea(-0.56, height)
   Object.assign(p, character(cfg.hp))
   const targets = cfg.beacons.map(([x, z, y], i) => ({
@@ -103,6 +105,8 @@ export function session(cfg, storage, emit = () => {}, rules) {
       return
     }
     const before = q.done.length
+    const origin = {x:p.x,z:p.z}
+    const positions = state.npcs.map(({x,z}) => ({x,z}))
     if (rules.drive) rules.drive(ctx, dt, input)
     else {
       const speed =
@@ -114,13 +118,17 @@ export function session(cfg, storage, emit = () => {}, rules) {
         sprint: cfg.actions.includes('sprint') && input.sprint,
       })
     }
+    field.move(p, origin, cfg.surface === 'track' ? 1.25 : .36)
+    if (p.grounded && cfg.surface === 'hills') p.y = height(p.x,p.z)
     if (Number.isFinite(input.aim)) p.yaw = input.aim
     p.yaw = Math.atan2(Math.sin(p.yaw), Math.cos(p.yaw))
     rules.step(ctx, dt, input)
+    state.npcs.forEach((n,i) => field.move(n, positions[i]))
     if (!state.result && before !== q.done.length) emit(save() ? 'checkpoint' : 'fail')
   }
   return {
     step,
+    field,
     state,
     targets,
     active,

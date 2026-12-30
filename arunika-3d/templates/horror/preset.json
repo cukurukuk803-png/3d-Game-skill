@@ -28,7 +28,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 0,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "horror",
@@ -46,5 +46,7 @@
   "designer": "Ambil kunci, lalu buka pintu. Matikan senter dan diam untuk bersembunyi.",
   "seconds": 90,
   "battery": 40,
-  "huntSpeed": 2.3
+  "huntSpeed": 2.3,
+  "exemption": null,
+  "uiPack": "adventure"
 }

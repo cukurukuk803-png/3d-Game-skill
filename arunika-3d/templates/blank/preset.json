@@ -23,7 +23,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 13,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "blank",
@@ -38,5 +38,7 @@
   "artist": "Sediakan siluet awal dan akhir.",
   "designer": "Jadikan zona finis dasar mekanik baru.",
   "seconds": 30,
-  "bounds": 9
+  "bounds": 9,
+  "exemption": null,
+  "uiPack": "adventure"
 }

@@ -27,7 +27,7 @@
   "platforms": [],
   "weather": "clear",
   "hour": 13,
-  "rig": false,
+  "rig": true,
   "faction": "mist",
   "quest": {
     "id": "survival",
@@ -45,5 +45,7 @@
   "daySeconds": 18,
   "nights": 2,
   "woodCost": 2,
-  "hungerRate": 5
+  "hungerRate": 5,
+  "exemption": null,
+  "uiPack": "adventure"
 }

@@ -1,5 +1,7 @@
 # Distribusi
 
+Build memerlukan Playwright Python dan Chromium. Gunakan CHROMIUM untuk executable khusus. Semua target menguji HTML sementara pada SwiftShader. Jangan mengabaikan kegagalan pemuatan, mengganti rig atau menghapus sumber dari manifest. Lihat [kontrak generator](../SKILL.md#aset-wajib-generator).
+
 ```sh
 python3 scripts/assets.py audit ../proyek
 python3 scripts/arunika.py docs ../proyek

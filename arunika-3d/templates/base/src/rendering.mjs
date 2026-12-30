@@ -19,7 +19,7 @@ const shape = (parent, geometry, color, x, y, z, light = false) => {
   parent.add(m)
   return m
 }
-function propPlayer(cfg) {
+async function propPlayer(cfg) {
   const root = new T.Group()
   const box = (w, h, d, color, x, y, z) =>
     shape(root, new T.BoxGeometry(w, h, d), color, x, y, z)
@@ -52,31 +52,14 @@ function propPlayer(cfg) {
         ).rotation.z = Math.PI / 2
       }
     }
-  } else {
-    // A portable survey drone with a visor and a forward-facing lens.
-    shape(root, new T.IcosahedronGeometry(0.63, 1), 0xf7f5db, 0, 0.9, 0)
-    box(0.91, 0.34, 0.32, 0x12263b, 0, 0.97, 0.39)
-    box(0.59, 0.1, 0.06, 0x4be9fe, 0, 0.97, 0.57)
-    for (const s of [-1, 1]) {
-      shape(
-        root,
-        new T.CylinderGeometry(0.2, 0.24, 0.36, 12),
-        0xef712e,
-        s * 0.64,
-        0.72,
-        0,
-      )
-      shape(
-        root,
-        new T.CylinderGeometry(0.15, 0.1, 0.16, 12),
-        0x52dcff,
-        s * 0.64,
-        0.49,
-        0,
-        true,
-      )
-    }
-  }
+  } else if (cfg.preset === 'blank' && cfg.exemption) {
+    const texture = await new T.TextureLoader().loadAsync(window.ASSETS?.ui_panel ?? cfg.required.ui_panel)
+    texture.colorSpace = T.SRGBColorSpace
+    const card = new T.Mesh(new T.BoxGeometry(1.2,.09,1.8),new T.MeshBasicMaterial({map:texture}))
+    card.position.y = .14
+    root.add(card)
+    shape(root,new T.OctahedronGeometry(.32),0xffbb34,0,.31,0,true)
+  } else throw Error('Aktor humanoid wajib memakai mannequin')
   return { root, skin: root, dispose() {} }
 }
 function arena(scene, cfg, g) {
@@ -171,6 +154,60 @@ function numberTile(scene, t) {
   return label
 }
 
+async function mannequin(cfg) {
+  const libraries = {}
+  for (const key of ['ual1','ual2']) {
+    libraries[key] = await loader.loadAsync(window.ASSETS?.[key] ?? cfg.required[key])
+  }
+  const base = libraries.ual1.scene
+  const clips = {}, animations = []
+  for (const [mode,[lib,name]] of Object.entries(cfg.clips)) {
+    const clip = libraries[lib].animations.find(c => c.name === name)
+    if (!clip?.tracks.length || !clip.duration || clip.tracks.some(track =>
+      !base.getObjectByName(track.name.split('.')[0])))
+      throw Error('Rig atau klip tidak cocok: ' + name)
+    clips[mode] = name
+    animations.push(clip)
+  }
+  return (role, emit) => {
+    const model = actor({scene:base,animations})
+    const skin = model.skin.getObjectByProperty('isSkinnedMesh', true)
+    if (!skin?.skeleton || skin.skeleton.bones.length !== 65 || !skin.geometry.attributes.skinWeight)
+      throw Error('Mannequin UAL tidak memiliki rig yang sesuai')
+    model.skin.traverse(m => {
+      if (!m.isSkinnedMesh) return
+      m.material = m.material.clone()
+      const main = m.material.name.startsWith('M_Main')
+      m.material.color.set(role === 'player' ? (main ? 0xffbb42 : 0x154d69)
+        : (main ? 0xc93c48 : 0x40264b))
+    })
+    const driver = animator(model, {clips, emit, strict:true})
+    return {role, model, driver, skin}
+  }
+}
+
+async function placeModels(scene, field, cfg) {
+  const models = []
+  for (const o of field.fixed.filter(o => o.key)) {
+    const path = 'assets/sketchfab/' + o.key + '.glb'
+    const {scene:node} = await loader.loadAsync(window.ASSETS?.[o.key] ?? path)
+    const box = new T.Box3().setFromObject(node), size = box.getSize(new V())
+    const span = Math.max(size.x,size.z)
+    if (!node.getObjectByProperty('isMesh', true) || !(span > 0) || !Number.isFinite(span))
+      throw Error('Model Sketchfab kosong: ' + o.key)
+    const scale = 2 * o.radius / span, center = box.getCenter(new V())
+    const group = new T.Group()
+    group.add(node)
+    group.scale.setScalar(scale)
+    group.position.set(o.x-center.x*scale, o.h-box.min.y*scale, o.z-center.z*scale)
+    group.name = o.key
+    scene.add(group)
+    models.push(group)
+  }
+  if (cfg.sketchfab && models.length !== 2) throw Error('Model Sketchfab belum terpasang')
+  return models
+}
+
 export async function display(canvas, g, cfg, settings, progress, emit) {
   const r = new T.WebGLRenderer({
     canvas,
@@ -201,7 +238,7 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
   const style = artDirection(r, scene, cfg.visual)
   const hills = cfg.surface === 'hills'
   if (['arena', 'track'].includes(cfg.surface)) arena(scene, cfg, g)
-  const terrain = tiles(g.height, cfg, low)
+  const terrain = tiles(g.height, cfg, low, g.field)
   const land = stream({
     size: 24,
     radius: Math.min(profile.radius, cfg.radius),
@@ -344,32 +381,16 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
     shape(scene, new T.BoxGeometry(3.3, 0.85, 3.3), 0x486978, x, y - 0.47, z)
     shape(scene, new T.BoxGeometry(3.34, 0.15, 3.34), 0xffd568, x, y - 0.075, z)
   }
-  const foes = g.state.npcs.map(() => {
-    const node = new T.Group()
-    scene.add(node)
-    shape(node, new T.DodecahedronGeometry(0.71), 0x57325a, 0, 0.92, 0)
-    for (const s of [-1, 1]) {
-      shape(
-        node,
-        new T.ConeGeometry(0.19, 0.66, 5),
-        0xed5c40,
-        s * 0.36,
-        1.59,
-        0,
-      ).rotation.z = -s * 0.54
-      shape(
-        node,
-        new T.BoxGeometry(0.32, 0.13, 0.2),
-        0xff694d,
-        s * 0.19,
-        1.03,
-        0.57,
-        true,
-      ).rotation.z = s * 0.28
-      shape(node, new T.IcosahedronGeometry(0.24), 0x7d4762, s * 0.73, 0.71, 0.06)
-    }
-    return node
+  if (!cfg.rig && (!['racing','blank'].includes(cfg.preset) || g.state.npcs.length || !cfg.exemption))
+    throw Error('Proyek humanoid memerlukan mannequin UAL')
+  const makeActor = cfg.rig ? await mannequin(cfg) : null
+  const cast = cfg.rig ? [makeActor('player', emit), ...g.state.npcs.map(
+    n => makeActor(n.faction === 'friendly' ? 'npc' : 'enemy'))] : []
+  const foes = cast.slice(1).map(({model}) => {
+    scene.add(model.root)
+    return model.root
   })
+  const models = await placeModels(scene, g.field, cfg)
   const shade = new T.MeshBasicMaterial({
     color: 0x28514e,
     opacity: 0.27,
@@ -395,11 +416,10 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
   progress(35)
   let hero, animation
   if (cfg.rig) {
-    const glb = await loader.loadAsync(window.ASSETS?.knight || 'assets/rigs/Knight.glb')
-    hero = actor(glb, { scale: 0.84 })
-    animation = animator(hero, { emit })
+    hero = cast[0].model
+    animation = cast[0].driver
   } else {
-    hero = propPlayer(cfg)
+    hero = await propPlayer(cfg)
     animation = {
       step(p) {
         hero.root.position.set(p.x, p.y, p.z)
@@ -532,35 +552,23 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
     if (!low) waterGeo.computeVertexNormals()
     animation.step(p, dt)
     laser.visible = cfg.preset === 'shooter' && p.cool > 0.22
-    if (cfg.rig)
-      for (const name of [
-        '1H_Sword',
-        '1H_Sword_Offhand',
-        '2H_Sword',
-        'Rectangle_Shield',
-        'Round_Shield',
-        'Spike_Shield',
-        'Badge_Shield',
-      ]) {
-        const item = hero.skin.getObjectByName(name)
-        if (item)
-          item.visible =
-            name === '1H_Sword'
-              ? !!p.bag.slots.hand
-              : name === 'Round_Shield' && !!p.bag.slots.body
-      }
     shadow.position.set(
       p.x,
       Math.max(g.height(p.x, p.z), p.grounded ? p.y : -10) + 0.076,
       p.z,
     )
+    if (g.state.npcs.length !== foes.length) throw Error('Jumlah mannequin NPC tidak cocok')
     for (let i = 0; i < foes.length; i++) {
-      const e = g.state.npcs[i],
-        o = foes[i]
-      o.visible = e.hp > 0
-      o.position.set(e.x, g.height(e.x, e.z) + 0.12 * Math.sin(t * 3 + i), e.z)
-      o.rotation.y = e.yaw
-      o.scale.setScalar(!settings.reducedMotion && e.hit > 0 ? 1.17 : 1)
+      const n = g.state.npcs[i], root = foes[i], member = cast[i+1]
+      const speed = member.started && dt ? Math.hypot(n.x-root.position.x,n.z-root.position.z)/dt : 0
+      member.started = true
+      member.driver.step({...n, grounded:true, vx:speed, vz:0, y:g.height(n.x,n.z)},dt)
+      root.visible = n.hp > 0 || !member.driver.action.paused
+    }
+    for (const {model,skin,driver} of cast) {
+      if (model.root.parent !== scene || !model.root.getObjectById(skin.id) ||
+          !skin.visible || !skin.isSkinnedMesh || !driver.action?.isScheduled())
+        throw Error('Aktor UAL tidak aktif')
     }
     const alive = g.active()
     markers.forEach(
@@ -575,15 +583,15 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
     }
     smoothY = T.MathUtils.damp(smoothY, p.y, 7, dt)
     const overhead = cfg.camera !== 'third' && ['sky', 'arena', 'track'].includes(cfg.surface)
-    const arm = camera.aspect < 1 ? 13 : 10.5
+    const arm = camera.aspect < 1 ? 10 : hills ? 7.45 : 10.5
     camera.position.set(
       p.x + Math.sin(yaw) * arm,
-      smoothY + (overhead ? 10.5 : 6.2),
+      smoothY + (overhead ? 10.5 : hills ? 3.35 : 6.2),
       p.z + Math.cos(yaw) * arm,
     )
     focus.set(
       p.x - Math.sin(yaw) * 2.7,
-      smoothY + (overhead ? 0.6 : 2.55),
+      smoothY + (overhead ? 0.6 : hills ? 1.45 : 2.55),
       p.z - Math.cos(yaw) * 2.7,
     )
     if (cfg.camera === 'first') {
@@ -601,11 +609,13 @@ export async function display(canvas, g, cfg, settings, progress, emit) {
   }
   return {
     frame,
+    cast, models, scene, camera,
     burst,
     profile,
     dispose() {
       removeEventListener('resize', resize)
       hero.dispose()
+      cast.slice(1).forEach(({model}) => model.dispose())
       land.dispose()
       terrain.dispose()
       style.dispose()

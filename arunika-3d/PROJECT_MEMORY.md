@@ -8,9 +8,9 @@ Membantu AI membuat game 3D orisinal di sandbox, menyambung pekerjaan lintas ses
 
 ## Keputusan yang dipertahankan
 
-- Three.js 0.180.0 dan ES modules lokal tetap menjadi inti. Python 3.9+ menangani perencanaan dan pengemasan tanpa npm. Node digunakan untuk Asset Scout. Blender hanya diperlukan untuk pekerjaan editor seperti dekimasi.
+- Three.js 0.180.0 dan ES modules lokal tetap menjadi inti. Python 3.9+ menangani perencanaan dan pengemasan tanpa npm. Ekspor juga menjalankan Playwright dan Chromium. Node digunakan untuk Asset Scout. Blender hanya diperlukan untuk pekerjaan editor seperti dekimasi.
 - Koleksi 64 sumber, 111 entri aset, 17 model ber-rig dan dua demo terdahulu tetap tersedia di jalur semula. Data pengguna dan kredensial dikecualikan dari metadata contoh.
-- Generator membuat direktori baru. Ia menyalin runtime yang relevan dan model Knight hanya jika rig diaktifkan. Katalog sumber dan seluruh vendor tidak ikut ke dalam game hasil ekspor.
+- Generator membuat direktori baru. Ia menyalin dua GLB UAL dan PNG dari kedua paket Kenney. Hanya tema yang dipilih dan model yang diperlukan masuk ke ekspor. Katalog sumber dan seluruh vendor tidak ikut ke dalam game hasil ekspor.
 - Rekam keputusan di project.json melalui CLI. PROJECT_MEMORY.md, TASKS.md dan ARCHITECTURE.md hasil generator adalah tampilan yang dapat diterbitkan ulang. Gunakan NOTES.md untuk tulisan manual yang perlu dipertahankan.
 - Pertahankan pemisahan state permainan dan objek GPU. Satu update tetap 60 Hz, satu pemilik perubahan inventaris dan satu klaim hadiah per quest.
 
