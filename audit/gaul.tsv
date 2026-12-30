@@ -1,0 +1,51 @@
+kelompok|skill|modul|larangan|prompt
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|biar main di hp kentang tetep lancar dong
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|HP gue gampang panas pas buka gamenya
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|mau bikin versi hp buat adek gw
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|bisa gak ini jalan di hape jadul?
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|tolong bikin enteng buat hp ram 2 giga
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|ngeframe parah kalo di HP android
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|buat hp, joystick sentuhnya kegedean nih
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|menu kepotong di layar hp kecil
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|main di hp kok ngelag ya
+ponsel|game-mobile-touch-perf|Platform|Pertarungan|game buat handphone biar irit batre
+nyawa|-|Pertarungan|Platform|hp musuh kok ga abis abis?
+nyawa|-|Pertarungan|Platform|darah boss sisa 3 HP masih tebel bet
+nyawa|-|Pertarungan|Platform|bar hp player ga nongol di hud
+nyawa|-|Pertarungan|Platform|abis minum potion hp gw malah turun
+nyawa|-|Pertarungan|Platform|max HP naik tiap naik level dong
+nyawa|-|Pertarungan|Platform|bikin regen hp pelan pas diem
+campur|game-mobile-touch-perf|Platform,Pertarungan||di hp gue bar HP karakter suka ilang
+campur|game-mobile-touch-perf|Platform,Pertarungan||mau combat di hp pake touch doang
+tabrakan|^physics-tuning|^Fisika,Perbaikan||bug nih karakter suka nembus dinding
+tabrakan|^physics-tuning|^Fisika||mobil gw bablas lewat pagar kayak ga ada apa apa
+tabrakan|^physics-tuning|^Fisika||player bisa jalan ngelewatin tembok utuh
+tabrakan|^physics-tuning|^Fisika||kok pelurunya tembus tembok padahal beton?
+tabrakan|^physics-tuning|^Fisika||lari kenceng dikit malah nerobos pintu tertutup
+tabrakan|^physics-tuning|^Fisika||pas dash suka nyelonong nembus batu
+tabrakan|^physics-tuning|^Fisika||karakter gw jatoh nembus lantai mulu
+tabrakan|^physics-tuning|^Fisika||bola kadang lolos dari collider tipis
+tabrakan|^physics-tuning|^Fisika||ini npc nyangkut di dalem tembok
+tabrakan|^physics-tuning|^Fisika||bantu fix player clipping through walls dong
+tabrakan|^unity-physics|-||unity nih, mobilnya tembus pembatas jalan
+tabrakan|^godot-physics|-||di godot kenapa badan gue nembus pintu sih
+rasa|^game-feel|^Game feel||bikin pukulannya lebih berasa dong
+rasa|^game-feel|^Game feel||pas nonjok kok hambar banget ya
+rasa|^game-feel|^Game feel||pengen tendangan gue kerasa berat
+rasa|^game-feel|^Game feel||tebasan pedangnya kurang nampol nih
+rasa|^game-feel|^Game feel||impact tinjunya kayak kapas wkwk
+rasa|^game-feel|^Game feel||biar mukul musuh tuh ada bobotnya
+rasa|^game-feel|^Game feel||combat udah jalan tapi hitnya kurang nendang
+rasa|^game-feel|^Game feel||kasih screen shake dikit pas kena hit
+rasa|^game-feel|^Game feel||biar lompat terus landing berasa mantap
+rasa|^game-feel|^Game feel||tembakan gue flat banget, kasih feedback dong
+kontrol|§2 • Damage formulas|Pertarungan|game-feel|damage pukulan gw naikin jadi 25 dong
+kontrol|camera-systems|Kamera|game-feel|kamera ngikutin jagoan dari belakang dong
+kontrol|game-combat-feel-qa|Pertarungan|game-feel|combat gw butuh sistem parry nih
+kontrol|-|-|Fisika,physics-tuning|cari tekstur tembok bata dong
+kontrol|-|-|Fisika,physics-tuning|kaca jendelanya mau dibikin tembus pandang
+kontrol|-|-|Fisika,physics-tuning|target skor akhirnya tembus seribu cuy
+kontrol|-|-|game-feel|lag di hp kerasa banget pas loading
+kontrol|-|-|game-feel|harga item di toko kerasa mahal bgt
+kontrol|-|-|Pertarungan,Platform|bikin counter php buat situs gw
+kontrol|^physics-tuning|^Fisika|game-feel|collision bola sama lantai masih aneh nih
